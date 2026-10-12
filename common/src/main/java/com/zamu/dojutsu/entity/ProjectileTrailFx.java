@@ -31,6 +31,11 @@ public final class ProjectileTrailFx {
     // Colores del datapack (fire_bullet/run.mcfunction). Se crean al usarse, no en un inicializador estatico.
     private static final Vector3f FIRE_DEEP = new Vector3f(1.0F, 0.4F, 0.08F);
     private static final Vector3f FIRE_LIGHT = new Vector3f(1.0F, 0.6F, 0.2F);
+    // Rojo puro del polvo de fire_dragon_flame_bullet/run.mcfunction (DJT-250).
+    private static final Vector3f DRAGON_RED = new Vector3f(1.0F, 0.0F, 0.0F);
+
+    /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
+    private static final int RING_FLAMES = 20;
 
     private ProjectileTrailFx() {
     }
@@ -54,6 +59,16 @@ public final class ProjectileTrailFx {
             scatter(level, ParticleTypes.FLAME, from, to, 2, 0.15D, random);
             // El humo sale de la cola: lo que queda detras cuando la bola ya ha pasado.
             level.addParticle(ParticleTypes.SMOKE, from.x, from.y, from.z, 0.0D, 0.02D, 0.0D);
+        } else if (trail == ProjectileTrail.DRAGON_FIRE) {
+            // Mas ancha que la de la Bala de fuego (la bola mide 1 bloque y las puas llegan mas lejos), con el rojo
+            // puro del datapack donde aquella llevaba el naranja claro.
+            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.2F), from, to, 8, 0.4D, random);
+            scatter(level, new DustParticleOptions(DRAGON_RED, 0.6F), from, to, 12, 0.3D, random);
+            scatter(level, ParticleTypes.FLAME, from, to, 4, 0.25D, random);
+            scatter(level, ParticleTypes.CRIT, from, to, 1, 0.2D, random);
+            // El datapack soltaba 10 gotas de lava por tick: a esa cuenta llueve lava. Una basta para que se lea.
+            scatter(level, ParticleTypes.LAVA, from, to, 1, 0.2D, random);
+            level.addParticle(ParticleTypes.LARGE_SMOKE, from.x, from.y, from.z, 0.0D, 0.03D, 0.0D);
         }
     }
 
@@ -66,6 +81,18 @@ public final class ProjectileTrailFx {
             level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 10, 0.3D, 0.3D, 0.3D, 0.02D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS,
                     1.0F, 0.9F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.DRAGON_FIRE) {
+            // El "boom" de la lamina: el doble de llamas, salpicadura de lava y el sonido de una explosion pequena
+            // (sin romper bloques: el datapack no lo hacia).
+            level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 80, 0.6D, 0.6D, 0.6D, 0.12D);
+            level.sendParticles(new DustParticleOptions(FIRE_DEEP, 2.0F), at.x, at.y, at.z, 30, 0.8D, 0.8D, 0.8D, 0.0D);
+            level.sendParticles(new DustParticleOptions(DRAGON_RED, 1.0F), at.x, at.y, at.z, 30, 0.6D, 0.6D, 0.6D, 0.0D);
+            level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 14, 0.4D, 0.4D, 0.4D, 0.0D);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 16, 0.5D, 0.5D, 0.5D, 0.03D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS,
+                    1.0F, 0.7F + level.random.nextFloat() * 0.2F);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
+                    0.6F, 1.2F + level.random.nextFloat() * 0.2F);
         }
     }
 
@@ -76,6 +103,25 @@ public final class ProjectileTrailFx {
             // distinguirlo de un blaze de verdad.
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS,
                     1.0F, 1.1F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.DRAGON_FIRE) {
+            // Mas grave que la Bala de fuego, con el disparo del dragon del End debajo: el "rugido" de la lamina.
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS,
+                    1.0F, 0.75F + level.random.nextFloat() * 0.1F);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS,
+                    0.7F, 1.1F + level.random.nextFloat() * 0.2F);
+            // Llamarada de salida: un anillo de fuego que nace a la altura del pecho y se abre hacia fuera. No en la
+            // mano: aqui solo se sabe donde estan los ojos, no hacia donde miran, y unas llamas delante de la camara
+            // le taparian la vista a quien lanza (la leccion de DJT-241).
+            double y = at.y - 0.9D;
+            for (int i = 0; i < RING_FLAMES; i++) {
+                double angle = Math.PI * 2.0D * i / RING_FLAMES;
+                double dx = Math.cos(angle);
+                double dz = Math.sin(angle);
+                // count 0: Minecraft toma los tres valores siguientes como direccion y el ultimo como velocidad
+                level.sendParticles(ParticleTypes.FLAME, at.x + dx * 0.5D, y, at.z + dz * 0.5D, 0,
+                        dx, 0.05D, dz, 0.18D);
+            }
+            level.sendParticles(new DustParticleOptions(DRAGON_RED, 1.0F), at.x, y, at.z, 12, 0.5D, 0.1D, 0.5D, 0.0D);
         }
     }
 
@@ -84,11 +130,13 @@ public final class ProjectileTrailFx {
      * desaparece, asi que el objetivo la oye acercarse y de que lado viene, y el sonido muere con el impacto.
      */
     public static void flightSound(Level level, ProjectileTrail trail, Entity projectile, RandomSource random) {
-        if (!level.isClientSide || trail != ProjectileTrail.FIRE) {
+        if (!level.isClientSide || !trail.isFire()) {
             return;
         }
+        // El fuego de dragon crepita mas grave: la bola es mas grande.
+        float pitch = trail == ProjectileTrail.DRAGON_FIRE ? 0.85F : 1.2F;
         level.playLocalSound(projectile, SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS,
-                1.2F, 1.2F + random.nextFloat() * 0.3F);
+                1.2F, pitch + random.nextFloat() * 0.3F);
     }
 
     /**
@@ -98,7 +146,7 @@ public final class ProjectileTrailFx {
      * @param water {@code true} si choco con agua, {@code false} si se agoto su vida en vuelo
      */
     public static void fizzle(ServerLevel level, ProjectileTrail trail, Vec3 at, boolean water) {
-        if (trail != ProjectileTrail.FIRE) {
+        if (!trail.isFire()) {
             return;
         }
         if (water) {

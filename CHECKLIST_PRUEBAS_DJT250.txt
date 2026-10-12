@@ -40,12 +40,20 @@ PREPARACION
   [ ] 3.2  /summon pig  a unos 8 bloques y lanzale de forma que la bola le pase rozando -> lo golpea
            y le quita vida (dano 6).
 
-4. ESTELA, BRILLO Y SONIDO (heredados de la Bala de fuego)
-----------------------------------------------------------
-  [ ] 4.1  Detras queda la estela de polvo naranja y llamitas, continua.
-  [ ] 4.2  Suena el disparo de blaze al lanzar y un crepitar que va con la bola.
-  [ ] 4.3  /time set night  -> se ve igual de brillante. De dia contra el cielo: naranja, no marron.
-  [ ] 4.4  Contra una pared: estallido de llamas. Contra agua: se apaga con "fsss" y vapor, sin estallido.
+4. EFECTOS PROPIOS: "FUEGO DE DRAGON" (nuevo)
+---------------------------------------------
+  Compara cada punto con /dojutsujutsu cast fire_bullet: tienen que verse y sonar DISTINTOS.
+  [ ] 4.1  AL LANZAR: sale un anillo de llamas desde tu pecho que se abre hacia fuera, con polvo rojo.
+           NO te tapa la vista (en primera persona apenas se ve el borde; miralo en F5).
+  [ ] 4.2  AL LANZAR suena mas grave que la Bala de fuego, con un "rugido" (el disparo del dragon del End).
+  [ ] 4.3  EN VUELO: estela mas ancha, con polvo ROJO, llamas, gotas de lava que caen y algun destello
+           blanco. Humo mas espeso en la cola.
+  [ ] 4.4  EN VUELO: crepita mas grave que la Bala de fuego.
+  [ ] 4.5  AL CHOCAR con pared o mob: estallido grande (llamas, lava que salpica, humo) con "boom" de
+           explosion pequena. NO rompe bloques.
+  [ ] 4.6  Contra agua: se apaga con "fsss" y vapor, sin estallido (como la Bala de fuego).
+  [ ] 4.7  /time set night  -> se ve igual de brillante. De dia contra el cielo: naranja, no marron.
+  [ ] 4.8  Con Particulas en "Minimas" (Ajustes > Video) la estela se reduce y el juego no va a tirones.
 
 4b. FUEGO EN EL SUELO (nuevo: como en el datapack)
 -------------------------------------------------

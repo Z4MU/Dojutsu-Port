@@ -6600,6 +6600,27 @@ los no muertos). El port: radio 3, 5 s, sin `igniteGround`, daño 6 solo al impa
 bloques que hace `igniteGround`, y este era el único proyectil de fuego sin él. La Bala de fuego, al revés, solo
 prendía 1 bloque en el datapack y el port le prende 5; se deja así. Radio, duración y daño en área siguen pendientes.
 
+### Estela propia: `dragon_fire`
+
+Segundo estilo de `ProjectileTrail`, **añadido al final** (id de red 2; un test fija los tres ids). Sale del
+`run.mcfunction` del jutsu, que no soltaba el naranja claro de la Bala de fuego sino polvo **rojo puro**, gotas de
+`lava` y destellos `crit`:
+
+| Momento | Bala de fuego (`fire`) | Bala de llama de dragón (`dragon_fire`) |
+|---|---|---|
+| Lanzar | disparo de blaze agudo | blaze grave + disparo del dragón del End, **anillo de llamas** desde el pecho |
+| Vuelo | polvo naranja, llamas, humo | más ancha, polvo rojo, lava (1/tick: el datapack soltaba 10), crit, humo espeso |
+| Crepitar | agudo | grave |
+| Impacto | llamas, lava, humo | el doble, más lava, y sonido de explosión pequeña sin romper bloques |
+| Agua / se agota | "fsss" | igual (`ProjectileTrail.isFire()`) |
+
+La llamarada de salida va en el pecho y no en la mano a propósito: `ProjectileTrailFx.launch` solo recibe la
+posición de los ojos, no la dirección, y llamas delante de la cámara le tapaban la vista a quien lanzaba (DJT-241).
+Pasarle la dirección es tocar `ProjectileEffect`, que es del chat principal.
+
+Las animaciones del modelo en sí (arranque con estallido, giro y latido por jutsu, fotogramas alternos hechos en
+Blockbench) necesitan el renderer y se han pedido al chat principal.
+
 ### Validación
 
 `build` multiloader verde, **1137 tests**. Falta la pasada en partida.

@@ -18,7 +18,7 @@
     "displayItem": "minecraft:fire_charge",
     "displayModel3d": true,
     "hitboxSize": 1.0,
-    "trail": "fire",
+    "trail": "dragon_fire",
     "casterEffects": [
       {
         "id": "minecraft:fire_resistance",

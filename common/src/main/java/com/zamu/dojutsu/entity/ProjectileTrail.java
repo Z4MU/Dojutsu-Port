@@ -19,7 +19,21 @@ public enum ProjectileTrail {
      * Fuego. Los colores salen de {@code fire_bullet/run.mcfunction}, que cada tick soltaba polvo
      * {@code 1 0.4 0.08} (tamano 1) y {@code 1 0.6 0.2} (tamano 0.5) sobre el armor stand.
      */
-    FIRE;
+    FIRE,
+
+    /**
+     * Fuego de dragon (DJT-250), para la Bala de llama de dragon. Su {@code run.mcfunction} no soltaba el polvo
+     * claro de la Bala de fuego sino polvo <b>rojo puro</b> ({@code 1 0 0}), y ademas gotas de {@code lava} y
+     * destellos {@code crit}. Hace todo lo de {@link #FIRE} (sonidos, apagarse en el agua), mas cargado.
+     *
+     * <p>Va al final: el ordinal es el id de red y los estilos solo se anaden detras.
+     */
+    DRAGON_FIRE;
+
+    /** Si es un estilo de fuego: los que crepitan en vuelo y se apagan con "fsss" en el agua. */
+    public boolean isFire() {
+        return this == FIRE || this == DRAGON_FIRE;
+    }
 
     /** El estilo por su nombre en el JSON del jutsu ({@code "trail": "fire"}); desconocido o vacio = sin estela. */
     public static ProjectileTrail byName(String name) {

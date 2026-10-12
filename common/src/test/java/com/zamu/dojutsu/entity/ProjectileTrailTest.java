@@ -1,6 +1,8 @@
 package com.zamu.dojutsu.entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +13,23 @@ class ProjectileTrailTest {
     void seLeeDelJsonSinImportarMayusculas() {
         assertEquals(ProjectileTrail.FIRE, ProjectileTrail.byName("fire"));
         assertEquals(ProjectileTrail.FIRE, ProjectileTrail.byName(" FIRE "));
+    }
+
+    @Test
+    void elFuegoDeDragonSeLeeYCuentaComoFuego() {
+        // DJT-250
+        assertEquals(ProjectileTrail.DRAGON_FIRE, ProjectileTrail.byName("dragon_fire"));
+        assertTrue(ProjectileTrail.FIRE.isFire());
+        assertTrue(ProjectileTrail.DRAGON_FIRE.isFire());
+        assertFalse(ProjectileTrail.NONE.isFire());
+    }
+
+    @Test
+    void losIdsDeRedYaPublicadosNoCambian() {
+        // el ordinal viaja como byte: un estilo nuevo va al final o cambia lo que significan los ya sincronizados
+        assertEquals(0, ProjectileTrail.NONE.id());
+        assertEquals(1, ProjectileTrail.FIRE.id());
+        assertEquals(2, ProjectileTrail.DRAGON_FIRE.id());
     }
 
     @Test
