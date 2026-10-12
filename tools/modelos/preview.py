@@ -27,9 +27,27 @@ def face_color(face, name, shaded=True):
     return (int(r * s), int(g * s), int(b * s))
 
 
+def element_rotation(p, r):
+    """Giro del cubo ("rotation" del elemento) como lo hace Minecraft: regla de la mano derecha sobre el eje,
+    alrededor de "origin". Sin esto las puas giradas 22.5/45 salian rectas en la vista previa (DJT-250)."""
+    if not r or not r.get("angle"):
+        return p
+    a = math.radians(r["angle"])
+    c, s = math.cos(a), math.sin(a)
+    ox, oy, oz = r["origin"]
+    x, y, z = p[0] - ox, p[1] - oy, p[2] - oz
+    if r["axis"] == "x":
+        y, z = y * c - z * s, y * s + z * c
+    elif r["axis"] == "y":
+        x, z = x * c + z * s, -x * s + z * c
+    else:
+        x, y = x * c - y * s, x * s + y * c
+    return x + ox, y + oy, z + oz
+
+
 def faces_of(e):
     (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
-    return {
+    quads = {
         "north": [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)],
         "south": [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
         "west":  [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)],
@@ -37,10 +55,17 @@ def faces_of(e):
         "down":  [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)],
         "up":    [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)],
     }
+    r = e.get("rotation")
+    return {n: [element_rotation(p, r) for p in q] for n, q in quads.items()}
+
+
+# La camara mira al centro de la caja del modelo (antes fijo en z=12, que solo valia para la Bala de fuego).
+_pts = [p for e in model["elements"] for q in faces_of(e).values() for p in q]
+CENTER = [(min(p[i] for p in _pts) + max(p[i] for p in _pts)) / 2.0 for i in range(3)]
 
 
 def rot(p, yaw, pitch):
-    x, y, z = p[0] - 8, p[1] - 8, p[2] - 12
+    x, y, z = p[0] - CENTER[0], p[1] - CENTER[1], p[2] - CENTER[2]
     cy, sy = math.cos(yaw), math.sin(yaw)
     x, z = x * cy - z * sy, x * sy + z * cy
     cp, sp = math.cos(pitch), math.sin(pitch)

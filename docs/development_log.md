@@ -6568,3 +6568,30 @@ Con el agua, la regla es la del datapack para todos; el **sonido** de apagarse, 
 
 `build` multiloader verde, **1137 tests** (+3). Falta la pasada en partida.
 
+
+## 2026-10-11 · DJT-250 — La Bala de llama de dragón, en 3D
+
+Primer modelo del chat de Fuego (rama `arte-fuego`), sobre la tubería de la Bala de fuego sin tocar ningún sistema.
+
+- **Modelo**: `tools/modelos/fire_dragon_flame_bullet.py` genera el modelo (47 cubos) y la textura 16×16. Esfera
+  erizada: bola naranja con el centro amarillo, diez lenguas de llama desiguales en tres tramos (naranja → rojo
+  oscuro → punta) —cuatro barridas hacia atrás, dos hacia delante, cuatro diagonales que cierran la estrella de
+  ocho puntas de la lámina— y una cola de jirones separados, no maciza como la de la Bala de fuego.
+- **Tamaño**: la lámina pedía 1,5–2 bloques y el documento 0,9. Bola (hitbox) de **1 bloque** y púas hasta
+  ~2,2 de punta a punta: más que la Bala de fuego (0,8) y menos que la Gran bola de fuego (2).
+- La bola se construye ya centrada en (8, 8, 8) con la nariz en +Z, así que el pivote no necesita traslación.
+- JSON: `displayModel3d`, `hitboxSize: 1.0`, `trail: fire` (comparte estela y sonidos con la Bala de fuego).
+  Override `3338`.
+- `preview.py` ahora aplica la `rotation` de cada cubo (antes la ignoraba y las púas salían rectas) y centra la
+  cámara en la caja del modelo (antes, fija en z=12).
+
+### Encontrado y no tocado
+
+El JSON del port no se parece al `run.mcfunction` de este jutsu: el datapack **prendía el suelo** (5 `setblock
+fire`), quemaba **40 s** a todo lo que estuviera a **5 bloques** y hacía `instant_damage` en esa área (curando a
+los no muertos). El port: radio 3, 5 s, sin `igniteGround`, daño 6 solo al impactar. Es jugabilidad, no arte:
+pendiente de decisión.
+
+### Validación
+
+`build` multiloader verde, **1137 tests**. Falta la pasada en partida.
