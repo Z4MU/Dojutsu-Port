@@ -6573,10 +6573,15 @@ Con el agua, la regla es la del datapack para todos; el **sonido** de apagarse, 
 
 Primer modelo del chat de Fuego (rama `arte-fuego`), sobre la tubería de la Bala de fuego sin tocar ningún sistema.
 
-- **Modelo**: `tools/modelos/fire_dragon_flame_bullet.py` genera el modelo (47 cubos) y la textura 16×16. Esfera
-  erizada: bola naranja con el centro amarillo, diez lenguas de llama desiguales en tres tramos (naranja → rojo
-  oscuro → punta) —cuatro barridas hacia atrás, dos hacia delante, cuatro diagonales que cierran la estrella de
-  ocho puntas de la lámina— y una cola de jirones separados, no maciza como la de la Bala de fuego.
+- **Modelo hecho en Blockbench** (por MCP), fuente en `tools/modelos/fire_dragon_flame_bullet.bbmodel`, 62 cubos
+  en tres grupos. Esfera erizada: bola naranja casi octogonal (núcleo 6³ + brazos 8×4×4) con el centro amarillo,
+  dieciséis lenguas de llama desiguales en tres tramos (base gruesa naranja → rojo oscuro → punta) —barridas hacia
+  atrás, algunas hacia delante y diagonales que cierran la estrella de la lámina— y una cola de jirones separados,
+  no maciza como la de la Bala de fuego. Un primer borrador generado con Python se descartó: vista en Blockbench,
+  la bola era un cubo y las púas palillos sueltos.
+- Blockbench 5 exporta mal por defecto para 1.21.1 (versión 1.21.11+, textura sin namespace); las tres trampas
+  están en `tools/modelos/README.md`. `Jutsu3dFitTest` acepta ahora un `ground` sin `translation`/`scale`, que es
+  como Blockbench escribe los valores neutros.
 - **Tamaño**: la lámina pedía 1,5–2 bloques y el documento 0,9. Bola (hitbox) de **1 bloque** y púas hasta
   ~2,2 de punta a punta: más que la Bala de fuego (0,8) y menos que la Gran bola de fuego (2).
 - La bola se construye ya centrada en (8, 8, 8) con la nariz en +Z, así que el pivote no necesita traslación.

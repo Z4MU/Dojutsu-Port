@@ -48,3 +48,22 @@ Construye el modelo de cubos y su textura 16×16 a partir de la paleta de la ref
 `JutsuModelDataTest` comprueba los puntos 1 y 2: una override 3D huérfana o un modelo que no existe
 hacen fallar el build. `Jutsu3dFitTest` comprueba el 4 y el pivote: si la hitbox no mide lo que la bola, si la
 bola no cae en la entidad o si falta la estela, el build falla.
+
+## Modelar en Blockbench (desde DJT-250)
+
+La fuente de un modelo es su **`.bbmodel`** en esta carpeta (`fire_dragon_flame_bullet.bbmodel`…): se abre, se
+retoca y se vuelve a exportar. El `.json` de `assets` es un producto de la exportación; no se edita a mano.
+`fire_bullet.py` queda como el piloto que fue.
+
+Tres cosas que Blockbench 5 hace mal por defecto, y que en partida no avisan:
+
+1. **Versión del formato.** Un proyecto *Java Block/Item* nuevo nace para **1.21.11+** (y Blockbench prepara
+   `shade_direction_override` para 26.3). Nuestro juego es 1.21.1: en *File > Project* pon **Minecraft version
+   = 1.9 - 1.21.5**. Con eso exporta `"shade": false` y limita los giros a un eje y ±22.5/45.
+2. **Ruta de la textura.** Si no se le dice, exporta `"0": "<nombre>"` a secas, que Minecraft busca en
+   `minecraft:` → cubo morado. En las propiedades de la textura: **namespace `dojutsu`**, **carpeta
+   `item/jutsu_3d`**, y márcala como **textura de partícula**.
+3. **Transformaciones neutras.** No escribe una `translation` que valga 0 ni una `rotation` nula. Es correcto
+   (Minecraft usa esos valores por defecto) y `Jutsu3dFitTest` lo tiene en cuenta.
+
+Exporta con *File > Export > Java Block/Item* a `assets/dojutsu/models/item/jutsu_3d/<jutsu>.json`.

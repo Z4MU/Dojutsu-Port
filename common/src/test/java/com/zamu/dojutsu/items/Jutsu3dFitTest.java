@@ -144,13 +144,15 @@ class Jutsu3dFitTest {
         return max - min;
     }
 
+    // Blockbench no escribe las transformaciones neutras (DJT-250): si falta, vale lo que Minecraft le da por defecto.
     private static double groundScale(JsonObject model) {
-        return model.getAsJsonObject("display").getAsJsonObject("ground").getAsJsonArray("scale").get(0).getAsDouble();
+        JsonObject ground = model.getAsJsonObject("display").getAsJsonObject("ground");
+        return ground.has("scale") ? ground.getAsJsonArray("scale").get(0).getAsDouble() : 1.0D;
     }
 
     private static double groundTranslationZ(JsonObject model) {
-        return model.getAsJsonObject("display").getAsJsonObject("ground").getAsJsonArray("translation").get(2)
-                .getAsDouble();
+        JsonObject ground = model.getAsJsonObject("display").getAsJsonObject("ground");
+        return ground.has("translation") ? ground.getAsJsonArray("translation").get(2).getAsDouble() : 0.0D;
     }
 
     private static JsonObject read(String path) {
