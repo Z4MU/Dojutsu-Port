@@ -1,0 +1,42 @@
+CHECKLIST DE PRUEBAS - DJT-243 (animacion por jutsu) + lo del chat de Fuego (DJT-250)
+=====================================================================================
+
+DONDE: esta prueba se hace desde el WORKTREE, no desde la carpeta de siempre:
+    D:\Projectos programacion\Dojutsu Port-djt243
+  Ya tiene copiadas tus carpetas run/ (mundos y opciones). Arranca con:
+    gradlew :neoforge:runClient      y luego      gradlew :fabric:runClient
+Hazlo en los DOS loaders.
+
+PREPARACION
+-----------
+  /gamemode survival
+  /dojutsuchakra full
+  /dojutsujutsu learn fire_bullet
+  /dojutsujutsu learn fire_dragon_flame_bullet
+  Lanza con  /dojutsujutsu cast fire_bullet   y   /dojutsujutsu cast fire_dragon_flame_bullet
+  (el dragon cuesta 100 de chakra: /dojutsuchakra full entre tiro y tiro)
+
+A. LO DEL CHAT DE FUEGO (DJT-250)
+---------------------------------
+  Sigue CHECKLIST_PRUEBAS_DJT250.txt, que esta en esta misma carpeta. Es la Bala de llama de dragon:
+  modelo hecho en Blockbench, su estela propia, suelo ardiendo.
+
+B. LA ANIMACION NUEVA (DJT-243)
+-------------------------------
+  [ ] B.1  Lanza la Bala de llama de dragon y mira la salida: la bola aparece, se hincha MAS que su
+           tamano normal (un 30 %) y se encoge de vuelta, todo en menos de medio segundo. "Revienta"
+           al salir.
+  [ ] B.2  El estallido NO te tapa la pantalla: nada de pantalla amarilla ni naranja al lanzar.
+  [ ] B.3  En vuelo, el dragon gira mas rapido que la Bala de fuego y late mas (se nota que "respira").
+  [ ] B.4  Lanza la Bala de fuego: se ve EXACTAMENTE igual que antes (no tiene bloque de animacion).
+  [ ] B.5  Lanza el dragon en F5 visto de lado: el estallido se ve como un pop, no como un tiron.
+
+C. NADA MAS SE ROMPIO
+---------------------
+  [ ] C.1  Los dos se paran en el agua, suenan y prenden el suelo como antes.
+  [ ] C.2  El kunai de los shinobi y las bolas de las bestias se ven como siempre.
+
+Lo que NO se puede probar todavia: los FOTOGRAMAS. El sistema esta hecho y probado en tests, pero
+ningun jutsu tiene aun varios modelos. El primero que los tenga lo trae el chat de Fuego.
+
+Si algo falla, dime la letra y el numero del punto y el loader.

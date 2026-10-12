@@ -18,6 +18,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+import com.zamu.dojutsu.client.render.ProjectileAnimation;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -86,7 +88,88 @@ class Jutsu3dFitTest {
         }
     }
 
+    @Test
+    void losFotogramasDeclaradosTienenModeloYEncajanIgual() {
+        // F11/DJT-243. Un fotograma sin override mostraria el modelo de la override inmediatamente inferior (las
+        // overrides se resuelven con >=): un jutsu ajeno parpadeando en mitad del vuelo. Y cada fotograma debe
+        // encajar con la misma hitbox y el mismo pivote, o la bola daria saltos al alternar.
+        for (Projectile3d jutsu : projectiles3d()) {
+            int frames = ProjectileAnimationSpec.parse(jutsu.params()).frames();
+            int base = JutsuModelData.worldModelOf(jutsu.id());
+            for (int frame = 1; frame < frames; frame++) {
+                JsonObject model = modelFor(JutsuModelData.frameModelOf(base, frame),
+                        jutsu.id() + " fotograma " + frame);
+                double diameter = ballSpan(model, 0) * groundScale(model) / 16.0D;
+                assertEquals(jutsu.params().get("hitboxSize").getAsDouble(), diameter, SIZE_TOLERANCE,
+                        jutsu.id() + " fotograma " + frame + ": la bola no mide lo mismo que en el modelo base");
+                assertEquals(0.0D, ballCenterOffset(model), PIVOT_TOLERANCE,
+                        jutsu.id() + " fotograma " + frame + ": la bola no esta centrada en la entidad");
+            }
+        }
+    }
+
+    @Test
+    void laColaNuncaLlegaALaCamaraDeQuienLanza() {
+        // DJT-241 vio la pantalla entera amarilla al lanzar: la cola del modelo atravesaba la camara. DJT-243 anade
+        // un estallido al salir, que la agranda justo en ese momento. Se comprueba cada jutsu con SU velocidad, SU
+        // estallido, SU latido y la cola de SU modelo mas largo (todos los fotogramas): la bola esta a
+        // "edad x velocidad" bloques de la camara y la punta de la cola debe quedarse por delante, con margen.
+        for (Projectile3d jutsu : projectiles3d()) {
+            ProjectileAnimationSpec anim = ProjectileAnimationSpec.parse(jutsu.params());
+            double speed = jutsu.params().has("speed") ? jutsu.params().get("speed").getAsDouble() : 1.0D;
+            int base = JutsuModelData.worldModelOf(jutsu.id());
+            double tail = 0.0D;
+            for (int frame = 0; frame < anim.frames(); frame++) {
+                tail = Math.max(tail, tailBlocks(modelFor(JutsuModelData.frameModelOf(base, frame), jutsu.id())));
+            }
+            for (float age = 0.0F; age < 30.0F; age += 0.05F) {
+                double scale = ProjectileAnimation.spawnScale(age, anim.overshoot()) * (1.0F + anim.pulseAmplitude());
+                double tailEnd = age * speed - tail * scale;
+                assertTrue(scale == 0.0D || tailEnd > 0.3D, jutsu.id() + ": a la edad " + age
+                        + " la cola (" + tail + " bloques) llega a " + tailEnd + " bloques de la camara");
+            }
+        }
+    }
+
     // ------------------------------------------------------------------
+
+    /** Lo que se alarga el modelo por detras del centro de la bola, en bloques. */
+    private static double tailBlocks(JsonObject model) {
+        double ballCenter = ballCenterZ(model);
+        double minZ = Double.MAX_VALUE;
+        for (JsonElement el : model.getAsJsonArray("elements")) {
+            minZ = Math.min(minZ, el.getAsJsonObject().getAsJsonArray("from").get(2).getAsDouble());
+        }
+        return (ballCenter - minZ) * groundScale(model) / 16.0D;
+    }
+
+    private static double ballCenterZ(JsonObject model) {
+        double minZ = Double.MAX_VALUE;
+        double maxZ = -Double.MAX_VALUE;
+        for (JsonElement el : ballElements(model)) {
+            minZ = Math.min(minZ, el.getAsJsonObject().getAsJsonArray("from").get(2).getAsDouble());
+            maxZ = Math.max(maxZ, el.getAsJsonObject().getAsJsonArray("to").get(2).getAsDouble());
+        }
+        return (minZ + maxZ) / 2.0D;
+    }
+
+    /** Cuanto se aleja el centro de la bola de la posicion de la entidad, en pixeles escalados. */
+    private static double ballCenterOffset(JsonObject model) {
+        return (ballCenterZ(model) - 8.0D) * groundScale(model) + groundTranslationZ(model);
+    }
+
+    /** El modelo al que apunta la override con ese {@code CustomModelData}. */
+    private static JsonObject modelFor(int cmd, String what) {
+        String modelId = null;
+        for (JsonElement el : read("/assets/dojutsu/models/item/jutsu.json").getAsJsonArray("overrides")) {
+            JsonObject override = el.getAsJsonObject();
+            if (override.getAsJsonObject("predicate").get("custom_model_data").getAsInt() == cmd) {
+                modelId = override.get("model").getAsString();
+            }
+        }
+        assertNotNull(modelId, what + ": sin override " + cmd);
+        return read("/assets/dojutsu/models/" + modelId.substring("dojutsu:".length()) + ".json");
+    }
 
     private static List<Projectile3d> projectiles3d() {
         List<Projectile3d> found = new ArrayList<>();

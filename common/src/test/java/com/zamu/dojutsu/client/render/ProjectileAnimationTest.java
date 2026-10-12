@@ -78,4 +78,59 @@ class ProjectileAnimationTest {
                     "a la edad " + age + " la cola llega a " + tailEnd + " bloques de la camara");
         }
     }
+
+    // ------------------------------------------------------------------
+    // DJT-243
+    // ------------------------------------------------------------------
+
+    @Test
+    void sinEstalloLaAparicionEsLaDeSiempre() {
+        for (float age = 0.0F; age < 12.0F; age += 0.1F) {
+            assertEquals(ProjectileAnimation.spawnScale(age), ProjectileAnimation.spawnScale(age, 0.0F), EPS);
+        }
+    }
+
+    @Test
+    void conEstallidoSubeAlPicoYVuelveATamanoReal() {
+        float overshoot = 0.3F;
+        float peak = ProjectileAnimation.GROW_START_TICKS + ProjectileAnimation.POP_RISE_TICKS;
+        assertEquals(0.0F, ProjectileAnimation.spawnScale(ProjectileAnimation.GROW_START_TICKS, overshoot), EPS);
+        assertEquals(1.3F, ProjectileAnimation.spawnScale(peak, overshoot), EPS);
+        assertEquals(1.0F, ProjectileAnimation.spawnScale(peak + ProjectileAnimation.POP_SETTLE_TICKS, overshoot), EPS);
+        assertEquals(1.0F, ProjectileAnimation.spawnScale(100.0F, overshoot), EPS);
+        // el pico es el maximo: nunca pasa de 1 + overshoot
+        for (float age = 0.0F; age < 12.0F; age += 0.05F) {
+            assertTrue(ProjectileAnimation.spawnScale(age, overshoot) <= 1.3F + EPS);
+        }
+    }
+
+    @Test
+    void elEstallidoLlegaAntesQueElCrecimientoNormal() {
+        // se lee como "revienta al salir de la mano" solo si es rapido
+        assertTrue(ProjectileAnimation.POP_RISE_TICKS < ProjectileAnimation.GROW_TICKS);
+    }
+
+    @Test
+    void elGiroYElLatidoUsanLosValoresDelJutsu() {
+        assertEquals(14.0F, ProjectileAnimation.rollDegrees(1.0F, 14.0F), EPS);
+        assertEquals(ProjectileAnimation.rollDegrees(3.0F), ProjectileAnimation.rollDegrees(3.0F,
+                ProjectileAnimation.SPIN_DEGREES_PER_TICK), EPS);
+        assertEquals(1.0F, ProjectileAnimation.pulseScale(5.0F, 0.0F, 1.0F), EPS); // sin latido, tamano fijo
+    }
+
+    @Test
+    void losFotogramasSeAlternanCadaTantosTicks() {
+        // 3 fotogramas de 2 ticks: 0 0 1 1 2 2 0 0 ...
+        int[] expected = {0, 0, 1, 1, 2, 2, 0, 0, 1};
+        for (int age = 0; age < expected.length; age++) {
+            assertEquals(expected[age], ProjectileAnimation.frameIndex(age, 3, 2), "edad " + age);
+        }
+    }
+
+    @Test
+    void unSoloFotogramaEsSiempreElCero() {
+        for (int age = 0; age < 50; age++) {
+            assertEquals(0, ProjectileAnimation.frameIndex(age, 1, 2));
+        }
+    }
 }

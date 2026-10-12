@@ -10,6 +10,10 @@ package com.zamu.dojutsu.client.render;
  *   <li><b>Giro</b> sobre el eje de vuelo: la estela y las chispas dan vueltas alrededor de la bola.</li>
  *   <li><b>Latido</b>: la bola crece y encoge un poco, como una llama que respira.</li>
  * </ul>
+ *
+ * <p><b>DJT-243.</b> Cada jutsu puede ajustar giro, latido, un <b>estallido</b> al salir y una animacion <b>por
+ * fotogramas</b> ({@link com.zamu.dojutsu.entity.ProjectileAnimationSpec}). Las funciones sin parametros dan la
+ * animacion de siempre y siguen existiendo para los tests y para quien no declare nada.
  */
 public final class ProjectileAnimation {
 
@@ -28,12 +32,26 @@ public final class ProjectileAnimation {
     /** Ticks que tarda en alcanzar su tamano real. */
     static final float GROW_TICKS = 4.0F;
 
+    /**
+     * Con estallido (DJT-243), ticks hasta el pico. Un estallido es rapido por naturaleza: si tardara lo mismo que
+     * el crecimiento normal, el pico llegaria con la bala ya lejos y no se leeria como "sale de la mano".
+     */
+    static final float POP_RISE_TICKS = 2.0F;
+
+    /** Ticks que tarda en volver del pico del estallido a su tamano real. */
+    static final float POP_SETTLE_TICKS = 3.0F;
+
     private ProjectileAnimation() {
     }
 
     /** Giro sobre el eje de vuelo, en grados dentro de [0, 360). */
     public static float rollDegrees(float ageTicks) {
-        float roll = (ageTicks * SPIN_DEGREES_PER_TICK) % 360.0F;
+        return rollDegrees(ageTicks, SPIN_DEGREES_PER_TICK);
+    }
+
+    /** Giro sobre el eje de vuelo con la velocidad del jutsu, en grados dentro de [0, 360). */
+    public static float rollDegrees(float ageTicks, float degreesPerTick) {
+        float roll = (ageTicks * degreesPerTick) % 360.0F;
         return roll < 0.0F ? roll + 360.0F : roll;
     }
 
@@ -45,18 +63,57 @@ public final class ProjectileAnimation {
      * crecer mientras se aleja, la cola nunca llega a la camara.
      */
     public static float spawnScale(float ageTicks) {
-        float t = (ageTicks - GROW_START_TICKS) / GROW_TICKS;
+        return spawnScale(ageTicks, 0.0F);
+    }
+
+    /**
+     * Escala de aparicion con estallido (DJT-243). Sin estallido es la de siempre: de 0 a 1 en {@link #GROW_TICKS}.
+     * Con estallido sube en {@link #POP_RISE_TICKS} hasta {@code 1 + overshoot} y vuelve a 1 en
+     * {@link #POP_SETTLE_TICKS}: el jutsu "revienta" al salir. Sigue empezando en {@link #GROW_START_TICKS}, cuando
+     * ya ha salido de la cara; que la cola no alcance la camara en el pico lo comprueba {@code Jutsu3dFitTest} con
+     * la longitud real de cada modelo.
+     */
+    public static float spawnScale(float ageTicks, float overshoot) {
+        if (overshoot <= 0.0F) {
+            return smoothstep((ageTicks - GROW_START_TICKS) / GROW_TICKS);
+        }
+        float rise = (ageTicks - GROW_START_TICKS) / POP_RISE_TICKS;
+        if (rise < 1.0F) {
+            return (1.0F + overshoot) * smoothstep(rise);
+        }
+        float settle = (ageTicks - GROW_START_TICKS - POP_RISE_TICKS) / POP_SETTLE_TICKS;
+        return 1.0F + overshoot * (1.0F - smoothstep(settle));
+    }
+
+    /** Escala del latido, alrededor de 1. */
+    public static float pulseScale(float ageTicks) {
+        return pulseScale(ageTicks, PULSE_AMPLITUDE, PULSE_RATE);
+    }
+
+    /** Escala del latido con la amplitud y el ritmo del jutsu, alrededor de 1. */
+    public static float pulseScale(float ageTicks, float amplitude, float rate) {
+        return 1.0F + amplitude * (float) Math.sin(ageTicks * rate);
+    }
+
+    /**
+     * Fotograma que toca a esta edad (DJT-243), de 0 a {@code frames - 1}. Cambia cada {@code frameTicks} ticks
+     * enteros, no a mitad de frame: un modelo que alternase en un frame intermedio parpadearia.
+     */
+    public static int frameIndex(int ageTicks, int frames, int frameTicks) {
+        if (frames <= 1 || ageTicks < 0) {
+            return 0;
+        }
+        return (ageTicks / frameTicks) % frames;
+    }
+
+    /** Smoothstep acotado a [0, 1]: arranca y llega sin tirones. */
+    private static float smoothstep(float t) {
         if (t <= 0.0F) {
             return 0.0F;
         }
         if (t >= 1.0F) {
             return 1.0F;
         }
-        return t * t * (3.0F - 2.0F * t); // smoothstep: arranca y llega sin tirones
-    }
-
-    /** Escala del latido, alrededor de 1. */
-    public static float pulseScale(float ageTicks) {
-        return 1.0F + PULSE_AMPLITUDE * (float) Math.sin(ageTicks * PULSE_RATE);
+        return t * t * (3.0F - 2.0F * t);
     }
 }

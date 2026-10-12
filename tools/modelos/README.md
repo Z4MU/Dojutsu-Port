@@ -45,9 +45,33 @@ Construye el modelo de cubos y su textura 16×16 a partir de la paleta de la ref
 4. Si es proyectil, también `"hitboxSize"` (el diámetro de la bola en bloques: ancho de `bola_*` × escala / 16,
    que `fire_bullet.py` imprime) y `"trail"` (la estela; hoy existe `"fire"`).
 
+5. Opcional, `"animation"` (DJT-243): cómo se mueve en vuelo. Lo que no pongas toma el valor de siempre.
+
+   ```json
+   "animation": { "spin": 14, "pulseAmplitude": 0.1, "pulseRate": 1.2, "overshoot": 0.3, "frames": 3, "frameTicks": 2 }
+   ```
+
+   | Campo | Qué hace | De siempre |
+   |---|---|---|
+   | `spin` | Giro sobre el eje de vuelo, grados por tick (negativo = al revés) | 9 |
+   | `pulseAmplitude` | Cuánto late: 0.06 = 6 % arriba y abajo (máx. 0.5) | 0.06 |
+   | `pulseRate` | Ritmo del latido, radianes por tick | 0.9 |
+   | `overshoot` | Estallido al salir: sube a `1 + overshoot` y vuelve a 1 (máx. 1) | 0 |
+   | `frames` | Fotogramas del modelo, 1 a 10 | 1 |
+   | `frameTicks` | Ticks que dura cada fotograma | 2 |
+
+   **Fotogramas.** El modelo de item de Java es estático (los keyframes de Blockbench no sirven), así que una
+   animación son **varios modelos** que se alternan. El fotograma 0 es el modelo normal (`3000 + pergamino`); el
+   fotograma `f` usa el número `10000 + pergamino × 10 + f` (`JutsuModelData.frameModelOf`). Ejemplo, Bala de
+   fuego con 3 fotogramas: 3356, 13561, 13562. Cada uno necesita su override (en orden ascendente) y su modelo, y
+   **todos con la misma bola**: mismo tamaño y mismo pivote, o la bola daría saltos al cambiar. Lo que cambie
+   entre fotogramas son las púas, las llamas, la cola.
+
 `JutsuModelDataTest` comprueba los puntos 1 y 2: una override 3D huérfana o un modelo que no existe
 hacen fallar el build. `Jutsu3dFitTest` comprueba el 4 y el pivote: si la hitbox no mide lo que la bola, si la
-bola no cae en la entidad o si falta la estela, el build falla.
+bola no cae en la entidad o si falta la estela, el build falla. También comprueba el 5: que cada fotograma
+tenga modelo y encaje como el base, y que **la cola no alcance la cámara de quien lanza** con la velocidad, el
+estallido y el latido de ese jutsu (el fallo de la pantalla amarilla de DJT-241).
 
 ## Modelar en Blockbench (desde DJT-250)
 

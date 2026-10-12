@@ -116,6 +116,20 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Byte> DATA_TRAIL =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BYTE);
 
+    // Animacion del modelo 3D (F11/DJT-243). Sincronizada: el cliente no tiene los JSON de jutsu.
+    private static final EntityDataAccessor<Float> DATA_SPIN =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_PULSE_AMPLITUDE =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_PULSE_RATE =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_OVERSHOOT =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Byte> DATA_FRAMES =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Byte> DATA_FRAME_TICKS =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BYTE);
+
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
 
@@ -211,6 +225,26 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     public NinjaProjectile withTrail(ProjectileTrail trail) {
         this.entityData.set(DATA_TRAIL, Objects.requireNonNull(trail, "trail").id());
         return this;
+    }
+
+    /** Como se anima el modelo 3D en vuelo (F11/DJT-243); sin llamarlo, la animacion de siempre. */
+    public NinjaProjectile withAnimation(ProjectileAnimationSpec animation) {
+        Objects.requireNonNull(animation, "animation");
+        this.entityData.set(DATA_SPIN, animation.spinDegreesPerTick());
+        this.entityData.set(DATA_PULSE_AMPLITUDE, animation.pulseAmplitude());
+        this.entityData.set(DATA_PULSE_RATE, animation.pulseRate());
+        this.entityData.set(DATA_OVERSHOOT, animation.overshoot());
+        this.entityData.set(DATA_FRAMES, (byte) animation.frames());
+        this.entityData.set(DATA_FRAME_TICKS, (byte) animation.frameTicks());
+        return this;
+    }
+
+    /** La animacion del modelo 3D (sincronizada, la lee el renderer del cliente). */
+    public ProjectileAnimationSpec animation() {
+        return new ProjectileAnimationSpec(this.entityData.get(DATA_SPIN),
+                this.entityData.get(DATA_PULSE_AMPLITUDE), this.entityData.get(DATA_PULSE_RATE),
+                this.entityData.get(DATA_OVERSHOOT), this.entityData.get(DATA_FRAMES),
+                this.entityData.get(DATA_FRAME_TICKS));
     }
 
     /** La estela de este proyectil (sincronizada, la lee tambien el cliente). */
@@ -363,6 +397,13 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_GRAVITY, 0.0F);
         builder.define(DATA_SIZE, 0.0F);
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
+        ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;
+        builder.define(DATA_SPIN, base.spinDegreesPerTick());
+        builder.define(DATA_PULSE_AMPLITUDE, base.pulseAmplitude());
+        builder.define(DATA_PULSE_RATE, base.pulseRate());
+        builder.define(DATA_OVERSHOOT, base.overshoot());
+        builder.define(DATA_FRAMES, (byte) base.frames());
+        builder.define(DATA_FRAME_TICKS, (byte) base.frameTicks());
     }
 
     /** La caja de {@link #withHitboxSize}, o la de la {@code EntityType} si no se fijo ninguna. */

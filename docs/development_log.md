@@ -6624,3 +6624,43 @@ Blockbench) necesitan el renderer y se han pedido al chat principal.
 ### Validación
 
 `build` multiloader verde, **1137 tests**. Falta la pasada en partida.
+
+## 2026-10-11 · DJT-243 — Cada jutsu se anima a su manera
+
+Petición del chat de Fuego (DJT-250), hecha en el chat principal porque toca el renderer compartido. Hasta ahora
+todos los modelos 3D se animaban igual (DJT-241). Ahora cada jutsu puede declarar en su JSON un bloque
+`animation` con giro, latido, un **estallido** al salir y animación **por fotogramas**. Sin el bloque, todo queda
+exactamente como estaba: la Bala de fuego no cambia.
+
+### Decisiones
+
+- **Viaja con la entidad.** El cliente no tiene los JSON de jutsu, así que la animación se sincroniza como datos
+  de la entidad (cuatro floats y dos bytes), igual que la hitbox y la estela.
+- **El estallido es más rápido que el crecimiento normal**: pico a los 2 ticks de empezar a formarse, vuelta a 1
+  en 3 más. Si tardase lo mismo que crecer, el pico llegaría con la bala lejos y no se leería como "revienta al
+  salir de la mano".
+- **Los fotogramas van en un rango aparte**: `10000 + pergamino × 10 + f`. Un rango consecutivo detrás del
+  `3000 + pergamino` se habría pisado con el modelo 3D del jutsu siguiente (356 y 357 son jutsus distintos). Diez
+  por jutsu.
+- **El fotograma cambia en ticks enteros**, no a mitad de frame: si no, parpadearía.
+- `ProjectileTrailFx.launch` recibe también la dirección de la mirada, para poder poner la llamarada en la mano.
+  El anillo del dragón sigue en el pecho: dónde ponerlo es decisión del chat de Fuego.
+
+### La prueba que protege del fallo de DJT-241
+
+El estallido agranda el modelo justo cuando está más cerca de la cámara. `Jutsu3dFitTest` comprueba ahora, para
+**cada** jutsu con modelo 3D, con **su** velocidad, **su** estallido, **su** latido y la cola de **su** fotograma
+más largo, que la punta de la cola nunca llega a la cámara de quien lanza.
+
+### Demostración
+
+La Bala de llama de dragón (DJT-250) lleva `spin 14`, `pulseAmplitude 0.1`, `pulseRate 1.2` y `overshoot 0.3`: gira
+y late más que la Bala de fuego y revienta al salir. Los fotogramas están probados en tests, pero **ningún jutsu
+los usa todavía**: hacen falta los modelos, que son trabajo de arte.
+
+### Validación
+
+`build` multiloader verde, **1156 tests** (+19). Hecho en un worktree aparte
+(`Dojutsu Port-djt243`, rama `djt-243-animacion`, desde `arte-fuego`), para no tocar el árbol del chat de Fuego.
+Falta la pasada en partida.
+

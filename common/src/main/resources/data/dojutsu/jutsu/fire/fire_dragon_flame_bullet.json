@@ -26,6 +26,12 @@
         "amplifier": 255
       }
     ],
-    "stopInWater": true
+    "stopInWater": true,
+    "animation": {
+      "spin": 14,
+      "pulseAmplitude": 0.1,
+      "pulseRate": 1.2,
+      "overshoot": 0.3
+    }
   }
 }

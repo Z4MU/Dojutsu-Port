@@ -3,6 +3,7 @@ package com.zamu.dojutsu.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.items.JutsuModelData;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -38,6 +39,8 @@ import net.minecraft.world.item.component.CustomModelData;
  *   <li><b>animado</b>, con giro sobre el eje de vuelo y latido ({@link ProjectileAnimation});</li>
  *   <li><b>creciendo al salir</b>: a tamano real desde el primer tick, la estela envolvia la camara de quien
  *       lanzaba.</li>
+ *   <li><b>con la animacion de su jutsu</b> (DJT-243): giro, latido, estallido al salir y fotogramas, que llegan
+ *       sincronizados con la entidad ({@link ProjectileAnimationSpec}).</li>
  * </ul>
  *
  * <p>Reutiliza el {@code ThrownItemRenderer} heredando de el, asi que no se registra ninguna {@code EntityType}
@@ -46,6 +49,9 @@ import net.minecraft.world.item.component.CustomModelData;
 public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProjectile> {
 
     private final ItemRenderer items;
+
+    /** Fotogramas ya creados, por su {@code CustomModelData} (DJT-243). */
+    private final java.util.Map<Integer, ItemStack> frameStacks = new java.util.HashMap<>();
 
     public NinjaProjectileRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -73,16 +79,36 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
         poseStack.mulPose(ProjectileOrientation.noseAlongFlight(yaw, pitch));
         // Despues de orientar, el +Z local es el eje de vuelo: girar en Z es girar sobre la trayectoria.
         float age = projectile.tickCount + partialTick;
-        poseStack.mulPose(Axis.ZP.rotationDegrees(ProjectileAnimation.rollDegrees(age)));
-        float scale = ProjectileAnimation.pulseScale(age) * ProjectileAnimation.spawnScale(age);
+        ProjectileAnimationSpec anim = projectile.animation();
+        poseStack.mulPose(Axis.ZP.rotationDegrees(ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+        float scale = ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
+                * ProjectileAnimation.spawnScale(age, anim.overshoot());
         if (scale <= 0.0F) {
             poseStack.popPose();
             return; // aun no ha empezado a formarse
         }
         poseStack.scale(scale, scale, scale);
-        items.renderStatic(stack, ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+        ItemStack frame = frameStack(stack, ProjectileAnimation.frameIndex(projectile.tickCount, anim.frames(),
+                anim.frameTicks()));
+        items.renderStatic(frame, ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
                 poseStack, buffers, projectile.level(), projectile.getId());
         poseStack.popPose();
+    }
+
+    /**
+     * El item con el modelo del fotograma pedido (DJT-243). El 0 es el propio item; los demas se crean una vez y
+     * se reutilizan, para no fabricar un {@code ItemStack} por proyectil y frame.
+     */
+    private ItemStack frameStack(ItemStack base, int frame) {
+        if (frame == 0) {
+            return base;
+        }
+        int model = JutsuModelData.frameModelOf(base.get(DataComponents.CUSTOM_MODEL_DATA).value(), frame);
+        return frameStacks.computeIfAbsent(model, cmd -> {
+            ItemStack copy = new ItemStack(base.getItem());
+            copy.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(cmd));
+            return copy;
+        });
     }
 
     /** Lleva un modelo 3D de jutsu (rango 3000+), no un sprite de vanilla. */

@@ -2,6 +2,7 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.entity.ProjectileTrail;
 import com.zamu.dojutsu.entity.ProjectileTrailFx;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
@@ -39,7 +40,8 @@ import net.minecraft.world.phys.HitResult;
  * {@code displayModel3d} (F11/DJT-240, def. false) · {@code hitboxSize} (F11/DJT-241, lado en bloques, def. 0 =
  * la caja de 0.25 de siempre) · {@code trail} (F11/DJT-241, estela y estallido: {@code "fire"}, def. sin estela) ·
  * {@code casterEffects} (F11/DJT-241, pociones para quien lanza, como {@link MobEffectSpec}; def. ninguna) ·
- * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false).
+ * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false) · {@code animation} (F11/DJT-243, giro,
+ * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
  * un "fsss" al chocar con agua o al agotarse en el aire (ver {@link ProjectileTrailFx}).
@@ -66,7 +68,7 @@ public final class ProjectileEffect implements JutsuEffect {
     public record Params(double speed, double gravity, int lifetimeTicks, double radius,
             int fireTicks, boolean igniteGround, float damage, String displayItem, boolean displayModel3d,
             float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
-            boolean stopInWater, EffectSfx sfx) {
+            boolean stopInWater, ProjectileAnimationSpec animation, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -83,6 +85,7 @@ public final class ProjectileEffect implements JutsuEffect {
                     ProjectileTrail.byName(GsonHelper.getAsString(json, "trail", "")),
                     MobEffectSpec.parseList(json, "casterEffects"),
                     GsonHelper.getAsBoolean(json, "stopInWater", false),
+                    ProjectileAnimationSpec.parse(json),
                     EffectSfx.parse(json));
         }
     }
@@ -102,6 +105,7 @@ public final class ProjectileEffect implements JutsuEffect {
                         ? worldModelStack(jutsu.id(), params.displayItem())
                         : displayStack(params.displayItem()))
                 .withTrail(params.trail())
+                .withAnimation(params.animation())
                 .withStopInWater(params.stopInWater())
                 .withExpireCallback(p -> ProjectileTrailFx.fizzle(level, params.trail(),
                         p.getBoundingBox().getCenter(), false))
@@ -125,7 +129,7 @@ public final class ProjectileEffect implements JutsuEffect {
         }
         projectile.launch(caster.getLookAngle(), (float) params.speed());
         level.addFreshEntity(projectile);
-        ProjectileTrailFx.launch(level, params.trail(), caster.getEyePosition());
+        ProjectileTrailFx.launch(level, params.trail(), caster.getEyePosition(), caster.getLookAngle());
     }
 
     /**

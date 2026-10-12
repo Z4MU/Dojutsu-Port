@@ -201,6 +201,32 @@ public final class JutsuModelData {
         return customModelData >= WORLD_MODEL_OFFSET;
     }
 
+    /**
+     * Inicio del rango de <b>fotogramas</b> de los modelos 3D (F11/DJT-243). El fotograma 0 es el propio modelo 3D
+     * ({@code 3000 + pergamino}); el fotograma {@code f} (1..9) es {@code 10000 + pergamino * 10 + f}. Diez
+     * huecos por jutsu en un rango aparte: un rango consecutivo detras del 3000+pergamino se habria pisado con el
+     * modelo 3D del jutsu siguiente (356 y 357 son jutsus distintos).
+     */
+    public static final int FRAME_MODEL_OFFSET = 10000;
+
+    /** Fotogramas por jutsu que caben en su bloque de diez. */
+    public static final int FRAMES_PER_JUTSU = 10;
+
+    /**
+     * {@code CustomModelData} del fotograma {@code frame} de un modelo 3D, a partir del numero de ese modelo
+     * ({@code 3000 + pergamino}). El fotograma 0 devuelve el mismo numero.
+     */
+    public static int frameModelOf(int worldModel, int frame) {
+        if (worldModel < WORLD_MODEL_OFFSET || worldModel >= FRAME_MODEL_OFFSET) {
+            throw new IllegalArgumentException("no es un modelo 3D base: " + worldModel);
+        }
+        if (frame < 0 || frame >= FRAMES_PER_JUTSU) {
+            throw new IllegalArgumentException("fotograma fuera de [0, " + FRAMES_PER_JUTSU + "): " + frame);
+        }
+        return frame == 0 ? worldModel
+                : FRAME_MODEL_OFFSET + (worldModel - WORLD_MODEL_OFFSET) * FRAMES_PER_JUTSU + frame;
+    }
+
     public static int worldModelOf(String jutsuId) {
         int scroll = of(jutsuId);
         return scroll == 0 ? 0 : WORLD_MODEL_OFFSET + scroll;

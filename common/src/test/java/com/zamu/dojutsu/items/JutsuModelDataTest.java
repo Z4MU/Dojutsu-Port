@@ -183,4 +183,47 @@ class JutsuModelDataTest {
             "four_symbols_seal", "reverse_four_symbols_sealing", "four_red_yang_formation",
             "insect_sphere", "insect_tornado"
     };
+
+    // ------------------------------------------------------------------
+    // Fotogramas (F11/DJT-243)
+    // ------------------------------------------------------------------
+
+    @Test
+    void elFotogramaCeroEsElPropioModelo3d() {
+        assertEquals(3356, JutsuModelData.frameModelOf(3356, 0));
+    }
+
+    @Test
+    void losFotogramasViveEnSuPropioBloqueDeDiez() {
+        assertEquals(13561, JutsuModelData.frameModelOf(3356, 1));
+        assertEquals(13569, JutsuModelData.frameModelOf(3356, 9));
+    }
+
+    @Test
+    void ningunFotogramaPisaOtroNumeroDeModelo() {
+        // el motivo del rango aparte: 3356+1 seria el modelo 3D de otro jutsu (357)
+        java.util.Set<Integer> scrolls = new java.util.HashSet<>();
+        java.util.Set<Integer> worlds = new java.util.HashSet<>();
+        for (int scroll = 301; scroll <= 499; scroll++) {
+            scrolls.add(scroll);
+            worlds.add(JutsuModelData.WORLD_MODEL_OFFSET + scroll);
+        }
+        java.util.Set<Integer> frames = new java.util.HashSet<>();
+        for (int scroll = 301; scroll <= 499; scroll++) {
+            for (int frame = 1; frame < JutsuModelData.FRAMES_PER_JUTSU; frame++) {
+                int cmd = JutsuModelData.frameModelOf(JutsuModelData.WORLD_MODEL_OFFSET + scroll, frame);
+                assertTrue(!scrolls.contains(cmd) && !worlds.contains(cmd), "fotograma " + cmd + " pisa un modelo");
+                assertTrue(frames.add(cmd), "dos fotogramas con el mismo numero: " + cmd);
+                assertTrue(JutsuModelData.isWorldModel(cmd), "un fotograma tambien es modelo 3D: " + cmd);
+            }
+        }
+    }
+
+    @Test
+    void unFotogramaFueraDeRangoEsUnError() {
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> JutsuModelData.frameModelOf(3356, JutsuModelData.FRAMES_PER_JUTSU));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> JutsuModelData.frameModelOf(356, 1)); // un pergamino no es un modelo 3D
+    }
 }

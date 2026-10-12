@@ -96,8 +96,13 @@ public final class ProjectileTrailFx {
         }
     }
 
-    /** Sonido de lanzamiento, en la posicion de quien lanza (servidor). */
-    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at) {
+    /**
+     * Sonido y llamarada de lanzamiento (servidor).
+     *
+     * @param at   posicion de los ojos de quien lanza
+     * @param look direccion de la mirada, normalizada (DJT-243): para colocar efectos en la mano y no en el pecho
+     */
+    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
         if (trail == ProjectileTrail.FIRE) {
             // El disparo del blaze: el sonido de bola de fuego que cualquier jugador reconoce. Algo mas agudo para
             // distinguirlo de un blaze de verdad.
@@ -109,9 +114,9 @@ public final class ProjectileTrailFx {
                     1.0F, 0.75F + level.random.nextFloat() * 0.1F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS,
                     0.7F, 1.1F + level.random.nextFloat() * 0.2F);
-            // Llamarada de salida: un anillo de fuego que nace a la altura del pecho y se abre hacia fuera. No en la
-            // mano: aqui solo se sabe donde estan los ojos, no hacia donde miran, y unas llamas delante de la camara
-            // le taparian la vista a quien lanza (la leccion de DJT-241).
+            // Llamarada de salida: un anillo de fuego que nace a la altura del pecho y se abre hacia fuera. Desde
+            // DJT-243 llega tambien la direccion de la mirada (look) por si se quiere mover a la mano; ojo con
+            // ponerla delante de la camara, que le taparia la vista a quien lanza (la leccion de DJT-241).
             double y = at.y - 0.9D;
             for (int i = 0; i < RING_FLAMES; i++) {
                 double angle = Math.PI * 2.0D * i / RING_FLAMES;
