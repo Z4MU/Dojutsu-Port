@@ -47,6 +47,13 @@ PREPARACION
   [ ] 4.3  /time set night  -> se ve igual de brillante. De dia contra el cielo: naranja, no marron.
   [ ] 4.4  Contra una pared: estallido de llamas. Contra agua: se apaga con "fsss" y vapor, sin estallido.
 
+4b. FUEGO EN EL SUELO (nuevo: como en el datapack)
+-------------------------------------------------
+  [ ] 4b.1 Dispara casi horizontal rasando un prado -> deja fuego en el suelo por donde pasa (una cruz de
+           bloques), igual que la Gran bola de fuego.
+  [ ] 4b.2 Tu no ardes al lanzar (resistencia al fuego un par de segundos).
+  OJO: en un bosque puede provocar un incendio, como en el original.
+
 5. NADA MAS SE ROMPIO
 ---------------------
   [ ] 5.1  /dojutsujutsu cast fire_bullet -> la Bala de fuego se ve y funciona igual que antes.
@@ -54,8 +61,7 @@ PREPARACION
 
 6. LO QUE QUEDA FUERA (no es fallo de este ticket)
 --------------------------------------------------
-  - NO prende el suelo, y el radio de quemadura es 3 bloques / 5 s. En el datapack prendia el suelo y
-    quemaba 40 s en 5 bloques. Es jugabilidad: te lo planteo aparte.
+  - El radio de quemadura es 3 bloques / 5 s; en el datapack eran 5 bloques / 40 s. Es jugabilidad, aparte.
   - Variantes de fuego azul y negro, y el tamano segun la afinidad: sin portar (chat principal).
 
 Si algo falla, dime el numero del punto y el loader. Si puedes, mandame video del lanzamiento visto de

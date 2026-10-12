@@ -6594,8 +6594,11 @@ Primer modelo del chat de Fuego (rama `arte-fuego`), sobre la tubería de la Bal
 
 El JSON del port no se parece al `run.mcfunction` de este jutsu: el datapack **prendía el suelo** (5 `setblock
 fire`), quemaba **40 s** a todo lo que estuviera a **5 bloques** y hacía `instant_damage` en esa área (curando a
-los no muertos). El port: radio 3, 5 s, sin `igniteGround`, daño 6 solo al impactar. Es jugabilidad, no arte:
-pendiente de decisión.
+los no muertos). El port: radio 3, 5 s, sin `igniteGround`, daño 6 solo al impactar.
+
+**`igniteGround` sí se activa**: contando los `setblock … fire` de los cinco `run.mcfunction`, cuatro prenden la cruz de 5
+bloques que hace `igniteGround`, y este era el único proyectil de fuego sin él. La Bala de fuego, al revés, solo
+prendía 1 bloque en el datapack y el port le prende 5; se deja así. Radio, duración y daño en área siguen pendientes.
 
 ### Validación
 

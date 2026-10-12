@@ -13,6 +13,7 @@
     "lifetimeTicks": 100,
     "radius": 3.0,
     "fireTicks": 100,
+    "igniteGround": true,
     "damage": 6.0,
     "displayItem": "minecraft:fire_charge",
     "displayModel3d": true,
