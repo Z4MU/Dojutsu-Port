@@ -131,6 +131,80 @@ class Jutsu3dFitTest {
         }
     }
 
+    /**
+     * Tamano aparente maximo del modelo para quien lanza: la tangente del angulo entre el eje de la mirada y el
+     * punto del modelo mas apartado de el. 0.35 son unos 19 grados, la mitad de la mitad de la pantalla con el FOV
+     * de 70 por defecto.
+     */
+    private static final double MAX_APPARENT_SIZE = 0.35D;
+
+    @Test
+    void alSalirElModeloNoTapaMediaPantalla() {
+        // F11/DJT-244. La Bala de llama de dragon (DJT-250) llego a ocupar media pantalla de quien lanzaba: 2.6
+        // bloques de punta a punta, por el estallido y el latido, a 3.5 bloques de la camara. La prueba de la cola
+        // pasaba igual, porque solo mira que la cola no LLEGUE a la camara, no cuanto tapa el modelo cuando esta
+        // cerca. Aqui se mira cada esquina de cada cubo de cada fotograma, con la velocidad, el estallido y el
+        // latido del jutsu: la bala va de frente, asi que lo que tapa es lo que se aparta del eje de la mirada,
+        // dividido por lo lejos que esta.
+        for (Projectile3d jutsu : projectiles3d()) {
+            ProjectileAnimationSpec anim = ProjectileAnimationSpec.parse(jutsu.params());
+            double speed = jutsu.params().has("speed") ? jutsu.params().get("speed").getAsDouble() : 1.0D;
+            int base = JutsuModelData.worldModelOf(jutsu.id());
+            for (int frame = 0; frame < anim.frames(); frame++) {
+                List<double[]> corners = cornersInBlocks(modelFor(JutsuModelData.frameModelOf(base, frame),
+                        jutsu.id()));
+                for (float age = 0.0F; age < 30.0F; age += 0.05F) {
+                    double scale = ProjectileAnimation.spawnScale(age, anim.overshoot())
+                            * (1.0F + anim.pulseAmplitude());
+                    if (scale == 0.0D) {
+                        continue;
+                    }
+                    double distance = age * speed;
+                    for (double[] c : corners) {
+                        double depth = distance + c[2] * scale;
+                        if (depth <= 0.3D) {
+                            continue; // eso es la cola llegando a la camara: lo cubre la prueba de arriba
+                        }
+                        double apparent = Math.hypot(c[0], c[1]) * scale / depth;
+                        assertTrue(apparent < MAX_APPARENT_SIZE, String.format(java.util.Locale.ROOT,
+                                "%s fotograma %d: a la edad %.2f (%.1f bloques) el modelo tapa %.2f (max %.2f); "
+                                        + "reduce el modelo, el estallido o el latido",
+                                jutsu.id(), frame, age, distance, apparent, MAX_APPARENT_SIZE));
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Las esquinas de todos los cubos, en bloques, relativas a la posicion de la entidad, con la nariz hacia +Z:
+     * como las coloca Minecraft con {@code display.ground} (traslacion sin escalar, escala y centro en 8,8,8).
+     */
+    private static List<double[]> cornersInBlocks(JsonObject model) {
+        JsonObject ground = model.getAsJsonObject("display").getAsJsonObject("ground");
+        double scale = groundScale(model);
+        double[] t = new double[3];
+        if (ground.has("translation")) {
+            for (int axis = 0; axis < 3; axis++) {
+                t[axis] = ground.getAsJsonArray("translation").get(axis).getAsDouble() / 16.0D;
+            }
+        }
+        List<double[]> corners = new ArrayList<>();
+        for (JsonElement el : model.getAsJsonArray("elements")) {
+            JsonArray from = el.getAsJsonObject().getAsJsonArray("from");
+            JsonArray to = el.getAsJsonObject().getAsJsonArray("to");
+            for (int i = 0; i < 8; i++) {
+                double[] corner = new double[3];
+                for (int axis = 0; axis < 3; axis++) {
+                    double px = ((i >> axis) & 1) == 0 ? from.get(axis).getAsDouble() : to.get(axis).getAsDouble();
+                    corner[axis] = t[axis] + scale * (px / 16.0D - 0.5D);
+                }
+                corners.add(corner);
+            }
+        }
+        return corners;
+    }
+
     // ------------------------------------------------------------------
 
     /** Lo que se alarga el modelo por detras del centro de la bola, en bloques. */
