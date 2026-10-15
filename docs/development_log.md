@@ -6721,3 +6721,24 @@ Textura 16×16 con las seis bandas de la paleta de la lámina y motas de brasa.
 ### Validación
 
 `build` multiloader verde (`Jutsu3dFitTest` 6, `JutsuModelDataTest` 12). Falta la pasada en partida.
+
+## 2026-10-15 · DJT-245 — El fuego del suelo se prende desde el centro de la bala
+
+Encontrado por el chat de Fuego en el vídeo de DJT-251 (Gran bola de fuego, Fabric): en cada lanzamiento en
+primera persona la pantalla se llenaba de bloques de fuego. **Era un fallo de DJT-241**, no del datapack.
+
+`igniteGround` prendía la cruz de bloques alrededor de `blockPosition()`, que es la **base** de la caja. Desde
+DJT-241 la caja crece hacia abajo conservando el centro, a la altura de los ojos. Con la Gran bola de fuego (1.94)
+la base queda en la fila de los pies de quien lanza, y en el tick 0 se prendía su propio bloque. Con la Bala de
+llama de dragón (1.0) pasaba en cuanto el tiro bajaba un poco, que es el "escalón" de DJT-250. La Bala de fuego
+(0.8) se libraba por poco.
+
+Ahora se prende en el bloque del **centro** de la caja, como el `setblock ~ ~0 ~` del datapack, que corría en la
+posición del marcador, a la altura de los ojos. `IgnitionOriginTest` lo fija con una caja de 1.94.
+
+**Consecuencia que conviene saber:** volando recta a la altura de la cabeza, la bala prende menos suelo que en las
+pruebas de DJT-241, porque el fuego necesita un bloque sólido o inflamable al lado. Es lo que hacía el datapack;
+lo de antes era el mismo fallo, en pequeño.
+
+`build` multiloader verde, **1158 tests**. Hecho en el worktree `Dojutsu Port-djt243`, rama
+`djt-245-fuego-centro` desde `arte-fuego` (b359ea5).

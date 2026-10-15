@@ -23,6 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -149,13 +150,25 @@ public final class ProjectileEffect implements JutsuEffect {
             }
         }
         if (params.igniteGround()) {
-            BlockPos base = projectile.blockPosition();
+            BlockPos base = ignitionOrigin(projectile.getBoundingBox());
             igniteIfBurnable(level, base);
             igniteIfBurnable(level, base.north());
             igniteIfBurnable(level, base.south());
             igniteIfBurnable(level, base.east());
             igniteIfBurnable(level, base.west());
         }
+    }
+
+    /**
+     * Bloque donde se prende el suelo: el del <b>centro</b> de la caja (F11/DJT-245), como el {@code setblock ~ ~0 ~}
+     * del datapack, que corria en la posicion del marcador, a la altura de los ojos.
+     *
+     * <p>Antes se usaba {@code blockPosition()}, que es la <b>base</b> de la caja. Mientras la caja era la de 0.25 daba
+     * igual, pero desde DJT-241 crece hacia abajo conservando el centro: con la Gran bola de fuego (1.94) la base cae
+     * en la fila de los pies de quien lanza, y en el tick 0 se prendia su propio bloque y la cruz de alrededor.
+     */
+    static BlockPos ignitionOrigin(AABB box) {
+        return BlockPos.containing(box.getCenter());
     }
 
     /** Prende un bloque de aire si el fuego puede sobrevivir ahi (el {@code burnable_void} del datapack). */
