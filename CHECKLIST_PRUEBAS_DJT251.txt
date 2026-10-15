@@ -3,6 +3,23 @@ CHECKLIST DE PRUEBAS - DJT-251 (Gran bola de fuego en 3D)
 
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
 
+SEGUNDA PASADA (tras el video del 2026-10-15, con DJT-245) - HAZ ESTO PRIMERO
+-----------------------------------------------------------------------------
+  En el video, al lanzar, te rodeaba el fuego: igniteGround prendia el bloque de la BASE de la hitbox, y con
+  una esfera de 2 bloques la base cae a la altura de tus pies. DJT-245 (chat principal) lo prende ahora desde
+  el CENTRO, como el datapack. Mismo sitio, /gamerule doFireTick false, NeoForge y Fabric.
+
+  [ ] P.1  /dojutsujutsu cast great_fireball  en primera persona mirando al frente: NO aparece fuego a tu
+           alrededor ni la pantalla se llena de llamas.
+  [ ] P.2  Lo mismo mirando un poco hacia ABAJO (no al suelo a tus pies: si disparas a la arena a 2-3 bloques,
+           el impacto prende ahi delante, y eso es lo esperado).
+  [ ] P.3  /dojutsujutsu cast fire_dragon_flame_bullet  mirando un poco hacia abajo: tampoco (era el mismo fallo
+           que se vio en Fabric en DJT-250).
+  [ ] P.4  El fuego sigue apareciendo en el suelo cuando la bola pasa RASANDO y en el impacto.
+           OJO: volando recta a la altura de la cabeza ahora prende MENOS suelo que antes. Es correcto: el
+           fuego necesita un bloque al lado donde apoyarse, y el datapack hacia lo mismo.
+  [ ] P.5  El resto del checklist de abajo, si no lo viste ya en el primer video.
+
 PREPARACION
 -----------
   Un sitio sin hierba alta (la playa o el desierto valen) y:

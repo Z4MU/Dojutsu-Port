@@ -6742,3 +6742,14 @@ lo de antes era el mismo fallo, en pequeño.
 
 `build` multiloader verde, **1158 tests**. Hecho en el worktree `Dojutsu Port-djt243`, rama
 `djt-245-fuego-centro` desde `arte-fuego` (b359ea5).
+
+### DJT-251: vídeos de Fabric y DJT-245
+
+Primer vídeo (Fabric): el modelo se lee bien en vuelo (0:50) y el tiro al mar se apaga sin estallar (0:37), pero en
+cada lanzamiento en primera persona la pantalla se llenaba de **bloques de fuego**: `igniteGround` prendía el bloque
+de la base de la hitbox, y la caja de 1,94 crece hacia abajo desde los ojos hasta la fila de los pies del lanzador.
+Mismo fallo que el "escalón" de DJT-250 en Fabric (caja de 1,0, en cuanto el tiro baja un poco). Arreglado en el hub
+como **DJT-245** (prender desde el centro de la caja, como el armor stand del datapack), integrado por fast-forward.
+
+Segundo vídeo (Fabric, con DJT-245): lanzando al frente ya no aparece fuego alrededor (0:37, 0:43). En 0:52 se llena
+la pantalla de llamas, pero es un tiro a la arena a ~3 bloques: el impacto prende delante del lanzador, lo esperado.
