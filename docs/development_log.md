@@ -6853,3 +6853,14 @@ CMD 3401, `trail: fire` (su `run.mcfunction` suelta el polvo naranja, humo y lla
   mide cada cubo señaló dos: una brasa suelta (0,358, quitada) y un bulto lateral trasero (0,346, metido hacia dentro).
 
 `build` verde (`Jutsu3dFitTest` 7, `JutsuModelDataTest` 12). Falta la pasada en partida.
+
+### DJT-253: segunda versión, ola de fuego (a petición del usuario)
+
+La primera se leía como otra bola. La referencia lo pedía de otra forma: *un frente de fuego que avanza*. Rehecha
+como **ola**: doce columnas de 2 px a lo largo de x, cada una con base gruesa, cuerpo inclinado 22,5° hacia delante,
+cresta a 45° y un labio que se curva sobre el frente; la altura cae del centro a los lados. Espuma brillante a ras
+de suelo delante y lenguas que se desprenden de la cresta. Cara frontal coloreada por altura y distancia al centro
+(amarillo abajo y en medio, rojo arriba y a los lados), trasera oscura. **Giro 0.** Escala 2: ~3 bloques de ancho.
+Hitbox 1,0 (la base central, `bola_*`), `ground.translation.z` 2,75. DJT-244 obligó a quitar dos brasas y una
+lengua y a recortar las columnas de los extremos.
+

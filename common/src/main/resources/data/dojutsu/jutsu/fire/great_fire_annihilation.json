@@ -17,10 +17,10 @@
     "damage": 12.0,
     "displayItem": "minecraft:fire_charge",
     "displayModel3d": true,
-    "hitboxSize": 1.375,
+    "hitboxSize": 1,
     "trail": "fire",
     "animation": {
-      "spin": 4,
+      "spin": 0,
       "pulseAmplitude": 0.03,
       "pulseRate": 0.7,
       "overshoot": 0

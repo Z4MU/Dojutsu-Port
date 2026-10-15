@@ -18,14 +18,15 @@ PREPARACION
   Para ver las hitbox:  F3 + B
 
 
-1. EL MODELO
-------------
-  [ ] 1.1  Sale una MASA DE FUEGO enorme e irregular (unos 3,3 bloques), no una bola ni una cabeza: muchos
-           bultos de distinto tamano, sin contorno limpio, con alguna lengua de fuego hacia arriba y brasas sueltas.
-  [ ] 1.2  Desde cualquier lado (de frente, de lado, desde arriba) el CENTRO se ve amarillo brillante y el
-           borde rojo, como en la lamina.
-  [ ] 1.3  Es claramente el mas grande de los cuatro proyectiles de fuego.
-  [ ] 1.4  Gira muy despacio y "respira" poco: se lee como una marea que avanza.
+1. EL MODELO (version 2: ola de fuego)
+--------------------------------------
+  [ ] 1.1  Sale una OLA DE FUEGO: un muro ancho de llamas (unos 3 bloques), mas alto en el centro y mas bajo a
+           los lados, no una bola.
+  [ ] 1.2  De frente (que venga hacia ti, o con /tick freeze delante de ella): base amarilla brillante, cuerpo
+           naranja y puntas rojas arriba, con espuma de fuego a ras de suelo.
+  [ ] 1.3  De lado (F5): perfil de ola, base gruesa, cuerpo inclinado hacia delante y la cresta curvandose sobre
+           el frente; lenguas de llama que se desprenden hacia arriba.
+  [ ] 1.4  NO gira sobre si misma (una ola no rueda); solo respira un poco.
 
 2. AL SALIR
 -----------
@@ -35,7 +36,7 @@ PREPARACION
 
 3. HITBOX
 ---------
-  [ ] 3.1  Con F3+B, la caja blanca (~1,4 bloques) va en el centro de la masa. Los bultos de fuera sobresalen:
+  [ ] 3.1  Con F3+B, la caja blanca (~1 bloque) va en la base central de la ola. Los bultos de fuera sobresalen:
            es a proposito (el dano de verdad lo hace el aura de 5 bloques).
   [ ] 3.2  /summon pig  a unos 10 bloques: lo golpea (dano 12) y arde 10 s.
 
