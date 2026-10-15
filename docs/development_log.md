@@ -6893,3 +6893,17 @@ Activado en `great_fire_annihilation.json` para poder probarlo; el modelo de ola
 `build` multiloader verde, **1169 tests** (+8, `GroundFollowTest` con un terreno hecho a mano: llano, escalón, muro,
 desnivel, barranco, escalera). Worktree `Dojutsu Port-djt243`, rama `djt-247-ras-de-suelo` desde `arte-fuego`
 (a07be52).
+
+### DJT-247, corrección: el test de pantalla medía mal las olas
+
+Al apoyar la ola en el suelo (translation Y=7), `alSalirElModeloNoTapaMediaPantalla` falló. El test suponía que el
+modelo vuela por el eje de la mirada y medía cuánto se aparta cada esquina de ese eje. Una ola a ras de suelo va
+más de un bloque por debajo de los ojos, así que el test contaba "estar abajo en la pantalla" como "ser grande".
+Medir el ángulo respecto a la mirada horizontal, como se propuso, tampoco sirve: cualquier ola pegada a los pies
+fallaría por pequeña que fuera.
+
+Ahora se mide el **tamaño en pantalla del modelo alrededor de su propio pivote**, colocándolo donde nace de verdad:
+`max(1, hitbox/2 + 0.6)` por delante y `hitbox/2 − 1.62` respecto a los ojos si es `followGround`, y en los ojos si
+no. Para los proyectiles normales la cuenta es idéntica a la de antes (el dragón antiguo sigue dando 0.52). La ola
+con Y=7 da **0.33**, dentro del límite pero cerca: si crece, habrá que vigilarlo. El test de la cola usa también la
+distancia de salida real.

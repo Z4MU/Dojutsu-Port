@@ -122,9 +122,10 @@ class Jutsu3dFitTest {
             for (int frame = 0; frame < anim.frames(); frame++) {
                 tail = Math.max(tail, tailBlocks(modelFor(JutsuModelData.frameModelOf(base, frame), jutsu.id())));
             }
+            double ahead = Launch.of(jutsu.params()).ahead();
             for (float age = 0.0F; age < 30.0F; age += 0.05F) {
                 double scale = ProjectileAnimation.spawnScale(age, anim.overshoot()) * (1.0F + anim.pulseAmplitude());
-                double tailEnd = age * speed - tail * scale;
+                double tailEnd = ahead + age * speed - tail * scale;
                 assertTrue(scale == 0.0D || tailEnd > 0.3D, jutsu.id() + ": a la edad " + age
                         + " la cola (" + tail + " bloques) llega a " + tailEnd + " bloques de la camara");
             }
@@ -144,11 +145,17 @@ class Jutsu3dFitTest {
         // bloques de punta a punta, por el estallido y el latido, a 3.5 bloques de la camara. La prueba de la cola
         // pasaba igual, porque solo mira que la cola no LLEGUE a la camara, no cuanto tapa el modelo cuando esta
         // cerca. Aqui se mira cada esquina de cada cubo de cada fotograma, con la velocidad, el estallido y el
-        // latido del jutsu: la bala va de frente, asi que lo que tapa es lo que se aparta del eje de la mirada,
-        // dividido por lo lejos que esta.
+        // latido del jutsu.
+        //
+        // Lo que se mide es el TAMANO en pantalla del modelo alrededor de su propio centro, no lo lejos que queda del
+        // centro de la vista: una ola a ras de suelo (DJT-247) va mas de un bloque por debajo de los ojos y saldria
+        // "grande" solo por estar abajo en la pantalla. Cada esquina se proyecta como la ve quien lanza (dividiendo
+        // por la profundidad) y se compara con la proyeccion del pivote. Para un proyectil que vuela por el eje de
+        // la mirada es exactamente la cuenta de siempre.
         for (Projectile3d jutsu : projectiles3d()) {
             ProjectileAnimationSpec anim = ProjectileAnimationSpec.parse(jutsu.params());
             double speed = jutsu.params().has("speed") ? jutsu.params().get("speed").getAsDouble() : 1.0D;
+            Launch launch = Launch.of(jutsu.params());
             int base = JutsuModelData.worldModelOf(jutsu.id());
             for (int frame = 0; frame < anim.frames(); frame++) {
                 List<double[]> corners = cornersInBlocks(modelFor(JutsuModelData.frameModelOf(base, frame),
@@ -159,13 +166,16 @@ class Jutsu3dFitTest {
                     if (scale == 0.0D) {
                         continue;
                     }
-                    double distance = age * speed;
+                    double distance = launch.ahead() + age * speed;
+                    double pivotV = launch.belowEyes() / distance;
                     for (double[] c : corners) {
                         double depth = distance + c[2] * scale;
                         if (depth <= 0.3D) {
                             continue; // eso es la cola llegando a la camara: lo cubre la prueba de arriba
                         }
-                        double apparent = Math.hypot(c[0], c[1]) * scale / depth;
+                        double u = c[0] * scale / depth;
+                        double v = (launch.belowEyes() + c[1] * scale) / depth;
+                        double apparent = Math.hypot(u, v - pivotV);
                         assertTrue(apparent < MAX_APPARENT_SIZE, String.format(java.util.Locale.ROOT,
                                 "%s fotograma %d: a la edad %.2f (%.1f bloques) el modelo tapa %.2f (max %.2f); "
                                         + "reduce el modelo, el estallido o el latido",
@@ -173,6 +183,29 @@ class Jutsu3dFitTest {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Donde nace el proyectil respecto a los ojos de quien lo lanza (DJT-247).
+     *
+     * @param ahead     cuanto por delante de los ojos esta el pivote al salir, en bloques
+     * @param belowEyes altura del pivote respecto a los ojos (negativa: por debajo)
+     */
+    private record Launch(double ahead, double belowEyes) {
+
+        /** Altura de los ojos de un jugador de pie. */
+        private static final double EYE_HEIGHT = 1.62D;
+
+        static Launch of(JsonObject params) {
+            boolean ground = params.has("followGround") && params.get("followGround").getAsBoolean();
+            if (!ground) {
+                return new Launch(0.0D, 0.0D); // sale de los ojos y vuela por el eje de la mirada
+            }
+            // ProjectileEffect.launchAlongGround: pies sobre el suelo, max(1, hitbox/2 + 0.6) por delante; el pivote
+            // del modelo es el centro de la caja, hitbox/2 por encima del suelo
+            double half = params.get("hitboxSize").getAsDouble() / 2.0D;
+            return new Launch(Math.max(1.0D, half + 0.6D), half - EYE_HEIGHT);
         }
     }
 
