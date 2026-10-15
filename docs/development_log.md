@@ -6835,3 +6835,21 @@ fin con `/tick freeze` (vídeo 14-43-55): fauces abiertas con colmillos y cavida
 barrida hacia atrás de lado, orientada al vuelo, brillo correcto. **DJT-252 cerrado, validado en los dos loaders.**
 Truco para los demás chats: `/tick freeze` justo después de lanzar deja la bala quieta para rodearla con la cámara.
 Sigue pendiente de decisión del usuario: el datapack rompía los bloques que atravesaba y el port no.
+
+## 2026-10-15 · DJT-253 — La Gran aniquilación de fuego, en 3D
+
+Hecha en Blockbench desde la lámina `Gran aniquilacion de fuego..png`. Fuente: `tools/modelos/great_fire_annihilation.bbmodel`,
+150 cubos en tres grupos: **núcleo** (`bola_*`, 10 de ancho), **masa** (96 bultos pequeños y medianos repartidos
+en un elipsoide 22×16×19 con semilla fija, más 18 de relleno) y **jirones** (lenguas que suben y brasas sueltas).
+CMD 3401, `trail: fire` (su `run.mcfunction` suelta el polvo naranja, humo y llamas de la Bala de fuego), giro lento
+(4°/tick), latido 3 %, sin "pop". Escala 2,2: ~3,3 bloques de punta a punta, hitbox 1,375.
+
+- **El centro brilla desde cualquier lado** con el truco de la Gran bola de fuego llevado a una masa irregular: cada
+  **cara** se colorea por la distancia del cubo a la línea de visión que pasa por el centro en el eje de esa cara
+  (amarillo cerca del eje, rojo y brasa lejos). Una primera versión coloreada por cubo salía como un montón de cajas
+  oscuras con el brillo tapado.
+- **DJT-244 obligó a recortar.** A escala 2,5 tapaba 0,36 de pantalla; bajar la escala apenas ayudaba porque lo que
+  manda son las esquinas laterales de **detrás** de la bala, las más cercanas a la cámara al salir. Un script que
+  mide cada cubo señaló dos: una brasa suelta (0,358, quitada) y un bulto lateral trasero (0,346, metido hacia dentro).
+
+`build` verde (`Jutsu3dFitTest` 7, `JutsuModelDataTest` 12). Falta la pasada en partida.

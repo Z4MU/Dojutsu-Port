@@ -1,0 +1,52 @@
+CHECKLIST DE PRUEBAS - DJT-253 (Gran aniquilacion de fuego en 3D)
+=================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+  Desierto o playa, sin arbustos pegados a ti, y:
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsuchakra full
+      /dojutsujutsu learn great_fire_annihilation
+      /dojutsujutsu select great_fire_annihilation
+  Lanza con tu tecla, o sin requisitos con:
+      /dojutsujutsu cast great_fire_annihilation
+  (cuesta 180 de chakra y tiene 10 s de enfriamiento; usa /dojutsujutsu cast para no esperar)
+  Para ver el modelo quieto:  /tick freeze  justo despues de lanzar, rodealo en F5, y  /tick unfreeze
+  Para ver las hitbox:  F3 + B
+
+
+1. EL MODELO
+------------
+  [ ] 1.1  Sale una MASA DE FUEGO enorme e irregular (unos 3,3 bloques), no una bola ni una cabeza: muchos
+           bultos de distinto tamano, sin contorno limpio, con alguna lengua de fuego hacia arriba y brasas sueltas.
+  [ ] 1.2  Desde cualquier lado (de frente, de lado, desde arriba) el CENTRO se ve amarillo brillante y el
+           borde rojo, como en la lamina.
+  [ ] 1.3  Es claramente el mas grande de los cuatro proyectiles de fuego.
+  [ ] 1.4  Gira muy despacio y "respira" poco: se lee como una marea que avanza.
+
+2. AL SALIR
+-----------
+  [ ] 2.1  Primera persona mirando al frente: aparece pequena y crece mientras se aleja; nunca tapa media pantalla.
+  [ ] 2.2  Igual mirando un poco hacia abajo (no al suelo a tus pies).
+  [ ] 2.3  No ardes al lanzar.
+
+3. HITBOX
+---------
+  [ ] 3.1  Con F3+B, la caja blanca (~1,4 bloques) va en el centro de la masa. Los bultos de fuera sobresalen:
+           es a proposito (el dano de verdad lo hace el aura de 5 bloques).
+  [ ] 3.2  /summon pig  a unos 10 bloques: lo golpea (dano 12) y arde 10 s.
+
+4. ESTELA, SUELO, IMPACTO (estela de la Bala de fuego, como en el datapack)
+---------------------------------------------------------------------------
+  [ ] 4.1  Estela de polvo naranja y llamas, con el crepitar de la Bala de fuego.
+  [ ] 4.2  Rasando el suelo deja fuego; al chocar, estallido de llamas.
+  [ ] 4.3  Contra el mar (tiro directo): se apaga con "fsss", sin estallido.
+
+5. NADA MAS SE ROMPIO
+---------------------
+  [ ] 5.1  /dojutsujutsu cast great_fireball  y  /dojutsujutsu cast exploding_dragon_strike  se ven como antes.
+
+Video: un tiro con /tick freeze rodeandolo en F5, y un lanzamiento en primera persona.

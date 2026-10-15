@@ -128,6 +128,7 @@
     { "predicate": { "custom_model_data": 3301 }, "model": "dojutsu:item/jutsu_3d/great_fireball" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },
     { "predicate": { "custom_model_data": 3347 }, "model": "dojutsu:item/jutsu_3d/exploding_dragon_strike" },
-    { "predicate": { "custom_model_data": 3356 }, "model": "dojutsu:item/jutsu_3d/fire_bullet" }
+    { "predicate": { "custom_model_data": 3356 }, "model": "dojutsu:item/jutsu_3d/fire_bullet" },
+    { "predicate": { "custom_model_data": 3401 }, "model": "dojutsu:item/jutsu_3d/great_fire_annihilation" }
   ]
 }
