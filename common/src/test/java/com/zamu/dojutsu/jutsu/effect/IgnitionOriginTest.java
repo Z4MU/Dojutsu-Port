@@ -40,4 +40,27 @@ class IgnitionOriginTest {
             assertEquals(expected, ProjectileEffect.ignitionOrigin(boxAtLaunch(size)), "hitbox " + size);
         }
     }
+
+    // ------------------------------------------------------------------
+    // DJT-246: nada de fuego pegado a quien lanza
+    // ------------------------------------------------------------------
+
+    @Test
+    void alSalirNoPrendeJuntoALaCaraDeQuienLanza() {
+        net.minecraft.world.phys.Vec3 eyes = new net.minecraft.world.phys.Vec3(0.5D, 65.62D, 0.5D);
+        // tick 0: la bala sale de los ojos menos 0.1 (el caso del arbusto de la jungla)
+        org.junit.jupiter.api.Assertions.assertFalse(
+                ProjectileEffect.farEnoughToIgnite(eyes.add(0.0D, -0.1D, 0.0D), eyes));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                ProjectileEffect.farEnoughToIgnite(eyes.add(1.9D, 0.0D, 0.0D), eyes));
+    }
+
+    @Test
+    void aDosBloquesYaPrende() {
+        net.minecraft.world.phys.Vec3 eyes = new net.minecraft.world.phys.Vec3(0.5D, 65.62D, 0.5D);
+        org.junit.jupiter.api.Assertions.assertTrue(ProjectileEffect.farEnoughToIgnite(eyes.add(0.0D, 0.0D,
+                ProjectileEffect.MIN_IGNITE_DISTANCE), eyes));
+        org.junit.jupiter.api.Assertions.assertTrue(ProjectileEffect.farEnoughToIgnite(eyes.add(6.0D, -2.0D, 3.0D),
+                eyes));
+    }
 }

@@ -26,6 +26,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Familia PROYECTIL (F4/DJT-076): lanza un {@link NinjaProjectile} en la direccion de la mirada.
@@ -149,7 +150,8 @@ public final class ProjectileEffect implements JutsuEffect {
                 entity.setRemainingFireTicks(Math.max(entity.getRemainingFireTicks(), params.fireTicks()));
             }
         }
-        if (params.igniteGround()) {
+        if (params.igniteGround() && farEnoughToIgnite(projectile.getBoundingBox().getCenter(),
+                caster.getEyePosition())) {
             BlockPos base = ignitionOrigin(projectile.getBoundingBox());
             igniteIfBurnable(level, base);
             igniteIfBurnable(level, base.north());
@@ -167,6 +169,19 @@ public final class ProjectileEffect implements JutsuEffect {
      * igual, pero desde DJT-241 crece hacia abajo conservando el centro: con la Gran bola de fuego (1.94) la base cae
      * en la fila de los pies de quien lanza, y en el tick 0 se prendia su propio bloque y la cruz de alrededor.
      */
+    /**
+     * Distancia minima a los ojos de quien lanza para prender el suelo (F11/DJT-246). Pegado a un arbusto, a un
+     * escalon o a un muro, el primer bloque prendido quedaba junto a su cara y la textura del fuego le tapaba media
+     * pantalla. El datapack hacia lo mismo; aqui se renuncia al primer metro y medio de llamas a cambio de ver.
+     * Por distancia y no por ticks: vale igual para una bala rapida que para una lenta.
+     */
+    static final double MIN_IGNITE_DISTANCE = 2.0D;
+
+    /** Si la bala ya esta lo bastante lejos de quien la lanza como para prender el suelo (DJT-246). */
+    static boolean farEnoughToIgnite(Vec3 projectileCenter, Vec3 casterEyes) {
+        return projectileCenter.distanceToSqr(casterEyes) >= MIN_IGNITE_DISTANCE * MIN_IGNITE_DISTANCE;
+    }
+
     static BlockPos ignitionOrigin(AABB box) {
         return BlockPos.containing(box.getCenter());
     }

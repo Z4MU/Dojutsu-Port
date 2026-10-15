@@ -6790,3 +6790,31 @@ en z (ceño); y la melena como una docena de **lenguas de fuego de tres tramos**
 la punta (claro → medio → oscuro), en abanico hacia atrás y arriba, más gorgueras también de llama. Escala 1,5,
 hitbox 1,03, `ground.translation.z` 0,75 (la bola va medio píxel por detrás del centro).
 
+
+## 2026-10-15 · DJT-244 — Un límite a cuánta pantalla tapa un modelo al salir
+
+La Bala de llama de dragón (DJT-250) llegó a tapar media pantalla de quien lanzaba: 2.6 bloques de punta a punta,
+agrandados por el estallido y el latido, a 3.5 bloques de la cámara. La prueba de DJT-243 no lo vio porque mira que
+la cola no *llegue* a la cámara, no cuánto tapa el modelo cuando está cerca. El chat de Fuego lo corrigió en su
+modelo; esto lo blinda para los demás elementos.
+
+`Jutsu3dFitTest.alSalirElModeloNoTapaMediaPantalla` recorre cada esquina de cada cubo de cada fotograma, colocada
+como la coloca Minecraft (traslación de `ground`, escala, centro en 8,8,8), con la velocidad, el estallido y el latido
+del jutsu, y exige que la tangente del ángulo con el eje de la mirada se quede por debajo de **0.35** (unos 19°).
+
+**Comprobado que el umbral discrimina**, recalculando versiones antiguas: el dragón que tapaba media pantalla da
+**0.52** y falla; el corregido da 0.27. Los actuales: Bala de fuego 0.11, Gran bola de fuego 0.19, Golpe explosivo de
+dragón 0.21.
+
+## 2026-10-15 · DJT-246 — Nada de fuego pegado a quien lanza
+
+Caso que DJT-245 no cubría, del vídeo del chat de Fuego (NeoForge, Bala de fuego, jugador pegado a un arbusto de la
+jungla): las hojas son inflamables, así que `Blocks.FIRE.canSurvive` da true en el aire junto a ellas, y en el tick 0
+se prendía el bloque a la altura de la cabeza. La llama tapaba media pantalla 0.4 s.
+
+Ahora no se prende suelo mientras el centro de la bala esté a menos de **2 bloques** de los ojos de quien lanza.
+Por distancia y no por ticks, para que valga igual a cualquier velocidad. Es la única diferencia con el datapack: el
+primer metro y medio de trayectoria no deja fuego. El aura que incendia entidades no cambia.
+
+`build` multiloader verde, **1161 tests**. Worktree `Dojutsu Port-djt243`, rama `djt-244-246` desde `arte-fuego`
+(91aaaa7).
