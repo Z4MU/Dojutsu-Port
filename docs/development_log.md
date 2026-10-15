@@ -6702,3 +6702,22 @@ Pendiente para el hub, no de este ticket: en el primer tiro del tercer vídeo, `
 arena a 1–2 bloques de la cara del lanzador en el primer tick, y la textura del bloque de fuego tapó media pantalla
 ~0,7 s. El datapack hacía lo mismo (la cruz de 5 desde el primer tick); suavizarlo (no prender en los primeros ticks
 o cerca del lanzador) es tocar `ProjectileEffect`. Sin comprobar: el apagado en el agua (los tiros fueron a la orilla).
+
+## 2026-10-15 · DJT-251 — La Gran bola de fuego, en 3D
+
+Hecha en Blockbench a partir de la lámina `imagenes referencias jutsus/Fuego/Gran bola fuego.png`, generada para
+este ticket. Fuente: `tools/modelos/great_fireball.bbmodel`. CMD 3301, `hitboxSize` 1.94, `trail: fire` (en el
+datapack sus partículas eran los colores de la Bala de fuego, más grandes). Sin bloque `animation`: el giro y
+latido por defecto, sin "pop" (lo aprendido en DJT-250).
+
+**Cómo se consigue que se vea igual desde cualquier lado.** La lámina pide el mismo degradado radial (brillo central,
+naranjas, borde rojo) en las vistas frontal, lateral y superior. Un primer intento en rodajas a lo largo del vuelo
+lo daba solo de frente; otro con tres cajas por eje salía cúbico. La versión final son 13 cajas, todas las
+permutaciones de (7,75·1,25·1,25), (7,25·2,5·2,5), (6·4,5·2,5) y (4,75)³, y **cada cara se colorea según lo que
+sobresale del centro**: ≥7 amarillo, ≥6 naranja claro, ≥4,75 naranja medio, el resto rojo. Como las caras más
+salientes son siempre las que miran al observador, el centro brilla y el borde es rojo desde cualquier dirección.
+Textura 16×16 con las seis bandas de la paleta de la lámina y motas de brasa.
+
+### Validación
+
+`build` multiloader verde (`Jutsu3dFitTest` 6, `JutsuModelDataTest` 12). Falta la pasada en partida.

@@ -1,0 +1,61 @@
+CHECKLIST DE PRUEBAS - DJT-251 (Gran bola de fuego en 3D)
+=========================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+  Un sitio sin hierba alta (la playa o el desierto valen) y:
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsuchakra full
+      /dojutsujutsu learn great_fireball
+      /dojutsujutsu select great_fireball
+  Lanza con tu tecla, o sin requisitos con:
+      /dojutsujutsu cast great_fireball
+  (cuesta 140 de chakra y tiene 5 s de enfriamiento; /dojutsuchakra full entre tiro y tiro)
+  Para ver las hitbox:  F3 + B
+
+
+1. EL MODELO
+------------
+  [ ] 1.1  En vez de la carga ignea plana sale una ESFERA de unos 2 bloques: centro amarillo brillante,
+           anillo naranja y borde rojo. Sin puas ni cola (eso es la Bala de llama de dragon).
+  [ ] 1.2  Se ve igual de redonda desde cualquier lado: de frente (que te la lance alguien o mira el final
+           del vuelo en F5), de lado y desde arriba. Siempre con el centro mas claro.
+  [ ] 1.3  Gira despacio y "respira" un poco (la animacion por defecto, sin "pop").
+  [ ] 1.4  Se distingue de un vistazo de la Bala de fuego (ovoide pequeno) y de la de dragon (erizada).
+
+2. AL SALIR (lo aprendido en DJT-250)
+-------------------------------------
+  [ ] 2.1  Primera persona mirando al frente: la esfera aparece pequena y crece mientras se aleja; en
+           ningun momento ocupa media pantalla.
+  [ ] 2.2  Igual mirando un poco hacia ABAJO.
+  [ ] 2.3  No ardes al lanzar (resistencia al fuego un par de segundos).
+
+3. HITBOX
+---------
+  [ ] 3.1  Con F3+B, la caja blanca (unos 2 bloques) envuelve la esfera, no va por delante ni por detras.
+  [ ] 3.2  /summon pig  a unos 10 bloques y que la bola le pase rozando -> lo prende.
+
+4. ESTELA, SUELO, IMPACTO (comparte la estela de la Bala de fuego)
+------------------------------------------------------------------
+  [ ] 4.1  Estela de polvo naranja y llamitas detras, con el crepitar de la Bala de fuego.
+  [ ] 4.2  Rasando el suelo deja fuego por donde pasa.
+  [ ] 4.3  Contra pared o mob: estallido de llamas con "fwoosh". Contra el MAR (tiro directo al agua, no a la
+           orilla): se apaga con "fsss" y vapor, sin estallido.
+  [ ] 4.4  /time set night: igual de brillante. De dia contra el cielo: amarilla y naranja, no marron.
+
+5. NADA MAS SE ROMPIO
+---------------------
+  [ ] 5.1  /dojutsujutsu cast fire_bullet  y  /dojutsujutsu cast fire_dragon_flame_bullet  se ven como antes.
+
+6. LO QUE QUEDA FUERA
+---------------------
+  - Usa la estela de la Bala de fuego (en el datapack eran los mismos colores, solo mas grandes). Si quieres
+    una propia, se anade aparte.
+  - El fuego que puede aparecer pegado a ti si lanzas junto a un escalon: pendiente del chat principal.
+  - Tamano segun afinidad, fuego azul y negro: sin portar.
+
+Si algo falla, dime el numero del punto y el loader. Video: un tiro largo visto de lado (F5) y uno en
+primera persona.

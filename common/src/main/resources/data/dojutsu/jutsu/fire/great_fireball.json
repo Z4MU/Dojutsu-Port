@@ -15,6 +15,9 @@
     "fireTicks": 100,
     "igniteGround": true,
     "displayItem": "minecraft:fire_charge",
+    "displayModel3d": true,
+    "hitboxSize": 1.94,
+    "trail": "fire",
     "casterEffects": [
       {
         "id": "minecraft:fire_resistance",
