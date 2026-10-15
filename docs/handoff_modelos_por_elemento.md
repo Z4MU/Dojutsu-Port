@@ -79,6 +79,9 @@ entero de infraestructura que aún no existe.
 | Pantalla entera amarilla al lanzar | La cola del modelo atravesaba la cámara | El modelo crece entre los ticks 2 y 6 |
 | Marrón contra el cielo | Luz del mundo | `LightTexture.FULL_BRIGHT` |
 | Atravesaba el agua | 19 de 23 proyectiles se paraban en `#dojutsu:waters` | `stopInWater` |
+| Media pantalla tapada al salir (dragón, DJT-250) | Modelo grande × estallido × latido, muy cerca de la cámara | `Jutsu3dFitTest`: tamaño aparente < 0.35 (DJT-244) |
+| Fuego en los pies de quien lanza (DJT-251) | El suelo se prendía desde la base de la caja, que con hitbox grande cae en la fila de los pies | Se prende desde el centro (DJT-245) |
+| Fuego junto a la cara pegado a hojas | El fuego sobrevive en el aire junto a bloques inflamables | Nada de fuego a menos de 2 bloques de quien lanza (DJT-246) |
 
 **Antes de activar un efecto en el suelo o alrededor**, lee el `cast.mcfunction` del jutsu buscando protecciones
 para el propio lanzador.
