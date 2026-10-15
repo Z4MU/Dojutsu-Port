@@ -6818,3 +6818,12 @@ primer metro y medio de trayectoria no deja fuego. El aura que incendia entidade
 
 `build` multiloader verde, **1161 tests**. Worktree `Dojutsu Port-djt243`, rama `djt-244-246` desde `arte-fuego`
 (91aaaa7).
+
+### DJT-252: vídeo de NeoForge
+
+Sin fuego alrededor al lanzar (DJT-246 funciona). Pero en 0:17.9, ~0,3 s, cuadrados lisos rojos, naranjas y
+amarillos tapaban un tercio de la pantalla: **el polvo de la estela `dragon_fire`** (tamaño 1,2, dispersión 0,4)
+naciendo a menos de un bloque de la cámara en los primeros ticks. Arreglado en la rama de `DRAGON_FIRE` de
+`ProjectileTrailFx.emitTrail` (sin tocar las demás): no suelta nada a menos de 2,5 bloques de los ojos de un
+jugador. El vídeo no tenía toma en F5, así que el modelo en vuelo aún no se ha visto en partida.
+

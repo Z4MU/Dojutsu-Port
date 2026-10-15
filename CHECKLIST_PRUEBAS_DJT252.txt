@@ -3,6 +3,19 @@ CHECKLIST DE PRUEBAS - DJT-252 (Golpe explosivo de dragon en 3D)
 
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
 
+SEGUNDA PASADA (tras el video de NeoForge del 2026-10-15) - HAZ ESTO PRIMERO
+---------------------------------------------------------------------------
+  En el video, al lanzar (0:17.9), cuadrados rojos/naranjas/amarillos enormes taparon un tercio de la
+  pantalla ~0,3 s: era el polvo de la estela "fuego de dragon" naciendo pegado a tu camara. Ahora la estela
+  no suelta nada a menos de 2,5 bloques de los ojos de un jugador.
+
+  [ ] S.1  Primera persona mirando al frente: al lanzar, sin cuadrados grandes de colores en pantalla.
+  [ ] S.2  La estela aparece un poco mas adelante, ya despegada de ti, y se sigue viendo detras de la cabeza.
+  [ ] S.3  F5 (tercera persona), tiro LARGO de lado: se ve la cabeza de dragon con la melena. En el video
+           anterior no hubo ninguna toma en F5 y el modelo no se llego a ver.
+  [ ] S.4  Lo mismo en FABRIC (el video era NeoForge).
+  [ ] S.5  La Bala de llama de dragon (usa la misma estela) tampoco tapa nada al lanzar.
+
 PREPARACION
 -----------
   Un sitio abierto y sin arbustos ni hierba alta pegados a ti (desierto o playa) y:

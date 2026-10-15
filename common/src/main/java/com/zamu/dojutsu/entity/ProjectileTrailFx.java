@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
@@ -67,6 +68,12 @@ public final class ProjectileTrailFx {
             // El humo sale de la cola: lo que queda detras cuando la bola ya ha pasado.
             level.addParticle(ParticleTypes.SMOKE, from.x, from.y, from.z, 0.0D, 0.02D, 0.0D);
         } else if (trail == ProjectileTrail.DRAGON_FIRE) {
+            // Nada pegado a los ojos de un jugador (DJT-252): con polvo de tamano 1.2 y tanta dispersion, en los
+            // primeros ticks la estela nacia a menos de un bloque de la camara de quien lanza y cada particula se
+            // veia como un cuadrado de medio metro, tapando un tercio de la pantalla.
+            if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
+                return;
+            }
             // Mas ancha que la de la Bala de fuego (la bola mide 1 bloque y las puas llegan mas lejos), con el rojo
             // puro del datapack donde aquella llevaba el naranja claro.
             scatter(level, new DustParticleOptions(FIRE_DEEP, 1.2F), from, to, 8, 0.4D, random);
@@ -181,6 +188,20 @@ public final class ProjectileTrailFx {
             level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 10, 0.2D, 0.2D, 0.2D, 0.01D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.35F, 1.6F);
         }
+    }
+
+    /** Bloques alrededor de los ojos de un jugador en los que la estela de fuego de dragon no suelta nada. */
+    private static final double DRAGON_TRAIL_CLEARANCE = 2.5D;
+
+    /** Si el punto esta a menos de {@code radius} de los ojos de algun jugador del nivel (en cliente: los visibles). */
+    private static boolean nearAnyEye(Level level, Vec3 at, double radius) {
+        double r2 = radius * radius;
+        for (Player player : level.players()) {
+            if (player.getEyePosition().distanceToSqr(at) < r2) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void scatter(Level level, ParticleOptions particle, Vec3 from, Vec3 to, int count,
