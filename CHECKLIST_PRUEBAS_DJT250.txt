@@ -4,6 +4,25 @@ CHECKLIST DE PRUEBAS - DJT-250 (Bala de llama de dragon en 3D)
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase.
 Rama: arte-fuego.
 
+SEGUNDA PASADA (tras el video del 2026-10-15) - HAZ ESTO PRIMERO
+----------------------------------------------------------------
+  Rama arte-fuego, que ya incluye la animacion de DJT-243. Prueba en NeoForge Y en Fabric (el primer
+  video era solo NeoForge).
+
+  DONDE: un terreno SIN hierba alta (prado segado, arena, o  /fill ~-15 ~-1 ~-15 ~15 ~-1 ~15 stone ),
+  y antes de empezar:
+      /gamerule doFireTick false
+  En el primer video la sabana entera acabo ardiendo y al meterte en una pared de fuego la pantalla se
+  puso naranja: era el efecto de "estas ardiendo" de Minecraft, no el modelo. Asi no se mezcla.
+
+  [ ] S.1  Primera persona, MIRANDO UN POCO HACIA ABAJO, lanza: el anillo de llamas sale en tus PIES y
+           se abre por el suelo. Ya no hay manchas rojas enormes ni llamas tapando la parte de abajo.
+  [ ] S.2  Al lanzar, un fogonazo de llamas pequeno unos 2-3 bloques por delante, donde aparece la bala.
+  [ ] S.3  La estela ya no suelta cuadros negros grandes de humo: humo fino.
+  [ ] S.4  Un tiro LARGO (15+ bloques), grabado de lado en F5: se ve la esfera erizada naranja girando y
+           latiendo, y al salir hace un "pop" (crece de mas y vuelve).
+  [ ] S.5  Al chocar, el estallido sigue siendo grande pero el humo gris ya no tapa media pantalla.
+
 PREPARACION
 -----------
   /gamemode survival
@@ -43,11 +62,10 @@ PREPARACION
 4. EFECTOS PROPIOS: "FUEGO DE DRAGON" (nuevo)
 ---------------------------------------------
   Compara cada punto con /dojutsujutsu cast fire_bullet: tienen que verse y sonar DISTINTOS.
-  [ ] 4.1  AL LANZAR: sale un anillo de llamas desde tu pecho que se abre hacia fuera, con polvo rojo.
-           NO te tapa la vista (en primera persona apenas se ve el borde; miralo en F5).
+  [ ] 4.1  AL LANZAR: anillo de llamas desde tus pies + fogonazo por delante (ver S.1 y S.2).
   [ ] 4.2  AL LANZAR suena mas grave que la Bala de fuego, con un "rugido" (el disparo del dragon del End).
   [ ] 4.3  EN VUELO: estela mas ancha, con polvo ROJO, llamas, gotas de lava que caen y algun destello
-           blanco. Humo mas espeso en la cola.
+           blanco. Humo fino en la cola.
   [ ] 4.4  EN VUELO: crepita mas grave que la Bala de fuego.
   [ ] 4.5  AL CHOCAR con pared o mob: estallido grande (llamas, lava que salpica, humo) con "boom" de
            explosion pequena. NO rompe bloques.

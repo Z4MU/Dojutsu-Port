@@ -6664,3 +6664,18 @@ los usa todavía**: hacen falta los modelos, que son trabajo de arte.
 (`Dojutsu Port-djt243`, rama `djt-243-animacion`, desde `arte-fuego`), para no tocar el árbol del chat de Fuego.
 Falta la pasada en partida.
 
+## 2026-10-15 · DJT-250 — Lo que enseñó el vídeo de la primera prueba
+
+Vídeo de 64 s, solo NeoForge, revisado fotograma a fotograma en cada lanzamiento. Funcionaban el fuego en el suelo,
+el estallido en el punto de impacto y el anillo de salida (visto en F5); el modelo se ve en vuelo en 0:24.6. Tres
+cosas tapaban la vista:
+
+| Momento | Qué se veía | Causa | Arreglo |
+|---|---|---|---|
+| Lanzar mirando abajo | Fila de llamas grandes y manchas rojas enormes en la parte baja | El anillo nacía en el pecho, a <1 bloque de la cámara, con polvo rojo de tamaño 1 | Anillo en los pies; fogonazo a 2,5 bloques por delante con `look` (DJT-243); sin polvo rojo |
+| En vuelo | Cuadros negros grandes que tapaban el modelo | `LARGE_SMOKE` en la estela, uno por tick | `SMOKE` |
+| Impacto | Humo gris de media pantalla | 16 `LARGE_SMOKE` | 5 grandes + 16 pequeños |
+| 0:46, ~5 ticks | Pantalla entera naranja | **No es el modelo**: el efecto de "estás ardiendo" (dos llamas a los lados) al entrar en la hierba alta que ardía por los tiros anteriores. La resistencia al fuego quita el daño, no el efecto | Ninguno en código; se prueba con `doFireTick false` y sin hierba alta |
+
+`arte-fuego` se adelantó hasta DJT-243 (fast-forward) antes de este arreglo, para usar la dirección de la mirada
+que DJT-243 añadió a `ProjectileTrailFx.launch`.

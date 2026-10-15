@@ -35,7 +35,14 @@ public final class ProjectileTrailFx {
     private static final Vector3f DRAGON_RED = new Vector3f(1.0F, 0.0F, 0.0F);
 
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
-    private static final int RING_FLAMES = 20;
+    private static final int RING_FLAMES = 16;
+
+    /**
+     * A cuantos bloques por delante de los ojos sale el fogonazo de {@link ProjectileTrail#DRAGON_FIRE}: donde la
+     * bala empieza a formarse (DJT-243, tick 2 a velocidad 1.2). Mas cerca, las particulas se ven enormes y tapan
+     * la vista (prueba en partida de DJT-250).
+     */
+    private static final double MUZZLE_DISTANCE = 2.5D;
 
     private ProjectileTrailFx() {
     }
@@ -68,7 +75,8 @@ public final class ProjectileTrailFx {
             scatter(level, ParticleTypes.CRIT, from, to, 1, 0.2D, random);
             // El datapack soltaba 10 gotas de lava por tick: a esa cuenta llueve lava. Una basta para que se lea.
             scatter(level, ParticleTypes.LAVA, from, to, 1, 0.2D, random);
-            level.addParticle(ParticleTypes.LARGE_SMOKE, from.x, from.y, from.z, 0.0D, 0.03D, 0.0D);
+            // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
+            level.addParticle(ParticleTypes.SMOKE, from.x, from.y, from.z, 0.0D, 0.03D, 0.0D);
         }
     }
 
@@ -88,7 +96,8 @@ public final class ProjectileTrailFx {
             level.sendParticles(new DustParticleOptions(FIRE_DEEP, 2.0F), at.x, at.y, at.z, 30, 0.8D, 0.8D, 0.8D, 0.0D);
             level.sendParticles(new DustParticleOptions(DRAGON_RED, 1.0F), at.x, at.y, at.z, 30, 0.6D, 0.6D, 0.6D, 0.0D);
             level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 14, 0.4D, 0.4D, 0.4D, 0.0D);
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 16, 0.5D, 0.5D, 0.5D, 0.03D);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 5, 0.5D, 0.5D, 0.5D, 0.03D);
+            level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 16, 0.5D, 0.5D, 0.5D, 0.03D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS,
                     1.0F, 0.7F + level.random.nextFloat() * 0.2F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
@@ -114,19 +123,28 @@ public final class ProjectileTrailFx {
                     1.0F, 0.75F + level.random.nextFloat() * 0.1F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS,
                     0.7F, 1.1F + level.random.nextFloat() * 0.2F);
-            // Llamarada de salida: un anillo de fuego que nace a la altura del pecho y se abre hacia fuera. Desde
-            // DJT-243 llega tambien la direccion de la mirada (look) por si se quiere mover a la mano; ojo con
-            // ponerla delante de la camara, que le taparia la vista a quien lanza (la leccion de DJT-241).
-            double y = at.y - 0.9D;
+            // Llamarada de salida, en dos piezas y ninguna a menos de 1.5 bloques de la camara. En la prueba en
+            // partida, el anillo a la altura del pecho y su polvo rojo se veian enormes y tapaban la vista al mirar
+            // hacia abajo.
+            // 1) Un anillo que nace en los pies y barre el suelo hacia fuera.
+            double feet = at.y - 1.5D;
             for (int i = 0; i < RING_FLAMES; i++) {
                 double angle = Math.PI * 2.0D * i / RING_FLAMES;
                 double dx = Math.cos(angle);
                 double dz = Math.sin(angle);
                 // count 0: Minecraft toma los tres valores siguientes como direccion y el ultimo como velocidad
-                level.sendParticles(ParticleTypes.FLAME, at.x + dx * 0.5D, y, at.z + dz * 0.5D, 0,
-                        dx, 0.05D, dz, 0.18D);
+                level.sendParticles(ParticleTypes.FLAME, at.x + dx * 0.6D, feet, at.z + dz * 0.6D, 0,
+                        dx, 0.02D, dz, 0.15D);
             }
-            level.sendParticles(new DustParticleOptions(DRAGON_RED, 1.0F), at.x, y, at.z, 12, 0.5D, 0.1D, 0.5D, 0.0D);
+            // 2) Un fogonazo donde la bala empieza a formarse, empujado en la direccion del tiro (DJT-243 da look).
+            Vec3 muzzle = at.add(look.scale(MUZZLE_DISTANCE));
+            for (int i = 0; i < 10; i++) {
+                level.sendParticles(ParticleTypes.FLAME,
+                        muzzle.x + level.random.nextGaussian() * 0.2D,
+                        muzzle.y + level.random.nextGaussian() * 0.2D,
+                        muzzle.z + level.random.nextGaussian() * 0.2D, 0,
+                        look.x, look.y, look.z, 0.12D);
+            }
         }
     }
 
