@@ -18,6 +18,16 @@ PREPARACION
   Para ver las hitbox:  F3 + B
 
 
+0. A RAS DE SUELO (DJT-247, chat principal) - HAZ ESTO PRIMERO
+--------------------------------------------------------------
+  Usa tambien CHECKLIST_PRUEBAS_DJT247.txt (salida, terreno, golpe).
+  [ ] 0.1  La ola sale de tus PIES, a ~1 bloque por delante, no de tus ojos.
+  [ ] 0.2  Avanza por el suelo en la direccion en que miras; la BASE de la ola toca el suelo (ni flota ni
+           se hunde en la arena).
+  [ ] 0.3  Sube escalones de 1 bloque y baja desniveles sin ir a saltos; choca con un muro de 2 bloques.
+  [ ] 0.4  Deja fuego en el suelo a su paso (en el aire justo encima del suelo).
+  [ ] 0.5  Mirando hacia arriba o abajo, sigue yendo por el suelo (avanza en horizontal).
+
 1. EL MODELO (version 2: ola de fuego)
 --------------------------------------
   [ ] 1.1  Sale una OLA DE FUEGO: un muro ancho de llamas (unos 3 bloques), mas alto en el centro y mas bajo a

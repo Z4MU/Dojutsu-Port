@@ -6907,3 +6907,12 @@ Ahora se mide el **tamaño en pantalla del modelo alrededor de su propio pivote*
 no. Para los proyectiles normales la cuenta es idéntica a la de antes (el dragón antiguo sigue dando 0.52). La ola
 con Y=7 da **0.33**, dentro del límite pero cerca: si crece, habrá que vigilarlo. El test de la cola usa también la
 distancia de salida real.
+
+### DJT-253: la ola, a ras de suelo (DJT-247)
+
+En partida la ola seguía leyéndose como un proyectil a la altura de los ojos. El hub hizo `followGround`
+(**DJT-247**: sale de los pies y sigue el terreno) y adaptó el test de pantalla a esa geometría (DJT-247b); los dos
+integrados por fast-forward. Mi parte: `ground.translation.y` 7, para que la base de la ola quede 0,5 bloques (la
+mitad de la hitbox) bajo el pivote y toque el suelo. Tapa 0,33 de pantalla al salir, cerca del 0,35: si se agranda,
+vigilarlo. El crecimiento a lo largo del vuelo (`growTo`) queda pendiente de verla en partida.
+

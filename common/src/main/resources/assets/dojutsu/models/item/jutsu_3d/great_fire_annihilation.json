@@ -1127,7 +1127,7 @@
 			"scale": [0.3, 0.3, 0.3]
 		},
 		"ground": {
-			"translation": [0, 0, 2.75],
+			"translation": [0, 7, 2.75],
 			"scale": [2, 2, 2]
 		},
 		"gui": {
