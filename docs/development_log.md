@@ -6864,3 +6864,32 @@ de suelo delante y lenguas que se desprenden de la cresta. Cara frontal coloread
 Hitbox 1,0 (la base central, `bola_*`), `ground.translation.z` 2,75. DJT-244 obligó a quitar dos brasas y una
 lengua y a recortar las columnas de los extremos.
 
+
+## 2026-10-15 · DJT-247 — Proyectiles a ras de suelo, para las olas
+
+Petición del chat de Fuego para DJT-253: el usuario quiere la Gran aniquilación de fuego como una **ola** que barre
+el suelo, y con dos modelos distintos seguía leyéndose como una bola pequeña a la altura de los ojos. No era el
+modelo, era el comportamiento: un `NinjaProjectile` sale de los ojos y vuela recto. En el datapack también era una
+nube de partículas a la altura de los ojos, así que es una idea de arte nueva, no una pérdida de fidelidad.
+
+Nuevo `followGround` en `effectParams`. Sin él, todo igual que antes.
+
+- **Sale de los pies, delante de quien lanza**, y avanza en horizontal en la dirección en que mira.
+- **Sigue el terreno** (`GroundFollow`, pura): cada tick deja los pies de la caja sobre el primer bloque sólido de
+  la columna a la que llega, buscando desde un escalón por encima hasta 2 bloques por debajo. Sube escalones de un
+  bloque, baja desniveles, cae 0.5 por tick sobre un barranco y **choca con muros de dos bloques o más**.
+- **Se calcula igual en cliente y servidor.** El cliente mueve la entidad entre sincronizaciones con su propia
+  lógica; si solo el servidor la pegara al suelo, en pantalla iría a saltos. Los dos conocen el terreno.
+- Los impactos se deciden en el propio paso (muro, entidad en el tramo, agua si `stopInWater`): el rayo recto de
+  siempre chocaría con cada escalón que la ola tiene que subir.
+- **El fuego del suelo se prende en la fila de la base**, el aire justo encima del suelo, y no en el centro (que en
+  una ola alta queda en el aire, donde el fuego no aguanta). Sigue valiendo la distancia mínima de DJT-246.
+
+La parte B de la petición (que la ola crezca mientras avanza, `growTo`) **no se ha hecho**: el usuario eligió solo
+esta. Se valorará tras verla en partida.
+
+Activado en `great_fire_annihilation.json` para poder probarlo; el modelo de ola definitivo es del chat de Fuego.
+
+`build` multiloader verde, **1169 tests** (+8, `GroundFollowTest` con un terreno hecho a mano: llano, escalón, muro,
+desnivel, barranco, escalera). Worktree `Dojutsu Port-djt243`, rama `djt-247-ras-de-suelo` desde `arte-fuego`
+(a07be52).

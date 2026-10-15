@@ -55,6 +55,7 @@ class JutsuEffectParamsTest {
         assertTrue(p.casterEffects().isEmpty());
         assertFalse(p.stopInWater()); // un kunai cruza el agua
         assertEquals(com.zamu.dojutsu.entity.ProjectileAnimationSpec.DEFAULT, p.animation()); // DJT-243
+        assertFalse(p.followGround()); // DJT-247: vuela, como siempre
     }
 
     @Test

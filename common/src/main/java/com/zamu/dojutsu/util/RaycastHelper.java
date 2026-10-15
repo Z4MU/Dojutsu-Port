@@ -42,6 +42,17 @@ public final class RaycastHelper {
         return ProjectileUtil.getHitResultOnMoveVector(projectile, canHit);
     }
 
+    /**
+     * Primera entidad en el tramo {@code from -> to} (F11/DJT-247), engordando a cada una con {@code halfSize}, o
+     * {@code null}. Para el avance a ras de suelo, que decide los bloques por su cuenta.
+     */
+    public static EntityHitResult firstEntityAlongSegment(Projectile projectile, Predicate<Entity> canHit, Vec3 from,
+            Vec3 to, double halfSize) {
+        return ProjectileUtil.getEntityHitResult(projectile.level(), projectile, from, to,
+                projectile.getBoundingBox().expandTowards(to.subtract(from)).inflate(1.0D), canHit,
+                (float) Math.max(halfSize, VANILLA_MARGIN));
+    }
+
     /** Margen con el que vanilla engorda a los objetivos: una hitbox propia nunca acierta peor que esto. */
     private static final double VANILLA_MARGIN = 0.3D;
 

@@ -32,6 +32,7 @@
         "amplifier": 255
       }
     ],
-    "stopInWater": true
+    "stopInWater": true,
+    "followGround": true
   }
 }

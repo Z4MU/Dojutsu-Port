@@ -63,4 +63,12 @@ class IgnitionOriginTest {
         org.junit.jupiter.api.Assertions.assertTrue(ProjectileEffect.farEnoughToIgnite(eyes.add(6.0D, -2.0D, 3.0D),
                 eyes));
     }
+
+    @Test
+    void aRasDeSueloPrendeLaFilaDeLaBaseNoElCentro() {
+        // DJT-247: una ola de 2 de alto posada en y = 64 tiene el centro en 65, en el aire, donde el fuego no aguanta
+        AABB wave = new AABB(0.0D, 64.0D, 0.0D, 2.0D, 66.0D, 2.0D);
+        assertEquals(64, ProjectileEffect.groundIgnitionOrigin(wave).getY());
+        assertEquals(65, ProjectileEffect.ignitionOrigin(wave).getY());
+    }
 }

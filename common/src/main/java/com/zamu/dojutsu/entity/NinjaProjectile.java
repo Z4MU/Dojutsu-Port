@@ -6,6 +6,14 @@ import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.util.ProjectileMath;
 import com.zamu.dojutsu.util.RaycastHelper;
 import java.util.Objects;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
+import java.util.OptionalDouble;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -130,6 +138,10 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Byte> DATA_FRAME_TICKS =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BYTE);
 
+    /** Avanza a ras de suelo (F11/DJT-247). Sincronizado: el cliente sigue el terreno con la misma logica. */
+    private static final EntityDataAccessor<Boolean> DATA_FOLLOW_GROUND =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BOOLEAN);
+
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
 
@@ -225,6 +237,21 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     public NinjaProjectile withTrail(ProjectileTrail trail) {
         this.entityData.set(DATA_TRAIL, Objects.requireNonNull(trail, "trail").id());
         return this;
+    }
+
+    /**
+     * Avanza a ras de suelo en vez de volar (F11/DJT-247): sigue el terreno, sube escalones de un bloque, baja
+     * desniveles y choca con muros de dos o mas ({@link GroundFollow}). Sin gravedad propia: la altura la da el
+     * suelo. Quien lo lanza debe colocarlo a ras de suelo y lanzarlo en horizontal.
+     */
+    public NinjaProjectile withFollowGround(boolean follow) {
+        this.entityData.set(DATA_FOLLOW_GROUND, follow);
+        return this;
+    }
+
+    /** Si avanza a ras de suelo (sincronizado). */
+    public boolean followsGround() {
+        return this.entityData.get(DATA_FOLLOW_GROUND);
     }
 
     /** Como se anima el modelo 3D en vuelo (F11/DJT-243); sin llamarlo, la animacion de siempre. */
@@ -334,20 +361,30 @@ public class NinjaProjectile extends ThrowableItemProjectile {
             // Con hitbox propia el rayo sale del centro de la caja y engorda a los objetivos con su medio lado
             // (F11/DJT-241). Sin ella, la colision de siempre: no cambia nada para el resto de proyectiles.
             // El agua (DJT-242) tambien necesita el rayo propio: el de vanilla no mira fluidos.
-            HitResult hit = this.entityData.get(DATA_SIZE) > 0.0F || this.stopInWater
-                    ? RaycastHelper.firstHitAlongMotion(this, this::canHitEntity, this.getBbWidth() / 2.0D,
-                            this.stopInWater)
-                    : RaycastHelper.firstHitAlongMotion(this, this::canHitEntity);
-            if (hit.getType() != HitResult.Type.MISS) {
-                this.onHit(hit);
-                return; // onHit descarta; no avanzar tras impactar
+            // A ras de suelo (DJT-247) los impactos se deciden dentro de moveAlongGround: el rayo recto chocaria con
+            // cada escalon que la ola tiene que subir.
+            if (!this.followsGround()) {
+                HitResult hit = this.entityData.get(DATA_SIZE) > 0.0F || this.stopInWater
+                        ? RaycastHelper.firstHitAlongMotion(this, this::canHitEntity, this.getBbWidth() / 2.0D,
+                                this.stopInWater)
+                        : RaycastHelper.firstHitAlongMotion(this, this::canHitEntity);
+                if (hit.getType() != HitResult.Type.MISS) {
+                    this.onHit(hit);
+                    return; // onHit descarta; no avanzar tras impactar
+                }
             }
         }
 
         // Avance + gravedad en ambos lados: el cliente interpola entre syncs con la misma fisica.
         Vec3 centerBefore = this.getBoundingBox().getCenter();
-        Vec3 next = ProjectileMath.advance(this.position(), this.getDeltaMovement());
-        this.setPos(next.x, next.y, next.z);
+        if (this.followsGround()) {
+            if (!this.moveAlongGround()) {
+                return; // impacto (servidor) o muro (el cliente se queda quieto; el servidor ya la descarta)
+            }
+        } else {
+            Vec3 next = ProjectileMath.advance(this.position(), this.getDeltaMovement());
+            this.setPos(next.x, next.y, next.z);
+        }
         // Estela (F11/DJT-241): solo pinta en el cliente. Los dos primeros ticks el proyectil esta en la cara de
         // quien lo lanza; ahi las particulas solo taparian la vista.
         if (this.level().isClientSide && this.tickCount >= 2) {
@@ -357,13 +394,72 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         if (this.level().isClientSide && ProjectileTrail.flightSoundDue(this.tickCount)) {
             ProjectileTrailFx.flightSound(this.level(), this.trail(), this, this.random);
         }
-        this.setDeltaMovement(ProjectileMath.applyGravity(
-                this.getDeltaMovement(), this.entityData.get(DATA_GRAVITY)));
+        if (!this.followsGround()) { // a ras de suelo la altura la pone el terreno, no la gravedad
+            this.setDeltaMovement(ProjectileMath.applyGravity(
+                    this.getDeltaMovement(), this.entityData.get(DATA_GRAVITY)));
+        }
         // Rumbo y cabeceo siguen a la velocidad (F11/DJT-240). Este tick sustituye entero al de vanilla y se
         // habia quedado sin esta linea, asi que los angulos solo se fijaban una vez, al lanzar. Sin ella, un
         // modelo 3D orientado por NinjaProjectileRenderer llevaria la nariz rigida mientras cae en arco.
         this.updateRotation();
         this.checkInsideBlocks();
+    }
+
+    /**
+     * Un paso a ras de suelo (DJT-247), en servidor y cliente. En el servidor decide tambien los impactos: muro,
+     * entidad en el tramo y agua (si {@code stopInWater}). Devuelve {@code false} si no hay que seguir este tick.
+     */
+    private boolean moveAlongGround() {
+        Vec3 motion = this.getDeltaMovement();
+        double nextX = this.getX() + motion.x;
+        double nextZ = this.getZ() + motion.z;
+        GroundFollow.Step step = GroundFollow.next(this.terrain(), nextX, nextZ, this.getY());
+        Vec3 from = this.getBoundingBox().getCenter();
+        Vec3 to = new Vec3(nextX, step.feetY() + this.getBbHeight() / 2.0D, nextZ);
+        if (!this.level().isClientSide) {
+            if (step.kind() == GroundFollow.Kind.WALL) {
+                BlockPos wall = BlockPos.containing(nextX, this.getY() + GroundFollow.STEP_UP, nextZ);
+                this.onHit(new BlockHitResult(new Vec3(nextX, from.y, nextZ),
+                        Direction.getNearest(-motion.x, 0.0D, -motion.z), wall, false));
+                return false;
+            }
+            EntityHitResult entityHit = RaycastHelper.firstEntityAlongSegment(this, this::canHitEntity, from, to,
+                    this.getBbWidth() / 2.0D);
+            if (entityHit != null) {
+                this.onHit(entityHit);
+                return false;
+            }
+            BlockPos feet = BlockPos.containing(nextX, step.feetY() + 0.1D, nextZ);
+            if (this.stopInWater && this.level().getFluidState(feet).is(FluidTags.WATER)) {
+                this.onHit(new BlockHitResult(new Vec3(nextX, step.feetY() + 0.1D, nextZ), Direction.UP, feet, false));
+                return false;
+            }
+        } else if (step.kind() == GroundFollow.Kind.WALL) {
+            return false;
+        }
+        this.setPos(nextX, step.feetY(), nextZ);
+        return true;
+    }
+
+    /** El terreno visto por {@link GroundFollow}: bloques con colision, sin fluidos (el agua la mira aparte). */
+    private GroundFollow.Terrain terrain() {
+        Level level = this.level();
+        return new GroundFollow.Terrain() {
+            @Override
+            public boolean isSolid(double x, double y, double z) {
+                BlockPos pos = BlockPos.containing(x, y, z);
+                VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
+                return !shape.isEmpty() && y - pos.getY() < shape.max(Direction.Axis.Y);
+            }
+
+            @Override
+            public OptionalDouble groundTop(double x, double fromY, double toY, double z) {
+                BlockHitResult hit = level.clip(new ClipContext(new Vec3(x, fromY, z), new Vec3(x, toY, z),
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, NinjaProjectile.this));
+                return hit.getType() == HitResult.Type.MISS ? OptionalDouble.empty()
+                        : OptionalDouble.of(hit.getLocation().y);
+            }
+        };
     }
 
     @Override
@@ -397,6 +493,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_GRAVITY, 0.0F);
         builder.define(DATA_SIZE, 0.0F);
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
+        builder.define(DATA_FOLLOW_GROUND, false);
         ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;
         builder.define(DATA_SPIN, base.spinDegreesPerTick());
         builder.define(DATA_PULSE_AMPLITUDE, base.pulseAmplitude());

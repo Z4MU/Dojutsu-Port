@@ -1,0 +1,38 @@
+CHECKLIST DE PRUEBAS - DJT-247 (proyectiles a ras de suelo: la ola de fuego)
+===========================================================================
+
+Hazlo en los DOS loaders. Rama: djt-247-ras-de-suelo (o arte-fuego cuando el chat de Fuego la integre).
+El modelo de la ola todavia es el de a07be52; el definitivo lo hace el chat de Fuego despues.
+
+PREPARACION
+-----------
+  /gamemode survival
+  /dojutsuchakra full
+  /dojutsujutsu learn great_fire_annihilation
+  Lanza con  /dojutsujutsu cast great_fire_annihilation
+  (cuesta 180 de chakra y 10 s de enfriamiento: /dojutsuchakra full entre tiro y tiro)
+  Para ver la caja:  F3 + B
+
+1. SALE Y VA POR EL SUELO
+-------------------------
+  [ ] 1.1  En llano: la ola sale de tus PIES, un poco por delante, no de los ojos.
+  [ ] 1.2  Avanza pegada al suelo (con F3+B, la base de la caja roza la hierba).
+  [ ] 1.3  Mirando al cielo o al suelo al lanzar, igual sale horizontal en la direccion en que miras.
+  [ ] 1.4  Va dejando fuego en el suelo detras de ella (a partir de unos 2 bloques de ti).
+
+2. TERRENO
+----------
+  [ ] 2.1  Escalon de 1 bloque: lo sube y sigue.
+  [ ] 2.2  Escalera o cuesta: la sube entera.
+  [ ] 2.3  Muro de 2 bloques o mas: choca y estalla contra el.
+  [ ] 2.4  Bajada de 1-2 bloques: baja y sigue.
+  [ ] 2.5  Barranco: cae (poco a poco) y sigue por el fondo.
+  [ ] 2.6  Un lago: se para en la orilla con el "fsss" y vapor.
+  [ ] 2.7  En vuelo NO va a saltos: se mueve suave en tu pantalla (esto es lo que mas me interesa).
+
+3. GOLPE Y RESTO
+----------------
+  [ ] 3.1  /summon pig delante: la ola lo golpea y estalla.
+  [ ] 3.2  La Bala de fuego y los otros jutsus de fuego siguen volando como siempre.
+
+Si algo falla, dime el numero del punto y el loader.

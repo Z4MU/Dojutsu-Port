@@ -43,7 +43,8 @@ import net.minecraft.world.phys.Vec3;
  * la caja de 0.25 de siempre) · {@code trail} (F11/DJT-241, estela y estallido: {@code "fire"}, def. sin estela) ·
  * {@code casterEffects} (F11/DJT-241, pociones para quien lanza, como {@link MobEffectSpec}; def. ninguna) ·
  * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false) · {@code animation} (F11/DJT-243, giro,
- * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}).
+ * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}) · {@code followGround}
+ * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
  * un "fsss" al chocar con agua o al agotarse en el aire (ver {@link ProjectileTrailFx}).
@@ -70,7 +71,7 @@ public final class ProjectileEffect implements JutsuEffect {
     public record Params(double speed, double gravity, int lifetimeTicks, double radius,
             int fireTicks, boolean igniteGround, float damage, String displayItem, boolean displayModel3d,
             float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
-            boolean stopInWater, ProjectileAnimationSpec animation, EffectSfx sfx) {
+            boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -88,6 +89,7 @@ public final class ProjectileEffect implements JutsuEffect {
                     MobEffectSpec.parseList(json, "casterEffects"),
                     GsonHelper.getAsBoolean(json, "stopInWater", false),
                     ProjectileAnimationSpec.parse(json),
+                    GsonHelper.getAsBoolean(json, "followGround", false),
                     EffectSfx.parse(json));
         }
     }
@@ -129,7 +131,11 @@ public final class ProjectileEffect implements JutsuEffect {
         if (params.hitboxSize() > 0) {
             projectile.withHitboxSize(params.hitboxSize());
         }
-        projectile.launch(caster.getLookAngle(), (float) params.speed());
+        if (params.followGround()) {
+            launchAlongGround(projectile, caster, (float) params.speed());
+        } else {
+            projectile.launch(caster.getLookAngle(), (float) params.speed());
+        }
         level.addFreshEntity(projectile);
         ProjectileTrailFx.launch(level, params.trail(), caster.getEyePosition(), caster.getLookAngle());
     }
@@ -152,7 +158,9 @@ public final class ProjectileEffect implements JutsuEffect {
         }
         if (params.igniteGround() && farEnoughToIgnite(projectile.getBoundingBox().getCenter(),
                 caster.getEyePosition())) {
-            BlockPos base = ignitionOrigin(projectile.getBoundingBox());
+            BlockPos base = params.followGround()
+                    ? groundIgnitionOrigin(projectile.getBoundingBox())
+                    : ignitionOrigin(projectile.getBoundingBox());
             igniteIfBurnable(level, base);
             igniteIfBurnable(level, base.north());
             igniteIfBurnable(level, base.south());
@@ -180,6 +188,32 @@ public final class ProjectileEffect implements JutsuEffect {
     /** Si la bala ya esta lo bastante lejos de quien la lanza como para prender el suelo (DJT-246). */
     static boolean farEnoughToIgnite(Vec3 projectileCenter, Vec3 casterEyes) {
         return projectileCenter.distanceToSqr(casterEyes) >= MIN_IGNITE_DISTANCE * MIN_IGNITE_DISTANCE;
+    }
+
+    /**
+     * Coloca un proyectil a ras de suelo delante de quien lo lanza y lo lanza en horizontal (DJT-247): sale de los
+     * pies, no de los ojos, en la direccion en que mira. Mirando al cielo o al suelo, cuenta solo el rumbo.
+     */
+    private static void launchAlongGround(NinjaProjectile projectile, LivingEntity caster, float speed) {
+        Vec3 look = caster.getLookAngle();
+        Vec3 flat = new Vec3(look.x, 0.0D, look.z);
+        if (flat.lengthSqr() < 1.0E-6D) {
+            flat = Vec3.directionFromRotation(0.0F, caster.getYRot());
+        }
+        flat = flat.normalize();
+        double ahead = Math.max(1.0D, projectile.getBbWidth() / 2.0D + 0.6D);
+        projectile.setPos(caster.getX() + flat.x * ahead, caster.getY(), caster.getZ() + flat.z * ahead);
+        projectile.withFollowGround(true);
+        projectile.launch(flat, speed);
+    }
+
+    /**
+     * Para un proyectil a ras de suelo (DJT-247): el bloque de la fila de su base, que es el aire justo encima del
+     * suelo. El centro de una ola alta quedaria en el aire, donde el fuego no aguanta.
+     */
+    static BlockPos groundIgnitionOrigin(AABB box) {
+        Vec3 center = box.getCenter();
+        return BlockPos.containing(center.x, box.minY + 0.01D, center.z);
     }
 
     static BlockPos ignitionOrigin(AABB box) {
