@@ -4,6 +4,19 @@ CHECKLIST DE PRUEBAS - DJT-250 (Bala de llama de dragon en 3D)
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase.
 Rama: arte-fuego.
 
+TERCERA PASADA (tras el segundo video) - HAZ ESTO PRIMERO
+---------------------------------------------------------
+  El modelo ahora mide ~2 bloques de punta a punta (antes 2.6) y la animacion es mas suave
+  (pop 10 %, latido 6 %). En el segundo video, al lanzar, la esfera ocupaba media pantalla.
+  Mismo sitio (la playa vale) y  /gamerule doFireTick false .
+
+  [ ] T.1  Primera persona, mirando al frente: al lanzar, la esfera aparece delante pero ya NO
+           ocupa media pantalla; en un instante es una bola erizada que se aleja.
+  [ ] T.2  Igual mirando un poco hacia ABAJO (donde peor se veia): sin pantalla roja/naranja.
+  [ ] T.3  En vuelo sigue leyendose como esfera de puas naranja con su estela (como en 0:37 del
+           segundo video, que ya se veia bien).
+  [ ] T.4  Y POR FAVOR UNA PASADA EN FABRIC: los dos videos han sido NeoForge.
+
 SEGUNDA PASADA (tras el video del 2026-10-15) - HAZ ESTO PRIMERO
 ----------------------------------------------------------------
   Rama arte-fuego, que ya incluye la animacion de DJT-243. Prueba en NeoForge Y en Fabric (el primer

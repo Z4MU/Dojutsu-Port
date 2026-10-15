@@ -29,9 +29,9 @@
     "stopInWater": true,
     "animation": {
       "spin": 14,
-      "pulseAmplitude": 0.1,
+      "pulseAmplitude": 0.06,
       "pulseRate": 1.2,
-      "overshoot": 0.3
+      "overshoot": 0.1
     }
   }
 }

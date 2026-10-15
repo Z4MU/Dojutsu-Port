@@ -6679,3 +6679,15 @@ cosas tapaban la vista:
 
 `arte-fuego` se adelantó hasta DJT-243 (fast-forward) antes de este arreglo, para usar la dirección de la mirada
 que DJT-243 añadió a `ProjectileTrailFx.launch`.
+
+### Segundo vídeo (playa, NeoForge): el modelo era demasiado grande al salir
+
+El anillo en los pies y el humo fino funcionan, y **en vuelo el modelo se lee bien** (bola erizada con su estela,
+0:37). Pero en los primeros ticks, apuntando al frente o hacia abajo, la esfera ocupaba media pantalla. No era la
+posición sino el tamaño: 2,6 bloques de punta a punta × 1,3 del overshoot × 1,1 del latido ≈ 3,7 bloques, justo
+cuando está a ~3,5 de la cámara. Púas al 70 % y cola de 1,75 a 1,1 bloques (en Blockbench; la bola, que es la
+hitbox, no cambia), y en el JSON `overshoot` 0,3 → 0,1 y `pulseAmplitude` 0,1 → 0,06.
+
+`Jutsu3dFitTest` pasaba con el modelo grande: comprueba que la cola no **llegue** a la cámara, no cuánto de la
+pantalla ocupa el modelo cerca de ella. Anotado para el hub.
+
