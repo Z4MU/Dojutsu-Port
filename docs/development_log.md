@@ -6827,3 +6827,11 @@ naciendo a menos de un bloque de la cámara en los primeros ticks. Arreglado en 
 `ProjectileTrailFx.emitTrail` (sin tocar las demás): no suelta nada a menos de 2,5 bloques de los ojos de un
 jugador. El vídeo no tenía toma en F5, así que el modelo en vuelo aún no se ha visto en partida.
 
+
+### DJT-252: Fabric y cierre
+
+Fabric (vídeo 14-40-24): sin cuadrados al lanzar en primera persona, anillo en los pies en F5. El modelo se vio por
+fin con `/tick freeze` (vídeo 14-43-55): fauces abiertas con colmillos y cavidad oscura de frente, melena de llamas
+barrida hacia atrás de lado, orientada al vuelo, brillo correcto. **DJT-252 cerrado, validado en los dos loaders.**
+Truco para los demás chats: `/tick freeze` justo después de lanzar deja la bala quieta para rodearla con la cámara.
+Sigue pendiente de decisión del usuario: el datapack rompía los bloques que atravesaba y el port no.
