@@ -6753,3 +6753,12 @@ como **DJT-245** (prender desde el centro de la caja, como el armor stand del da
 
 Segundo vídeo (Fabric, con DJT-245): lanzando al frente ya no aparece fuego alrededor (0:37, 0:43). En 0:52 se llena
 la pantalla de llamas, pero es un tiro a la arena a ~3 bloques: el impacto prende delante del lanzador, lo esperado.
+
+### DJT-251: NeoForge y cierre
+
+NeoForge (vídeo 12-55-06): lanzando al frente no hay fuego alrededor y la esfera se ve alejándose (0:21); los fuegos
+cercanos son impactos en la arena a ~3 bloques. **DJT-251 cerrado, validado en los dos loaders.**
+
+Pendiente para el hub: con la Bala de fuego, pegado a un arbusto de jungla, el fuego del tick 0 prendió en el aire
+junto a las hojas (inflamables) a la altura de la cabeza y tapó media pantalla ~0,4 s (0:02.5). DJT-245 no lo cubre:
+haría falta no prender en los primeros ticks o a menos de ~2 bloques del lanzador.
