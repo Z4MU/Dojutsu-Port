@@ -6691,3 +6691,14 @@ hitbox, no cambia), y en el JSON `overshoot` 0,3 → 0,1 y `pulseAmplitude` 0,1 
 `Jutsu3dFitTest` pasaba con el modelo grande: comprueba que la cola no **llegue** a la cámara, no cuánto de la
 pantalla ocupa el modelo cerca de ella. Anotado para el hub.
 
+
+### Tercer vídeo (Fabric) y cierre
+
+En Fabric, igual que en NeoForge: el modelo aparece a 2–3 bloques sin llenar la pantalla, se lee en vuelo, y el
+impacto y el fuego en el suelo coinciden. **DJT-250 queda cerrado, validado en los dos loaders** (NeoForge en los
+vídeos 1 y 2, Fabric en el 3).
+
+Pendiente para el hub, no de este ticket: en el primer tiro del tercer vídeo, `igniteGround` prendió un escalón de
+arena a 1–2 bloques de la cara del lanzador en el primer tick, y la textura del bloque de fuego tapó media pantalla
+~0,7 s. El datapack hacía lo mismo (la cruz de 5 desde el primer tick); suavizarlo (no prender en los primeros ticks
+o cerca del lanzador) es tocar `ProjectileEffect`. Sin comprobar: el apagado en el agua (los tiros fueron a la orilla).
