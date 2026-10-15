@@ -6762,3 +6762,22 @@ cercanos son impactos en la arena a ~3 bloques. **DJT-251 cerrado, validado en l
 Pendiente para el hub: con la Bala de fuego, pegado a un arbusto de jungla, el fuego del tick 0 prendió en el aire
 junto a las hojas (inflamables) a la altura de la cabeza y tapó media pantalla ~0,4 s (0:02.5). DJT-245 no lo cubre:
 haría falta no prender en los primeros ticks o a menos de ~2 bloques del lanzador.
+
+## 2026-10-15 · DJT-252 — El Golpe explosivo de dragón, en 3D
+
+Hecho en Blockbench desde la lámina `Golpe explosivo de dragon.png`. Fuente: `tools/modelos/exploding_dragon_strike.bbmodel`,
+30 cubos en tres grupos: **cabeza** (cráneo `bola_*` de 10×7×8, mejillas, ceja y dos ojos brillantes), **fauces**
+(mandíbulas inclinadas ±22,5° alrededor de la bisagra, cavidad casi negra, garganta rojo oscuro y cuatro colmillos)
+y **melena** (lenguas de llama barridas hacia atrás y hacia arriba). Nariz a +Z, bola centrada en z=8, escala 1,6:
+hitbox 1,0 y ~2,8 bloques de punta de melena a hocico. CMD 3347.
+
+- **Sin giro** (`animation.spin: 0`): una cabeza que rueda sobre el eje de vuelo deja de leerse como cabeza.
+  Latido 4 %, sin "pop".
+- **Estela `dragon_fire`**: su `run.mcfunction` suelta el mismo polvo rojo puro, crit y lava que el de la Bala de
+  llama de dragón (más `sweep_attack`).
+- Las UV de cada cara miden lo que la cara (como mucho 16): estirar la banda de 16 sobre caras de 2–3 px daba vetas.
+
+**Encontrado y no tocado:** en el datapack este jutsu **rompe los bloques que atraviesa** (`setblock ~ ~ ~ air destroy`
+cada tick salvo `#dojutsu:unbreakables`); el port no. Jugabilidad, pendiente de decisión.
+
+`build` verde (`Jutsu3dFitTest` 6, `JutsuModelDataTest` 12). Falta la pasada en partida.

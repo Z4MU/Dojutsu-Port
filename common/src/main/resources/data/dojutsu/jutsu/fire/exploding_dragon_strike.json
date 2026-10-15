@@ -16,6 +16,15 @@
     "igniteGround": true,
     "damage": 10.0,
     "displayItem": "minecraft:fire_charge",
+    "displayModel3d": true,
+    "hitboxSize": 1.0,
+    "trail": "dragon_fire",
+    "animation": {
+      "spin": 0,
+      "pulseAmplitude": 0.04,
+      "pulseRate": 1.0,
+      "overshoot": 0
+    },
     "casterEffects": [
       {
         "id": "minecraft:fire_resistance",

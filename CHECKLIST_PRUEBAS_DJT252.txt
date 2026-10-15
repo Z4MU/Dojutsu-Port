@@ -1,0 +1,59 @@
+CHECKLIST DE PRUEBAS - DJT-252 (Golpe explosivo de dragon en 3D)
+================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+  Un sitio abierto y sin arbustos ni hierba alta pegados a ti (desierto o playa) y:
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsuchakra full
+      /dojutsujutsu learn exploding_dragon_strike
+      /dojutsujutsu select exploding_dragon_strike
+  Lanza con tu tecla, o sin requisitos con:
+      /dojutsujutsu cast exploding_dragon_strike
+  (cuesta 150 de chakra y tiene 20 s de enfriamiento: usa /dojutsujutsu cast para no esperar)
+  Para ver las hitbox:  F3 + B
+
+
+1. EL MODELO
+------------
+  [ ] 1.1  Sale una CABEZA DE DRAGON de fuego (unos 2,5 bloques de largo con la melena), no una bola.
+  [ ] 1.2  De frente (que venga hacia ti, o mira el final del vuelo en F5): fauces abiertas con la cavidad
+           oscura dentro, colmillos amarillos y dos ojos brillantes encima.
+  [ ] 1.3  De lado (F5): mandibula de arriba levantada, la de abajo bajada, y detras una melena de llamas
+           barrida hacia atras.
+  [ ] 1.4  Las fauces apuntan siempre hacia donde vuela, tambien si lo lanzas hacia arriba o abajo.
+  [ ] 1.5  NO gira sobre si misma (la cabeza va derecha; solo "respira" un poco).
+
+2. AL SALIR
+-----------
+  [ ] 2.1  Primera persona mirando al frente: aparece pequena y crece mientras se aleja; la melena no te tapa
+           la vista en ningun momento.
+  [ ] 2.2  Igual mirando un poco hacia abajo (no al suelo a tus pies).
+  [ ] 2.3  Al lanzar, el mismo anillo de llamas en los pies y "rugido" que la Bala de llama de dragon.
+  [ ] 2.4  No ardes al lanzar.
+
+3. HITBOX
+---------
+  [ ] 3.1  Con F3+B, la caja blanca (1 bloque) envuelve la parte de la cabeza de detras de las fauces.
+  [ ] 3.2  /summon pig  a unos 10 bloques: lo golpea (dano 10) y lo prende.
+
+4. ESTELA, SUELO, IMPACTO (comparte "fuego de dragon" con la Bala de llama de dragon)
+------------------------------------------------------------------------------------
+  [ ] 4.1  Estela con polvo rojo, llamas y gotas de lava.
+  [ ] 4.2  Rasando el suelo deja fuego; al chocar, estallido grande con "boom".
+  [ ] 4.3  Contra el agua (tiro directo al mar): se apaga con "fsss", sin estallido.
+
+5. NADA MAS SE ROMPIO
+---------------------
+  [ ] 5.1  /dojutsujutsu cast fire_dragon_flame_bullet  y  /dojutsujutsu cast great_fireball  se ven como antes.
+
+6. LO QUE QUEDA FUERA
+---------------------
+  - En el datapack esta tecnica ROMPIA LOS BLOQUES que atravesaba (setblock air destroy cada tick). El port no
+    lo hace. Es jugabilidad: te lo planteo aparte.
+  - El fuego que puede aparecer pegado a ti junto a un arbusto: pendiente del chat principal.
+
+Video: un tiro largo de lado en F5 (para ver la cabeza y la melena) y uno en primera persona.
