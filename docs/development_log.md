@@ -6781,3 +6781,12 @@ hitbox 1,0 y ~2,8 bloques de punta de melena a hocico. CMD 3347.
 cada tick salvo `#dojutsu:unbreakables`); el port no. Jugabilidad, pendiente de decisión.
 
 `build` verde (`Jutsu3dFitTest` 6, `JutsuModelDataTest` 12). Falta la pasada en partida.
+
+### DJT-252: segunda versión del modelo (a petición del usuario)
+
+La primera no convencía: cráneo cúbico, hocico recto, melena de tablones, cara de sapo. Rehecha en Blockbench con
+71 cubos: hocico en tres escalones que se afina hacia la punta, con lomo y ocho colmillos; cejas inclinadas ±22,5°
+en z (ceño); y la melena como una docena de **lenguas de fuego de tres tramos** que se estrechan y oscurecen hacia
+la punta (claro → medio → oscuro), en abanico hacia atrás y arriba, más gorgueras también de llama. Escala 1,5,
+hitbox 1,03, `ground.translation.z` 0,75 (la bola va medio píxel por detrás del centro).
+

@@ -17,7 +17,7 @@
     "damage": 10.0,
     "displayItem": "minecraft:fire_charge",
     "displayModel3d": true,
-    "hitboxSize": 1.0,
+    "hitboxSize": 1.03,
     "trail": "dragon_fire",
     "animation": {
       "spin": 0,
