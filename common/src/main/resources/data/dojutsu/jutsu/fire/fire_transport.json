@@ -1,9 +1,9 @@
 {
   "id": "fire_transport",
   "chakraCost": 80,
-  "cooldownTicks": 100,
+  "cooldownTicks": 600,
   "affinity": { "nature": "fire", "amount": 60 },
   "category": "fire",
   "effect": "teleport",
-  "effectParams": { "vfxParticle": "minecraft:smoke", "sound": "minecraft:block.fire.extinguish", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0, "minRange": 3.0, "maxRange": 8.0 }
+  "effectParams": { "vfxParticle": "minecraft:smoke", "sound": "minecraft:block.fire.extinguish", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0, "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker" }
 }

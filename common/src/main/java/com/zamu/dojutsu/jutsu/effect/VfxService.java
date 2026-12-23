@@ -34,6 +34,17 @@ public final class VfxService {
         place(level, jutsu, at, 0.0F, null);
     }
 
+    /**
+     * El visual de algo que se queda en un sitio un tiempo dado, como una jaula (F11/DJT-306): el modelo dura lo mismo.
+     *
+     * @param at            el suelo; {@code vfxModelOffsetY} sube desde ahi el centro del modelo
+     * @param durationTicks cuanto dura, o 0 para lo que declare la tecnica
+     */
+    static void playFor(ServerLevel level, JutsuEntry jutsu, Vec3 at, double radius, int durationTicks) {
+        burst(level, jutsu, at, radius);
+        place(level, jutsu, at, 0.0F, null, durationTicks);
+    }
+
     /** Atajo para el caso comun: el visual sale del propio caster y mira hacia donde el. */
     public static void playAt(ServerLevel level, JutsuEntry jutsu, Entity caster, double radius) {
         burst(level, jutsu, caster.position(), radius);
@@ -67,13 +78,19 @@ public final class VfxService {
      * @param hiddenFrom quien no debe verlo en primera persona porque aparece encima de el, o {@code null}
      */
     static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom) {
+        place(level, jutsu, at, yaw, hiddenFrom, 0);
+    }
+
+    private static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom,
+            int durationTicks) {
         ItemStack model = EffectVfx.modelFor(jutsu);
         if (model.isEmpty()) {
             return;
         }
         EffectVfx vfx = EffectVfx.parse(jutsu.effectParams().getAsJsonObject());
         JutsuVisual.spawn(level, model, vfx.modelScale(),
-                ProjectileAnimationSpec.parse(jutsu.effectParams().getAsJsonObject()), vfx.lifetimeTicks(),
+                ProjectileAnimationSpec.parse(jutsu.effectParams().getAsJsonObject()),
+                durationTicks > 0 ? durationTicks : vfx.lifetimeTicks(),
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, hiddenFrom);
     }
 

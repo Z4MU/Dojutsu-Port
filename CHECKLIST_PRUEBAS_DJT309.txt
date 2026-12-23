@@ -1,0 +1,7 @@
+DJT-309 - Los modelos de la mano, sin la pierna ni el objeto de por medio
+==========================================================================
+[ ] 1. Con una espada en la mano: /dojutsujutsu cast chidori -> la espada no se ve mientras dura; vuelve al apagarse.
+[ ] 2. Lo mismo con F5 y en primera persona (en primera se ve el brazo).
+[ ] 3. Un objeto en la otra mano se sigue viendo.
+[ ] 4. Rasengan con F5 y quieto: la pierna no atraviesa la bola.
+[ ] 5. Con la mano principal izquierda: igual, hacia el otro lado.
