@@ -7737,6 +7737,7 @@ aprobado por el usuario, que eligió el radio.
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
 
+
 ## 2026-12-23 · DJT-320 — Fire Transport, un remolino de fuego
 
 Último modelo de Fuego. En Naruto no hay teletransporte de fuego: la propuesta (ficha 3.3 del investigador) junta el remolino
@@ -7767,3 +7768,11 @@ Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt282.json`
 Fotos revisadas. Lightning Bolt: siempre hay alguna chispa, también de espaldas. Drilling Hand: se lee como bola de púas,
 separada de la pierna, y en primera persona deja libre la mira pero llena la esquina inferior derecha. **Sin comprobar:** los
 dos golpes, la lentitud, el apagado y la noche de Drilling Hand.
+
+## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
+
+- **`trailRadius`** (proyectil, bloques): de donde nace la estela cuando el modelo es mas ancho que la caja con la que golpea
+  (las aspas del Rasenshuriken). Sin el, medio `hitboxSize`, como antes.
+- **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
+  lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
+- Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
