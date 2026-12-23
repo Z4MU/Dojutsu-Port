@@ -39,6 +39,7 @@ public final class ProjectileTrailFx {
 
     /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
     private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
+
     /**
      * Lo que se apartan del eje las gotas de {@link ProjectileTrail#WATER}, en bloques (DJT-280). El chorro es tan fino
      * que, pegadas a el, quien lanza las veria todas en la mira; abiertas, forman un anillo a su alrededor.
@@ -206,7 +207,7 @@ public final class ProjectileTrailFx {
      * @param look direccion de la mirada, normalizada (DJT-243): para colocar efectos en la mano y no en el pecho
      * @param alongGround si sale de los pies a ras de suelo, y no de los ojos
      */
-    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
+    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look, boolean alongGround) {
         if (trail == ProjectileTrail.EARTH) {
             level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
                     1.0F, 0.6F + level.random.nextFloat() * 0.1F);
@@ -224,8 +225,6 @@ public final class ProjectileTrailFx {
                         0.12D, 0.12D, 0.12D, 0.0D);
             }
         } else if (trail == ProjectileTrail.FIRE) {
-    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look, boolean alongGround) {
-        if (trail == ProjectileTrail.FIRE) {
             // El disparo del blaze: el sonido de bola de fuego que cualquier jugador reconoce. Algo mas agudo para
             // distinguirlo de un blaze de verdad.
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS,
