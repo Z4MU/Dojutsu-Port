@@ -6,5 +6,7 @@
   "category": "lightning",
   "effect": "teleport",
   "effectParams": { "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker",
-    "sound": "minecraft:entity.lightning_bolt.impact", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0 }
+    "sound": "minecraft:entity.lightning_bolt.impact", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0,
+    "vfxModel3d": true, "vfxModelScale": 2.0, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 8, "vfxGrow": false, "arrivalFrames": 3,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 2 } }
 }

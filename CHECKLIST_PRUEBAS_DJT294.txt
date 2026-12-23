@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-294 (modelo del Cuerpo instantaneo de rayo)
+=====================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-rayo.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant lightning
+      /dojutsunatures aff lightning 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  Cuesta 80 de chakra y hay 30 segundos de espera, comun a los cinco Cuerpos instantaneos. Salta de 5 a 60 bloques.
+  Dura menos de medio segundo: para verlo bien, que lo lance otro jugador, o graba la pantalla.
+
+  [ ] 1  AL IRSE (mirando otro jugador): cuatro rayos cruzados, se juntan, quedan en un haz y acaban en una chispa a la
+         altura del pecho. Luz azul en el suelo.
+  [ ] 2  AL LLEGAR, con F5: los rayos rodean el cuerpo, se abren hacia fuera y se rompen en trozos. No es igual que la salida.
+  [ ] 3  Los rayos nacen del suelo: ni flotan ni se hunden.
+  [ ] 4  No cae ningun rayo del cielo.
+  [ ] 5  En primera persona, al llegar, no tapa la vista: solo las chispas de siempre.
+  [ ] 6  De noche brilla. Sin cuadros alrededor ni piezas moradas.
+  [ ] 7  No queda nada en el sitio al terminar.
+  [ ] 8  El salto, el sonido y la espera son los de antes.

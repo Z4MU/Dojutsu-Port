@@ -7525,3 +7525,16 @@ Earth Prison (DJT-274).
 
 Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
 DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
+
+## 2026-12-23 · DJT-294 — El Cuerpo instantáneo de rayo tiene modelo
+
+Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el investigador vio en Storm 4.
+
+- **Al irse** (8 ticks): cuatro rayos cruzados, se juntan, haz, chispa a la altura del pecho. **Al llegar** (6 ticks,
+  `arrivalFrames: 3`): rodean el cuerpo, se abren y se deshacen. Repetir la salida al revés no valía: el cuerpo la tapa.
+- Siete modelos con una sola textura; `lightning_instantaneous_body_textura.py` la pinta y lleva las piezas de cada uno.
+  Modelos y no textura animada, para que empiece siempre por el primer fotograma.
+- `vfxGrow` false: la forma ya cambia sola y dura muy poco. Salto, espera, sonido y chispas, sin cambios.
+- **No incluido:** la silueta negra con la que aparece en Storm 4; pide código compartido.
+
+**Falta en partida:** `tools/pruebas/djt294.json`.
