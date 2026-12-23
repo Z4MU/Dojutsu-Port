@@ -35,6 +35,14 @@
      "pulseAmplitude": 0,
      "frames": 10,
      "frameTicks": 2
+    },
+    "close": {
+     "sound": "minecraft:item.mace.smash_ground_heavy",
+     "soundSource": "player",
+     "soundVolume": 1.0,
+     "soundPitch": 0.7,
+     "soundRange": 16.0,
+     "dust": 100
     }
    }
   }
