@@ -3,6 +3,7 @@ package com.zamu.dojutsu.neoforge.client;
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.client.render.AttachedVisualLayer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
+import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.registry.ModEntities;
@@ -31,6 +32,7 @@ public final class DojutsuNeoForgeClientEvents {
         // Toda entidad registrada necesita un renderer (regla 5).
         // El proyectil ninja se dibuja como item lanzado (su display item, sin assets propios).
         event.registerEntityRenderer(ModEntities.NINJA_PROJECTILE.get(), NinjaProjectileRenderer::new);
+        event.registerEntityRenderer(ModEntities.JUTSU_VISUAL.get(), JutsuVisualRenderer::new);
         // Ancla y marcador son invisibles (logica de servidor).
         event.registerEntityRenderer(ModEntities.ABILITY_ANCHOR.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.MARKER.get(), NoopRenderer::new);

@@ -1,0 +1,274 @@
+{
+ "libres": [
+  "earth/earth_instantaneous_body",
+  "lightning/lightning_instantaneous_body",
+  "wind/wind_instantaneous_body",
+  "water/water_instantaneous_body",
+  "universal/substitution"
+ ],
+ "datapack": {
+  "jutsu/fire/fire_transport.json": {
+   "id": "fire_transport",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "fire",
+    "amount": 0
+   },
+   "category": "fire",
+   "effect": "teleport",
+   "effectParams": {
+    "vfxParticle": "minecraft:smoke",
+    "sound": "minecraft:block.fire.extinguish",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "minRange": 3.0,
+    "maxRange": 8.0,
+    "vfxModel3d": true,
+    "vfxModelScale": 0.6,
+    "vfxLifetimeTicks": 20,
+    "animation": {
+     "spin": 10
+    }
+   }
+  },
+  "jutsu/lightning/lightning_net.json": {
+   "id": "lightning_net",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "lightning",
+    "amount": 0
+   },
+   "category": "lightning",
+   "effect": "area",
+   "effectParams": {
+    "radius": 8.0,
+    "damage": 6.0,
+    "effects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 4,
+      "amplifier": 2
+     }
+    ],
+    "vfxModel3d": true
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "fire_transport",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    2,
+    5,
+    10,
+    17,
+    24
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "earth_instantaneous_body",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    3,
+    6
+   ],
+   "comandos": [
+    "dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "lightning_instantaneous_body",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    3,
+    6
+   ],
+   "comandos": [
+    "dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "wind_instantaneous_body",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    3,
+    6
+   ],
+   "comandos": [
+    "dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "water_instantaneous_body",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    3,
+    6
+   ],
+   "comandos": [
+    "dojutsujutsu cast water_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "substitution",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    3,
+    6
+   ],
+   "comandos": [
+    "dojutsujutsu cast substitution"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "primera_fuego",
+   "vista": "primera",
+   "fotos": [
+    3,
+    6,
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "volver",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "area",
+   "vista": "camara:-11,205,3,-90,20",
+   "fotos": [
+    8,
+    14,
+    40
+   ],
+   "comandos": [
+    "summon cow 0.5 200 4.5 {NoAI:1b}",
+    "@3 dojutsujutsu cast lightning_net",
+    "@38 kill @e[type=cow]"
+   ]
+  }
+ ]
+}

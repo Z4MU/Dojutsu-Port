@@ -7093,3 +7093,17 @@ modelo y hitbox. Dañaba en un radio de 5 bloques y solo se veían 3 de ancho. F
 - `llamas.flame` admite ahora sprites que no son cuadrados.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt256.json`, junto con la ola que crece.
+
+## 2026-12-23 · DJT-303 — Los teletransportes se ven, y pueden llevar modelo
+
+- **`JutsuVisual`**: entidad propia para un modelo puesto en un sitio un momento. Sustituye al `ItemDisplay` de DJT-239, que
+  sombreaba los colores y no animaba. Tiene lo mismo que los proyectiles: color exacto, `animation` y fotogramas; se forma
+  al salir y se encoge al final. No se guarda con el mundo, y por eso desaparece la cola de retirada de `VfxService`.
+- **Los teletransportes** hacen su efecto **al salir y al llegar**, como `rng_tp_particles`; el port solo soltaba un "puf" al
+  salir. Humo y siseo para Fire Transport, tierra, nube, agua, y un rayo de verdad (sin dano) para el de rayo.
+- **Declarar el modelo**: `"vfxModel3d": true`, `vfxModelScale`, `vfxModelOffsetY`, `vfxLifetimeTicks` y `animation`. Sale en los
+  dos extremos. En primera persona, quien llega no ve el modelo que aparece encima de el; los demas si.
+- `vfxBlock`: trozos de un bloque en vez de una particula.
+- Diferencia con el datapack: 140 particulas por extremo en vez de 1200.
+
+Probado en NeoForge y Fabric con un modelo prestado. Escenas en `tools/pruebas/djt303.json`.

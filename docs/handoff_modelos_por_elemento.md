@@ -144,3 +144,14 @@ escenario de escalón y muro: `tools/pruebas/djt249_y_ola.json`.
 - **Coordinadlo entre chats**: quien vaya a probar avisa antes y mete en la misma tanda lo de los demás.
 - `/dojutsujutsu cast` **sí** exige naturaleza, afinidad y chakra. En las escenas: `libres` y `dojutsunatures grant`.
 - No sustituye al usuario: no prueba movimiento suave, sonido, teclado ni dos jugadores.
+
+## 10. Modelos en teletransportes y técnicas de área (DJT-303)
+
+Con `"vfxModel3d": true` en `effectParams`, el modelo de la técnica aparece solo:
+- **teletransportes** (`"effect": "teleport"`): en los dos extremos, al salir y al llegar. Quien llega no lo ve en primera
+  persona; los demás, sí.
+- **área y curación**: en quien la lanza o en el objetivo.
+
+Ajustes: `vfxModelScale`, `vfxModelOffsetY` (altura del **centro** del modelo sobre los pies), `vfxLifetimeTicks` y
+`animation` (`spin`, `pulseAmplitude`, `pulseRate`, `overshoot`, `frames`, `frameTicks`). Se forma en unos ticks y se encoge en los 4
+últimos. Colores exactos, como en los proyectiles.

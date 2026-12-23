@@ -6,6 +6,7 @@ import com.zamu.dojutsu.bijuu.entity.TailedBeastEntity;
 import com.zamu.dojutsu.entity.AbilityAnchor;
 import com.zamu.dojutsu.entity.ExplosiveTagEntity;
 import com.zamu.dojutsu.entity.MarkerEntity;
+import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.platform.PlatformServices;
 import com.zamu.dojutsu.platform.Registrar;
@@ -53,6 +54,17 @@ public final class ModEntities {
                             .clientTrackingRange(4)
                             .updateInterval(10)
                             .build("ability_anchor"));
+
+    /** Un modelo de jutsu puesto en un sitio durante un momento (F11/DJT-303). No se guarda con el mundo. */
+    public static final RegistryEntry<EntityType<JutsuVisual>> JUTSU_VISUAL =
+            ENTITIES.register(DojutsuMod.id("jutsu_visual"),
+                    () -> EntityType.Builder.<JutsuVisual>of(JutsuVisual::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .noSave()
+                            .noSummon()
+                            .clientTrackingRange(6)
+                            .updateInterval(20)
+                            .build("jutsu_visual"));
 
     /**
      * Marcador generico transitorio (F4/DJT-071): posicion + caducidad, sin logica. Como el

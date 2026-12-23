@@ -85,6 +85,18 @@ public final class ProjectileAnimation {
         return 1.0F + overshoot * (1.0F - smoothstep(settle));
     }
 
+    /** Ticks que tarda en deshacerse un modelo puesto en el mundo. */
+    static final float PLACED_FADE_TICKS = 4.0F;
+
+    /**
+     * Escala de un modelo puesto en un sitio (DJT-303): se forma desde el primer tick, que no sale de la cara de nadie, y
+     * se encoge al final en vez de desaparecer de golpe.
+     */
+    public static float placedScale(float ageTicks, int lifetimeTicks, float overshoot) {
+        return spawnScale(ageTicks + GROW_START_TICKS, overshoot)
+                * smoothstep((lifetimeTicks - ageTicks) / PLACED_FADE_TICKS);
+    }
+
     /** Escala del latido, alrededor de 1. */
     public static float pulseScale(float ageTicks) {
         return pulseScale(ageTicks, PULSE_AMPLITUDE, PULSE_RATE);
