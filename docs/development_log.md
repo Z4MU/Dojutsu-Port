@@ -7582,3 +7582,11 @@ Comprobado en los dos loaders con modelos prestados (`tools/pruebas/djt311.json`
 Lo encontro el chat de Agua: la vaca de `choque_vaca` no recibia dano. Al crecer entre un tick y el siguiente, el centro del
 proyectil quedaba ya dentro de la caja del objetivo, y `AABB.clip` solo cuenta los tramos que entran. `RaycastHelper` cuenta
 ahora tambien a quien ya esta dentro. Afectaba a todos los que declaran `growTo`.
+
+Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y noche, bien. Dos cosas salieron de ahí:
+
+- **Espuma al lanzar:** quedaba flotando a la altura de los ojos, lejos de la hoja. Los jutsus de agua a ras de suelo ya no la
+  sueltan. Falta volver a verlo en partida.
+- **Sin arreglar aquí (código compartido):** la hoja atravesó a una vaca sin darle. Al crecer entre dos ticks, su centro puede
+  quedar ya dentro de la caja engordada del objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Pasa en un 4,5 %
+  de las distancias entre 3 y 10 bloques (cálculo, no partida). El arreglo va en `RaycastHelper`.

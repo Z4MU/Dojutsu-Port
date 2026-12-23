@@ -20,5 +20,5 @@ PREPARACION
   [ ] 6  Va pegada al suelo: sube y baja escalones de un bloque. (Cambio respecto al datapack: dime si no te gusta.)
   [ ] 7  Contra un muro y contra un animal: salpica en blanco y azul, y suena a chapoteo.
   [ ] 8  Al llegar al agua, se para y salpica.
-  [ ] 9  La espuma a los lados al lanzar queda bien, aunque la hoja salga del suelo.
+  [ ] 9  Al lanzar NO salen nubes blancas a los lados, a la altura de los ojos.
   [ ] 10 De noche se ve igual de claro.
