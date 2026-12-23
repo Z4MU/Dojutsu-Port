@@ -1,0 +1,87 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/earth_prison.json": {
+   "id": "earth_prison",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "prison",
+   "effectParams": {
+    "range": 10.0,
+    "shell": "minecraft:granite",
+    "radius": 1,
+    "height": 4,
+    "durationTicks": 30,
+    "closeTicks": 20,
+    "close": {
+     "sound": "minecraft:block.anvil.land",
+     "soundPitch": 0.5,
+     "dust": 60
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 20",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 20 grass_block",
+    "fill -8 200 -6 8 206 20 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative",
+    "summon cow 0.5 200 6.5 {NoAI:1b}"
+   ]
+  },
+  {
+   "nombre": "cierre",
+   "vista": "camara:5,203,1,40,25",
+   "fotos": [
+    15,
+    21,
+    23,
+    26,
+    32,
+    65
+   ],
+   "comandos": [
+    "dojutsujutsu cast earth_prison"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": [
+    "kill @e[type=cow]"
+   ]
+  }
+ ]
+}

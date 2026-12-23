@@ -7484,3 +7484,32 @@ dentro aprobada por el usuario en partida.
 - **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
+
+## 2026-12-23 · DJT-316 — La prision suena y levanta polvo al cerrarse
+
+`"close": { "sound", "soundVolume", "soundPitch", "soundRange", "dust" }` en la familia prision, opcional: pasa en el instante en
+que aparece la caja (`closeTicks`). `dust` es cuantos trozos del bloque de la pared saltan a ras de suelo, por fuera. Lo pidio
+Earth Prison (DJT-274).
+
+Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
+DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
+
+## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
+
+`"vfxWorldLight": true`, opcional, en los modelos puestos en el mundo. Todos se dibujaban a plena luz, y de noche las losas de
+Earth Prison (DJT-274) se veian mas claras que la caja de granito que dejan. Cuando los bloques lo tapan conserva la ultima luz
+que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
+
+Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
+modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
+
+## 2026-12-23 · DJT-318 — Un proyectil puede atrapar y arrastrar
+
+Para Drilling Air Bullet (DJT-263), que el usuario quiere como en el datapack: lenta, sin dano y llevandose a quien alcanza.
+- `"dragRadius"` / `"dragReach"`: atrapa al primero a menos de 3 bloques y, cuando ya lleva a alguien, a los demas a menos de 5.
+  Los suelta al chocar o al agotarse, donde deja tambien su `impactModel3d`. No mete a nadie dentro de un bloque.
+- `"launchGust"`: soplo de aire a 2,5 bloques de quien lanza. `"impactFlash"` e `"impactSmoke"`: destello y humo que sube, con
+  `impactModel3d`.
+
+Visto en los dos loaders con un modelo prestado y atrapando a 5 (`tools/pruebas/djt318.json`): arrastra, suelta contra el muro y en
+el aire. El ajuste a 3 y 5 se comprueba con el modelo de verdad.

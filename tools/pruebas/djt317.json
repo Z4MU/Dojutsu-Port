@@ -1,0 +1,173 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/earth_prison.json": {
+   "id": "earth_prison",
+   "chakraCost": 30,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "prison",
+   "effectParams": {
+    "range": 10.0,
+    "shell": "minecraft:granite",
+    "radius": 1,
+    "height": 4,
+    "closeTicks": 18,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 1.0,
+    "soundPitch": 0.6,
+    "soundRange": 16.0,
+    "vfxParticle": "minecraft:dust_plume",
+    "vfxCount": 30,
+    "vfxSpread": 3.0,
+    "vfxModel3d": true,
+    "vfxModelScale": 1.5,
+    "vfxModelOffsetY": 0,
+    "vfxLifetimeTicks": 20,
+    "vfxGrow": false,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 10,
+     "frameTicks": 2
+    },
+    "close": {
+     "sound": "minecraft:item.mace.smash_ground_heavy",
+     "soundSource": "player",
+     "soundVolume": 1.0,
+     "soundPitch": 0.7,
+     "soundRange": 16.0,
+     "dust": 100
+    },
+    "vfxWorldLight": true
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set noon",
+    "weather clear",
+    "forceload add 1085 1085 1235 1125",
+    "tp @s 1160 215 1100 0 30",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    120
+   ],
+   "comandos": [
+    "fill 1090 199 1092 1230 199 1120 grass_block",
+    "fill 1090 200 1092 1230 206 1120 air",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "prision_cambio",
+   "vista": "camara:1224.5,203.5,1101.5,39,18",
+   "fotos": [
+    14,
+    20,
+    22,
+    23,
+    24,
+    60
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "tp @s 1220.5 200 1100.5 0 0",
+    "@1 summon cow 1220.5 200 1106.5 {Tags:[\"v\"],NoAI:1b}",
+    "@3 dojutsujutsu cast earth_prison"
+   ]
+  },
+  {
+   "nombre": "anochece",
+   "vista": "primera",
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "noche_cambio",
+   "vista": "camara:1104.5,203.5,1101.5,39,18",
+   "fotos": [
+    14,
+    20,
+    22,
+    23,
+    24,
+    60
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "tp @s 1100.5 200 1100.5 0 0",
+    "@1 summon cow 1100.5 200 1106.5 {Tags:[\"v\"],NoAI:1b}",
+    "@3 dojutsujutsu cast earth_prison"
+   ]
+  },
+  {
+   "nombre": "antorchas",
+   "vista": "primera",
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "setblock 1128 200 1104 torch",
+    "setblock 1133 200 1104 torch"
+   ]
+  },
+  {
+   "nombre": "antorcha_cambio",
+   "vista": "camara:1134.5,203.5,1101.5,39,18",
+   "fotos": [
+    14,
+    20,
+    22,
+    23,
+    24,
+    60
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "tp @s 1130.5 200 1100.5 0 0",
+    "@1 summon cow 1130.5 200 1106.5 {Tags:[\"v\"],NoAI:1b}",
+    "@3 dojutsujutsu cast earth_prison"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "fill 1090 200 1092 1230 206 1120 air",
+    "forceload remove 1085 1085 1235 1125",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

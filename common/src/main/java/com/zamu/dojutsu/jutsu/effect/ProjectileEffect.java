@@ -12,6 +12,7 @@ import com.zamu.dojutsu.registry.ModItems;
 import com.zamu.dojutsu.items.JutsuModelData;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -48,7 +49,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false) · {@code animation} (F11/DJT-243, giro,
  * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}) · {@code followGround}
  * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo}, {@code growTicks} y {@code growDelay} (F11/DJT-302,
- * crece al avanzar hasta multiplicar su tamano, modelo y hitbox; def. 1 = no crece, en 20 ticks).
+ * crece al avanzar hasta multiplicar su tamano, modelo y hitbox; def. 1 = no crece, en 20 ticks) · {@code dragRadius}
+ * ({@link ProjectileDrag}) · {@code launchGust} (F11/DJT-318, un soplo de aire al salir; def. false).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
  * un "fsss" al chocar con agua o al agotarse en el aire (ver {@link ProjectileTrailFx}).
@@ -80,7 +82,8 @@ public final class ProjectileEffect implements JutsuEffect {
             float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
             boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround,
             ProjectileGrowth growth, EffectSfx sfx,
-            ProjectileSpin spin, Optional<ImpactModel> impactModel, float trailRadius) {
+            ProjectileSpin spin, Optional<ImpactModel> impactModel, float trailRadius,
+            Optional<ProjectileDrag> drag, boolean launchGust) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -103,7 +106,8 @@ public final class ProjectileEffect implements JutsuEffect {
                             GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS),
                             GsonHelper.getAsInt(json, "growDelay", ProjectileGrowth.START_TICKS)),
                     EffectSfx.parse(json), ProjectileSpin.parse(json), ImpactModel.parse(json),
-                    GsonHelper.getAsFloat(json, "trailRadius", 0.0F));
+                    GsonHelper.getAsFloat(json, "trailRadius", 0.0F),
+                    ProjectileDrag.parse(json), GsonHelper.getAsBoolean(json, "launchGust", false));
         }
     }
 
@@ -127,9 +131,20 @@ public final class ProjectileEffect implements JutsuEffect {
                 .withSpin(params.spin())
                 .withGrowth(params.growth())
                 .withStopInWater(params.stopInWater())
-                .withExpireCallback(p -> ProjectileTrailFx.fizzle(level, params.trail(),
-                        p.getBoundingBox().getCenter(), false))
-                .withFlightTick(p -> flightAura(level, caster, p, params))
+                .withThroughEntities(params.drag().isPresent())
+                .withExpireCallback(p -> {
+                    Vec3 at = p.getBoundingBox().getCenter();
+                    if (params.drag().isPresent()) { // suelta a quien lleva: revienta tambien en el aire (DJT-318)
+                        params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), at, p));
+                        ProjectileTrailFx.burst(level, params.trail(), at, 1.0D);
+                    } else {
+                        ProjectileTrailFx.fizzle(level, params.trail(), at, false);
+                    }
+                })
+                .withFlightTick(p -> {
+                    flightAura(level, caster, p, params);
+                    params.drag().ifPresent(drag -> drag.tick(level, caster, p));
+                })
                 .withImpactCallback((p, hit) -> {
                     if (params.damage() > 0
                             && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
@@ -163,7 +178,14 @@ public final class ProjectileEffect implements JutsuEffect {
         level.addFreshEntity(projectile);
         ProjectileTrailFx.launch(level, params.trail(), caster.getEyePosition(), caster.getLookAngle(),
                 params.followGround());
+        if (params.launchGust()) {
+            Vec3 ahead = caster.getEyePosition().add(caster.getLookAngle().scale(GUST_DISTANCE));
+            level.sendParticles(ParticleTypes.GUST, ahead.x, ahead.y, ahead.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
     }
+
+    /** A que distancia de los ojos sale el soplo de {@code launchGust}: mas cerca taparia la vista (DJT-318). */
+    private static final double GUST_DISTANCE = 2.5D;
 
     /**
      * El aura de vuelo del datapack: entidades cercanas arden ({@code Fire set value N} cada
