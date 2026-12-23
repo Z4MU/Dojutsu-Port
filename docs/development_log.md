@@ -7032,3 +7032,13 @@ Tres hallazgos del chat de Fuego al probar la ola.
   fuego del suelo.
 
 `build` multiloader verde.
+
+### DJT-254: en partida, en los dos loaders (2026-12-23)
+
+Una tanda con `tools/pruebas/djt254.json`, ya con el color corregido de DJT-301. La textura animada carga, las llamas
+salen recortadas y visibles por las dos caras, y el 94 % de los píxeles del centro coincide con la paleta. En primera
+persona no tapa la vista. A igual pose, NeoForge y Fabric muestran la lava en momentos distintos: la animación corre
+(se para con `/tick freeze`). Falta que el usuario vea el movimiento y apruebe el estilo.
+
+**Pendiente:** el humo de la estela `fire` nace en el centro de la bola, justo en la línea de quien lanza, y le tapa el
+dibujo. Conviene abrirlo hacia los lados.

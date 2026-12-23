@@ -1,0 +1,19 @@
+{
+ "libres": ["fire/great_fireball", "fire/great_fire_annihilation"],
+ "escenas": [
+  {"nombre": "viajar", "vista": "primera", "fotos": [60], "comandos": ["gamemode spectator", "gamerule doFireTick false", "time set day", "weather clear", "forceload add -10 -10 10 36", "tp @s 0.5 205 0.5 0 0", "dojutsuchakra setmax 1000", "dojutsunatures grant fire"]},
+  {"nombre": "escenario", "vista": "primera", "fotos": [15], "comandos": ["fill -8 199 -6 8 199 34 grass_block", "fill -8 200 -6 8 206 34 air", "tp @s 0.5 200 0.5 0 0", "gamemode creative"]},
+  {"nombre": "primera", "vista": "primera", "fotos": [4, 6, 8, 12], "comandos": ["dojutsujutsu cast great_fireball"]},
+  {"nombre": "primera_abajo", "vista": "primera", "pitch": 12, "fotos": [4, 6, 8, 12], "comandos": ["dojutsujutsu cast great_fireball"]},
+  {"nombre": "limpiar", "vista": "primera", "fotos": [3], "comandos": ["kill @e[type=dojutsu:ninja_projectile]", "fill -8 200 -6 8 201 34 air"]},
+  {"nombre": "bola_frente", "vista": "camara:0.5,201.6,14.5,180,3", "fotos": [14], "comandos": ["dojutsujutsu cast great_fireball", "@8 tick freeze"]},
+  {"nombre": "bola_lado", "vista": "camara:6,201.6,9.5,90,3", "fotos": [2, 6, 10, 14], "comandos": []},
+  {"nombre": "bola_diag", "vista": "camara:4.5,203.5,13.5,135,18", "fotos": [2], "comandos": []},
+  {"nombre": "bola_detras", "vista": "camara:0.5,202.2,3.5,0,6", "fotos": [2], "comandos": []},
+  {"nombre": "limpiar", "vista": "primera", "fotos": [4], "comandos": ["tick unfreeze", "kill @e[type=dojutsu:ninja_projectile]", "fill -8 200 -6 8 201 34 air"]},
+  {"nombre": "ola_frente", "vista": "camara:0.5,201.6,15,180,5", "fotos": [14], "comandos": ["dojutsujutsu cast great_fire_annihilation", "@8 tick freeze"]},
+  {"nombre": "ola_lado", "vista": "camara:6,201.6,9.5,90,5", "fotos": [2], "comandos": []},
+  {"nombre": "ola_detras", "vista": "camara:0.5,203,3.5,0,14", "fotos": [2], "comandos": []},
+  {"nombre": "fin", "vista": "primera", "fotos": [3], "comandos": ["tick unfreeze"]}
+ ]
+}
