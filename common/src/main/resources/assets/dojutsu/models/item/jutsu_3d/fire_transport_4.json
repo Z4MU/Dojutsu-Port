@@ -1,0 +1,78 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/fire_transport",
+		"particle": "dojutsu:item/jutsu_3d/fire_transport"
+	},
+	"elements": [
+		{
+			"name": "hilo_00",
+			"from": [7.2, -12, 8],
+			"to": [8.8, 26, 8],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [13, 0, 12, 12], "texture": "#0"},
+				"south": {"uv": [12, 0, 13, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hilo_01",
+			"from": [7.2, -12, 8],
+			"to": [8.8, 26, 8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, -12, 8]},
+			"faces": {
+				"north": {"uv": [13, 0, 12, 12], "texture": "#0"},
+				"south": {"uv": [12, 0, 13, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hilo_02",
+			"from": [8, -12, 7.2],
+			"to": [8, 26, 8.8],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [12, 0, 13, 12], "texture": "#0"},
+				"west": {"uv": [13, 0, 12, 12], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hilo_03",
+			"from": [8, -12, 7.2],
+			"to": [8, 26, 8.8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, -12, 8]},
+			"faces": {
+				"east": {"uv": [12, 0, 13, 12], "texture": "#0"},
+				"west": {"uv": [13, 0, 12, 12], "texture": "#0"}
+			}
+		}
+	],
+	"display": {},
+	"groups": [
+		{
+			"name": "espiral",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "nucleo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		},
+		{
+			"name": "pie",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		}
+	]
+}

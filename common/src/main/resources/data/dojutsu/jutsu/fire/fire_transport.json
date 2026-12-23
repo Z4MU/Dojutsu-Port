@@ -5,5 +5,7 @@
   "affinity": { "nature": "fire", "amount": 60 },
   "category": "fire",
   "effect": "teleport",
-  "effectParams": { "vfxParticle": "minecraft:smoke", "sound": "minecraft:block.fire.extinguish", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0, "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker" }
+  "effectParams": { "vfxParticle": "minecraft:smoke", "sound": "minecraft:block.fire.extinguish", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0, "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker",
+    "vfxModel3d": true, "vfxModelOffsetY": 1.25, "vfxGrow": false, "vfxLifetimeTicks": 15, "arrivalFrames": 5,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 5, "frameTicks": 3 } }
 }

@@ -7386,6 +7386,26 @@ por el usuario y la ficha 3.4 del investigador (Karyū Endan).
 Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.
 
 
+## 2026-12-23 · DJT-270 — Rock Gun, un pedrusco que crece al volar
+
+Primer modelo de Tierra. Aspecto según la ficha 3.27 de la investigación visual (*Iwadeppō*); forma y color aprobados por
+el usuario sobre el borrador, con la espalda algo más clara. En el anime salen varias rocas; se deja una, como en el datapack.
+
+- **Modelo:** `rock_gun.bbmodel`, 8 piezas; contorno de ocho lados y una losa inclinada. La luz va pintada por facetas,
+  porque en vuelo no hay sombreado. `rock_gun_modelo.py` lo monta en Blockbench y `rock_gun_textura.py` pinta el `.png`.
+- **Crece** de 0,4 a 1,2 bloques (`growTo: 3`, `growTicks: 6`), y la hitbox con él.
+- **Estela `earth`** (nueva, al final del enum): los 10 trozos de terracota por tick del datapack y algo de polvo. Al chocar,
+  polvo y cascotes. Los sonidos de piedra al salir y al chocar son nuestros: el datapack no tenía.
+- **Sin cambiar, distinto del datapack:** cae en arco, dura 100 ticks y solo daña al chocar. Lo hará el chat principal.
+
+**Falta en partida:** `tools/pruebas/djt270.json`.
+
+### DJT-270: en partida, en los dos loaders (2026-12-23)
+
+De lado, de frente y en diagonal se lee bien, y levanta polvo al chocar. En primera persona los trozos de la estela salían
+muy oscuros y tapaban la roca. Aprobado por el usuario: 3 trozos por tick en vez de 10, por detrás de la roca, apartados de
+ella y nunca a menos de 2,5 bloques de unos ojos, y 6 de polvo claro. El estallido no cambia. Falta verlo.
+
 ## 2026-12-23 · DJT-308 — Los cinco Cuerpos Parpadeantes, como en el datapack
 
 - Saltan de 5 a 60 bloques (antes 3-10) y esperan 30 s (antes 5). La espera es **una sola para los cinco**, como
@@ -7425,6 +7445,7 @@ Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario
 verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
 lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders (e75a298); falta la prueba del usuario.
 
+
 ### DJT-259: en partida, en los dos loaders (2026-12-23), sin cerrar
 
 Fotos revisadas. Los fotogramas de modelo funcionan: la curva del cuerpo cambia en los ticks 6, 8 y 10. Cabeza por delante,
@@ -7460,6 +7481,9 @@ La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 
 - `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
 
 
+
+
+El usuario la probó en el juego y la aprueba, también tal como se ve al lanzarla: no se añade balanceo lateral.
 ### DJT-270: Rock Gun, más grande (2026-12-23)
 
 En primera persona se alejaba al mismo ritmo que crecía y siempre parecía pequeña. Aprobado por el usuario: de 0,6 a 1,8
@@ -7693,3 +7717,17 @@ en el anime. Borrador aprobado por el usuario: tamaño, cuernos y dientes claros
 - **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
+
+## 2026-12-23 · DJT-320 — Fire Transport, un remolino de fuego
+
+Último modelo de Fuego. En Naruto no hay teletransporte de fuego: la propuesta (ficha 3.3 del investigador) junta el remolino
+de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y dos finales aprobados por el usuario.
+
+- **Modelo:** dos cintas de llamas en espiral, núcleo y llamas al pie; hasta 2,5 bloques de alto. Los pies están en la
+  y = -12 del modelo: `vfxModelOffsetY` 1.25.
+- **Diez fotogramas** de 3 ticks: 0 a 4 al irse (3315 y 13151 a 13154: brota, envuelve, se estrecha, hilo) y 5 a 9 al llegar
+  (13155 a 13159: se abre y se rompe en llamas sueltas), con `arrivalFrames` (DJT-314).
+- `vfxGrow` false: ya se abre y se cierra con sus fotogramas. Humo, sonido, coste, enfriamiento y alcance, iguales.
+- `fire_transport_piezas.py` monta y exporta las diez posturas; el `.bbmodel` guarda la 0.
+
+**Falta en partida:** `tools/pruebas/djt320.json`.

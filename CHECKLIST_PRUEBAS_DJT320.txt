@@ -1,0 +1,23 @@
+CHECKLIST DE PRUEBAS - DJT-320 (Fire Transport, el remolino de fuego)
+=====================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsunatures grant fire
+      /dojutsunatures aff fire 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Mira a un bloque a mas de 5 bloques y lanza:   /dojutsujutsu cast fire_transport
+
+  [ ] 1  Donde estabas: un remolino de fuego brota del suelo, gira, se estrecha hasta un hilo y desaparece.
+  [ ] 2  Donde llegas (tercera persona, F5): el remolino te rodea, se abre y se rompe en llamas sueltas.
+  [ ] 3  En primera persona, al llegar, no te tapa la vista.
+  [ ] 4  Los pies del remolino tocan el suelo: ni flota ni se hunde.
+  [ ] 5  Sale humo y se oye el fuego apagandose, como antes.
+  [ ] 6  Coste (80), enfriamiento (30 s) y alcance (60 bloques), igual que antes.
+  [ ] 7  Con otro jugador: ve los dos remolinos.
