@@ -5,5 +5,5 @@
   "affinity": { "nature": "lightning", "amount": 30 },
   "category": "lightning",
   "effect": "primed_strike",
-  "effectParams": { "skyBolts": 1, "primingTicks": 30, "damage": 6.0 }
+  "effectParams": { "vfxModel3d": true, "vfxModelScale": 1.25, "vfxCount": 0, "animation": { "spin": 0, "pulseAmplitude": 0 }, "skyBolts": 1, "primingTicks": 30, "damage": 6.0 }
 }

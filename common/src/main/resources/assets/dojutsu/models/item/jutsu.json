@@ -126,6 +126,7 @@
     { "predicate": { "custom_model_data": 498 }, "model": "dojutsu:item/jutsu/chakra_shockwave_slash" },
     { "predicate": { "custom_model_data": 499 }, "model": "dojutsu:item/jutsu/secret_sword_snowstorm_beheading" },
     { "predicate": { "custom_model_data": 3301 }, "model": "dojutsu:item/jutsu_3d/great_fireball" },
+    { "predicate": { "custom_model_data": 3302 }, "model": "dojutsu:item/jutsu_3d/lightning_bolt" },
     { "predicate": { "custom_model_data": 3309 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body" },
     { "predicate": { "custom_model_data": 3314 }, "model": "dojutsu:item/jutsu_3d/fireproof" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },

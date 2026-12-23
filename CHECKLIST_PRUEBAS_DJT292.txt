@@ -1,0 +1,22 @@
+CHECKLIST DE PRUEBAS - DJT-292 (modelo de Lightning Bolt)
+=========================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-rayo.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant lightning
+      /dojutsunatures aff lightning 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  El golpe solo esta cargado 1,5 segundos y entre lanzamientos hay 10 de espera.
+
+  [ ] 1  /dojutsujutsu cast lightning_bolt , con F5: chispas sueltas en la mano, blancas y celestes, SIN bola. La mano se ve.
+  [ ] 2  Las chispas cambian de sitio todo el rato y alguna desaparece a ratos. Sin cuadros alrededor ni piezas moradas.
+  [ ] 3  Se nota mucho mas debil que el Chidori y el Raikiri.
+  [ ] 4  En primera persona se ven en la mano y no estorban.
+  [ ] 5  Al golpear a un mob se apagan y le cae el rayo del cielo, como antes.
+  [ ] 6  Si no golpeas a nadie, se apagan solas al segundo y medio.
+  [ ] 7  Con un objeto en la mano, el objeto no se ve mientras dura y vuelve al acabar.
