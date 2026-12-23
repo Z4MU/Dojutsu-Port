@@ -7405,3 +7405,23 @@ Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y 
   objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
 
 Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.
+
+## 2026-12-23 · DJT-312 — Disco, estela de viento y modelo de impacto
+
+Codigo compartido para el Rasenshuriken (DJT-262), aprobado por el usuario.
+
+- **`animation.axis: "y"` y `animation.tilt`** (`ProjectileSpin`): el proyectil gira tumbado, con el borde de delante
+  levantado esos grados. La inclinacion va por fuera del giro. `spin` negativo = horario visto desde arriba.
+- **`trail: "wind"`**: copos blancos desde el borde del disco, con los sonidos de la carga de viento.
+- **`impactModel3d`, `impactScale`, `impactLifetimeTicks`, `impactAnimation`** (`ImpactModel`): un modelo donde choca, apoyado en
+  el suelo si lo hay a menos de 2,5 bloques. Usa el numero del segundo fotograma, asi que no admite `frames` mayor que 1. Al
+  encogerse suelta un estallido blanco. **Solo se ve: no hace dano.**
+- Los modelos puestos en el mundo se ven hasta 160 bloques; antes dejaban de dibujarse a unas decenas.
+- base-modelos incluye desde ahora arte-tierra y arte-agua: comparten el enum de estelas y chocaban en cada union.
+
+Visto en los dos loaders con modelos prestados (`tools/pruebas/djt312.json`); el cambio de polvo a copos, sin ver aun.
+
+## 2026-12-23 · DJT-314 — Un teletransporte puede llegar distinto de como se va
+
+`arrivalFrames: N`: la llegada usa N fotogramas propios, numerados detras de los de la salida y con su ritmo (Fire Transport,
+DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta verlo en partida con el modelo de fuego.

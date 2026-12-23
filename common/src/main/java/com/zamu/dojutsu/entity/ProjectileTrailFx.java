@@ -134,6 +134,19 @@ public final class ProjectileTrailFx {
             scatter(level, ParticleTypes.DOLPHIN, from, to, 10, wake, random);
             scatter(level, ParticleTypes.SPLASH, from, to, 8, wake, random);
             scatter(level, ParticleTypes.ITEM_SNOWBALL, from, to, 5, wake, random);
+        } else if (trail == ProjectileTrail.WIND) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
+                return;
+            }
+            // Del borde y a la altura del disco, no del centro: se leen como lo que cortan las aspas. Copos y no polvo
+            // (dust), que varia cada canal de color por su cuenta y sacaba el blanco verdoso o rosado.
+            for (int i = 0; i < 8; i++) {
+                double angle = random.nextDouble() * Math.PI * 2.0D;
+                Vec3 at = from.lerp(to, random.nextDouble())
+                        .add(Math.cos(angle) * radius, (random.nextDouble() - 0.5D) * 0.2D, Math.sin(angle) * radius);
+                level.addParticle(i % 3 == 0 ? ParticleTypes.ITEM_SNOWBALL : ParticleTypes.SNOWFLAKE,
+                        at.x, at.y, at.z, 0.0D, 0.0D, 0.0D);
+            }
         }
     }
 
@@ -187,6 +200,11 @@ public final class ProjectileTrailFx {
             splash(level, at, size);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
                     0.8F, 1.2F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.WIND) {
+            level.sendParticles(ParticleTypes.POOF,
+                    at.x, at.y, at.z, (int) (30 * size), 0.6D * size, 0.4D * size, 0.6D * size, 0.12D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS,
+                    1.5F, 0.6F + level.random.nextFloat() * 0.2F);
         }
     }
 
@@ -277,6 +295,9 @@ public final class ProjectileTrailFx {
                 level.sendParticles(ParticleTypes.SPLASH, from.x, from.y, from.z, 3, 0.15D, 0.15D, 0.15D, 0.0D);
                 level.sendParticles(ParticleTypes.ITEM_SNOWBALL, from.x, from.y, from.z, 2, 0.15D, 0.15D, 0.15D, 0.0D);
             }
+        } else if (trail == ProjectileTrail.WIND) {
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WIND_CHARGE_THROW, SoundSource.PLAYERS,
+                    1.0F, 0.6F + level.random.nextFloat() * 0.1F);
         }
     }
 
@@ -319,6 +340,10 @@ public final class ProjectileTrailFx {
             splash(level, at, water ? 1.0D : 0.5D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
                     water ? 0.8F : 0.3F, 1.0F + level.random.nextFloat() * 0.2F);
+            return;
+        }
+        if (trail == ProjectileTrail.WIND) { // amaina
+            level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 12, 0.5D, 0.2D, 0.5D, 0.04D);
             return;
         }
         if (!trail.isFire()) {

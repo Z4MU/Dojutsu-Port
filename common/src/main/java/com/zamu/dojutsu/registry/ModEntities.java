@@ -62,7 +62,7 @@ public final class ModEntities {
                             .sized(0.25F, 0.25F)
                             .noSave()
                             .noSummon()
-                            .clientTrackingRange(6)
+                            .clientTrackingRange(10)
                             .updateInterval(20)
                             .build("jutsu_visual"));
 

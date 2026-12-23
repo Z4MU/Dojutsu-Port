@@ -1,0 +1,200 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/rock_gun.json": {
+   "id": "rock_gun",
+   "chakraCost": 60,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "projectile",
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 1.2,
+    "gravity": 0.0,
+    "lifetimeTicks": 100,
+    "damage": 7.0,
+    "displayItem": "minecraft:cobblestone",
+    "displayModel3d": true,
+    "hitboxSize": 0.6,
+    "growTo": 1.5,
+    "growTicks": 2,
+    "growDelay": 2,
+    "trail": "wind",
+    "animation": {
+     "spin": -28,
+     "axis": "y",
+     "tilt": 15,
+     "pulseAmplitude": 0
+    }
+   }
+  },
+  "jutsu/wind/rasenshuriken.json": {
+   "id": "rasenshuriken",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "wind",
+    "amount": 0
+   },
+   "category": "wind",
+   "effect": "projectile",
+   "effectParams": {
+    "speed": 1.2,
+    "lifetimeTicks": 100,
+    "radius": 6.0,
+    "damage": 18.0,
+    "displayItem": "minecraft:nether_star",
+    "sound": "dojutsu:jutsu.rasenshuriken",
+    "hitboxSize": 3.0,
+    "trail": "wind"
+   }
+  },
+  "jutsu/earth/earth_instantaneous_body.json": {
+   "id": "earth_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "projectile",
+   "effectParams": {
+    "speed": 1.2,
+    "lifetimeTicks": 100,
+    "damage": 1,
+    "trail": "wind",
+    "displayModel3d": true,
+    "displayItem": "minecraft:snowball",
+    "hitboxSize": 0.6,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0
+    },
+    "impactModel3d": true,
+    "impactScale": 4,
+    "impactLifetimeTicks": 30
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant wind",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 50 grass_block",
+    "fill -8 200 -6 8 206 50 air",
+    "fill -8 200 26 8 206 26 stone",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "disco_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    6,
+    8,
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast rock_gun"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "disco_lado",
+   "vista": "camara:6,202.2,6,90,8",
+   "fotos": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "comandos": [
+    "dojutsujutsu cast rock_gun"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "cupula",
+   "vista": "camara:9,206,14,40,18",
+   "fotos": [
+    22,
+    24,
+    27,
+    34,
+    44,
+    50,
+    54,
+    60
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "summon cow 0.5 200 18.5 {NoAI:1b}",
+    "dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "cupula_primera",
+   "vista": "primera",
+   "fotos": [
+    24,
+    30,
+    44
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

@@ -42,6 +42,13 @@ class ProjectileTrailTest {
     }
 
     @Test
+    void laDeVientoVaDetrasDeLasDeTierraYAgua() {
+        assertEquals(3, ProjectileTrail.EARTH.id());
+        assertEquals(4, ProjectileTrail.WATER.id());
+        assertEquals(5, ProjectileTrail.WIND.id());
+    }
+
+    @Test
     void unNombreDesconocidoOVacioEsSinEstela() {
         // un JSON con una estela que aun no existe no debe romper la carga del jutsu
         assertEquals(ProjectileTrail.NONE, ProjectileTrail.byName("lightning_que_no_existe"));

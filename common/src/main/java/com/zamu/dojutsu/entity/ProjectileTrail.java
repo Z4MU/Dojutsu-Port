@@ -40,7 +40,10 @@ public enum ProjectileTrail {
      * Agua (DJT-280). La particula de vuelo es la de {@code water_severing_wave/run.mcfunction} ({@code dolphin}), con
      * gotas que caen. Al chocar y al tocar el agua, salpica.
      */
-    WATER;
+    WATER,
+
+    /** Viento (DJT-312): jirones blancos y celestes que salen del borde del proyectil. Nacio para el Rasenshuriken. */
+    WIND;
 
     /** Si es un estilo de fuego: los que crepitan en vuelo y se apagan con "fsss" en el agua. */
     public boolean isFire() {

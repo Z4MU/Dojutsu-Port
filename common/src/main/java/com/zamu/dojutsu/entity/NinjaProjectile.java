@@ -150,6 +150,12 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Integer> DATA_GROW_DELAY =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.INT);
 
+    /** Giro de disco y su inclinacion ({@link ProjectileSpin}, F11/DJT-312). */
+    private static final EntityDataAccessor<Boolean> DATA_DISC =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> DATA_TILT =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
 
@@ -309,6 +315,17 @@ public class NinjaProjectile extends ThrowableItemProjectile {
                 this.entityData.get(DATA_PULSE_AMPLITUDE), this.entityData.get(DATA_PULSE_RATE),
                 this.entityData.get(DATA_OVERSHOOT), this.entityData.get(DATA_FRAMES),
                 this.entityData.get(DATA_FRAME_TICKS));
+    }
+
+    /** Sobre que eje gira (F11/DJT-312); sin llamarlo, sobre el de vuelo. */
+    public NinjaProjectile withSpin(ProjectileSpin spin) {
+        this.entityData.set(DATA_DISC, spin.disc());
+        this.entityData.set(DATA_TILT, spin.tilt());
+        return this;
+    }
+
+    public ProjectileSpin spin() {
+        return new ProjectileSpin(this.entityData.get(DATA_DISC), this.entityData.get(DATA_TILT));
     }
 
     /** La estela de este proyectil (sincronizada, la lee tambien el cliente). */
@@ -551,6 +568,8 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_GROW_DELAY, ProjectileGrowth.NONE.delay());
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
         builder.define(DATA_FOLLOW_GROUND, false);
+        builder.define(DATA_DISC, false);
+        builder.define(DATA_TILT, 0.0F);
         ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;
         builder.define(DATA_SPIN, base.spinDegreesPerTick());
         builder.define(DATA_PULSE_AMPLITUDE, base.pulseAmplitude());
