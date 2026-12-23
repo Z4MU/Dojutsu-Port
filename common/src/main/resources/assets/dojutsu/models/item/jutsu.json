@@ -12,7 +12,6 @@
     { "predicate": { "custom_model_data": 309 }, "model": "dojutsu:item/jutsu/earth_instantaneous_body" },
     { "predicate": { "custom_model_data": 310 }, "model": "dojutsu:item/jutsu/water_prison" },
     { "predicate": { "custom_model_data": 311 }, "model": "dojutsu:item/jutsu/water_instantaneous_body" },
-    { "predicate": { "custom_model_data": 312 }, "model": "dojutsu:item/jutsu/breathing_underwater" },
     { "predicate": { "custom_model_data": 313 }, "model": "dojutsu:item/jutsu/water_puddle" },
     { "predicate": { "custom_model_data": 314 }, "model": "dojutsu:item/jutsu/fireproof" },
     { "predicate": { "custom_model_data": 315 }, "model": "dojutsu:item/jutsu/fire_transport" },
@@ -137,6 +136,7 @@
     { "predicate": { "custom_model_data": 3352 }, "model": "dojutsu:item/jutsu_3d/rock_gun" },
     { "predicate": { "custom_model_data": 3356 }, "model": "dojutsu:item/jutsu_3d/fire_bullet" },
     { "predicate": { "custom_model_data": 3401 }, "model": "dojutsu:item/jutsu_3d/great_fire_annihilation" },
+    { "predicate": { "custom_model_data": 3483 }, "model": "dojutsu:item/jutsu_3d/hidden_mist" },
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
@@ -149,6 +149,15 @@
     { "predicate": { "custom_model_data": 13112 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13113 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_3" },
     { "predicate": { "custom_model_data": 13114 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_4" },
-    { "predicate": { "custom_model_data": 13115 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_4" }
+    { "predicate": { "custom_model_data": 13115 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_4" },
+    { "predicate": { "custom_model_data": 14831 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_1" },
+    { "predicate": { "custom_model_data": 14832 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_2" },
+    { "predicate": { "custom_model_data": 14833 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_3" },
+    { "predicate": { "custom_model_data": 14834 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_4" },
+    { "predicate": { "custom_model_data": 14835 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_5" },
+    { "predicate": { "custom_model_data": 14836 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_6" },
+    { "predicate": { "custom_model_data": 14837 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_7" },
+    { "predicate": { "custom_model_data": 14838 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_8" },
+    { "predicate": { "custom_model_data": 14839 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_9" }
   ]
 }

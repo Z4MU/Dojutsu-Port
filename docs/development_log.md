@@ -7475,3 +7475,15 @@ También visto y aprobado. Cerrado.
 Build y tests en verde. Visto en los dos loaders, y salió un fallo: a la altura de los ojos había dos huecos por los que se veían
 el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. Visto otra vez
 en los dos loaders y **aprobado por el usuario en partida**, con los dos chapoteos. Cerrado.
+
+## 2026-12-23 · DJT-284 — Hidden Mist, bancos de niebla que lo cubren todo
+
+- **Modelo:** 28 nubes de cubos, blancas y grises (ficha 3.37), que salen de quien lanza y cubren 20 bloques a la redonda. Las
+  altas llegan a 3 bloques. Borrador aprobado por el usuario.
+- **Diez fotogramas** (3483 y 14831 a 14839): cuatro de aparición, uno quieto y cinco de salida, que no son la entrada del revés:
+  la niebla se aclara a trozos, sin volver hacia quien la lanzó.
+- 42 bloques de lado: escala 4 en el modelo, el máximo de Minecraft, y `vfxModelScale` 3.5.
+- `tools/modelos/cubos.py`: las caras visibles de un modelo de cubos, juntas en rectángulos. La niebla completa son 881 caras.
+- El modelo es plano: en cuestas se mete en el suelo o queda en el aire.
+
+**Falta:** el comportamiento del datapack y la salida con su propio ritmo (DJT-319), los campos `vfx*` del JSON y verlo en partida.

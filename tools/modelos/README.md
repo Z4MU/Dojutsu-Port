@@ -107,4 +107,5 @@ Exporta con *File > Export > Java Block/Item* a `assets/dojutsu/models/item/juts
 - `montar.py`: monta, exporta y fotografía un proyecto en Blockbench a través de `blockbench.py`.
 - `agua.py`: lo mismo para el agua (DJT-280).
 - `fotogramas.py`: escribe o monta en Blockbench los fotogramas de un modelo que comparten textura (DJT-283).
+- `cubos.py`: las caras visibles de un modelo hecho de cubos, en los menos rectángulos posibles (DJT-284).
 - `fire_bullet.py` está **obsoleto** desde DJT-258: no lo ejecutes, pisa el modelo hecho en Blockbench.
