@@ -7349,7 +7349,7 @@ Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y 
 - **Vaca atravesada sin daño:** al crecer entre dos ticks, el centro de la hoja podía quedar ya dentro de la caja engordada del
   objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
 
-Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.
+Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Aprobado por el usuario en partida.** Cerrado.
 
 ## 2026-12-23 · DJT-282 — Water Instantaneous Body, una columna de agua que se desploma
 
@@ -7360,4 +7360,5 @@ Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vi
 - `agua.py`: `drops` (coronas de gotas) y `puddle` (charcos vistos desde arriba), que también usará Water Prison.
 - Siguen el sonido y las partículas de siempre.
 
-Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt282.json`).
+Build y tests en verde. Visto en los dos loaders y **aprobado por el usuario en partida**, con un cambio: el charco final se
+encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotograma (13115) que repite el modelo del charco.

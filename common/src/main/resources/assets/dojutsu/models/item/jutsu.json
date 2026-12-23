@@ -137,6 +137,7 @@
     { "predicate": { "custom_model_data": 13111 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13112 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13113 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_3" },
-    { "predicate": { "custom_model_data": 13114 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_4" }
+    { "predicate": { "custom_model_data": 13114 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_4" },
+    { "predicate": { "custom_model_data": 13115 }, "model": "dojutsu:item/jutsu_3d/water_instantaneous_body_4" }
   ]
 }

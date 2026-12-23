@@ -20,11 +20,11 @@
     "soundRange": 8.0,
     "vfxModel3d": true,
     "vfxModelOffsetY": 0,
-    "vfxLifetimeTicks": 20,
+    "vfxLifetimeTicks": 24,
     "animation": {
      "spin": 0,
      "pulseAmplitude": 0,
-     "frames": 5,
+     "frames": 6,
      "frameTicks": 4
     }
    }
@@ -70,7 +70,8 @@
     14,
     18,
     21,
-    26
+    24,
+    29
    ],
    "comandos": [
     "tp @s 1000.5 150 1000.5 0 0",
@@ -87,7 +88,8 @@
     14,
     18,
     21,
-    26
+    24,
+    29
    ],
    "comandos": [
     "tp @s 1000.5 150 1000.5 0 0",
@@ -104,7 +106,8 @@
     14,
     18,
     21,
-    26
+    24,
+    29
    ],
    "comandos": [
     "tp @s 1000.5 150 1000.5 0 0",
@@ -121,7 +124,8 @@
     14,
     18,
     21,
-    26
+    24,
+    29
    ],
    "comandos": [
     "tp @s 1000.5 150 1000.5 0 0",
