@@ -7594,6 +7594,8 @@ ticks, a unos 14 bloques: crecia al ritmo al que se alejaba y parecia parada en 
   frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
 - `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
 
+**Cerrado:** visto en los dos loaders y aprobado por el usuario en partida, sin cambios.
+
 ## 2026-12-23 · DJT-311 — Los modelos salen sobre la victima
 
 Lo piden Earth Dragon Blast (DJT-272) y Water Prison (DJT-283), aprobados por el usuario. Sin arte: solo el sitio donde ira.
@@ -7710,6 +7712,23 @@ en el anime. Borrador aprobado por el usuario: tamaño, cuernos y dientes claros
 - **Luz pintada** hacia -Z, para que la cara, que es lo que ve quien lanza, no quede en sombra.
 - **Partículas:** polvo (`dust_plume`) en vez de las estrellitas `crit` de la afinidad.
 
+## 2026-12-23 · DJT-262 — El Rasenshuriken, un disco de viento y su cúpula
+
+Disco de 3 bloques que gira tumbado, con las aspas del resource pack original en relieve y la bola del Rasengan, más clara,
+en el centro. Al chocar abre una cúpula blanca de 6 bloques de radio. Borrador corregido por el investigador (ficha 3.17) y
+aprobado por el usuario, que eligió el radio.
+
+- **Aspas:** la textura original de 97 x 97, sin repintar (`tools/modelos/rasenshuriken_aspas_original.png`); el modelo
+  solo les da grosor. Entre ellas, un disco de aire casi transparente.
+- **Movimiento** (DJT-312): `axis: "y"`, `tilt: 15`, `spin: -28`. No 45 ni 90 por tick: con cuatro aspas parecería quieto.
+- **Cúpula:** modelo 14531 (el del segundo fotograma del disco), 516 piezas de una cara. Los trazos se calculan sobre los
+  bloques del modelo y no sobre una esfera lisa, que los rompía en cada escalón; nunca se cruzan, o parecen grietas en hielo.
+- **`display.ground` del disco a 1,001:** Blockbench omite la escala si es 1, y `Jutsu3dFitTest` necesita el bloque.
+- El daño, la velocidad y el radio de explosión no cambian. En vuelo golpea la bola (0,45 bloques), no las aspas.
+
+**Falta en partida:** `tools/pruebas/djt262.json`: sentido del giro, cúpula por dentro y estela. Los copos nacen a la mitad de
+`hitboxSize`, dentro de la bola; está pedido un radio propio para la estela.
+
 ## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
 
 - **`trailRadius`** (proyectil, bloques): de donde nace la estela cuando el modelo es mas ancho que la caja con la que golpea
@@ -7731,3 +7750,5 @@ de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y d
 - `fire_transport_piezas.py` monta y exporta las diez posturas; el `.bbmodel` guarda la 0.
 
 **Falta en partida:** `tools/pruebas/djt320.json`.
+
+
