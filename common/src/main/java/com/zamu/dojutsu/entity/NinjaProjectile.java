@@ -424,7 +424,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         // quien lo lanza; ahi las particulas solo taparian la vista.
         if (this.level().isClientSide && this.tickCount >= 2) {
             ProjectileTrailFx.emitTrail(this.level(), this.trail(), centerBefore,
-                    this.getBoundingBox().getCenter(), this.random);
+                    this.getBoundingBox().getCenter(), this.getBbWidth() / 2.0D, this.random);
         }
         if (this.level().isClientSide && ProjectileTrail.flightSoundDue(this.tickCount)) {
             ProjectileTrailFx.flightSound(this.level(), this.trail(), this, this.random);

@@ -19,7 +19,9 @@
     "forceload add -10 -10 10 36",
     "tp @s 0.5 205 0.5 0 0",
     "dojutsuchakra setmax 1000",
-    "dojutsunatures grant fire"
+    "dojutsunatures grant fire",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
    ]
   },
   {
@@ -40,9 +42,9 @@
    "vista": "primera",
    "fotos": [
     4,
-    6,
     8,
-    12
+    12,
+    18
    ],
    "comandos": [
     "dojutsujutsu cast great_fire_annihilation"
@@ -112,9 +114,9 @@
    "vista": "primera",
    "fotos": [
     4,
-    6,
     8,
-    12
+    12,
+    20
    ],
    "comandos": [
     "dojutsujutsu cast great_fireball"

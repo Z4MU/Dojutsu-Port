@@ -7071,3 +7071,9 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt255.json`.
   la mitad baja de la pantalla. Ahora desde los 5.
 
 `build` multiloader verde. Escenas en `tools/pruebas/djt302.json`.
+
+### DJT-255: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal con `tools/pruebas/djt255.json`; fotos revisadas. La ola se lee como ola, apoya en el suelo y
+se distingue del fuego que deja. El humo ya no tapa la Gran bola. Falta el visto bueno del usuario.
+**Para el ticket de la Bala de fuego:** en primera persona el polvo naranja de su estela la tapa entre los ticks 4 y 12.
