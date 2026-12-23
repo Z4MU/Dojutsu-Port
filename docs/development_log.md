@@ -7471,3 +7471,13 @@ Earth Prison (DJT-274).
 
 Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
 DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
+
+### DJT-274: el color de la caja (2026-12-23)
+
+En las primeras fotos se notaba el paso del modelo a los bloques. Dos causas:
+
+- **El dibujo:** el granito propio era demasiado liso. Repintado con motas sueltas: mismo color medio y mismo contraste que el del
+  juego, y 0,94 de brillo.
+- **La escena:** las cajas salían donde se acababa de quitar otra y la luz aún no había vuelto (en DJT-316, la vaca sale negra).
+  Los bloques se veían a 0,76. No se oscurece el modelo por eso: a pleno sol saldría más oscuro que ellos. `djt274.json` usa
+  ahora un sitio limpio para cada caja, a mediodía.
