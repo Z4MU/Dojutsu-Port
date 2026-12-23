@@ -7108,6 +7108,17 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt256.json`, junto con la 
 
 Probado en NeoForge y Fabric con un modelo prestado. Escenas en `tools/pruebas/djt303.json`.
 
+
+
+### DJT-255 y DJT-256: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal con `tools/pruebas/djt256.json`; fotos revisadas.
+
+- **Fireproof:** bien orientada, cara y pecho libres, sigue puesta poco antes de los 10 s y después desaparece. No se ve
+  en primera persona. Coste y enfriamiento, sin probar en partida.
+- **Ola:** crece hacia arriba sin hundirse. De frente y al doble quedaban placas lisas y el hueco parecía una boca: se
+  añaden 11 llamas (pecho, labio y lenguas que cuelgan) y parches más pequeños en la textura del frente. **Este retoque
+  aún no se ha visto en partida.**
 ## 2026-12-23 · DJT-237 — Editor de la posicion del ojo
 
 Pestana **Eye** del menu (M) → **Eye Position**. La cara de la skin ampliada, donde se arrastran los dos ojos en espejo; la
@@ -7127,7 +7138,9 @@ posicion guardada. **Pendiente:** verlo desde un segundo jugador (criterio de ci
 
 ### DJT-255 y DJT-256: en partida, en los dos loaders (2026-12-23)
 
-Tanda del chat principal con `tools/pruebas/djt256.json`; fotos revisadas.
+
+
+## 2026-12-23 · DJT-257 — El Golpe explosivo tiene cara
 
 - **Fireproof:** bien orientada, cara y pecho libres, sigue puesta poco antes de los 10 s y después desaparece. No se ve
   en primera persona. Coste y enfriamiento, sin probar en partida.
@@ -7161,3 +7174,12 @@ ticks y el port tenía en 40.
 **Corregido:** al Rasengan, y a todo golpe cargado que no fuera de rayo, le caía un rayo encima.
 
 `build` multiloader verde. Escenas en `tools/pruebas/djt300.json`.
+
+- **Cabeza rehecha** (68 piezas, eran 71). Los ojos ya existían, pero el morro inclinado los tapaba. El morro va ahora
+  recto y más estrecho, los ojos en la esquina (se ven de frente y de lado), bajo un ceño inclinado.
+- Colmillos arriba y abajo que se cruzan, cuernos hacia atrás y dos bigotes largos, como el Bakuryūgeki.
+- La melena eran varillas; ahora son lenguas recortadas que fluyen hacia atrás.
+- **Textura animada de 128×128:** piel con escamas que no se mueven y fuego que corre por debajo.
+- Mismo cráneo, hitbox (1,03), escala y números del jutsu que antes.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt257.json`, que incluye la ola de frente ya retocada.
