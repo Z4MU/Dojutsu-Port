@@ -1,0 +1,11 @@
+DJT-308 - Los teletransportes de los cinco elementos
+====================================================
+Preparar (en un mundo con trucos): /dojutsuchakra setmax 1000 , /dojutsuchakra full , y para cada elemento
+  /dojutsunatures grant fire   (wind, lightning, earth, water). Hace falta afinidad 60.
+
+[ ] 1. /dojutsujutsu cast earth_instantaneous_body -> saltas lejos (hasta 60 bloques) y caes de pie en el suelo.
+[ ] 2. Justo despues: /dojutsujutsu cast fire_transport -> no deja: los cinco comparten 30 segundos de espera.
+[ ] 3. A los 30 segundos vuelve a dejar.
+[ ] 4. /dojutsujutsu cast lightning_instantaneous_body -> chispas y un chasquido al salir y al llegar, SIN rayo del cielo.
+[ ] 5. Cerca del mar o de lava: nunca caes en el agua ni en la lava.
+[ ] 6. En el Nether: caes dentro, no encima del techo.

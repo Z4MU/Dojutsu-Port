@@ -1,8 +1,6 @@
 package com.zamu.dojutsu.jutsu.effect;
 
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,13 +8,18 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.BlockParticleOption;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -33,15 +36,25 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <h2>Cada Cuerpo Parpadeante suena a su naturaleza</h2>
  * {@code internal/rng_tp_particles} da a cada una su par sonido+particula, todos a 0.8 y <b>tono 2</b> en 8
  * bloques: fuego {@code block.fire.extinguish}, viento {@code block.redstone_torch.burnout}, tierra
- * {@code jutsu.earth}, agua {@code entity.player.splash.high_speed}. El de <b>rayo no tiene sonido</b> — invoca
- * un rayo de verdad, que ya trae el suyo. Van declarados por tecnica (F10/DJT-227).
+ * {@code jutsu.earth}, agua {@code entity.player.splash.high_speed}. El de <b>rayo</b> invocaba ahi un rayo de
+ * verdad; aqui no (F11/DJT-308, decision del usuario): el rayo del cielo es del Kirin. En su lugar, chispas y un
+ * chasquido, hasta que llegue su modelo. Van declarados por tecnica (F10/DJT-227).
+ *
+ * <p>Los cinco saltan hasta 60 bloques y comparten 30 s de espera ({@code "cooldownGroup"}), como en el datapack.
  */
 public final class TeleportEffect implements JutsuEffect {
 
-    private static final int ATTEMPTS = 10;
+    private static final int ATTEMPTS = 24;
+
+    /** Cuantos bloques hacia arriba y hacia abajo se busca hueco donde el mundo tiene techo. */
+    private static final int CEILING_SEARCH = 24;
 
     /** El datapack soltaba 1200 de golpe; con estas se lee igual. */
     private static final int PARTICLES = 140;
+
+    /** El corro que ve en primera persona quien llega: en cuantos puntos y a que distancia de sus ojos. */
+    private static final int RING = 24;
+    private static final double RING_RADIUS = 1.8D;
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, EffectSfx sfx) {
@@ -76,14 +89,15 @@ public final class TeleportEffect implements JutsuEffect {
         }
         for (int i = 0; i < ATTEMPTS; i++) {
             double angle = level.random.nextDouble() * Math.PI * 2;
-            double distance = params.minRange()
-                    + level.random.nextDouble() * Math.max(0, params.maxRange() - params.minRange());
-            int x = (int) Math.round(caster.getX() + Math.cos(angle) * distance);
-            int z = (int) Math.round(caster.getZ() + Math.sin(angle) * distance);
-            BlockPos surface = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    new BlockPos(x, 0, z));
-            if (level.getBlockState(surface).isAir() && level.getBlockState(surface.above()).isAir()) {
-                caster.teleportTo(x + 0.5D, surface.getY(), z + 0.5D);
+            // La raiz reparte por superficie: sin ella, la mayoria de los saltos se quedarian cerca.
+            double distance = Math.sqrt(Mth.lerp(level.random.nextDouble(), params.minRange() * params.minRange(),
+                    Math.max(params.minRange(), params.maxRange()) * Math.max(params.minRange(), params.maxRange())));
+            Optional<BlockPos> landing = landing(level, caster,
+                    Mth.floor(caster.getX() + Math.cos(angle) * distance),
+                    Mth.floor(caster.getZ() + Math.sin(angle) * distance));
+            if (landing.isPresent()) {
+                BlockPos feet = landing.get();
+                caster.teleportTo(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
                 flash(level, caster, jutsu, params, caster); // y otra vez al llegar, como rng_tp_particles
                 return;
             }
@@ -92,29 +106,59 @@ public final class TeleportEffect implements JutsuEffect {
     }
 
     /**
+     * Donde caer en esa columna, o vacio si no es sitio: ni sobre liquidos, fuego o el vacio, ni fuera del borde del mundo
+     * (F11/DJT-308). Con techo, como en el Nether, se busca hueco cerca de la altura de quien salta: la superficie seria
+     * el tejado de piedra base.
+     */
+    private static Optional<BlockPos> landing(ServerLevel level, LivingEntity caster, int x, int z) {
+        BlockPos column = new BlockPos(x, caster.getBlockY(), z);
+        if (!level.getWorldBorder().isWithinBounds(column)) {
+            return Optional.empty();
+        }
+        if (!level.dimensionType().hasCeiling()) {
+            BlockPos surface = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
+            return isStandable(level, surface) ? Optional.of(surface) : Optional.empty();
+        }
+        for (int step = 0; step <= CEILING_SEARCH; step++) {
+            for (BlockPos feet : new BlockPos[] {column.above(step), column.below(step)}) {
+                if (isStandable(level, feet)) {
+                    return Optional.of(feet);
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static boolean isStandable(ServerLevel level, BlockPos feet) {
+        BlockState ground = level.getBlockState(feet.below());
+        return ground.isFaceSturdy(level, feet.below(), Direction.UP) && !ground.is(Blocks.MAGMA_BLOCK)
+                && level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir();
+    }
+
+    /**
      * El fogonazo de un extremo del viaje (F11/DJT-303): sonido, particulas y, si lo declara, el modelo. En el datapack
      * {@code rng_tp_particles} se llamaba dos veces, al salir y al llegar; el port solo soltaba un "puf" al salir.
      *
-     * @param arriving quien acaba de llegar ahi, o {@code null} en el origen. En su primera persona no se le ponen el
-     *                 modelo ni las particulas a la altura de los ojos: aparecen encima de el y le taparian la vista
+     * @param arriving quien acaba de llegar ahi, o {@code null} en el origen. A el no se le pone el modelo encima, y
+     *                 las particulas le salen en corro: pegadas a los ojos le taparian la vista
      */
     private static void flash(ServerLevel level, LivingEntity caster, JutsuEntry jutsu, Params params,
             LivingEntity arriving) {
         Vec3 at = caster.position();
         params.sfx().play(level, at.x, at.y, at.z);
-        if ("lightning".equals(jutsu.definition().category())) { // instantaneous_movement tambien pide rayo, pero no lo invoca
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level); // "summon lightning_bolt": un rayo de verdad
-            if (bolt != null) {
-                bolt.moveTo(at);
-                bolt.setVisualOnly(true);
-                level.addFreshEntity(bolt);
-            }
-        }
         ParticleOptions particle = params.particle(jutsu);
         for (ServerPlayer viewer : level.players()) {
-            boolean own = viewer == arriving;
-            level.sendParticles(viewer, particle, false, at.x, at.y + (own ? 0.3D : 1.0D), at.z,
-                    own ? 20 : PARTICLES, 0.45D, own ? 0.15D : 0.8D, 0.45D, 0.02D);
+            // Con "force", como el datapack: sin el, el cliente tira las que nacen a mas de 32 bloques de su camara, y al
+            // llegar de un salto largo la camara aun esta en el origen (DJT-308).
+            if (viewer != arriving) {
+                level.sendParticles(viewer, particle, true, at.x, at.y + 1.0D, at.z, PARTICLES, 0.45D, 0.8D, 0.45D, 0.02D);
+                continue;
+            }
+            for (int i = 0; i < RING; i++) { // un corro alrededor: se ve al llegar y no tapa los ojos
+                double angle = Math.PI * 2 * i / RING;
+                level.sendParticles(viewer, particle, true, at.x + Math.cos(angle) * RING_RADIUS, at.y + 0.9D,
+                        at.z + Math.sin(angle) * RING_RADIUS, 6, 0.15D, 0.5D, 0.15D, 0.02D);
+            }
         }
         VfxService.place(level, jutsu, at, caster.getYRot(), arriving);
     }

@@ -1,0 +1,19 @@
+DJT-306 - Earth Prison y Water Prison encierran de verdad
+=========================================================
+Preparar (en un mundo con trucos):
+  /dojutsunatures grant earth
+  /dojutsunatures grant water
+  /dojutsuchakra setmax 1000
+  /dojutsuchakra full
+  (hace falta afinidad 30 de cada una)
+
+[ ] 1. Sin nadie cerca: /dojutsujutsu cast earth_prison -> "Nothing nearby" y no gasta chakra.
+[ ] 2. Con un animal a menos de 10 bloques: /dojutsujutsu cast earth_prison
+       -> queda dentro de una caja de granito de 3x3 y 4 de alto. No se quita sola; se puede picar.
+[ ] 3. Con otro animal cerca: /dojutsujutsu cast water_prison
+       -> queda en un cubo de agua. No puede salir y acaba ahogandose.
+[ ] 4. A los 25 segundos el agua desaparece y el terreno esta como antes.
+[ ] 5. Junto a un cofre con objetos: el cofre y lo de dentro siguen igual.
+[ ] 6. Cerrar el mundo con la jaula de agua en pie y volver a entrar: se quita al cumplir su tiempo.
+[ ] 7. (dos jugadores) Encerrar a otro jugador con cada una.
+[ ] 8. (dos jugadores) Dos jaulas de agua a la vez: cada una se quita a su tiempo.

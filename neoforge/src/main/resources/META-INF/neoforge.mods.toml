@@ -14,6 +14,9 @@ Sistema de habilidades ninja (Naruto/Boruto) para Minecraft.
 Arte original del resource pack de Dojutsu, por Prof Technic, usado con permiso y solo para uso no comercial.
 '''
 
+[[mixins]]
+config = "dojutsu-neoforge.mixins.json"
+
 [[dependencies.dojutsu]]
 modId = "neoforge"
 type = "required"

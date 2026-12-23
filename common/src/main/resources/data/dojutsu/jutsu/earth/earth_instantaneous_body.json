@@ -1,9 +1,9 @@
 {
   "id": "earth_instantaneous_body",
   "chakraCost": 80,
-  "cooldownTicks": 100,
+  "cooldownTicks": 600,
   "affinity": { "nature": "earth", "amount": 60 },
   "category": "earth",
   "effect": "teleport",
-  "effectParams": { "vfxBlock": "minecraft:dirt", "minRange": 4.0, "maxRange": 10.0, "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0 }
+  "effectParams": { "vfxBlock": "minecraft:dirt", "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker", "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0 }
 }
