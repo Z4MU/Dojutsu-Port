@@ -168,6 +168,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private FlightTick flightTick;
     private java.util.function.Consumer<NinjaProjectile> expireCallback;
     private boolean stopInWater;
+    private boolean throughEntities;
     private UUID ownerUuid;
 
     public NinjaProjectile(EntityType<? extends NinjaProjectile> type, Level level) {
@@ -243,6 +244,17 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     public NinjaProjectile withStopInWater(boolean stop) {
         this.stopInWater = stop;
         return this;
+    }
+
+    /** Atraviesa a las entidades sin golpearlas; solo choca con bloques (F11/DJT-318). */
+    public NinjaProjectile withThroughEntities(boolean through) {
+        this.throughEntities = through;
+        return this;
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        return !this.throughEntities && super.canHitEntity(target);
     }
 
     /** Reaccion al agotarse la vida en vuelo, sin impactar (server-side), justo antes del descarte (F11/DJT-242). */
