@@ -135,7 +135,7 @@
   },
   {
    "nombre": "roca_agua",
-   "vista": "camara:5,203,4,42,24",
+   "vista": "camara:5,203,2.5,42,24",
    "fotos": [
     4,
     6,
@@ -146,7 +146,7 @@
     16
    ],
    "comandos": [
-    "fill -3 199 8 3 199 20 water",
+    "fill -3 199 4 3 199 20 water",
     "tp @s 0.5 200 0.5 0 12",
     "dojutsujutsu cast rock_gun"
    ]
@@ -160,7 +160,7 @@
    "comandos": [
     "tick unfreeze",
     "kill @e[type=dojutsu:ninja_projectile]",
-    "fill -3 199 8 3 199 20 grass_block",
+    "fill -3 199 4 3 199 20 grass_block",
     "tp @s 0.5 200 0.5 0 0"
    ]
   },
