@@ -7311,4 +7311,10 @@ lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no
   gusta, se quita.
 - Usa la estela `water` de DJT-280. Daño alrededor y duración por afinidad van en otro ticket.
 
-Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt281.json`).
+Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y noche, bien. Dos cosas salieron de ahí:
+
+- **Espuma al lanzar:** quedaba flotando a la altura de los ojos, lejos de la hoja. Los jutsus de agua a ras de suelo ya no la
+  sueltan. Falta volver a verlo en partida.
+- **Sin arreglar aquí (código compartido):** la hoja atravesó a una vaca sin darle. Al crecer entre dos ticks, su centro puede
+  quedar ya dentro de la caja engordada del objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Pasa en un 4,5 %
+  de las distancias entre 3 y 10 bloques (cálculo, no partida). El arreglo va en `RaycastHelper`.

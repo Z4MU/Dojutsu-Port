@@ -153,7 +153,8 @@ public final class ProjectileEffect implements JutsuEffect {
             projectile.launch(caster.getLookAngle(), (float) params.speed());
         }
         level.addFreshEntity(projectile);
-        ProjectileTrailFx.launch(level, params.trail(), caster.getEyePosition(), caster.getLookAngle());
+        ProjectileTrailFx.launch(level, params.trail(), caster.getEyePosition(), caster.getLookAngle(),
+                params.followGround());
     }
 
     /**

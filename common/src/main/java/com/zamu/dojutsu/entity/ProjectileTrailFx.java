@@ -170,8 +170,9 @@ public final class ProjectileTrailFx {
      *
      * @param at   posicion de los ojos de quien lanza
      * @param look direccion de la mirada, normalizada (DJT-243): para colocar efectos en la mano y no en el pecho
+     * @param alongGround si sale de los pies a ras de suelo, y no de los ojos
      */
-    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
+    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look, boolean alongGround) {
         if (trail == ProjectileTrail.FIRE) {
             // El disparo del blaze: el sonido de bola de fuego que cualquier jugador reconoce. Algo mas agudo para
             // distinguirlo de un blaze de verdad.
@@ -210,6 +211,9 @@ public final class ProjectileTrailFx {
             // Agudo: agua a presion, no un chapuzon.
             level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
                     0.7F, 1.6F + level.random.nextFloat() * 0.2F);
+            if (alongGround) {
+                return; // la hoja se ve de sobra, y a la altura de los ojos la espuma quedaba lejos de ella (DJT-281)
+            }
             // Un soplo de espuma a cada lado, hacia fuera y hacia delante: quien lanza ve el chorro de punta, y sin esto
             // apenas nota que ha salido. A 2 bloques y separado del eje, no tapa la mira ni se ve enorme.
             for (int i = 0; i < 12; i++) {
