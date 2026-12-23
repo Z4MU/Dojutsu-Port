@@ -7474,7 +7474,8 @@ aprobado por el usuario, que eligió el radio.
 
 Visto en los dos loaders y aprobado por el usuario en partida, con un cambio ya hecho: la cúpula se aclara **solo por
 dentro** (opacidad del 89 % al 44 %), porque quien quedaba dentro lo veía todo blanco.
-**Falta ver en fotos:** `cupula_dentro` con el cambio, `vuelo_arriba` (sentido del giro) y las de noche.
+**Cerrado:** los dos retoques vistos en los dos loaders, el giro medido en fotos (horario, puntas atrasadas) y la cúpula por
+dentro aprobada por el usuario en partida.
 
 ## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
 
