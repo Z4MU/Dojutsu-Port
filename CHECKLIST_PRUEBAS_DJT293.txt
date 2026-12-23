@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-293 (modelo de Drilling Hand of Sage Lightning)
+==========================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-rayo.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant lightning
+      /dojutsunatures aff lightning 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  Cuesta 400 de chakra y hay 30 segundos de espera. Este no se embiste: hay que golpear a mano antes de 3 segundos.
+
+  [ ] 1  /dojutsujutsu cast drilling_hand_of_sage_lightning , con F5: bola enorme casi blanca que tapa la mano, con puas
+         finas de punta azul y rayos gruesos hacia arriba y a los lados.
+  [ ] 2  Puas y rayos cambian todo el rato. Sin cuadros alrededor ni piezas moradas.
+  [ ] 3  Se nota que es el mas fuerte de los cuatro golpes de mano.
+  [ ] 4  No se mete de forma fea en el cuerpo ni en la pierna, quieto y corriendo.
+  [ ] 5  En primera persona la mira queda libre.
+  [ ] 6  Al golpear a un mob se apaga, y el mob queda casi inmovil 1 segundo (nuevo: lo hacia el datapack).
+  [ ] 7  Si no golpeas a nadie, se apaga sola a los 3 segundos.
+  [ ] 8  Con la mano principal izquierda sale en esa mano, separada hacia fuera.

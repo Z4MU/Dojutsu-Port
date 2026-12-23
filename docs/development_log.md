@@ -7503,7 +7503,7 @@ destellos. Corregido por el investigador sobre un borrador (ficha 3.15) y aproba
 
 Tanda del chat principal; fotos revisadas. El abanico cae al suelo por los lados y por detrás, los rayos que cruzan la pierna
 no quedan raros (sin `vfxHandOffset`), la mira queda libre y se apaga solo y al golpear. En Fabric la escena de noche salió
-de día: el cambio de hora va ahora en una escena previa. Falta que lo pruebe el usuario.
+de día: el cambio de hora va ahora en una escena previa. **Probado y aprobado por el usuario, sin anillo. Cerrado.**
 
 
 ### DJT-270: el chapoteo de Rock Gun (2026-12-23)
@@ -7656,3 +7656,20 @@ Visto en los dos loaders con modelos prestados (`tools/pruebas/djt312.json`); el
 
 `arrivalFrames: N`: la llegada usa N fotogramas propios, numerados detras de los de la salida y con su ritmo (Fire Transport,
 DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta verlo en partida con el modelo de fuego.
+
+### DJT-292: en partida, y una chispa por lado (2026-12-23)
+
+Vista en los dos loaders: salen en la mano, no tapan la mira y se apagan solas. De espaldas había momentos sin ninguna: la
+chispa de ese lado estaba en blanco. Las cuatro que rodean la mano ya no faltan nunca; solo parpadean las de los dedos.
+Mismo tamaño. Aprobado por el usuario; falta ver el arreglo en partida y probar el golpe a mano.
+
+## 2026-12-23 · DJT-293 — Drilling Hand tiene modelo, y frena como en el datapack
+
+Aprobado por el usuario sobre el borrador. Ficha 3.25: a pesar del nombre, no hay taladro.
+
+- **Bola casi blanca de unos 0,9 bloques** alrededor del puño (4 cubos cruzados), púas finas de punta azul y rayos gruesos
+  hacia arriba y a los lados. Unos 2 bloques en total. En la serie el puño se transparenta; aquí la bola es opaca.
+- A mitad de tamaño con `vfxModelScale` 2, y separada de la pierna con `vfxHandOffset` [0,15, 0,1].
+- **Recuperado del datapack** (`hit_effects`): lentitud X de 1 segundo al golpeado. El port la había perdido.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt293.json`; el golpe y la lentitud, a mano.

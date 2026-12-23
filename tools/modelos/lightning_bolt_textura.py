@@ -3,8 +3,8 @@
     py -3 tools/modelos/lightning_bolt_textura.py <salida.png>      pinta la textura y su .mcmeta
     PIEZAS, GRUPOS                                                  lo que montar.py lleva a Blockbench
 
-64 x 64 por fotograma, 2 pixeles por unidad de modelo: nueve casillas de 20x20 con una chispa cada una, o ninguna. Que a
-ratos no haya nada es lo que las hace saltar.
+64 x 64 por fotograma, 2 pixeles por unidad de modelo: nueve casillas de 20x20 con una chispa cada una. Las cuatro
+que rodean la mano la llevan siempre, para que se vea alguna desde cualquier lado; las demas faltan a ratos.
 
 Va con vfxModelScale 1.25. La mano mide 4 unidades y acaba 2 detras de la palma, ya escaladas. Cuatro planos la rodean, uno tapa la punta de los dedos y
 tres salen de ella.
@@ -22,10 +22,11 @@ X, Y, DEDOS = 8, 8, 8 - 2 / ESCALA                          # eje de la mano y p
 FUERA = 2.6 / ESCALA                                        # de ese eje a los planos que la rodean
 
 
-def chispa(rnd, out):
-    """Una linea quebrada corta. out: nace en el centro (los dedos) y sale; si no, cruza la casilla por donde caiga."""
+def chispa(rnd, out, blank):
+    """Una linea quebrada corta. out: nace en el centro (los dedos) y sale; si no, cruza la casilla por donde caiga.
+    blank: probabilidad de que no haya ninguna."""
     img, c = np.zeros((SIZE, SIZE, 4), np.uint8), SIZE / 2
-    if rnd.random() < 0.2:
+    if rnd.random() < blank:
         return img
     a = rnd.uniform(0, 2 * np.pi)
     if out:
@@ -46,7 +47,7 @@ def textura():
         img = np.zeros((64, 64, 4), np.uint8)
         for i in range(9):
             row, col = i // 3 * SIZE, i % 3 * SIZE
-            img[row:row + SIZE, col:col + SIZE] = chispa(rnd, i > 4)
+            img[row:row + SIZE, col:col + SIZE] = chispa(rnd, i > 4, 0.0 if i < 4 else 0.25)
         frames.append(img)
     return frames
 

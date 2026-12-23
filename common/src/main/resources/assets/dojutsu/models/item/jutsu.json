@@ -140,6 +140,7 @@
     { "predicate": { "custom_model_data": 3452 }, "model": "dojutsu:item/jutsu_3d/chidori" },
     { "predicate": { "custom_model_data": 3458 }, "model": "dojutsu:item/jutsu_3d/big_ball_rasengan" },
     { "predicate": { "custom_model_data": 3460 }, "model": "dojutsu:item/jutsu_3d/lightning_cutter" },
+    { "predicate": { "custom_model_data": 3465 }, "model": "dojutsu:item/jutsu_3d/drilling_hand_of_sage_lightning" },
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
