@@ -7429,3 +7429,19 @@ lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no
 Fotos revisadas. Los fotogramas de modelo funcionan: la curva del cuerpo cambia en los ticks 6, 8 y 10. Cabeza por delante,
 sin cuadros ni modelos de otra técnica. **Límite:** en primera persona se ve justo por detrás y parece una llama con picos,
 no un dragón. Falta que lo pruebe el usuario.
+
+## 2026-12-23 · DJT-260 — El Rasengan, en la mano
+
+Primer modelo de Viento y primero con texturas **translúcidas**. Bola de 0,5 bloques posada en la palma (antes, solo nubes).
+Aspecto revisado por el investigador: azul medio sin contorno, punto blanco con resplandor cian, vetas finas en varias
+direcciones y una corona de rayitas separada de la bola.
+
+- **Capas:** corteza de fuera muy transparente, cara interior casi opaca, resplandor y núcleo. Las piezas van en el modelo
+  de dentro a fuera, para que salgan bien aunque quien dibuje no ordene por distancia (Blockbench no lo hace).
+- **Solo caras exteriores:** con transparencia, las caras tapadas de cubos solapados se verían. Por eso son 240 piezas de
+  una cara y no una decena de cubos.
+- No cambia cómo se juega: la embestida, el daño y el coste son los mismos.
+
+**Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior,
+también visto: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
+La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 0.0]` (DJT-309), visto en los dos loaders.
