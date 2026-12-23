@@ -28,7 +28,7 @@
 | **Agua** | DJT-280..289 | 7: 2 proyectiles, 2 area, 1 buff, 1 structure, 1 teleport |
 | **Rayo** | DJT-290..299 | 8: **ningún proyectil** — 4 primed_strike, 3 area, 1 teleport |
 
-Orden recomendado: **Fuego → Viento → Tierra → Agua → Rayo**. Fuego tiene la tubería lista; Rayo depende casi
+Desde el 2026-12-23 hay un chat por elemento a la vez (§11). Orden recomendado para modelar: **Fuego → Viento → Tierra → Agua → Rayo**. Fuego tiene la tubería lista; Rayo depende casi
 entero de infraestructura que aún no existe.
 
 ### Reglas para no pisarse
@@ -94,7 +94,7 @@ Ojo: los comandos aparecen con y sin `minecraft:`; un grep de una sola forma ya 
 
 Verificado en el código el 2026-10-11:
 
-- **`teleport` no llama a `VfxService`** → los 5 shunshin (uno por elemento) no pueden mostrar modelo.
+- ~~Los teletransportes no podian mostrar modelo~~ **HECHO en DJT-303**, ver §10.
 - ~~Auras y modelos en el puño~~ **HECHO en DJT-249**, ver §8.
 - **`structure`**: coloca bloques vanilla; si se quiere identidad visual son bloques propios (decisión de diseño).
 - **Estelas** solo existe `fire`. Cada elemento añadirá la suya **al final** del enum.
@@ -155,3 +155,25 @@ Con `"vfxModel3d": true` en `effectParams`, el modelo de la técnica aparece sol
 Ajustes: `vfxModelScale`, `vfxModelOffsetY` (altura del **centro** del modelo sobre los pies), `vfxLifetimeTicks` y
 `animation` (`spin`, `pulseAmplitude`, `pulseRate`, `overshoot`, `frames`, `frameTicks`). Se forma en unos ticks y se encoge en los 4
 últimos. Colores exactos, como en los proyectiles.
+
+## 11. Varios chats a la vez (2026-12-23)
+
+El usuario quiere un chat por elemento. Todos parten de la rama `base-modelos`, que lleva toda la infraestructura
+(modelos pegados al jugador, teletransportes, embestida del Chidori y el Rasengan) y lo hecho en Fuego.
+
+| Elemento | Rama | Carpeta (worktree propio) |
+|---|---|---|
+| Fuego | `arte-fuego` | `Dojutsu Port` |
+| Viento | `arte-viento` | `Dojutsu Port-viento` |
+| Tierra | `arte-tierra` | `Dojutsu Port-tierra` |
+| Agua | `arte-agua` | `Dojutsu Port-agua` |
+| Rayo | `arte-rayo` | `Dojutsu Port-rayo` |
+
+- Trabaja solo en tu carpeta y tu rama. Las de los demas se leen, no se tocan.
+- **Blockbench y el juego van por turnos.** Pide el turno al chat principal y avisa al soltarlo. Sin turno no se abre
+  Blockbench ni se lanza `probar.py`: hay un solo Blockbench y un solo monitor secundario.
+- Lo que no necesita turno (leer, proponer, tests, `preview.py`) se hace cuando se quiera.
+- El rayo del cielo solo lo piden `lightning_bolt` y `kirin` (`skyBolts`). El golpe del Chidori y el Raikiri ya tiene
+  destello y arcos (`impactArcs`, DJT-305).
+- Que aspecto tiene cada tecnica en Naruto: `docs/INVESTIGACION_VISUAL_NARUTO.md`, en la carpeta `Dojutsu Port` mientras
+  no se integre. Que hace en el juego lo decide el datapack.

@@ -15,7 +15,7 @@ PREPARACION
   [ ] 1  F5 y /dojutsujutsu cast fireproof : llamas en pies, brazos, hombros y espalda, y dos bandas cruzadas.
          La cara y el pecho quedan despejados.
   [ ] 2  Dura 10 segundos y desaparece junto con la resistencia al fuego.
-  [ ] 3  Cuesta 80 de chakra y no deja relanzar hasta pasados 10 segundos.
+  [x] 3  Cuesta 80 de chakra y no deja relanzar hasta pasados 10 segundos. (probado en los dos loaders, 2026-12-23)
   [ ] 4  Anda, corre, salta, gira y agachate: la armadura te sigue y las llamas se mueven.
   [ ] 5  En primera persona no se ve la armadura (es a proposito: taparia la vista).
   [ ] 6  Entra en lava o fuego con ella puesta: no te quemas.

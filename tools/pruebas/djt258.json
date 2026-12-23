@@ -1,0 +1,183 @@
+{
+ "libres": [
+  "fire/fire_bullet",
+  "fire/exploding_dragon_strike",
+  "fire/great_fireball",
+  "fire/great_fire_annihilation"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "bala_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    6,
+    8,
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "bala_frente",
+   "vista": "camara:0.5,202,13,180,0",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "bala_lado",
+   "vista": "camara:3.5,202,9,90,0",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bala_diag",
+   "vista": "camara:3,203,12,140,12",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bala_detras",
+   "vista": "camara:0.5,203,5,0,8",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "dragon_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast exploding_dragon_strike"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "bola_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    12,
+    20
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fireball"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "ola_primera",
+   "vista": "primera",
+   "fotos": [
+    8,
+    12,
+    20
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

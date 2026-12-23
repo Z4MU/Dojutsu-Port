@@ -9,7 +9,7 @@ líneas marcadas con `<<<` según el elemento (tabla al final).
 ```
 Vamos a hacer los modelos 3D de los jutsus de FUEGO del mod Dojutsu Port.   <<< elemento
 Tus tickets son DJT-250 a DJT-259.                                          <<< rango
-Tu rama: arte-fuego, creada desde djt-230-toggle-dojutsu.                   <<< rama
+Tu rama: arte-fuego, creada desde base-modelos.                         <<< rama
 
 Contexto:
 - Repo del mod: D:\Projectos programacion\Dojutsu Port (Architectury, Minecraft 1.21.1, NeoForge + Fabric).

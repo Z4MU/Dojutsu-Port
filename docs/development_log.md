@@ -7209,3 +7209,28 @@ Aprobado por el usuario a partir de la investigacion visual (fichas 3.22 a 3.24)
   detras de la victima y chispas sobre ella 1 s. Chidori: 6 arcos cortos y blancos. Raikiri: 9 largos y azules, alguno
   lila. El destello no lo ve quien golpea: lo tendria a medio bloque de los ojos.
 - **`requiresThunder`** en las areas: el Kirin solo sale con tormenta y si no lo dice, sin cobrar, como en el datapack.
+
+### DJT-256 y DJT-257: en partida, en los dos loaders (2026-12-23)
+
+- **Fireproof** en supervivencia (lo probó el chat principal): cobra 80; a los 5 s y a los 9,5 s se rechaza sin cobrar, y
+  a los 10,5 s vuelve a funcionar.
+- **Golpe explosivo:** fotos revisadas. Ojos, colmillos y morro se leen de frente, de lado y en diagonal; melena sin cuadros.
+  **Pendiente:** en primera persona, desde el tick 8, el polvo de `DRAGON_FIRE` tapa la cabeza. Es la misma causa que en la
+  Bala de fuego (`scatter` sobre el eje de vuelo): se arregla allí para las dos estelas.
+- El segundo retoque de la ola (8f76044) no entró en esta tanda.
+
+### DJT-255: segundo retoque de la ola, visto en los dos loaders (2026-12-23)
+
+Sin placa en el centro y con el pie pegado al cuerpo. Modelo cerrado.
+
+## 2026-12-23 · DJT-258 — La Bala de fuego, con cola de lenguas, y las estelas que tapaban
+
+- **Modelo:** la cola era un cono escalonado que acababa en rojo ("una zanahoria"). Ahora son 12 lenguas de 7 a 16
+  unidades y un contorno de llamas alrededor de la bola. 30 piezas; los `bola_*` no cambian, ni la hitbox (0,8).
+- **Color:** naranja claro con manchas, sin rojos, como en el anime. Textura animada de 64×64.
+- **Estelas `fire` y `dragon_fire`:** las partículas nacían en el eje de vuelo, justo entre quien lanza y su proyectil.
+  Ahora nacen en un tubo alrededor, a la medida de su caja. Afecta a todos los proyectiles de fuego.
+- El modelo ya se hace en Blockbench (`fire_bullet.bbmodel`). `fire_bullet.py`, el generador antiguo, queda obsoleto: si se
+  ejecuta, pisa el modelo nuevo.
+
+El usuario aprobó el Golpe explosivo (DJT-257). Tests en verde. **Falta en partida:** `tools/pruebas/djt258.json`.
