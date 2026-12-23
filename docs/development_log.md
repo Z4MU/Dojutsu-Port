@@ -7872,3 +7872,9 @@ En las primeras fotos se notaba el paso del modelo a los bloques. Dos causas:
 Build y tests en verde. Visto en los dos loaders, y salió un fallo: a la altura de los ojos había dos huecos por los que se veían
 el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. **Falta:** volver a ver
 `prision_primera` y que lo pruebe el usuario.
+
+## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
+
+`"vfxWorldLight": true`, opcional, en los modelos puestos en el mundo. Todos se dibujaban a plena luz, y de noche las losas de
+Earth Prison (DJT-274) se veian mas claras que la caja de granito que dejan. Cuando los bloques lo tapan conserva la ultima luz
+que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.

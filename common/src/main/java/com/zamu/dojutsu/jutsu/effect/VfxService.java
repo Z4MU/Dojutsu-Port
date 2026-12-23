@@ -115,9 +115,12 @@ public final class VfxService {
         EffectVfx vfx = EffectVfx.parse(json);
         ProjectileAnimationSpec animation = new ProjectileAnimationSpec(leaving.spinDegreesPerTick(),
                 leaving.pulseAmplitude(), leaving.pulseRate(), leaving.overshoot(), frames, leaving.frameTicks());
-        JutsuVisual.spawn(level, model, vfx.modelScale(), animation, frames * leaving.frameTicks(),
+        JutsuVisual visual = JutsuVisual.spawn(level, model, vfx.modelScale(), animation, frames * leaving.frameTicks(),
                 GsonHelper.getAsBoolean(json, "vfxGrow", true), 0, leaving.frames(),
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, arriving);
+        if (GsonHelper.getAsBoolean(json, "vfxWorldLight", false)) {
+            visual.useWorldLight();
+        }
     }
 
     private static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom,
@@ -128,10 +131,13 @@ public final class VfxService {
         }
         EffectVfx vfx = EffectVfx.parse(jutsu.effectParams().getAsJsonObject());
         JsonObject json = jutsu.effectParams().getAsJsonObject();
-        JutsuVisual.spawn(level, model, vfx.modelScale() * scale, ProjectileAnimationSpec.parse(json),
+        JutsuVisual visual = JutsuVisual.spawn(level, model, vfx.modelScale() * scale, ProjectileAnimationSpec.parse(json),
                 durationTicks > 0 ? durationTicks : vfx.lifetimeTicks(),
                 GsonHelper.getAsBoolean(json, "vfxGrow", true), GsonHelper.getAsInt(json, "vfxIntroFrames", 0), 0,
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, hiddenFrom);
+        if (GsonHelper.getAsBoolean(json, "vfxWorldLight", false)) {
+            visual.useWorldLight();
+        }
     }
 
     private static void burst(ServerLevel level, JutsuEntry jutsu, Vec3 at, double radius) {
