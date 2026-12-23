@@ -1,0 +1,21 @@
+CHECKLIST DE PRUEBAS - DJT-257 (Golpe explosivo, la cabeza de dragon)
+=====================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsunatures grant fire
+      /dojutsunatures aff fire 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  [ ] 1  /dojutsujutsu cast exploding_dragon_strike : sale una cabeza de dragon con ojos, ceño, colmillos,
+         cuernos y dos bigotes largos. Los ojos se ven de frente y de lado.
+  [ ] 2  Vuela con el morro por delante, tambien hacia arriba y hacia abajo, sin rodar.
+  [ ] 3  La melena se MUEVE hacia atras, sin cuadros alrededor de las llamas.
+  [ ] 4  En primera persona no tapa la pantalla al salir.
+  [ ] 5  Explota donde choca, igual que antes.
+  [ ] 6  Con otro jugador: lo ve igual que tu.

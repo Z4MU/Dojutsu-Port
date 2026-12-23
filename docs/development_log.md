@@ -7134,3 +7134,14 @@ rueda cambia el tamano; tres deslizadores afinan de cuarto en cuarto de pixel; a
 
 Probado en los dos loaders con un jugador: lo que reparte el servidor coincide con lo elegido, tambien al entrar con una
 posicion guardada. **Pendiente:** verlo desde un segundo jugador (criterio de cierre del plan).
+
+## 2026-12-23 · DJT-257 — El Golpe explosivo tiene cara
+
+- **Cabeza rehecha** (68 piezas, eran 71). Los ojos ya existían, pero el morro inclinado los tapaba. El morro va ahora
+  recto y más estrecho, los ojos en la esquina (se ven de frente y de lado), bajo un ceño inclinado.
+- Colmillos arriba y abajo que se cruzan, cuernos hacia atrás y dos bigotes largos, como el Bakuryūgeki.
+- La melena eran varillas; ahora son lenguas recortadas que fluyen hacia atrás.
+- **Textura animada de 128×128:** piel con escamas que no se mueven y fuego que corre por debajo.
+- Mismo cráneo, hitbox (1,03), escala y números del jutsu que antes.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt257.json`, que incluye la ola de frente ya retocada.
