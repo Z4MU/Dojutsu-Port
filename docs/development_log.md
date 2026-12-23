@@ -7490,3 +7490,8 @@ que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
 
 Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
 modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
+
+### DJT-274: cerrado (2026-12-23)
+
+Aprobado por el usuario en partida, con su velocidad y sus sonidos. Pidió que de noche las losas no se vieran más claras que la
+caja: `vfxWorldLight` (DJT-317), visto en los dos loaders de día, de noche y con antorchas.

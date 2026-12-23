@@ -43,7 +43,8 @@
      "soundPitch": 0.7,
      "soundRange": 16.0,
      "dust": 100
-    }
+    },
+    "vfxWorldLight": true
    }
   }
  },
