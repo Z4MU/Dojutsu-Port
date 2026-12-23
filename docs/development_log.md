@@ -7761,3 +7761,9 @@ de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y d
 - Siguen el sonido y las partículas de siempre.
 
 Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt282.json`).
+
+### DJT-292 y DJT-293: en partida, en los dos loaders (2026-12-23)
+
+Fotos revisadas. Lightning Bolt: siempre hay alguna chispa, también de espaldas. Drilling Hand: se lee como bola de púas,
+separada de la pierna, y en primera persona deja libre la mira pero llena la esquina inferior derecha. **Sin comprobar:** los
+dos golpes, la lentitud, el apagado y la noche de Drilling Hand.
