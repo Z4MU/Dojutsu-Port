@@ -7425,3 +7425,11 @@ Visto en los dos loaders con modelos prestados (`tools/pruebas/djt312.json`); el
 
 `arrivalFrames: N`: la llegada usa N fotogramas propios, numerados detras de los de la salida y con su ritmo (Fire Transport,
 DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta verlo en partida con el modelo de fuego.
+
+## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
+
+- **`trailRadius`** (proyectil, bloques): de donde nace la estela cuando el modelo es mas ancho que la caja con la que golpea
+  (las aspas del Rasenshuriken). Sin el, medio `hitboxSize`, como antes.
+- **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
+  lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
+- Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
