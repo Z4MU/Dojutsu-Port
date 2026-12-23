@@ -1,0 +1,121 @@
+{
+ "libres": [
+  "water/water_prison",
+  "earth/earth_prison"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant water",
+    "dojutsunatures grant earth",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 219 -6 8 226 34 air",
+    "fill 1 200 6 2 201 8 oak_planks",
+    "setblock 1 200 5 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
+    "setblock 0 201 6 wall_torch[facing=west]",
+    "setblock -1 200 8 poppy",
+    "fill -3 200 4 3 199 10 coarse_dirt replace smooth_sandstone",
+    "setblock -1 200 8 poppy",
+    "clone -3 199 3 3 205 11 -3 219 3",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative",
+    "@8 execute if blocks -3 199 3 3 205 11 -3 219 3 all"
+   ]
+  },
+  {
+   "nombre": "agua",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    10,
+    40
+   ],
+   "comandos": [
+    "summon cow 0.5 200 6.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:40}],Health:40f}",
+    "@4 dojutsujutsu cast water_prison"
+   ]
+  },
+  {
+   "nombre": "agua_dentro",
+   "vista": "camara:0.5,202.4,6.9,180,10",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "execute if block 0 202 7 water",
+    "execute if block 0 202 8 barrier",
+    "execute if block 1 200 5 chest"
+   ]
+  },
+  {
+   "nombre": "agua_ahogo",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    400
+   ],
+   "comandos": [
+    "@390 data get entity @e[type=cow,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "agua_fin",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    90
+   ],
+   "comandos": [
+    "@80 execute if blocks -3 199 3 3 205 11 -3 219 3 all"
+   ]
+  },
+  {
+   "nombre": "tierra",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "summon cow -6 200 8 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:40}],Health:40f}",
+    "@4 dojutsujutsu cast earth_prison",
+    "@7 execute if block -7 201 8 granite"
+   ]
+  },
+  {
+   "nombre": "dos_jaulas",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[type=cow]",
+    "summon cow 0.5 200 7 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:40}],Health:40f}",
+    "@4 dojutsujutsu cast water_prison",
+    "@10 execute if block 0 202 7 water"
+   ]
+  }
+ ]
+}
