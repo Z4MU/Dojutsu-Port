@@ -7672,7 +7672,10 @@ Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y 
 - **Vaca atravesada sin daño:** al crecer entre dos ticks, el centro de la hoja podía quedar ya dentro de la caja engordada del
   objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
 
-Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.
+Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Aprobado por el usuario en partida.** Cerrado.
+
+
+
 
 ## 2026-12-23 · DJT-312 — Disco, estela de viento y modelo de impacto
 
@@ -7812,3 +7815,33 @@ Earth Prison (DJT-274).
 
 Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
 DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
+
+
+## 2026-12-23 · DJT-282 — Water Instantaneous Body, una columna de agua que se desploma
+
+- **Modelo:** no hay imagen de esta técnica en el anime. La columna es propuesta del investigador (ficha 3.36) y la corona de
+  gotas redondas sale de la guía de arte. Borrador aprobado por el usuario sin cambios.
+- **Cinco fotogramas** de 4 ticks: columna, desplome, corona, corona baja y charco con ondas (3311 y 13111 a 13114). El suelo
+  es la y = 8 del modelo: `vfxModelOffsetY` 0. Sin giro ni latido.
+- `agua.py`: `drops` (coronas de gotas) y `puddle` (charcos vistos desde arriba), que también usará Water Prison.
+- Siguen el sonido y las partículas de siempre.
+
+Build y tests en verde. Visto en los dos loaders y **aprobado por el usuario en partida**, con un cambio: el charco final se
+encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotograma (13115) que repite el modelo del charco.
+
+## 2026-12-23 · DJT-283 — Water Prison, el agua sube y se cierra en una esfera
+
+- **Modelo:** charco, lenguas torcidas que suben y se cierran, y esfera de 5 bloques con la espiral blanca (ficha 3.33 y propuesta
+  del investigador). Borrador aprobado por el usuario. Al acabar, los mismos fotogramas del revés.
+- **Seis fotogramas:** cinco de cierre (20 ticks, `vfxIntroFrames` 5) y la esfera (3310 y 13101 a 13105). La espiral gira con la
+  textura animada, sin gastar fotogramas.
+- **La esfera es de cubos de medio bloque** y solo lleva las caras de fuera: con las de dentro, el agua se vería doble. La textura
+  se pinta según el punto de la esfera donde cae cada píxel, para que los dibujos sigan de una cara a otra. La textura
+  translúcida deja ver a la víctima.
+- `vfxModelOffsetY` 2,5: el centro del modelo es el de la esfera, y así cabe entera.
+- `tools/modelos/fotogramas.py`: escribir y montar los fotogramas que comparten textura; lo usa también DJT-282.
+- **Sonidos** (propuesta del investigador; el datapack no tenía ninguno): chapoteo suave al salir el charco y fuerte al cerrarse
+  (`close`, DJT-316).
+- Los bloques se quitan cuando la esfera empieza a abrirse (DJT-316): si acabaran a la vez, el cubo de agua quedaría a la vista.
+
+Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt283.json`).

@@ -17,7 +17,7 @@ El jutsu tiene 30 segundos de espera, compartidos con los otros Cuerpos Parpadea
   [ ] 1  /dojutsujutsu cast water_instantaneous_body en primera persona: al llegar ves el corro de particulas y
          ninguna columna encima de ti.
   [ ] 2  Con F5 (de espaldas): te envuelve una columna de agua, se desploma en una corona de gotas y queda un
-         charco con ondas que desaparece. Un segundo en total.
+         charco con ondas que desaparece. Poco mas de un segundo en total.
   [ ] 3  La columna mide como una persona y el charco queda en el suelo, sin parpadear ni flotar.
   [ ] 4  El velo de la columna y el charco se ven translucidos, sin cuadros negros.
   [ ] 5  No gira ni late.
