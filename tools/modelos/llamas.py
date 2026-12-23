@@ -40,18 +40,20 @@ def rising(noise, f, height):
 
 
 def flame(seed, size, peaks, lean):
-    """FRAMES llamas recortadas de size x size, con la base abajo. peaks: (sitio, alto, ancho), en fracciones de size.
+    """FRAMES llamas recortadas de size (lado, o (alto, ancho)), base abajo. peaks: (sitio, alto, ancho), en fracciones.
     lean: cuanto se inclina la punta hacia la derecha, tambien en fraccion."""
     rnd = np.random.default_rng(seed)
-    noise = smooth_noise(rnd, FRAMES, size, 1, 1)
-    y, x = (np.mgrid[0:size, 0:size] + 0.5) / size
+    high, wide = size if isinstance(size, tuple) else (size, size)
+    noise = smooth_noise(rnd, FRAMES, wide, 1, 1)
+    y, x = np.mgrid[0:high, 0:wide] + 0.5
+    y, x = y / high, x / wide
     up = 1 - y
     out = []
     for f in range(FRAMES):
         t = 2 * np.pi * f / FRAMES
         xs = x - lean * up ** 1.6 - 0.05 * np.sin(t + 3 * up) * up
         top = np.max([h * (1 - (np.abs(xs - c) / w) ** 1.6) + 0.06 * np.sin(t + 30 * c) for c, h, w in peaks], axis=0)
-        out.append(tones((top - up) * 2.6 + (rising(noise, f, size) - 0.5) * 0.55 * (0.3 + up), FLAME))
+        out.append(tones((top - up) * 2.6 + (rising(noise, f, high) - 0.5) * 0.55 * (0.3 + up), FLAME))
     return out
 
 

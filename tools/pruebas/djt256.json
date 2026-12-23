@@ -1,0 +1,174 @@
+{
+ "libres": [
+  "fire/fireproof",
+  "fire/great_fire_annihilation"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "armadura_frente",
+   "vista": "frente",
+   "fotos": [
+    6,
+    40
+   ],
+   "comandos": [
+    "dojutsujutsu cast fireproof"
+   ]
+  },
+  {
+   "nombre": "armadura_espalda",
+   "vista": "espalda",
+   "fotos": [
+    4
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "armadura_primera",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "armadura_lado",
+   "vista": "camara:3.5,201.6,0.5,90,5",
+   "fotos": [
+    4
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "armadura_a_los_9s",
+   "vista": "frente",
+   "fotos": [
+    100
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "armadura_acabada",
+   "vista": "frente",
+   "fotos": [
+    60
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "ola_crece_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    12,
+    20,
+    28
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "ola_crece_lado",
+   "vista": "camara:14,203,14,90,8",
+   "fotos": [
+    6,
+    12,
+    18,
+    26
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "ola_crece_frente",
+   "vista": "camara:0.5,203,28,180,8",
+   "fotos": [
+    8,
+    14,
+    20
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

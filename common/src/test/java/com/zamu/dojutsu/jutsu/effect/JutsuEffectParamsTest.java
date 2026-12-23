@@ -43,7 +43,7 @@ class JutsuEffectParamsTest {
 
     @Test
     void elAuraDuraLoQueElEfectoMasLargo() {
-        assertEquals(20, BuffEffect.Params.parse(effectParams("fire/fireproof")).durationTicks()); // DJT-249
+        assertEquals(200, BuffEffect.Params.parse(effectParams("fire/fireproof")).durationTicks()); // DJT-256
         assertEquals(600, BuffEffect.Params.parse(effectParams("wind/wind_mode")).durationTicks());
         assertEquals(0, BuffEffect.Params.parse(new JsonObject()).durationTicks());
     }
@@ -129,11 +129,11 @@ class JutsuEffectParamsTest {
     }
 
     @Test
-    void buffDeFireproofCoincideConElDatapack() {
+    void buffDeFireproofDuraDiezSegundos() {
         BuffEffect.Params p = BuffEffect.Params.parse(effectParams("fire/fireproof"));
         assertEquals(1, p.effects().size());
-        assertEquals("minecraft:fire_resistance", p.effects().get(0).id()); // effect give 1 0 true
-        assertEquals(1, p.effects().get(0).seconds());
+        assertEquals("minecraft:fire_resistance", p.effects().get(0).id());
+        assertEquals(10, p.effects().get(0).seconds()); // el datapack da 1; 10 por decision del usuario (DJT-256)
         assertEquals(0, p.effects().get(0).amplifier());
     }
 

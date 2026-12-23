@@ -1,11 +1,15 @@
 {
   "id": "fireproof",
-  "chakraCost": 20,
-  "cooldownTicks": 0,
+  "chakraCost": 80,
+  "cooldownTicks": 200,
   "affinity": { "nature": "fire", "amount": 50 },
   "category": "fire",
   "effect": "buff",
   "effectParams": {
-    "effects": [ { "id": "minecraft:fire_resistance", "seconds": 1, "amplifier": 0 } ]
+    "effects": [ { "id": "minecraft:fire_resistance", "seconds": 10, "amplifier": 0 } ],
+    "vfxModel3d": true,
+    "vfxModelScale": 1.0,
+    "vfxCount": 0,
+    "animation": { "spin": 0, "pulseAmplitude": 0.02, "pulseRate": 0.4 }
   }
 }

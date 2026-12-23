@@ -8,8 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Familia BUFF (F4/DJT-076): efectos de pocion temporales sobre el <b>caster</b>. Piloto:
- * {@code fireproof} (fire_resistance 1s — literal del datapack: {@code effect give @s
- * fire_resistance 1 0 true}).
+ * {@code fireproof} (fire_resistance 10 s; el datapack da 1 s, y se alargo por decision del usuario en DJT-256).
  *
  * <p>Parametros: {@code effects} — lista de {@link MobEffectSpec}.
  */

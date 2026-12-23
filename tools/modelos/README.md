@@ -100,3 +100,8 @@ Exporta con *File > Export > Java Block/Item* a `assets/dojutsu/models/item/juts
 - **Llamas:** cubos de grosor 0 con las dos caras pintadas, sin llamarlos `bola_*`. De canto no se ven: hacen falta de
   frente al vuelo (para quien lanza) y a lo largo de él (para los demás).
 - **Superficies grandes:** UV por proyección plana sobre un solo dibujo por lado; así los escalones no se notan.
+
+## Estilo nuevo (DJT-254 en adelante)
+
+- `llamas.py`: pinta fuego animado (16 fotogramas y su `.mcmeta`). Lo usan los `*_textura.py`.
+- `montar.py`: monta, exporta y fotografía un proyecto en Blockbench a través de `blockbench.py`.

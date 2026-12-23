@@ -1,0 +1,23 @@
+CHECKLIST DE PRUEBAS - DJT-256 (Fireproof, la armadura de llamas)
+=================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsunatures grant fire
+      /dojutsunatures aff fire 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  [ ] 1  F5 y /dojutsujutsu cast fireproof : llamas en pies, brazos, hombros y espalda, y dos bandas cruzadas.
+         La cara y el pecho quedan despejados.
+  [ ] 2  Dura 10 segundos y desaparece junto con la resistencia al fuego.
+  [ ] 3  Cuesta 80 de chakra y no deja relanzar hasta pasados 10 segundos.
+  [ ] 4  Anda, corre, salta, gira y agachate: la armadura te sigue y las llamas se mueven.
+  [ ] 5  En primera persona no se ve la armadura (es a proposito: taparia la vista).
+  [ ] 6  Entra en lava o fuego con ella puesta: no te quemas.
+  [ ] 7  Con una armadura normal puesta: se ven las dos sin parpadeos.
+  [ ] 8  Con otro jugador: la ve en ti, y no en el.
