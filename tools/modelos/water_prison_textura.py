@@ -23,6 +23,9 @@ SLOTS = {}
 for i, key in enumerate(["ball_ns", "ball_ew", "ball_up", "puddle", "f2_ns", "f2_ew", "f3_ns", "f3_ew", "f4_ns", "f4_ew",
                          "f4_up", "f5_ns", "f5_ew", "f5_up", "crown", "f2_down"]):
     SLOTS[key] = (i % 4 * SIDE, i // 4 * SIDE)
+# Lo que se ve desde abajo, a media casilla: la otra media es igual girada 180 grados. Caben en lo que dejan libre las
+# lenguas bajas (f2), que no pasan de la mitad de la esfera, y la espuma.
+HALVES = {"ball_down": (0, 64), "f3_down": (64, 64), "f4_down": (128, 224)}
 
 
 def ball():
@@ -69,6 +72,8 @@ def water(view, cut=None):
 
 def pieces():
     out = {"ball_" + v: water(v) for v in ("ns", "ew", "up")}
+    for key in HALVES:
+        out[key] = water("down", CLOSING.get(key[:2]))
     out["puddle"] = puddle(301, SIDE, 3)
     for key in SLOTS:
         if key[:2] in CLOSING:
@@ -88,6 +93,8 @@ def sheet():
         for key, (x, y) in SLOTS.items():
             h, w = art[key][f].shape[:2]
             img[y:y + h, x:x + w] = art[key][f]
+        for key, (x, y) in HALVES.items():
+            img[y:y + SIDE // 2, x:x + SIDE] = art[key][f][:SIDE // 2]
         frames.append(img)
     return frames
 

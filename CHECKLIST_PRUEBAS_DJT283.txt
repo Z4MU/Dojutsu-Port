@@ -21,6 +21,7 @@ Ponte a menos de 10 bloques de un animal. La prision dura 25 segundos.
   [ ] 4  Con dos animales, solo atrapa al mas cercano.
   [ ] 5  Al acabar, la esfera se abre, cae y vuelve a ser un charco. El terreno queda como estaba.
          El cubo de agua desaparece antes de que se abra: no queda a la vista.
-  [ ] 6  Desde muy cerca y de noche se ve bien, sin cuadros negros ni parpadeos.
+  [ ] 6  Desde muy cerca y de noche se ve bien, sin cuadros negros, huecos ni parpadeos. (El recuadro negro
+         al apuntar a la prision es normal: Minecraft marca el bloque invisible.)
   [ ] 7  Con otro jugador: que te atrape a ti y mira como se ve desde dentro.
   [ ] 8  Suena un chapoteo suave al salir el charco y otro fuerte y grave al cerrarse.
