@@ -20,6 +20,6 @@ Para lanzarlo:  /dojutsujutsu cast rasenshuriken
   [ ] 5  Lanzado en varias direcciones (norte, sur, arriba, abajo) se ve bien siempre.
   [ ] 6  Al chocar crece una cupula blanca de 6 bloques de radio y desaparece deprisa con un estallido blanco.
   [ ] 7  Los trazos de la cupula parecen un remolino, no un parpadeo.
-  [ ] 8  Dentro de la cupula: se ve blanco, pero sin cegar demasiado.
+  [ ] 8  Dentro de la cupula se distingue lo que hay fuera entre los trazos blancos.
   [ ] 9  Golpea a un mob: el dano y el alcance son los de siempre.
   [ ] 10 De noche, ni el disco ni la cupula quedan grises.

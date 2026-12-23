@@ -3,7 +3,8 @@
     py -3 tools/modelos/rasenshuriken_cupula_textura.py <salida.png>      (escribe tambien <salida.png>.mcmeta)
 
 256 x 256 por fotograma, 16 fotogramas en vertical. Una cara de 64 x 64 por cada lado de la esfera, para que los trazos
-casen en las juntas: arriba +X +Y +Z y debajo -X -Y -Z, cada columna un eje. Las caras de dentro usan las mismas.
+casen en las juntas: arriba +X +Y +Z y debajo -X -Y -Z, cada columna un eje. Desde y=128, las mismas para las
+caras de dentro, a media opacidad: con la de fuera, quien quedaba dentro lo veia todo blanco (prueba del usuario).
 
 Ficha 3.17 de docs/INVESTIGACION_VISUAL_NARUTO.md: blanca y casi opaca, con pinceladas curvas anchas en el centro y
 afiladas en las puntas, que siguen la redondez como un remolino. Giran en torno a un mismo eje inclinado y
@@ -16,7 +17,7 @@ import numpy as np
 from llamas import FRAMES, save
 
 BODY, SHADE, STROKE, CYAN = (250, 253, 255), (236, 243, 247), (206, 211, 214), (158, 222, 246)
-ALPHA, HOLD = 226, 4
+ALPHA, INSIDE, HOLD = 226, 113, 4
 AXIS = np.array((0.5, 0.7, 0.5)) / np.linalg.norm((0.5, 0.7, 0.5))
 SIDE = np.cross(AXIS, (0.0, 0.0, 1.0))
 SIDE /= np.linalg.norm(SIDE)
@@ -91,5 +92,7 @@ if __name__ == "__main__":
         img = np.zeros((256, 256, 4), np.uint8)
         for k, axis in enumerate("xyz"):
             img[0:64, 64 * k:64 * k + 64], img[64:128, 64 * k:64 * k + 64] = face(axis, 1, f), face(axis, -1, f)
+        img[128:] = img[:128]
+        img[128:, :192, 3] = INSIDE
         frames.append(img)
     save(frames, sys.argv[1], 1)
