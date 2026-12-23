@@ -1,0 +1,23 @@
+CHECKLIST DE PRUEBAS - DJT-255 (Gran aniquilacion, estilo nuevo, y humo a los lados)
+====================================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsunatures grant fire
+      /dojutsunatures aff fire 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  [ ] 1  /dojutsujutsu cast great_fire_annihilation : sale una OLA a ras de suelo, con la cresta enroscada.
+  [ ] 2  Las llamas se MUEVEN (la textura esta animada) y no se ven cuadros alrededor.
+  [ ] 3  La ola CRECE mientras avanza, hasta el doble, sin hundirse en el suelo y sin saltos.
+  [ ] 4  En primera persona no tapa la pantalla al salir.
+  [ ] 5  Sube un escalon, baja un desnivel y estalla en un muro.
+  [ ] 6  /dojutsujutsu cast great_fireball : el humo sale por los lados y no tapa la bola.
+  [ ] 7  /dojutsujutsu cast fire_bullet : el humo tampoco tapa. El polvo naranja SI la tapa todavia: se arregla
+         con su modelo nuevo.
+  [ ] 8  Con otro jugador: ve la ola igual que tu.

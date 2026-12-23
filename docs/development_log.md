@@ -7078,6 +7078,22 @@ Tanda del chat principal con `tools/pruebas/djt255.json`; fotos revisadas. La ol
 se distingue del fuego que deja. El humo ya no tapa la Gran bola. Falta el visto bueno del usuario.
 **Para el ticket de la Bala de fuego:** en primera persona el polvo naranja de su estela la tapa entre los ticks 4 y 12.
 
+### DJT-255: la ola crece (2026-12-23)
+
+`growTo` 2 y `growTicks` 20 en `great_fire_annihilation`, por decisión del usuario: nace como antes y llega al doble,
+modelo y hitbox. Dañaba en un radio de 5 bloques y solo se veían 3 de ancho. Falta verla crecer en partida.
+
+## 2026-12-23 · DJT-256 — Fireproof: la armadura de llamas
+
+- **Modelo:** 34 piezas pegadas al cuerpo: aro al pie, contorno por fuera de los brazos, hombreras, cresta en la
+  espalda y dos bandas cruzadas. Cara y pecho despejados. Textura animada de 64×64, a 16 píxeles por bloque.
+- **DIVERGENCIA del datapack, decidida por el usuario:** 10 s de resistencia al fuego (era 1), 80 de chakra (eran 20) y
+  10 s de enfriamiento (no tenía). El aura dura lo mismo que el efecto.
+- Sin partículas (`vfxCount` 0) y sin giro: las hombreras y la cresta tienen que quedar en su sitio.
+- `llamas.flame` admite ahora sprites que no son cuadrados.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt256.json`, junto con la ola que crece.
+
 ## 2026-12-23 · DJT-303 — Los teletransportes se ven, y pueden llevar modelo
 
 - **`JutsuVisual`**: entidad propia para un modelo puesto en un sitio un momento. Sustituye al `ItemDisplay` de DJT-239, que
