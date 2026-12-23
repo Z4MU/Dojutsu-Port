@@ -57,4 +57,32 @@ class PrisonEffectTest {
             return PrisonEffect.Params.parse(json.getAsJsonObject("effectParams"));
         }
     }
+
+    @Test
+    void elGolpeAlCerrarseEsOpcionalYNoRepiteElSonidoDeLanzar() {
+        com.google.gson.JsonObject json = com.google.gson.JsonParser.parseString(
+                "{\"sound\": \"minecraft:block.stone.place\"}").getAsJsonObject();
+        PrisonEffect.Params sinGolpe = PrisonEffect.Params.parse(json);
+        org.junit.jupiter.api.Assertions.assertTrue(sinGolpe.closeSfx().sound().isEmpty());
+        org.junit.jupiter.api.Assertions.assertEquals(0, sinGolpe.closeDust());
+
+        json.add("close", com.google.gson.JsonParser.parseString(
+                "{\"sound\": \"minecraft:block.anvil.land\", \"soundPitch\": 0.5, \"dust\": 40}"));
+        PrisonEffect.Params conGolpe = PrisonEffect.Params.parse(json);
+        org.junit.jupiter.api.Assertions.assertEquals("minecraft:block.anvil.land",
+                conGolpe.closeSfx().sound().orElseThrow().toString());
+        org.junit.jupiter.api.Assertions.assertEquals(0.5F, conGolpe.closeSfx().pitch());
+        org.junit.jupiter.api.Assertions.assertEquals(40, conGolpe.closeDust());
+    }
+
+    @Test
+    void elModeloQueSeDeshaceLoHaceCuandoYaNoHayBloques() {
+        com.google.gson.JsonObject json = com.google.gson.JsonParser.parseString(
+                "{\"durationTicks\": 500, \"closeTicks\": 20}").getAsJsonObject();
+        org.junit.jupiter.api.Assertions.assertEquals(520, PrisonEffect.Params.parse(json).modelTicks());
+        json.addProperty("vfxIntroFrames", 5);
+        org.junit.jupiter.api.Assertions.assertEquals(540, PrisonEffect.Params.parse(json).modelTicks());
+        json.addProperty("durationTicks", 0);
+        org.junit.jupiter.api.Assertions.assertEquals(0, PrisonEffect.Params.parse(json).modelTicks());
+    }
 }

@@ -6,6 +6,8 @@
   "category": "water",
   "effect": "prison",
   "effectParams": { "range": 10.0, "shell": "minecraft:barrier", "fill": "minecraft:water", "radius": 2, "height": 5, "durationTicks": 500, "closeTicks": 20,
+    "sound": "minecraft:entity.generic.splash", "soundSource": "player", "soundVolume": 0.6, "soundPitch": 0.8, "soundRange": 16.0,
+    "close": { "sound": "minecraft:entity.player.splash.high_speed", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.7, "soundRange": 16.0 },
     "vfxModel3d": true, "vfxModelScale": 1.0, "vfxModelOffsetY": 2.5, "vfxGrow": false, "vfxIntroFrames": 5,
     "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 6, "frameTicks": 4 } }
 }

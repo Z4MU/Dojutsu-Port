@@ -7435,6 +7435,15 @@ DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta ver
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
 
+## 2026-12-23 · DJT-316 — La prision suena y levanta polvo al cerrarse
+
+`"close": { "sound", "soundVolume", "soundPitch", "soundRange", "dust" }` en la familia prision, opcional: pasa en el instante en
+que aparece la caja (`closeTicks`). `dust` es cuantos trozos del bloque de la pared saltan a ras de suelo, por fuera. Lo pidio
+Earth Prison (DJT-274).
+
+Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
+DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
+
 ## 2026-12-23 · DJT-282 — Water Instantaneous Body, una columna de agua que se desploma
 
 - **Modelo:** no hay imagen de esta técnica en el anime. La columna es propuesta del investigador (ficha 3.36) y la corona de
@@ -7458,7 +7467,8 @@ encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotogr
   translúcida deja ver a la víctima.
 - `vfxModelOffsetY` 2,5: el centro del modelo es el de la esfera, y así cabe entera.
 - `tools/modelos/fotogramas.py`: escribir y montar los fotogramas que comparten textura; lo usa también DJT-282.
-- **Pedido al hub:** quitar los bloques cuando la esfera empieza a abrirse. Jaula y modelo acaban a la vez, y el cubo de agua
-  quedaría a la vista un segundo. También el sonido del cierre (DJT-316).
+- **Sonidos** (propuesta del investigador; el datapack no tenía ninguno): chapoteo suave al salir el charco y fuerte al cerrarse
+  (`close`, DJT-316).
+- Los bloques se quitan cuando la esfera empieza a abrirse (DJT-316): si acabaran a la vez, el cubo de agua quedaría a la vista.
 
 Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt283.json`).

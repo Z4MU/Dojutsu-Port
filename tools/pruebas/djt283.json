@@ -19,6 +19,18 @@
     "height": 5,
     "durationTicks": 60,
     "closeTicks": 20,
+    "sound": "minecraft:entity.generic.splash",
+    "soundSource": "player",
+    "soundVolume": 0.6,
+    "soundPitch": 0.8,
+    "soundRange": 16.0,
+    "close": {
+     "sound": "minecraft:entity.player.splash.high_speed",
+     "soundSource": "player",
+     "soundVolume": 1.0,
+     "soundPitch": 0.7,
+     "soundRange": 16.0
+    },
     "vfxModel3d": true,
     "vfxModelScale": 1.0,
     "vfxModelOffsetY": 2.5,
@@ -77,13 +89,15 @@
     20,
     23,
     40,
-    68,
-    72,
-    76,
     80,
+    82,
+    83,
     84,
-    90,
-    110
+    88,
+    92,
+    96,
+    100,
+    104
    ],
    "comandos": [
     "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
@@ -113,13 +127,15 @@
     20,
     23,
     40,
-    68,
-    72,
-    76,
     80,
+    82,
+    83,
     84,
-    90,
-    110
+    88,
+    92,
+    96,
+    100,
+    104
    ],
    "comandos": [
     "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
@@ -149,13 +165,15 @@
     20,
     23,
     40,
-    68,
-    72,
-    76,
     80,
+    82,
+    83,
     84,
-    90,
-    110
+    88,
+    92,
+    96,
+    100,
+    104
    ],
    "comandos": [
     "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
@@ -200,7 +218,7 @@
    "nombre": "fin",
    "vista": "primera",
    "fotos": [
-    110
+    130
    ],
    "comandos": [
     "kill @e[tag=v]",
