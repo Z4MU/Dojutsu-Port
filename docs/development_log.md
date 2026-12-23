@@ -6938,3 +6938,22 @@ como siempre.
 - **Arte:** de lado parece un montón de ladrillos marrones, y en primera persona la tapa su propio rastro de fuego.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
+
+## 2026-12-23 · DJT-254 — La Gran bola de fuego, más elaborada y fiel al anime
+
+El usuario veía los modelos simples. Muestra del estilo nuevo, a partir de `docs/INVESTIGACION_VISUAL_NARUTO.md` (3.6):
+
+- **Colores al derecho.** En el anime el borde del fuego brilla y lo oscuro son manchas por dentro; DJT-251 lo tenía al
+  revés.
+- **Esfera de verdad:** 25 cajas centradas, todas las que caben justas en una bola de vóxeles (antes 13). Las UV son
+  una **proyección plana** del disco de cada lado, así que el dibujo casa de un escalón al siguiente. Mismo diámetro:
+  la hitbox sigue en 1,94.
+- **Seis lados distintos:** tres discos de lava, cada uno en dos lados y uno de ellos en espejo.
+- **Llamas:** 20 planos de grosor 0 con textura recortada: corona de frente (la ve quien lanza), lenguas a lo largo del
+  vuelo barridas hacia atrás (las ven los demás), dos arcos que orbitan con el giro y una cola en cruz.
+- **Primera textura animada del mod:** 64×64, 16 fotogramas y `.mcmeta`, sin código. A escala 2 da 16 píxeles por
+  bloque, lo normal en Minecraft.
+
+Modelo en Blockbench (`tools/modelos/great_fireball.bbmodel`); la textura la pinta
+`tools/modelos/great_fireball_textura.py`. `tools/modelos/blockbench.py` es el cliente del MCP, que se había perdido
+con los temporales. Build verde, 1169 tests. **Falta la pasada en partida:** animación y recorte no están probados.

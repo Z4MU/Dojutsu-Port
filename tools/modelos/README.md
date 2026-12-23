@@ -91,3 +91,12 @@ Tres cosas que Blockbench 5 hace mal por defecto, y que en partida no avisan:
    (Minecraft usa esos valores por defecto) y `Jutsu3dFitTest` lo tiene en cuenta.
 
 Exporta con *File > Export > Java Block/Item* a `assets/dojutsu/models/item/jutsu_3d/<jutsu>.json`.
+
+## Textura animada y llamas recortadas (desde DJT-254)
+
+- **Hablar con Blockbench** desde un chat sin sus herramientas: `tools/modelos/blockbench.py`.
+- **Animar:** fotogramas en vertical y un `<textura>.png.mcmeta` con `{"animation": {"frametime": 2}}`. En Blockbench,
+  la textura lleva `uv_width` y `uv_height` de 16; el modelo no cambia.
+- **Llamas:** cubos de grosor 0 con las dos caras pintadas, sin llamarlos `bola_*`. De canto no se ven: hacen falta de
+  frente al vuelo (para quien lanza) y a lo largo de él (para los demás).
+- **Superficies grandes:** UV por proyección plana sobre un solo dibujo por lado; así los escalones no se notan.

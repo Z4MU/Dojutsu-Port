@@ -1,0 +1,16 @@
+CHECKLIST DE PRUEBAS - DJT-254 (Gran bola de fuego, modelo nuevo)
+=================================================================
+En los DOS loaders. Sitio abierto, con  /gamerule doFireTick false .
+    /dojutsuchakra setmax 1000      /dojutsuchakra full      /dojutsunatures aff fire 500
+    /dojutsujutsu learn great_fireball      /dojutsujutsu cast great_fireball
+Para verla quieta:  /tick freeze  justo despues de lanzar, y  /tick unfreeze  para seguir.
+
+  [ ] 1  La textura carga: sin cubo morado y negro ni caras estiradas (es la primera ANIMADA del mod).
+  [ ] 2  La lava y las llamas se MUEVEN, sin salto al repetirse (cada 1,6 s).
+  [ ] 3  Borde claro (naranja y amarillo) y manchas oscuras por dentro, distintas en cada lado.
+  [ ] 4  Las llamas se ven recortadas, sin cuadros negros ni blancos alrededor, desde los dos lados.
+  [ ] 5  De lado van barridas hacia atras; desde detras (quien lanza) se ve la corona y los dos arcos girando.
+  [ ] 6  Primera persona, al frente y un poco hacia abajo: no tapa media pantalla.
+  [ ] 7  F3+B: la caja (1,94) envuelve la bola; las llamas sobresalen a proposito.
+  [ ] 8  Estela, impacto y agua, como antes.
+Si se ve apagada o marron, es el oscurecido del renderer (pendiente en el chat principal), no la textura.
