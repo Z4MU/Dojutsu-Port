@@ -1,6 +1,7 @@
 package com.zamu.dojutsu;
 
 import com.mojang.logging.LogUtils;
+import com.zamu.dojutsu.client.ClientAttachedVisuals;
 import com.zamu.dojutsu.client.ClientDialogue;
 import com.zamu.dojutsu.client.ClientEyeLooks;
 import com.zamu.dojutsu.client.ClientEyeMenu;
@@ -134,6 +135,7 @@ public final class DojutsuMod {
             ClientDialogue.clear();
             ClientWaterWalk.clear();
             ClientEyeLooks.clear();
+            ClientAttachedVisuals.clear();
         });
 
         // Keybinds del mod (abrir menu ninja; input real remapeable).
@@ -147,6 +149,9 @@ public final class DojutsuMod {
 
         // Caminar sobre el agua: el cliente se sostiene solo para no pelearse con el servidor (F9/DJT-205).
         WaterWalkClient.register();
+
+        // Auras y golpes pegados al jugador: reloj y particulas (F11/DJT-249).
+        com.zamu.dojutsu.client.render.AttachedVisualRenderer.register();
 
         // Overlays del HUD (chakra y rango), leidos de la cache read-only.
         HudOverlays.register();

@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.fabric;
 
 import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.client.render.AttachedVisualLayer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
@@ -39,6 +40,7 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof PlayerRenderer playerRenderer) {
                 helper.register(new EyeOverlayLayer(playerRenderer));
+                helper.register(new AttachedVisualLayer(playerRenderer)); // auras y golpes (F11/DJT-249)
             }
         });
     }

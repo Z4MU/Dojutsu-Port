@@ -6,6 +6,9 @@
   "mixins": [
     "LivingEntityMixin"
   ],
+  "client": [
+    "client.HandRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

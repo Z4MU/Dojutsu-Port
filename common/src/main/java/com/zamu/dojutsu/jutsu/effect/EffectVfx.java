@@ -1,5 +1,8 @@
 package com.zamu.dojutsu.jutsu.effect;
 
+import net.minecraft.world.item.ItemStack;
+import com.zamu.dojutsu.jutsu.JutsuEntry;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.domain.jutsu.JutsuDefinition;
 import java.util.Map;
@@ -119,6 +122,31 @@ public record EffectVfx(Optional<String> particle, int count, double spread, dou
         return definition.affinityRequirement()
                 .map(requirement -> BY_NATURE.getOrDefault(requirement.natureId(), NEUTRAL))
                 .orElse(NEUTRAL);
+    }
+
+    /**
+     * El visual que va pegado al lanzador (F11/DJT-249), o vacio si este jutsu no lleva ninguno.
+     *
+     * <p>{@code "vfxAttach"} dice donde ({@code hand}, {@code body} o {@code none}); sin declararlo, donde diga la
+     * familia. {@code "vfxModel3d": true} usa el modelo 3D de la tecnica, como {@code displayModel3d} en los
+     * proyectiles; {@code "vfxModel"} sigue valiendo para un item cualquiera. {@code "animation"} es la misma de los
+     * proyectiles.
+     */
+    static Optional<AttachedVisual> attached(JutsuEntry jutsu, VfxAttach fallback, int durationTicks) {
+        JsonObject json = jutsu.effectParams().getAsJsonObject();
+        VfxAttach attach = VfxAttach.byName(GsonHelper.getAsString(json, "vfxAttach", ""), fallback);
+        if (attach == VfxAttach.NONE) {
+            return Optional.empty();
+        }
+        EffectVfx vfx = parse(json);
+        ItemStack model = GsonHelper.getAsBoolean(json, "vfxModel3d", false)
+                ? ProjectileEffect.worldModelStack(jutsu.id(), "minecraft:air")
+                : vfx.model().map(ResourceLocation::tryParse)
+                        .flatMap(net.minecraft.core.registries.BuiltInRegistries.ITEM::getOptional)
+                        .map(ItemStack::new).orElse(ItemStack.EMPTY);
+        return Optional.of(new AttachedVisual(attach, model,
+                vfx.count() > 0 ? vfx.particleIdFor(jutsu.definition()) : "", vfx.modelScale(),
+                ProjectileAnimationSpec.parse(json), durationTicks));
     }
 
     /** Radio efectivo de dispersion: el declarado, o el del propio efecto si no se declaro. */

@@ -95,9 +95,7 @@ Ojo: los comandos aparecen con y sin `minecraft:`; un grep de una sola forma ya 
 Verificado en el código el 2026-10-11:
 
 - **`teleport` no llama a `VfxService`** → los 5 shunshin (uno por elemento) no pueden mostrar modelo.
-- **`primed_strike`** muestra el modelo centrado en el jugador al lanzar, no en el puño mientras está cargado →
-  bloquea Rayo (Chidori, Raikiri…) y el Rasengan.
-- **Auras/buffs sostenidos** (Wind Mode, Wind Cloak): el `vfxModel` es puntual, no sigue al jugador.
+- ~~Auras y modelos en el puño~~ **HECHO en DJT-249**, ver §8.
 - **`structure`**: coloca bloques vanilla; si se quiere identidad visual son bloques propios (decisión de diseño).
 - **Estelas** solo existe `fire`. Cada elemento añadirá la suya **al final** del enum.
 - Variantes de fuego azul y negro (`d.blue`/`d.black`) sin portar.
@@ -116,3 +114,33 @@ Verificado en el código el 2026-10-11:
 
 El resource pack original trae el **modelo 3D del Rasenshuriken** (chat de Viento: portarlo, no modelarlo de
 cero). Detalle en la memoria `dojutsu-art-references` y en `docs/REFERENCIA_ARTE_TECNICAS.md`.
+
+## 8. Modelos pegados al jugador (DJT-249)
+
+Los buffs van solos **alrededor del cuerpo** y los golpes cargados **en la mano**; duran lo que el efecto o la ventana
+del golpe, los ven todos y relanzar los renueva sin apilar. Sin modelo se ven las partículas de su afinidad. Para darle
+uno, en `effectParams`:
+
+| Campo | Qué hace |
+|---|---|
+| `"vfxModel3d": true` | Usa el modelo 3D de la técnica (3000 + pergamino), con su override, como `displayModel3d` |
+| `"vfxModelScale"` | Tamaño |
+| `"vfxAttach"` | `hand`, `body` o `none`, si no vale lo que decide la familia |
+| `"vfxCount": 0` | Sin partículas: solo el modelo |
+| `"animation"` | Giro, latido y fotogramas, igual que un proyectil |
+
+**Pivote:** el centro del modelo (8, 8, 8) más `display.ground.translation`. En el cuerpo cae en el centro del jugador
+(a la altura de la cintura), +Y arriba, y gira en Y; el jugador mide 0.6 de ancho y 1.8 de alto. En la mano cae en la
+palma, con +Z saliendo de ella, y gira en Z. En primera persona el de la mano se ve a la mitad de tamaño y el del cuerpo
+no se dibuja (taparía la vista).
+
+## 9. Pruebas en el juego: agrupadas y en el monitor 2
+
+Norma del usuario (2026-12-23): abrir el juego las menos veces posible y siempre en el **monitor secundario**, dejando
+libre el principal. Se hace con `py -3 tools/pruebas/probar.py <escenas.json>`: arranca los dos loaders a la vez, sin
+sonido, ejecuta las escenas, saca fotos y se cierra (unos 2 minutos, casi todo en arrancar). Ejemplo completo, con
+escenario de escalón y muro: `tools/pruebas/djt249_y_ola.json`.
+
+- **Coordinadlo entre chats**: quien vaya a probar avisa antes y mete en la misma tanda lo de los demás.
+- `/dojutsujutsu cast` **sí** exige naturaleza, afinidad y chakra. En las escenas: `libres` y `dojutsunatures grant`.
+- No sustituye al usuario: no prueba movimiento suave, sonido, teclado ni dos jugadores.

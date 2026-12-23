@@ -33,6 +33,9 @@ public final class PrimedStrikeManager {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    /** Clave del visual del golpe armado en la mano (F11/DJT-249). */
+    static final String VISUAL_KEY = "primed_strike";
+
     /** Golpe armado de un caster: que jutsu, cuanto daño y hasta que tick de mundo es valido. */
     public record Primed(String jutsuId, float damage, long expiresAtTick) {
 
@@ -86,6 +89,7 @@ public final class PrimedStrikeManager {
             return;
         }
         PRIMED.remove(attacker.getUUID()); // un golpe, una descarga
+        AttachedVisualService.stop(attacker, VISUAL_KEY);
         // Rayo visual sobre el objetivo + daño configurado (mismo dueño que el golpe, no daño de entorno).
         ServerLevel level = attacker.serverLevel();
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);

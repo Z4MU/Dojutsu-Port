@@ -232,7 +232,7 @@ public final class ProjectileEffect implements JutsuEffect {
      * El item del mod con el modelo 3D de la tecnica. Si la tecnica no tiene numero de modelo, cae al
      * {@code displayItem} de vanilla en vez de dibujar un pergamino generico volando.
      */
-    private static ItemStack worldModelStack(String jutsuId, String fallbackItem) {
+    static ItemStack worldModelStack(String jutsuId, String fallbackItem) {
         int modelData = JutsuModelData.worldModelOf(jutsuId);
         if (modelData == 0) {
             return displayStack(fallbackItem);

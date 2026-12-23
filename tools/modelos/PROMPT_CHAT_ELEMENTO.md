@@ -30,6 +30,8 @@ Como quiero trabajar:
 - Commit por ticket. No subas nada sin que te lo pida.
 - Al acabar cada ticket, un checklist CHECKLIST_PRUEBAS_DJT<n>.txt con los comandos reales para probarlo.
   Lo pruebo en NeoForge y Fabric y te mando un video; revisalo fotograma a fotograma.
+- Para probar en el juego usa tools/pruebas/probar.py (§9 del traspaso): agrupa pruebas, coordinate con los
+  otros chats para hacerlas de una vez y abre el juego siempre en el monitor secundario, nunca en el principal.
 - Si necesitas cambiar un sistema compartido (renderer, raycast, VfxService, una familia de efecto),
   no lo hagas: dimelo, eso va en el chat principal.
 ```

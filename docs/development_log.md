@@ -6944,3 +6944,29 @@ overlay.
 
 Comprobado **arrancando los dos clientes** con capturas del propio juego: Sharingan, Mangekyō, Eterno, Rinnegan de
 noche, casco y apagado. Falta con dos jugadores. `build` multiloader verde.
+
+## 2026-12-23 · DJT-249 — Modelos y partículas pegados al jugador
+
+Un buff o un golpe cargado soltaba su visual **donde se lanzó** y ahí se quedaba. Ahora acompaña al jugador: los buffs
+rodean el cuerpo y los golpes van en la mano, también en primera persona. Pedido por el chat de Fuego para Fireproof y
+base de la embestida del Chidori.
+
+- **Clave por jugador** (`AttachmentBook`, pura): repetirla renueva y conserva cuándo empezó, para que la animación no dé
+  un tirón. Fireproof dura 1 s sin enfriamiento, así que se relanza sin parar.
+- **Un paquete por lanzamiento** (`AttachedVisualPayload`, a todos): la cuenta atrás la lleva cada cliente. El servidor
+  lo recuerda solo para ponerlo al día a quien entra. Se quita al descargar el golpe, morir o desconectar.
+- **Sin entidad**: una capa del renderer del jugador, como el ojo (DJT-248). Una entidad persiguiendo al jugador iría un
+  tick por detrás.
+- **Primera persona**: `RenderHandEvent` en NeoForge; en Fabric no hay evento y va por mixin en el mismo punto.
+- Sin arte se ven las partículas de su afinidad. `breathing_underwater` y `shadowless_flight` no llevan aura: un minuto
+  de burbujas estorba, y el segundo te hace invisible.
+- `JutsuModelFrames` comparte los fotogramas entre proyectiles y visuales pegados.
+
+### Pruebas en el juego sin teclado (`tools/pruebas/`)
+
+Arranca los dos loaders en el monitor secundario, ejecuta escenas, saca fotos y se cierra. Con ella se ha comprobado
+este ticket y **la ola de DJT-247/253**: sale de los pies, sube el escalón, lo baja y choca con el muro, igual en los dos
+loaders. Falta ver si se mueve suave, que en fotos no se aprecia.
+
+`build` multiloader verde.
+

@@ -42,6 +42,21 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void elAuraDuraLoQueElEfectoMasLargo() {
+        assertEquals(20, BuffEffect.Params.parse(effectParams("fire/fireproof")).durationTicks()); // DJT-249
+        assertEquals(600, BuffEffect.Params.parse(effectParams("wind/wind_mode")).durationTicks());
+        assertEquals(0, BuffEffect.Params.parse(new JsonObject()).durationTicks());
+    }
+
+    @Test
+    void dondeVaPegadoLoDiceElJsonOLaFamilia() {
+        assertEquals(VfxAttach.HAND, VfxAttach.byName("", VfxAttach.HAND));
+        assertEquals(VfxAttach.NONE, VfxAttach.byName("none", VfxAttach.BODY));
+        assertEquals(VfxAttach.BODY, VfxAttach.byName("body", VfxAttach.HAND));
+        assertEquals(VfxAttach.HAND, VfxAttach.byName("no_existe", VfxAttach.HAND));
+    }
+
+    @Test
     void proyectilConDefaults() {
         ProjectileEffect.Params p = ProjectileEffect.Params.parse(new JsonObject());
         assertEquals(1.0, p.speed());
