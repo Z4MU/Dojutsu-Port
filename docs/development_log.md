@@ -7286,6 +7286,37 @@ vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8)
   bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
 - Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
 
+### DJT-309 y DJT-308, segunda vuelta
+
+- `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
+  frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
+- `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
+
+## 2026-12-23 · DJT-311 — Los modelos salen sobre la victima
+
+Lo piden Earth Dragon Blast (DJT-272) y Water Prison (DJT-283), aprobados por el usuario. Sin arte: solo el sitio donde ira.
+
+- **`"vfxOn": "targets"`** (familia area): un modelo a los pies de cada victima, mirando hacia donde mira quien lanza y a la
+  medida de su cuerpo (`VfxService.fitScale`, entre 1 y 3). La victima no lo ve en primera persona.
+- **`damageDelayTicks`** (familia area): el dano llega con la mordida del modelo, no al lanzar.
+- **`vfxGrow: false`**: el modelo no se forma ni se encoge solo, para los que ya lo hacen con sus fotogramas.
+- **`vfxIntroFrames`**: los primeros N fotogramas salen una vez al aparecer y, del reves, al acabar; entre medias se repiten
+  los demas.
+- **`closeTicks`** (familia prision): lo que tarda en cerrarse. Hasta entonces solo se ve el modelo y la victima no anda;
+  despues salen los bloques. Si se teletransporta fuera antes, se libra. Water Prison usa 20.
+- **Earth Dragon Blast** deja de ser un proyectil y vuelve a lo del datapack: a todos los que haya a 10 bloques, con 1 s de
+  lentitud 255. Sin nadie cerca no se lanza ni cobra. Conserva el dano del port (11).
+- **Diferencia:** no se porta su `jump_boost 128`. En las versiones viejas impedia saltar; en 1.21 haria lo contrario.
+
+Comprobado en los dos loaders con modelos prestados (`tools/pruebas/djt311.json`): el golem pasa de 100 a 89 entre los ticks
+5 y 13, y la jaula se levanta al segundo y se retira. Tickets del hub: DJT-310..319.
+
+## 2026-12-23 · DJT-313 — Un proyectil que crece ya no atraviesa a su objetivo
+
+Lo encontro el chat de Agua: la vaca de `choque_vaca` no recibia dano. Al crecer entre un tick y el siguiente, el centro del
+proyectil quedaba ya dentro de la caja del objetivo, y `AABB.clip` solo cuenta los tramos que entran. `RaycastHelper` cuenta
+ahora tambien a quien ya esta dentro. Afectaba a todos los que declaran `growTo`.
+
 ## 2026-12-23 · DJT-280 — Water Severing Wave, un chorro de agua a presión
 
 - **Modelo:** es Suidanha, un chorro recto y fino que sale de la boca (ficha 3.39 de la investigación), no la ola ni la
@@ -7314,7 +7345,8 @@ lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no
 Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y noche, bien. Dos cosas salieron de ahí:
 
 - **Espuma al lanzar:** quedaba flotando a la altura de los ojos, lejos de la hoja. Los jutsus de agua a ras de suelo ya no la
-  sueltan. Falta volver a verlo en partida.
-- **Sin arreglar aquí (código compartido):** la hoja atravesó a una vaca sin darle. Al crecer entre dos ticks, su centro puede
-  quedar ya dentro de la caja engordada del objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Pasa en un 4,5 %
-  de las distancias entre 3 y 10 bloques (cálculo, no partida). El arreglo va en `RaycastHelper`.
+  sueltan.
+- **Vaca atravesada sin daño:** al crecer entre dos ticks, el centro de la hoja podía quedar ya dentro de la caja engordada del
+  objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
+
+Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.

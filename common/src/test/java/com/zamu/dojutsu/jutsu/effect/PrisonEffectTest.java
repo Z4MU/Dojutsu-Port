@@ -24,6 +24,7 @@ class PrisonEffectTest {
         PrisonEffect.Params params = params("earth/earth_prison");
         assertEquals("minecraft:granite", params.shell());
         assertEquals(0, params.durationTicks());
+        assertEquals(0, params.closeTicks());
         assertEquals(3 * 4 * 3 - 2, walls(params).size()); // fill ~1 ~ ~1 ~-1 ~3 ~-1 granite hollow
         assertEquals(List.of(FLOOR.above(1), FLOOR.above(2)), inside(params));
     }
@@ -34,6 +35,7 @@ class PrisonEffectTest {
         assertEquals("minecraft:barrier", params.shell());
         assertEquals("minecraft:water", params.fill());
         assertEquals(500, params.durationTicks());
+        assertEquals(20, params.closeTicks());
         assertEquals(5 * 5 * 5 - 27, walls(params).size()); // fill ~2 ~ ~2 ~-2 ~4 ~-2 barrier hollow
         assertEquals(27, inside(params).size()); // fill ~1 ~1 ~1 ~-1 ~3 ~-1 water
         assertTrue(inside(params).contains(FLOOR.offset(1, 3, -1)));

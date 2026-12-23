@@ -37,7 +37,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         ProjectileAnimationSpec anim = visual.animation();
         float age = visual.tickCount + partialTick;
         float scale = visual.scale() * ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
-                * ProjectileAnimation.placedScale(age, visual.lifetime(), anim.overshoot());
+                * (visual.grows() ? ProjectileAnimation.placedScale(age, visual.lifetime(), anim.overshoot()) : 1.0F);
         if (scale <= 0.0F) {
             return;
         }
@@ -48,7 +48,8 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
                 frames.frame(visual.model(),
-                        ProjectileAnimation.frameIndex(visual.tickCount, anim.frames(), anim.frameTicks())),
+                        ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(), anim.frames(),
+                                anim.frameTicks(), visual.introFrames())),
                 ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());
         poseStack.popPose();

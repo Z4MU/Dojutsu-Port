@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
+import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +15,9 @@ import net.minecraft.world.entity.LivingEntity;
  *
  * <p>Parametros: {@code radius} (def. 5) · {@code launchY} (teleport vertical, def. 0) ·
  * {@code damage} (dano directo, def. 0) · {@code effects} (lista de {@link MobEffectSpec}) ·
- * {@code skyBolts} (rayos del cielo sobre cada objetivo, def. 0).
+ * {@code skyBolts} (rayos del cielo sobre cada objetivo, def. 0) · {@code vfxOn} ({@code "caster"}, def., o
+ * {@code "targets"}: un visual en cada victima, DJT-311) · {@code damageDelayTicks} (def. 0: cuando llega el dano, para
+ * que caiga con la mordida del modelo).
  * El caster nunca se incluye. Requiere al menos un objetivo ({@code canApply} — el
  * "Nothing nearby" del datapack se valida antes de cobrar).
  */
@@ -22,7 +25,7 @@ public final class AreaEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double radius, double launchY, float damage, List<MobEffectSpec> effects,
-            int skyBolts) {
+            int skyBolts, boolean onTargets, int damageDelayTicks) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -30,7 +33,9 @@ public final class AreaEffect implements JutsuEffect {
                     GsonHelper.getAsDouble(json, "launchY", 0.0D),
                     GsonHelper.getAsFloat(json, "damage", 0.0F),
                     MobEffectSpec.parseList(json, "effects"),
-                    SkyBolts.count(json));
+                    SkyBolts.count(json),
+                    "targets".equals(GsonHelper.getAsString(json, "vfxOn", "caster")),
+                    Math.max(0, GsonHelper.getAsInt(json, "damageDelayTicks", 0)));
         }
     }
 
@@ -55,18 +60,36 @@ public final class AreaEffect implements JutsuEffect {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         // Ancla visual (F11/DJT-239). Hasta este ticket, las 54 tecnicas de area no dibujaban NADA: hacian
         // dano y no se veia. Se dibuja alrededor del caster y del tamano del radio real del efecto.
-        VfxService.playAt(level, jutsu, caster, params.radius());
+        if (!params.onTargets()) {
+            VfxService.playAt(level, jutsu, caster, params.radius());
+        }
         for (LivingEntity target : targets(level, caster, params)) {
+            if (params.onTargets()) {
+                VfxService.playOn(level, jutsu, caster, target);
+            }
             SkyBolts.strike(level, target, params.skyBolts(), caster);
             if (params.launchY() > 0) {
                 target.teleportTo(target.getX(), target.getY() + params.launchY(), target.getZ());
             }
             if (params.damage() > 0) {
-                target.hurt(level.damageSources().indirectMagic(caster, caster), params.damage());
+                hurt(level, caster, target, params);
             }
             for (MobEffectSpec spec : params.effects()) {
                 spec.applyTo(target);
             }
+        }
+    }
+
+    private static void hurt(ServerLevel level, LivingEntity caster, LivingEntity target, Params params) {
+        Runnable bite = () -> {
+            if (target.isAlive() && target.level() == level) {
+                target.hurt(level.damageSources().indirectMagic(caster, caster), params.damage());
+            }
+        };
+        if (params.damageDelayTicks() == 0) {
+            bite.run();
+        } else {
+            ServerTickDispatcher.get().scheduler().schedule(params.damageDelayTicks(), bite);
         }
     }
 
