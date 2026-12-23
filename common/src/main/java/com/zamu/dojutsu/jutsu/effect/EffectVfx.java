@@ -154,7 +154,8 @@ public record EffectVfx(Optional<String> particle, int count, double spread, dou
         EffectVfx vfx = parse(json);
         ItemStack model = modelFor(jutsu);
         return Optional.of(new AttachedVisual(attach, model,
-                vfx.count() > 0 ? vfx.particleIdFor(jutsu.definition()) : "", vfx.modelScale(),
+                vfx.count() > 0 ? vfx.particleIdFor(jutsu.definition()) : "",
+                VfxPlacement.parse(json, vfx.modelScale()),
                 ProjectileAnimationSpec.parse(json), durationTicks));
     }
 
