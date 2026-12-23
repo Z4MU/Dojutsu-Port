@@ -4,6 +4,11 @@
   "cooldownTicks": 200,
   "affinity": { "nature": "water", "amount": 80 },
   "category": "water",
-  "effect": "area",
-  "effectParams": { "radius": 8.0, "effects": [ { "id": "minecraft:blindness", "seconds": 6, "amplifier": 0 } ] }
+  "effect": "field",
+  "effectParams": { "radius": 20.0, "durationTicks": 600, "veil": true,
+    "effects": [ { "id": "minecraft:blindness", "seconds": 1, "amplifier": 1 } ],
+    "vfxParticle": "minecraft:poof", "vfxCount": 40, "vfxSpread": 4.0,
+    "vfxModel3d": true, "vfxModelScale": 3.5, "vfxModelOffsetY": 0, "vfxGrow": false, "vfxWorldLight": true,
+    "vfxIntroFrames": 4, "vfxOutroFrames": 5,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 8 } }
 }

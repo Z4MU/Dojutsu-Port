@@ -2,7 +2,6 @@ CHECKLIST DE PRUEBAS - DJT-284 (Hidden Mist: bancos de niebla que lo cubren todo
 =================================================================================
 
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
-Necesita DJT-319 (el comportamiento): sin el, la niebla no sale.
 
 PREPARACION
 -----------
@@ -15,11 +14,11 @@ PREPARACION
 
 Mejor en un sitio llano y con algunas criaturas cerca. La niebla dura 30 segundos.
 
-  [ ] 1  /dojutsujutsu cast hidden_mist : salen nubes blancas y grises a tu alrededor y en un segundo cubren 20 bloques.
+  [ ] 1  /dojutsujutsu cast hidden_mist : salen nubes blancas y grises a tu alrededor y en segundo y medio cubren 20 bloques.
   [ ] 2  Se lanza igual sin nadie cerca.
   [ ] 3  Se queda donde la lanzaste aunque te muevas. Las nubes altas te tapan entero; las bajas, no.
   [ ] 4  Las criaturas de dentro quedan ciegas; tu, no. Al salir de la niebla se les pasa.
-  [ ] 5  Al acabar se aclara a trozos, en 2 o 3 segundos. No vuelve hacia ti.
+  [ ] 5  Al acabar se aclara a trozos, en 2 segundos. No vuelve hacia ti.
   [ ] 6  El juego va fluido dentro y fuera, tambien con dos nieblas a la vez.
   [ ] 7  De noche se ve bien. Dentro se puede jugar aunque estorbe la vista.
   [ ] 8  Con otro jugador: ve humo delante de la cara, sin ceguera.

@@ -7486,7 +7486,10 @@ en los dos loaders y **aprobado por el usuario en partida**, con los dos chapote
 - `tools/modelos/cubos.py`: las caras visibles de un modelo de cubos, juntas en rectángulos. La niebla completa son 881 caras.
 - El modelo es plano: en cuestas se mete en el suelo o queda en el aire.
 
-**Falta:** el comportamiento del datapack y la salida con su propio ritmo (DJT-319), los campos `vfx*` del JSON y verlo en partida.
+- Conectada con la familia `field` (DJT-319): 20 bloques y 30 segundos, aparición y final incluidos. Ocho ticks por fotograma:
+  aparece en 1,6 segundos y se aclara en 2. `vfxWorldLight`, para que de noche no brille.
+
+Build y tests en verde. **Falta:** verla en partida (`tools/pruebas/djt284.json`).
 
 ## 2026-12-23 · DJT-285 — Breathing Underwater, burbujas que salen de la boca
 
@@ -7495,7 +7498,9 @@ en los dos loaders y **aprobado por el usuario en partida**, con los dos chapote
 - **Nueve fotogramas** de 4 ticks (3312 y 13121 a 13128).
 - Decidido por el usuario: solo las ven los demás, se repiten cada 3 segundos bajo el agua, y se puede lanzar fuera de ella.
 
-**Falta:** repetirlas, ocultarlas y medir la altura desde los ojos (DJT-319), los campos `vfx*` y el sonido del JSON, y verlo en partida.
+- Conectada con `vfxRepeatUnderwater` (DJT-319) y con el sonido del datapack. La altura se cuenta desde los pies, de pie.
+
+Build y tests en verde. **Falta:** la altura al nadar y verlo en partida (`tools/pruebas/djt285.json`).
 
 ## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
 
