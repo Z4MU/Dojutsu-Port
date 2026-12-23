@@ -7459,6 +7459,7 @@ La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 
   frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
 - `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
 
+
 ### DJT-270: Rock Gun, más grande (2026-12-23)
 
 En primera persona se alejaba al mismo ritmo que crecía y siempre parecía pequeña. Aprobado por el usuario: de 0,6 a 1,8
@@ -7558,6 +7559,13 @@ ticks, a unos 14 bloques: crecia al ritmo al que se alejaba y parecia parada en 
   tamano completo a unos 5 bloques, y desde ahi se la ve alejarse.
 - **Salida:** corona de cascotes y polvo donde se forma, y un golpe grave debajo de la piedra rota.
 
+
+### DJT-309 y DJT-308, segunda vuelta
+
+- `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
+  frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
+- `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
+
 ## 2026-12-23 · DJT-311 — Los modelos salen sobre la victima
 
 Lo piden Earth Dragon Blast (DJT-272) y Water Prison (DJT-283), aprobados por el usuario. Sin arte: solo el sitio donde ira.
@@ -7590,3 +7598,5 @@ Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y 
 - **Sin arreglar aquí (código compartido):** la hoja atravesó a una vaca sin darle. Al crecer entre dos ticks, su centro puede
   quedar ya dentro de la caja engordada del objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Pasa en un 4,5 %
   de las distancias entre 3 y 10 bloques (cálculo, no partida). El arreglo va en `RaycastHelper`.
+
+
