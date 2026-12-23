@@ -26,8 +26,9 @@ import net.minecraft.resources.ResourceLocation;
  * exterior de la skin, de los cascos y de las mascaras, que los tapan como taparian unos ojos. Brillan: se ven igual
  * de noche.
  *
- * <p>Se usa {@code entityTranslucentEmissive} y no {@code eyes} (el de la arana y el enderman) porque ese suma luz, y
- * sumando el negro no se ve: el Sharingan perderia los tomoe.
+ * <p>Se usa el render del rayo del faro y no {@code eyes} (el de la arana y el enderman) porque ese suma luz, y sumando
+ * el negro no se ve: el Sharingan perderia los tomoe. El del faro ademas no sombrea las caras, asi que el color es el de
+ * la textura tambien en el inventario (DJT-301).
  */
 public final class EyeOverlayLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
@@ -96,6 +97,6 @@ public final class EyeOverlayLayer extends RenderLayer<AbstractClientPlayer, Pla
         if (texture == null || Minecraft.getInstance().getResourceManager().getResource(texture).isEmpty()) {
             return Optional.empty();
         }
-        return Optional.of(RenderType.entityTranslucentEmissive(texture));
+        return Optional.of(RenderType.beaconBeam(texture, true));
     }
 }

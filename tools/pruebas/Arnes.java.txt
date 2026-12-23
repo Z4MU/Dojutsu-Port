@@ -22,6 +22,12 @@ public final class ArnesDePruebas {
         if (mc.player == null || mc.getSingleplayerServer() == null) { return; }
         if (escenas == null) { escenas = leer(mc); }
         if (mc.screen != null) { mc.setScreen(null); }
+        for (var e : mc.level.entitiesForRendering()) { // para medir tirones: una linea por proyectil y tick
+            if (e instanceof com.zamu.dojutsu.entity.NinjaProjectile p) {
+                System.out.printf(java.util.Locale.ROOT, "POS %d %d %.3f %.3f %.3f%n", p.getId(), p.tickCount,
+                        p.getX(), p.getY(), p.getZ());
+            }
+        }
         if (++espera < 60) { return; }
         if (actual < 0 || t > escenas.get(actual).fotos().get(escenas.get(actual).fotos().size() - 1)) {
             if (++actual >= escenas.size()) { mc.stop(); return; }
@@ -29,7 +35,12 @@ public final class ArnesDePruebas {
         }
         Escena e = escenas.get(actual);
         mirar(mc, e);
-        if (t == 12) { for (String c : e.comandos()) { ejecutar(mc, c); } } // 12 ticks para que asiente la vista
+        for (String c : e.comandos()) { // "@20 comando" lo ejecuta 20 ticks despues; 12 ticks para que asiente la vista
+            int espacio = c.startsWith("@") ? c.indexOf(' ') : -1;
+            int cuando = espacio < 0 ? 0 : Integer.parseInt(c.substring(1, espacio));
+            if (t == 12 + cuando) { ejecutar(mc, c.substring(espacio + 1)); }
+        }
+        mc.options.keyUp.setDown(e.nombre().startsWith("andando"));
         t++;
         if (e.fotos().contains(t - 1)) {
             Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), t - 1 - 12),

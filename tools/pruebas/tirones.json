@@ -1,0 +1,147 @@
+{
+ "libres": [
+  "fire/fire_bullet"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-11,204,12,-90,14",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "pista",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "fill -1 199 35 1 199 110 stone",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -3,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  }
+ ]
+}

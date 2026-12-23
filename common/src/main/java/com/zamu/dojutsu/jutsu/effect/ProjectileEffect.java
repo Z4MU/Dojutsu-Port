@@ -67,6 +67,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class ProjectileEffect implements JutsuEffect {
 
+    /** Tamano del estallido de una ola frente al de una bala. */
+    private static final double WAVE_BURST = 2.5D;
+
     /** Parametros de la familia, parseados de {@code effectParams} (puro y testeable). */
     public record Params(double speed, double gravity, int lifetimeTicks, double radius,
             int fireTicks, boolean igniteGround, float damage, String displayItem, boolean displayModel3d,
@@ -125,8 +128,15 @@ public final class ProjectileEffect implements JutsuEffect {
                         return;
                     }
                     // Contra una entidad, el estallido va en la bola (justo delante del objetivo), no en sus pies.
-                    ProjectileTrailFx.burst(level, params.trail(), hit.getType() == HitResult.Type.ENTITY
-                            ? p.getBoundingBox().getCenter() : hit.getLocation());
+                    Vec3 at = hit.getType() == HitResult.Type.ENTITY
+                            ? p.getBoundingBox().getCenter() : hit.getLocation();
+                    if (params.followGround()) {
+                        // Una ola es mucho mas ancha y alta que su caja, y va sobre su propio fuego: a ras de suelo y
+                        // con el tamano del de una bala, el estallido quedaba tapado (DJT-301).
+                        ProjectileTrailFx.burst(level, params.trail(), at.add(0.0D, 0.8D, 0.0D), WAVE_BURST);
+                    } else {
+                        ProjectileTrailFx.burst(level, params.trail(), at, 1.0D);
+                    }
                 });
         if (params.hitboxSize() > 0) {
             projectile.withHitboxSize(params.hitboxSize());

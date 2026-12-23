@@ -6991,3 +6991,24 @@ este ticket y **la ola de DJT-247/253**: sale de los pies, sube el escalón, lo 
 loaders. Falta ver si se mueve suave, que en fotos no se aprecia.
 
 `build` multiloader verde.
+
+## 2026-12-23 · DJT-301 — Los colores de verdad, sin tirones y con estallido
+
+Tres hallazgos del chat de Fuego al probar la ola.
+
+- **Los modelos salían oscuros** (73 % de frente, 50 % de lado). DJT-241 puso `FULL_BRIGHT`, que quita la oscuridad del
+  mundo, pero un ítem dibujado como entidad se sombrea además según hacia dónde mira cada cara, y `"shade": false` solo
+  vale para bloques. `UnshadedBuffers` hace que todas las caras digan mirar hacia arriba, la dirección que recibe toda la
+  luz. Se cambia la normal y no el `RenderType` para respetar transparencias y texturas animadas. Medido en capturas: en
+  las vistas de frente despejadas, el 98-99 % de los píxeles coincide con la textura. En el Nether quedan al 88 %, porque
+  allí una de las dos luces viene de abajo.
+- **El ojo** (DJT-248) tenía lo mismo; pasa al render del rayo del faro, que no sombrea.
+- **Tirones**: medidos con un solo juego abierto, caían en los ticks 10, 20, 30… Es la posición que manda el servidor cada
+  10 ticks: llega con un tick de desfase y vanilla la aplica tal cual. `NinjaProjectile.lerpTo` ignora la corrección si
+  es solo ese desfase (`ProjectileMath.isClockSkew`) y corrige si de verdad se ha desviado. Antes, anomalías en 7 de 8
+  disparos; después, ninguna. `tools/pruebas/tirones.py` lo mide.
+- **El estallido de la ola** nacía dentro del muro. Ya nace delante y a su medida: el de una bala quedaba tapado por el
+  fuego del suelo.
+
+`build` multiloader verde.
+

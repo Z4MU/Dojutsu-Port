@@ -76,7 +76,8 @@ public final class AttachedVisualRenderer {
         poseStack.scale(scale, scale, scale);
         Minecraft.getInstance().getItemRenderer().renderStatic(
                 FRAMES.frame(visual.model(), ProjectileAnimation.frameIndex(age, anim.frames(), anim.frameTicks())),
-                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack, buffers,
+                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                JutsuModelFrames.isWorldModel(visual.model()) ? new UnshadedBuffers(buffers) : buffers,
                 player.level(), player.getId());
         poseStack.popPose();
     }

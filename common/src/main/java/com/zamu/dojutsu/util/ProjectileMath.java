@@ -64,4 +64,37 @@ public final class ProjectileMath {
             throw new IllegalArgumentException("vida maxima invalida (debe ser > 0): " + maxLifetimeTicks);
         }
     }
+
+    /** Ticks de desfase entre los relojes de servidor y cliente que se toman por normales. */
+    static final double MAX_SKEW_TICKS = 2.5D;
+
+    /** Lo que puede apartarse de la trayectoria sin ser un desvio, en bloques. */
+    static final double MAX_DRIFT = 0.25D;
+
+    /** Lo que cambia la altura en un par de ticks al seguir el terreno: un escalon arriba o dos bloques abajo. */
+    static final double MAX_GROUND_STEP = 2.1D;
+
+    /**
+     * Si la diferencia entre donde esta el proyectil en el cliente y donde lo dice el servidor es solo que uno va un par
+     * de ticks por delante del otro en la <b>misma trayectoria</b> (F11/DJT-301).
+     *
+     * @param followsGround a ras de suelo la altura la pone el terreno: ese mismo desfase cambia tambien la Y
+     */
+    public static boolean isClockSkew(Vec3 client, Vec3 server, Vec3 velocity, boolean followsGround) {
+        double speed = velocity.length();
+        if (speed < 1.0E-4D) {
+            return false;
+        }
+        Vec3 error = server.subtract(client);
+        if (followsGround) {
+            if (Math.abs(error.y) > MAX_GROUND_STEP) {
+                return false;
+            }
+            error = new Vec3(error.x, 0.0D, error.z);
+        }
+        Vec3 direction = velocity.scale(1.0D / speed);
+        double along = error.dot(direction);
+        return Math.abs(along) <= MAX_SKEW_TICKS * speed
+                && error.subtract(direction.scale(along)).length() <= MAX_DRIFT;
+    }
 }
