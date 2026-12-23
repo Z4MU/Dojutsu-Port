@@ -7160,3 +7160,7 @@ en partida con `tools/pruebas/djt257.json`.
   **Pendiente:** en primera persona, desde el tick 8, el polvo de `DRAGON_FIRE` tapa la cabeza. Es la misma causa que en la
   Bala de fuego (`scatter` sobre el eje de vuelo): se arregla allí para las dos estelas.
 - El segundo retoque de la ola (8f76044) no entró en esta tanda.
+
+### DJT-255: segundo retoque de la ola, visto en los dos loaders (2026-12-23)
+
+Sin placa en el centro y con el pie pegado al cuerpo. Modelo cerrado.
