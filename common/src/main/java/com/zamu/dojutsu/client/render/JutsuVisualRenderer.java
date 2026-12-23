@@ -48,7 +48,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
                 frames.frame(visual.model(),
-                        ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(), anim.frames(),
+                        visual.firstFrame() + ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(), anim.frames(),
                                 anim.frameTicks(), visual.introFrames())),
                 ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());
