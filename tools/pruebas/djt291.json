@@ -1,0 +1,179 @@
+{
+ "libres": [
+  "lightning/lightning_cutter"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind",
+    "effect clear @s",
+    "dojutsudojutsu deactivate"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-11,204,12,-90,14",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "raikiri_frente",
+   "vista": "frente",
+   "fotos": [
+    8,
+    11,
+    14
+   ],
+   "comandos": [
+    "effect clear @s",
+    "tp @s 0.5 200 -3.5 0 0",
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "raikiri_espalda",
+   "vista": "espalda",
+   "fotos": [
+    8,
+    30
+   ],
+   "comandos": [
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "raikiri_desde_arriba",
+   "vista": "espalda",
+   "fotos": [
+    8,
+    30
+   ],
+   "comandos": [
+    "dojutsujutsu cast lightning_cutter"
+   ],
+   "pitch": 40
+  },
+  {
+   "nombre": "raikiri_primera",
+   "vista": "primera",
+   "fotos": [
+    2,
+    8,
+    30
+   ],
+   "comandos": [
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "raikiri_apagado",
+   "vista": "espalda",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "corriendo_raikiri",
+   "vista": "espalda",
+   "fotos": [
+    18,
+    26,
+    36
+   ],
+   "comandos": [
+    "effect clear @s",
+    "tp @s 0.5 200 -3.5 0 0",
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "corriendo_raikiri_primera",
+   "vista": "primera",
+   "fotos": [
+    18,
+    26,
+    36
+   ],
+   "comandos": [
+    "effect clear @s",
+    "tp @s 0.5 200 -3.5 0 0",
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "raikiri_noche",
+   "vista": "espalda",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "time set midnight",
+    "effect clear @s",
+    "tp @s 0.5 200 -3.5 0 0",
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "vaca",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "time set day",
+    "kill @e[tag=v]",
+    "effect clear @s",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 4.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "corriendo_golpe",
+   "vista": "espalda",
+   "fotos": [
+    18,
+    22,
+    26,
+    30,
+    34,
+    38
+   ],
+   "comandos": [
+    "dojutsujutsu cast lightning_cutter"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": [
+    "kill @e[tag=v]"
+   ]
+  }
+ ]
+}

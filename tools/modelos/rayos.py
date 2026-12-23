@@ -66,3 +66,42 @@ def patch(rnd, high, wide):
     img[:] = WHITE + (255,)
     img[near < 0.1] = PALE + (255,)
     return img
+
+
+def arch(rnd, start, angle, length, droop, step=8, bend=0.55):
+    """Como bolt, pero el rumbo se va curvando `droop` radianes a lo largo del rayo: cae como la varilla de un paraguas."""
+    pts, side, done = [np.array(start, float)], rnd.choice((-1, 1)), 0.0
+    while done < length:
+        leg = min(length - done, step * rnd.uniform(0.7, 1.3))
+        a = angle + droop * done / length + side * bend * rnd.uniform(0.6, 1.2)
+        pts.append(pts[-1] + leg * np.array((np.cos(a), np.sin(a))))
+        side, done = -side, done + leg
+    return pts
+
+
+def fan(rnd, size, rays, body, edge, tip=None):
+    """Abanico de rayos largos y ramificados: linea blanca de punta a punta con borde `edge`; la punta se afina y se apaga.
+
+    rays: (angulo, desvio maximo, largo, caida) de cada rayo, desde el centro. tip: color para la punta del primero."""
+    img = star(rnd, size, 0, None, body, edge)
+    c, lines = size / 2, []
+    for angle, sway, reach, droop in rays:
+        a, long = angle + rnd.uniform(-sway, sway), reach * rnd.uniform(0.85, 1.0) - body * 0.6
+        line = arch(rnd, (c + np.cos(a) * body * 0.6, c + np.sin(a) * body * 0.6), a, long, droop)
+        s = rnd.choice((-1, 1))
+        twigs = [bolt(rnd, line[k], a + droop * k / len(line) + s * (-1) ** (k // 2) * rnd.uniform(0.6, 0.95),
+                      long * rnd.uniform(0.18, 0.3), 5, 0.6) for k in range(2, len(line) - 1, 2)]
+        lines.append((line, twigs))
+    for line, twigs in lines:
+        for part in twigs + [line]:
+            draw(img, part, edge, 0.5)
+        draw(img, line[:len(line) // 2 + 1], edge, 1.0)
+    for i, (line, twigs) in enumerate(lines):
+        for part in twigs + [line]:
+            draw(img, part[-2:], SKY)
+            draw(img, part[:-1], WHITE)
+        draw(img, line[:len(line) // 3 + 1], WHITE, 0.5)
+        if tip and i == 0:
+            draw(img, line[-3:], tip, 0.5)
+            draw(img, line[-3:-1], WHITE)
+    return img
