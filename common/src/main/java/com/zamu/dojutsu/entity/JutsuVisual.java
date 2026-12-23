@@ -34,6 +34,8 @@ public class JutsuVisual extends Entity {
     private static final EntityDataAccessor<CompoundTag> DATA_ANIMATION =
             SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.COMPOUND_TAG);
 
+    private static final double VISIBLE_BLOCKS = 160.0D;
+
     private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
 
     public JutsuVisual(EntityType<?> type, Level level) {
@@ -47,10 +49,13 @@ public class JutsuVisual extends Entity {
      *
      * @param at         donde va el centro del modelo
      * @param yaw        hacia donde mira su nariz, en grados
+     * @param grows      si se forma y se encoge solo; un modelo cuyos fotogramas ya lo hacen no lo necesita (DJT-311)
+     * @param intro      cuantos fotogramas son de aparicion: una vez al salir y del reves al acabar
+     * @param firstFrame desde que fotograma cuenta: un teletransporte tiene otros al llegar (DJT-314)
      * @param hiddenFrom a quien no se le dibuja en primera persona porque aparece encima de el, o {@code null}
      */
     public static void spawn(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
-            int lifetimeTicks, Vec3 at, float yaw, Entity hiddenFrom) {
+            int lifetimeTicks, boolean grows, int intro, int firstFrame, Vec3 at, float yaw, Entity hiddenFrom) {
         JutsuVisual visual = new JutsuVisual(ModEntities.JUTSU_VISUAL.get(), level);
         visual.moveTo(at.x, at.y, at.z, yaw, 0.0F);
         visual.entityData.set(DATA_MODEL, model);
@@ -64,6 +69,9 @@ public class JutsuVisual extends Entity {
         tag.putFloat("overshoot", animation.overshoot());
         tag.putInt("frames", animation.frames());
         tag.putInt("frameTicks", animation.frameTicks());
+        tag.putBoolean("grows", grows);
+        tag.putInt("intro", intro);
+        tag.putInt("first", firstFrame);
         visual.entityData.set(DATA_ANIMATION, tag);
         level.addFreshEntity(visual);
     }
@@ -78,6 +86,24 @@ public class JutsuVisual extends Entity {
 
     public int lifetime() {
         return entityData.get(DATA_LIFETIME);
+    }
+
+    public boolean grows() {
+        return entityData.get(DATA_ANIMATION).getBoolean("grows");
+    }
+
+    public int introFrames() {
+        return entityData.get(DATA_ANIMATION).getInt("intro");
+    }
+
+    public int firstFrame() {
+        return entityData.get(DATA_ANIMATION).getInt("first");
+    }
+
+    /** Su caja es minuscula y con la cuenta de vanilla una cupula de doce bloques dejaria de verse a treinta. */
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        return distance < VISIBLE_BLOCKS * VISIBLE_BLOCKS;
     }
 
     public boolean isHiddenFrom(Entity viewer) {

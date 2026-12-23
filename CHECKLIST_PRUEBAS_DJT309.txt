@@ -5,3 +5,4 @@ DJT-309 - Los modelos de la mano, sin la pierna ni el objeto de por medio
 [ ] 3. Un objeto en la otra mano se sigue viendo.
 [ ] 4. Rasengan con F5 y quieto: la pierna no atraviesa la bola.
 [ ] 5. Con la mano principal izquierda: igual, hacia el otro lado.
+[ ] 6. Con una tecnica que declare vfxArmPitch (Big Ball Rasengan): al correr y saltar, el brazo no se balancea.

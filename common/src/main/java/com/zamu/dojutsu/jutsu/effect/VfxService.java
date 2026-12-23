@@ -1,11 +1,13 @@
 package com.zamu.dojutsu.jutsu.effect;
 
+import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -42,13 +44,28 @@ public final class VfxService {
      */
     static void playFor(ServerLevel level, JutsuEntry jutsu, Vec3 at, double radius, int durationTicks) {
         burst(level, jutsu, at, radius);
-        place(level, jutsu, at, 0.0F, null, durationTicks);
+        place(level, jutsu, at, 0.0F, null, durationTicks, 1.0F);
     }
 
     /** Atajo para el caso comun: el visual sale del propio caster y mira hacia donde el. */
     public static void playAt(ServerLevel level, JutsuEntry jutsu, Entity caster, double radius) {
         burst(level, jutsu, caster.position(), radius);
         place(level, jutsu, caster.position(), caster.getYRot(), null);
+    }
+
+    /**
+     * El visual sobre una victima (F11/DJT-311): a sus pies, mirando hacia donde mira quien lanza y a la medida de su
+     * cuerpo. Ella no lo ve en primera persona, que le taparia la pantalla.
+     */
+    static void playOn(ServerLevel level, JutsuEntry jutsu, LivingEntity caster, LivingEntity target) {
+        burst(level, jutsu, target.position(), target.getBbWidth());
+        place(level, jutsu, target.position(), caster.getYRot(), target, 0,
+                fitScale(target.getBbWidth(), target.getBbHeight()));
+    }
+
+    /** Por cuanto agrandar un modelo hecho para un jugador; nunca lo encoge, y al dragon del End no lo cubre. */
+    static float fitScale(float width, float height) {
+        return Math.clamp(Math.max(width / 0.9F, height / 1.9F), 1.0F, 3.0F);
     }
 
     /**
@@ -78,19 +95,42 @@ public final class VfxService {
      * @param hiddenFrom quien no debe verlo en primera persona porque aparece encima de el, o {@code null}
      */
     static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom) {
-        place(level, jutsu, at, yaw, hiddenFrom, 0);
+        place(level, jutsu, at, yaw, hiddenFrom, 0, 1.0F);
+    }
+
+    /**
+     * El modelo de quien acaba de llegar de un teletransporte (F11/DJT-314). {@code arrivalFrames}: cuantos fotogramas propios
+     * tiene la llegada, numerados justo detras de los de la salida y con su mismo ritmo. Sin ellos, el mismo en los dos sitios.
+     */
+    static void placeArrival(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity arriving) {
+        JsonObject json = jutsu.effectParams().getAsJsonObject();
+        ProjectileAnimationSpec leaving = ProjectileAnimationSpec.parse(json);
+        int frames = Math.min(GsonHelper.getAsInt(json, "arrivalFrames", 0),
+                ProjectileAnimationSpec.MAX_FRAMES - leaving.frames());
+        ItemStack model = EffectVfx.modelFor(jutsu);
+        if (frames <= 0 || model.isEmpty()) {
+            place(level, jutsu, at, yaw, arriving);
+            return;
+        }
+        EffectVfx vfx = EffectVfx.parse(json);
+        ProjectileAnimationSpec animation = new ProjectileAnimationSpec(leaving.spinDegreesPerTick(),
+                leaving.pulseAmplitude(), leaving.pulseRate(), leaving.overshoot(), frames, leaving.frameTicks());
+        JutsuVisual.spawn(level, model, vfx.modelScale(), animation, frames * leaving.frameTicks(),
+                GsonHelper.getAsBoolean(json, "vfxGrow", true), 0, leaving.frames(),
+                at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, arriving);
     }
 
     private static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom,
-            int durationTicks) {
+            int durationTicks, float scale) {
         ItemStack model = EffectVfx.modelFor(jutsu);
         if (model.isEmpty()) {
             return;
         }
         EffectVfx vfx = EffectVfx.parse(jutsu.effectParams().getAsJsonObject());
-        JutsuVisual.spawn(level, model, vfx.modelScale(),
-                ProjectileAnimationSpec.parse(jutsu.effectParams().getAsJsonObject()),
+        JsonObject json = jutsu.effectParams().getAsJsonObject();
+        JutsuVisual.spawn(level, model, vfx.modelScale() * scale, ProjectileAnimationSpec.parse(json),
                 durationTicks > 0 ? durationTicks : vfx.lifetimeTicks(),
+                GsonHelper.getAsBoolean(json, "vfxGrow", true), GsonHelper.getAsInt(json, "vfxIntroFrames", 0), 0,
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, hiddenFrom);
     }
 

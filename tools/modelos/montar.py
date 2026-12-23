@@ -8,7 +8,7 @@ def open_project(name):
     if not bb.js("(()=>{const p=ModelProject.all.find(p=>p.name=='%s'); if(p){p.select();return true} return false})()" % name):
         bb.js("Blockbench.read(['%stools/modelos/%s.bbmodel'],{readtype:'text'},f=>loadModelFile(f[0])); 1" % (R, name)); time.sleep(3)
     assert bb.js("Project.name") == name
-def build(name, els, groups, display=None):
+def build(name, els, groups, display=None, texture=None):
     open_project(name)
     js = """(()=>{ const E=%s; Undo.initEdit({outliner:true,elements:Cube.all,textures:Texture.all}); Project.java_block_version='1.9.0';
 Cube.all.slice().forEach(c=>c.remove()); Group.all.slice().forEach(g=>g.remove()); Project.texture_width=16; Project.texture_height=16;
@@ -19,7 +19,7 @@ E.forEach(e=>{ const faces={}; ['north','south','east','west','up','down'].forEa
  faces[s]= f? {uv:f.uv,rotation:f.rotation||0,texture:t.uuid} : {texture:null}; });
  const r=[0,0,0]; if(e.rot) r['xyz'.indexOf(e.rot[0])]=e.rot[1];
  new Cube({name:e.name,from:e.from,to:e.to,origin:e.rot?e.rot[2]:[8,8,8],rotation:r,shade:false,autouv:0,box_uv:false,faces}).init().addTo(G[e.g]); });
-Canvas.updateAll(); Undo.finishEdit('%s'); return Cube.all.length; })()""" % (json.dumps(els), R, name, json.dumps(groups), name)
+Canvas.updateAll(); Undo.finishEdit('%s'); return Cube.all.length; })()""" % (json.dumps(els), R, texture or name, json.dumps(groups), name)
     n = bb.js(js)
     for slot, d in (display or {}).items(): bb.call("set_display_transform", dict(slot=slot, **d))
     return n

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.ProjectileSpin;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -76,7 +77,12 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
         // Despues de orientar, el +Z local es el eje de vuelo: girar en Z es girar sobre la trayectoria.
         float age = projectile.tickCount + partialTick;
         ProjectileAnimationSpec anim = projectile.animation();
-        poseStack.mulPose(Axis.ZP.rotationDegrees(ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+        ProjectileSpin spin = projectile.spin();
+        if (spin.disc()) { // tumbado: la inclinacion va por fuera del giro, o bailaria con el (DJT-312)
+            poseStack.mulPose(Axis.XP.rotationDegrees(-spin.tilt()));
+        }
+        poseStack.mulPose((spin.disc() ? Axis.YP : Axis.ZP).rotationDegrees(
+                ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
         float scale = ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
                 * ProjectileAnimation.spawnScale(age, anim.overshoot())
                 * projectile.growth().at(age); // DJT-302

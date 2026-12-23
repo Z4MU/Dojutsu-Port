@@ -6,6 +6,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -48,9 +49,9 @@ public final class RaycastHelper {
      */
     public static EntityHitResult firstEntityAlongSegment(Projectile projectile, Predicate<Entity> canHit, Vec3 from,
             Vec3 to, double halfSize) {
-        return ProjectileUtil.getEntityHitResult(projectile.level(), projectile, from, to,
+        return firstEntity(projectile, from, to,
                 projectile.getBoundingBox().expandTowards(to.subtract(from)).inflate(1.0D), canHit,
-                (float) Math.max(halfSize, VANILLA_MARGIN));
+                Math.max(halfSize, VANILLA_MARGIN));
     }
 
     /** Margen con el que vanilla engorda a los objetivos: una hitbox propia nunca acierta peor que esto. */
@@ -79,9 +80,33 @@ public final class RaycastHelper {
         if (blockHit.getType() != HitResult.Type.MISS) {
             end = blockHit.getLocation(); // una entidad detras de la pared no cuenta
         }
-        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(level, projectile, start, end,
+        EntityHitResult entityHit = firstEntity(projectile, start, end,
                 projectile.getBoundingBox().expandTowards(motion).inflate(1.0D), canHit,
-                (float) Math.max(halfSize, VANILLA_MARGIN));
+                Math.max(halfSize, VANILLA_MARGIN));
         return entityHit != null ? entityHit : blockHit;
+    }
+
+    /**
+     * Como {@code ProjectileUtil.getEntityHitResult}, pero contando tambien a quien ya esta dentro (F11/DJT-313). Vanilla
+     * solo ve los tramos que <b>entran</b> en la caja del objetivo; un proyectil que crece puede amanecer con el centro ya
+     * dentro de ella, y desde ese tick lo atravesaba sin tocarlo.
+     */
+    private static EntityHitResult firstEntity(Projectile projectile, Vec3 from, Vec3 to, AABB search,
+            Predicate<Entity> canHit, double margin) {
+        EntityHitResult first = null;
+        double nearest = Double.MAX_VALUE;
+        for (Entity entity : projectile.level().getEntities(projectile, search, canHit)) {
+            Vec3 at = touchPoint(entity.getBoundingBox().inflate(margin), from, to);
+            if (at != null && at.distanceToSqr(from) < nearest) {
+                nearest = at.distanceToSqr(from);
+                first = new EntityHitResult(entity, at);
+            }
+        }
+        return first;
+    }
+
+    /** Donde toca el tramo a la caja: su principio si ya empieza dentro, o {@code null} si no la toca. */
+    static Vec3 touchPoint(AABB target, Vec3 from, Vec3 to) {
+        return target.contains(from) ? from : target.clip(from, to).orElse(null);
     }
 }

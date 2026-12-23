@@ -10,6 +10,8 @@ import com.zamu.dojutsu.jutsu.effect.VfxAttach;
 import dev.architectury.event.events.client.ClientTickEvent;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.LightTexture;
@@ -18,6 +20,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -114,6 +117,22 @@ public final class AttachedVisualRenderer {
         return !ClientAttachedVisuals.isEmpty() && holder instanceof AbstractClientPlayer && arm == holder.getMainArm()
                 && ClientAttachedVisuals.of(holder.getUUID()).stream().map(AttachmentBook.Entry::value)
                         .anyMatch(visual -> visual.attach() == VfxAttach.HAND && !visual.model().isEmpty());
+    }
+
+    /**
+     * Deja quieto el brazo que sostiene un jutsu, si la tecnica lo pide con {@code "vfxArmPitch"} (F11/DJT-309). Lo llaman
+     * los mixins de cada loader al acabar la pose del cuerpo; la manga, la armadura y el modelo copian ese brazo.
+     */
+    public static void poseArm(LivingEntity holder, HumanoidModel<?> model) {
+        if (ClientAttachedVisuals.isEmpty() || !(holder instanceof AbstractClientPlayer)) {
+            return;
+        }
+        for (AttachmentBook.Entry<AttachedVisual> entry : ClientAttachedVisuals.of(holder.getUUID())) {
+            if (entry.value().attach() == VfxAttach.HAND && entry.value().placement().armPitch().isPresent()) {
+                ModelPart arm = holder.getMainArm() == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
+                arm.setRotation(-entry.value().placement().armPitch().get() * Mth.DEG_TO_RAD, 0.0F, 0.0F);
+            }
+        }
     }
 
     private static void emitParticles(Minecraft minecraft, AbstractClientPlayer player) {

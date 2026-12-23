@@ -1,0 +1,246 @@
+{
+ "libres": [
+  "water/rising_water_slicer"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -7 199 3 -5 205 15 glass hollow",
+    "fill -6 200 4 -6 204 14 water",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "hoja_primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    5,
+    7,
+    10,
+    16,
+    26,
+    40
+   ],
+   "comandos": [
+    "dojutsujutsu cast rising_water_slicer"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "fill -4 200 4 4 206 34 air",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "hoja_lado",
+   "vista": "camara:7,202,10,90,5",
+   "fotos": [
+    27
+   ],
+   "comandos": [
+    "dojutsujutsu cast rising_water_slicer",
+    "@25 tick freeze"
+   ]
+  },
+  {
+   "nombre": "hoja_frente",
+   "vista": "camara:0.5,202,17,180,5",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "hoja_diag",
+   "vista": "camara:5,204,15,140,20",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "hoja_detras",
+   "vista": "camara:0.5,203,3,0,10",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "fill -4 200 4 4 206 34 air",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "anochecer",
+   "vista": "primera",
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "hoja_noche",
+   "vista": "camara:7,202,10,90,5",
+   "fotos": [
+    27
+   ],
+   "comandos": [
+    "dojutsujutsu cast rising_water_slicer",
+    "@25 tick freeze"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "fill -4 200 4 4 206 34 air",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "escalon_y_muro",
+   "vista": "camara:8,203,14,65,8",
+   "fotos": [
+    22,
+    30,
+    38,
+    44,
+    48,
+    52,
+    56
+   ],
+   "comandos": [
+    "time set day",
+    "fill -2 200 11 2 200 24 stone",
+    "fill -2 201 18 2 205 18 stone",
+    "dojutsujutsu cast rising_water_slicer"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "fill -4 200 4 4 206 34 air",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "choque_vaca",
+   "vista": "camara:7,202,10,90,8",
+   "fotos": [
+    18,
+    22,
+    25,
+    28,
+    32
+   ],
+   "comandos": [
+    "summon cow 0.5 200 10 {NoAI:1b}",
+    "dojutsujutsu cast rising_water_slicer"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "fill -4 200 4 4 206 34 air",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "choque_agua",
+   "vista": "camara:6,203,9,90,20",
+   "fotos": [
+    10,
+    14,
+    17,
+    20,
+    24
+   ],
+   "comandos": [
+    "fill -2 198 7 2 198 13 stone",
+    "fill -2 199 7 2 199 13 water",
+    "dojutsujutsu cast rising_water_slicer"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

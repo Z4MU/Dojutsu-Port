@@ -1,0 +1,71 @@
+package com.zamu.dojutsu.jutsu.effect;
+
+import com.google.gson.JsonObject;
+import com.zamu.dojutsu.core.ServerTickDispatcher;
+import com.zamu.dojutsu.entity.JutsuVisual;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.items.JutsuModelData;
+import com.zamu.dojutsu.registry.ModItems;
+import java.util.Optional;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * El modelo que deja un proyectil donde choca (F11/DJT-312): la cupula del Rasenshuriken. Solo se ve; no hace dano.
+ *
+ * <p>{@code "impactModel3d": true} · {@code impactScale} (def. 1) · {@code impactLifetimeTicks} (def. 30) ·
+ * {@code impactAnimation} (como {@code animation}; sin ella, quieto). Usa el numero de modelo del segundo fotograma del
+ * proyectil, asi que un jutsu no puede llevar esto y fotogramas a la vez.
+ */
+public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpec animation) {
+
+    private static final ProjectileAnimationSpec STILL = new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 2);
+
+    /** Hasta donde se busca el suelo: el choque contra una persona es a la altura del pecho. */
+    private static final double GROUND_SEARCH = 2.5D;
+
+    /** Lo que tarda en encogerse un modelo puesto en el mundo: el estallido blanco va con ello. */
+    private static final int FADE_TICKS = 4;
+
+    static Optional<ImpactModel> parse(JsonObject json) {
+        if (!GsonHelper.getAsBoolean(json, "impactModel3d", false)) {
+            return Optional.empty();
+        }
+        if (ProjectileAnimationSpec.parse(json).frames() > 1) {
+            throw new IllegalArgumentException("impactModel3d usa el numero del segundo fotograma: animation.frames debe ser 1");
+        }
+        ProjectileAnimationSpec animation = STILL;
+        if (json.has("impactAnimation")) {
+            JsonObject wrapped = new JsonObject();
+            wrapped.add("animation", json.get("impactAnimation"));
+            animation = ProjectileAnimationSpec.parse(wrapped);
+        }
+        return Optional.of(new ImpactModel(GsonHelper.getAsFloat(json, "impactScale", 1.0F),
+                Math.max(1, GsonHelper.getAsInt(json, "impactLifetimeTicks", 30)), animation));
+    }
+
+    void spawn(ServerLevel level, String jutsuId, Vec3 at, Entity projectile) {
+        int base = JutsuModelData.worldModelOf(jutsuId);
+        if (base == 0) {
+            return;
+        }
+        ItemStack model = new ItemStack(ModItems.JUTSU.get());
+        model.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(JutsuModelData.frameModelOf(base, 1)));
+        BlockHitResult ground = level.clip(new ClipContext(at.add(0.0D, 0.1D, 0.0D), at.subtract(0.0D, GROUND_SEARCH, 0.0D),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
+        Vec3 center = ground.getType() == HitResult.Type.MISS ? at : ground.getLocation();
+        JutsuVisual.spawn(level, model, scale, animation, lifetimeTicks, true, 0, 0, center, 0.0F, null);
+        ServerTickDispatcher.get().scheduler().schedule(Math.max(1, lifetimeTicks - FADE_TICKS),
+                () -> level.sendParticles(ParticleTypes.POOF, center.x, center.y + scale * 0.5D, center.z,
+                        Math.round(20 * scale), scale * 0.6D, scale * 0.35D, scale * 0.6D, 0.1D));
+    }
+}

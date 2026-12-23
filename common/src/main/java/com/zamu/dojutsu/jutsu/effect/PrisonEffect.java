@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
+import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -13,6 +14,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.block.Block;
@@ -26,7 +30,8 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>Parametros: {@code range} (def. 10) · {@code shell} (bloque de las paredes) · {@code fill} (que hay dentro, def. aire)
  * · {@code radius} (1 = 3 de ancho, 2 = 5) · {@code height} (alto total) · {@code durationTicks} (0 = se queda hasta que
- * alguien la rompa).
+ * alguien la rompa) · {@code closeTicks} (def. 0, F11/DJT-311: lo que tarda en cerrarse; hasta entonces solo se ve el
+ * modelo y la victima no puede andar).
  *
  * <p>Dos cosas se apartan del original, aprobadas por el usuario: al acabar se <b>devuelve el terreno</b>
  * ({@link PrisonCages}), y cada jaula lleva su tiempo (alli, el reloj de un jugador retiraba las de todos). Los cofres y
@@ -39,7 +44,7 @@ public final class PrisonEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double range, String shell, String fill, int radius, int height, int durationTicks,
-            EffectSfx sfx) {
+            int closeTicks, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -49,6 +54,7 @@ public final class PrisonEffect implements JutsuEffect {
                     Math.clamp(GsonHelper.getAsInt(json, "radius", 1), 1, 4),
                     Math.clamp(GsonHelper.getAsInt(json, "height", 4), 3, 9),
                     Math.max(0, GsonHelper.getAsInt(json, "durationTicks", 0)),
+                    Math.clamp(GsonHelper.getAsInt(json, "closeTicks", 0), 0, 60),
                     EffectSfx.parse(json));
         }
     }
@@ -83,6 +89,25 @@ public final class PrisonEffect implements JutsuEffect {
         }
         // +0.2: de pie sobre tierra de cultivo o arena de almas, los pies quedan un poco por debajo del bloque.
         BlockPos floor = BlockPos.containing(target.getX(), target.getY() + 0.2D, target.getZ());
+        Vec3 at = Vec3.atBottomCenterOf(floor);
+        params.sfx().play(level, at.x, at.y, at.z);
+        VfxService.playFor(level, jutsu, at, params.radius(),
+                params.durationTicks() > 0 ? params.closeTicks() + params.durationTicks() : 0);
+        target.stopRiding();
+        if (params.closeTicks() == 0) {
+            close(level, params, floor, target);
+            return;
+        }
+        target.teleportTo(at.x, target.getY(), at.z);
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, params.closeTicks(), 255, true, false));
+        ServerTickDispatcher.get().scheduler().schedule(params.closeTicks(), () -> close(level, params, floor, target));
+    }
+
+    /** Levanta la caja. Quien se haya escapado mientras se cerraba (un teletransporte) se queda fuera. */
+    private static void close(ServerLevel level, Params params, BlockPos floor, LivingEntity target) {
+        if (!level.getServer().isRunning() || !level.isLoaded(floor)) {
+            return;
+        }
         Map<BlockPos, BlockState> box = new LinkedHashMap<>();
         BlockState shell = block(params.shell(), Blocks.GRANITE);
         BlockState fill = block(params.fill(), Blocks.AIR);
@@ -99,12 +124,10 @@ public final class PrisonEffect implements JutsuEffect {
             });
         }
         // El suelo de la caja ocupa el bloque de los pies: se le sube a el, o quedaria metido en la pared.
-        target.stopRiding();
-        target.teleportTo(floor.getX() + 0.5D, floor.getY() + 1.0D, floor.getZ() + 0.5D);
-
-        Vec3 at = Vec3.atBottomCenterOf(floor);
-        params.sfx().play(level, at.x, at.y, at.z);
-        VfxService.playFor(level, jutsu, at, params.radius(), params.durationTicks());
+        if (target.isAlive() && target.level() == level
+                && target.distanceToSqr(Vec3.atBottomCenterOf(floor)) <= Mth.square(params.radius() + 1.0D)) {
+            target.teleportTo(floor.getX() + 0.5D, floor.getY() + 1.0D, floor.getZ() + 0.5D);
+        }
     }
 
     /** Ni bloques con contenido (vaciarian su inventario) ni irrompibles. */

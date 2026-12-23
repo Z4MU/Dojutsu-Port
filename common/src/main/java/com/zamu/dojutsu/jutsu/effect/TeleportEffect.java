@@ -33,6 +33,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * (heightmap, como hace spreadplayers); si tras varios intentos no hay destino valido, no se teletransporta
  * (pero el cast ya ocurrio, igual que spreadplayers podia dejarte cerca).
  *
+ * <p>{@code arrivalDensity} (def. 6): particulas por punto del corro que ve quien llega. Las nubes del viento son
+ * grandes y tapaban la vista, asi que declara 1.
+ *
  * <h2>Cada Cuerpo Parpadeante suena a su naturaleza</h2>
  * {@code internal/rng_tp_particles} da a cada una su par sonido+particula, todos a 0.8 y <b>tono 2</b> en 8
  * bloques: fuego {@code block.fire.extinguish}, viento {@code block.redstone_torch.burnout}, tierra
@@ -57,7 +60,8 @@ public final class TeleportEffect implements JutsuEffect {
     private static final double RING_RADIUS = 1.8D;
 
     /** Parametros de la familia (puro y testeable). */
-    public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, EffectSfx sfx) {
+    public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, int ringDensity,
+            EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -65,6 +69,7 @@ public final class TeleportEffect implements JutsuEffect {
                     GsonHelper.getAsDouble(json, "maxRange", 10.0D),
                     GsonHelper.getAsInt(json, "invisibilitySeconds", 0),
                     GsonHelper.getAsString(json, "vfxBlock", ""),
+                    GsonHelper.getAsInt(json, "arrivalDensity", 6),
                     EffectSfx.parse(json));
         }
 
@@ -157,9 +162,13 @@ public final class TeleportEffect implements JutsuEffect {
             for (int i = 0; i < RING; i++) { // un corro alrededor: se ve al llegar y no tapa los ojos
                 double angle = Math.PI * 2 * i / RING;
                 level.sendParticles(viewer, particle, true, at.x + Math.cos(angle) * RING_RADIUS, at.y + 0.9D,
-                        at.z + Math.sin(angle) * RING_RADIUS, 6, 0.15D, 0.5D, 0.15D, 0.02D);
+                        at.z + Math.sin(angle) * RING_RADIUS, params.ringDensity(), 0.15D, 0.5D, 0.15D, 0.02D);
             }
         }
-        VfxService.place(level, jutsu, at, caster.getYRot(), arriving);
+        if (arriving == null) {
+            VfxService.place(level, jutsu, at, caster.getYRot(), null);
+        } else {
+            VfxService.placeArrival(level, jutsu, at, caster.getYRot(), arriving);
+        }
     }
 }

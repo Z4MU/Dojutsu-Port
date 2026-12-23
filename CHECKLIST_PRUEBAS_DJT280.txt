@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-280 (Water Severing Wave: chorro de agua)
+====================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant water
+      /dojutsunatures aff water 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+      /dojutsujutsu learn water_severing_wave
+
+  [ ] 1  /dojutsujutsu cast water_severing_wave : sale un chorro recto y fino, blanco por dentro y azul por fuera.
+  [ ] 2  Al lanzarlo no tapa la pantalla ni atraviesa la camara.
+  [ ] 3  En primera persona: espuma a los dos lados al lanzar y gotas alrededor del chorro, sin tapar la mira.
+  [ ] 4  Con F5 o con otro jugador, de lado: la espuma va delante y las vetas corren hacia la punta.
+  [ ] 5  Disparando hacia arriba, hacia abajo y en diagonal, la punta sigue el vuelo.
+  [ ] 6  El borde se ve translucido, sin cuadros negros ni opacos alrededor.
+  [ ] 7  Contra un muro y contra un animal: salpica en blanco y azul, y suena a chapoteo.
+  [ ] 8  Contra agua: se para en la superficie y salpica.
+  [ ] 9  Al cielo: cuando se agota, se deshace en gotas.
+  [ ] 10 De noche se ve igual de claro.

@@ -1,0 +1,170 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/earth_dragon_blast.json": {
+   "id": "earth_dragon_blast",
+   "chakraCost": 120,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "area",
+   "effectParams": {
+    "radius": 10.0,
+    "damage": 11.0,
+    "damageDelayTicks": 8,
+    "vfxOn": "targets",
+    "effects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 1,
+      "amplifier": 255
+     }
+    ],
+    "vfxModel": "minecraft:dragon_head",
+    "vfxModelScale": 3.0,
+    "vfxModelOffsetY": 0.6,
+    "vfxLifetimeTicks": 20,
+    "vfxGrow": false,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0
+    }
+   }
+  },
+  "jutsu/water/water_prison.json": {
+   "id": "water_prison",
+   "chakraCost": 30,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 0
+   },
+   "category": "water",
+   "effect": "prison",
+   "effectParams": {
+    "range": 10.0,
+    "shell": "minecraft:barrier",
+    "fill": "minecraft:water",
+    "radius": 2,
+    "height": 5,
+    "durationTicks": 60,
+    "closeTicks": 20,
+    "vfxModel": "minecraft:blue_ice",
+    "vfxModelScale": 4.0,
+    "vfxModelOffsetY": 1.0,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative",
+    "summon iron_golem 3.5 200 6.5 {Tags:[\"v\"],NoAI:1b}",
+    "summon villager -2.5 200 6.5 {Tags:[\"v\"],NoAI:1b}",
+    "summon cow 0.5 200 8.5 {Tags:[\"v\"],NoAI:1b}"
+   ]
+  },
+  {
+   "nombre": "dragon",
+   "vista": "primera",
+   "fotos": [
+    3,
+    7,
+    12,
+    18,
+    24
+   ],
+   "comandos": [
+    "dojutsujutsu cast earth_dragon_blast",
+    "@5 data get entity @e[type=iron_golem,limit=1] Health",
+    "@13 data get entity @e[type=iron_golem,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "nadie",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "dojutsujutsu cast earth_dragon_blast"
+   ]
+  },
+  {
+   "nombre": "prision",
+   "vista": "camara:7,203,5,90,15",
+   "fotos": [
+    4,
+    12,
+    18,
+    24,
+    60,
+    78,
+    86,
+    95
+   ],
+   "comandos": [
+    "summon cow 0.5 200 5.5 {Tags:[\"v\"]}",
+    "summon pig 0.5 200 9.5 {Tags:[\"p\"],NoAI:1b}",
+    "@2 dojutsujutsu cast water_prison"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "kill @e[tag=p]",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/rock_gun",
+		"particle": "dojutsu:item/jutsu_3d/rock_gun"
+	},
+	"elements": [
+		{
+			"name": "bola_ancha",
+			"from": [0, 5.2, 4.2],
+			"to": [16, 9.7, 11.6],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [12, 1.575, 16, 2.7], "texture": "#0"},
+				"east": {"uv": [5.05, 5.575, 6.9, 6.7], "texture": "#0"},
+				"south": {"uv": [0, 5.575, 4, 6.7], "texture": "#0"},
+				"west": {"uv": [9.05, 1.575, 10.9, 2.7], "texture": "#0"},
+				"up": {"uv": [12, 5.05, 16, 6.9], "texture": "#0"},
+				"down": {"uv": [0, 1.05, 4, 2.9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "bola_larga",
+			"from": [4, 4.7, 0.9],
+			"to": [11.8, 10.3, 15.1],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [13, 9.425, 14.95, 10.825], "texture": "#0"},
+				"east": {"uv": [4.225, 13.425, 7.775, 14.825], "texture": "#0"},
+				"south": {"uv": [1, 13.425, 2.95, 14.825], "texture": "#0"},
+				"west": {"uv": [8.225, 9.425, 11.775, 10.825], "texture": "#0"},
+				"up": {"uv": [13, 12.225, 14.95, 15.775], "texture": "#0"},
+				"down": {"uv": [1, 8.225, 2.95, 11.775], "texture": "#0"}
+			}
+		},
+		{
+			"name": "bola_giro",
+			"from": [0.3, 5.5, 4.4],
+			"to": [15.5, 10, 11.4],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [7.9, 7.75, 7.9]},
+			"faces": {
+				"north": {"uv": [8.075, 1.5, 11.875, 2.625], "texture": "#0"},
+				"east": {"uv": [1.1, 5.5, 2.85, 6.625], "texture": "#0"},
+				"south": {"uv": [4.075, 5.5, 7.875, 6.625], "texture": "#0"},
+				"west": {"uv": [13.1, 1.5, 14.85, 2.625], "texture": "#0"},
+				"up": {"uv": [12.075, 5.1, 15.875, 6.85], "texture": "#0"},
+				"down": {"uv": [0.075, 1.1, 3.875, 2.85], "texture": "#0"}
+			}
+		},
+		{
+			"name": "bola_giro2",
+			"from": [4.6, 4.9, 0.8],
+			"to": [11.6, 9.3, 15],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8.1, 7.1, 7.9]},
+			"faces": {
+				"north": {"uv": [9.15, 1.675, 10.9, 2.775], "texture": "#0"},
+				"east": {"uv": [0.2, 5.675, 3.75, 6.775], "texture": "#0"},
+				"south": {"uv": [5.15, 5.675, 6.9, 6.775], "texture": "#0"},
+				"west": {"uv": [12.2, 1.675, 15.75, 2.775], "texture": "#0"},
+				"up": {"uv": [13.15, 4.2, 14.9, 7.75], "texture": "#0"},
+				"down": {"uv": [1.15, 0.2, 2.9, 3.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "lomo",
+			"from": [2.2, 7.4, 2.6],
+			"to": [12.8, 11.4, 12.9],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [7.5, 9.4, 7.75]},
+			"faces": {
+				"north": {"uv": [12.55, 9.15, 15.2, 10.15], "texture": "#0"},
+				"east": {"uv": [8.65, 13.15, 11.225, 14.15], "texture": "#0"},
+				"south": {"uv": [0.55, 13.15, 3.2, 14.15], "texture": "#0"},
+				"west": {"uv": [0.65, 9.15, 3.225, 10.15], "texture": "#0"},
+				"up": {"uv": [8.55, 12.65, 11.2, 15.225], "texture": "#0"},
+				"down": {"uv": [4.55, 8.65, 7.2, 11.225], "texture": "#0"}
+			}
+		},
+		{
+			"name": "lomo_bajo",
+			"from": [3, 8, 3.5],
+			"to": [12.4, 11.4, 11.9],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [7.7, 9.7, 7.7]},
+			"faces": {
+				"north": {"uv": [8.75, 1.15, 11.1, 2], "texture": "#0"},
+				"east": {"uv": [0.875, 5.15, 2.975, 6], "texture": "#0"},
+				"south": {"uv": [4.75, 5.15, 7.1, 6], "texture": "#0"},
+				"west": {"uv": [12.875, 1.15, 14.975, 2], "texture": "#0"},
+				"up": {"uv": [12.75, 4.875, 15.1, 6.975], "texture": "#0"},
+				"down": {"uv": [0.75, 0.875, 3.1, 2.975], "texture": "#0"}
+			}
+		},
+		{
+			"name": "panza",
+			"from": [3, 4.2, 3.2],
+			"to": [13.2, 7.6, 12.6],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.1, 5.9, 7.9]},
+			"faces": {
+				"north": {"uv": [12.75, 2.1, 15.3, 2.95], "texture": "#0"},
+				"east": {"uv": [12.8, 2.1, 15.15, 2.95], "texture": "#0"},
+				"south": {"uv": [0.75, 6.1, 3.3, 6.95], "texture": "#0"},
+				"west": {"uv": [12.8, 2.1, 15.15, 2.95], "texture": "#0"},
+				"up": {"uv": [12.75, 4.8, 15.3, 7.15], "texture": "#0"},
+				"down": {"uv": [0.75, 0.8, 3.3, 3.15], "texture": "#0"}
+			}
+		},
+		{
+			"name": "panza_baja",
+			"from": [3.8, 3.6, 3.8],
+			"to": [12.4, 7, 12.2],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8.1, 5.3, 8]},
+			"faces": {
+				"north": {"uv": [8.95, 2.25, 11.1, 3.1], "texture": "#0"},
+				"east": {"uv": [0.95, 6.25, 3.05, 7.1], "texture": "#0"},
+				"south": {"uv": [4.95, 6.25, 7.1, 7.1], "texture": "#0"},
+				"west": {"uv": [12.95, 2.25, 15.05, 3.1], "texture": "#0"},
+				"up": {"uv": [12.95, 4.95, 15.1, 7.05], "texture": "#0"},
+				"down": {"uv": [0.95, 0.95, 3.1, 3.05], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"ground": {
+			"scale": [0.6, 0.6, 0.6]
+		}
+	},
+	"groups": [
+		{
+			"name": "roca",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7]
+		}
+	]
+}
