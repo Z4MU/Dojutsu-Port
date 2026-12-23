@@ -7320,4 +7320,4 @@ destellos. Corregido por el investigador sobre un borrador (ficha 3.15) y aproba
 - **Rayas:** cada una es una pieza girada (a 22,5 grados); dibujadas en un plano salían en zigzag.
 - No cambia cómo se juega. Con techo bajo, la bola lo atraviesa a la vista.
 
-**Falta en partida:** `tools/pruebas/djt261.json`.
+**Cerrado:** visto en los dos loaders y aprobado por el usuario en partida, sin cambios.
