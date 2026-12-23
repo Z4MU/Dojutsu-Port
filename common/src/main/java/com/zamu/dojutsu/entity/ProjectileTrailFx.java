@@ -35,6 +35,10 @@ public final class ProjectileTrailFx {
     // Rojo puro del polvo de fire_dragon_flame_bullet/run.mcfunction (DJT-250).
     private static final Vector3f DRAGON_RED = new Vector3f(1.0F, 0.0F, 0.0F);
 
+    // Los dos azules claros de la textura del chorro (tools/modelos/agua.py, DJT-280).
+    private static final Vector3f WATER_CYAN = new Vector3f(0.36F, 0.74F, 0.93F);
+    private static final Vector3f WATER_FOAM = new Vector3f(0.94F, 0.98F, 1.0F);
+
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
     private static final int RING_FLAMES = 16;
 
@@ -85,6 +89,14 @@ public final class ProjectileTrailFx {
             scatter(level, ParticleTypes.LAVA, from, to, 1, radius, random);
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
+        } else if (trail == ProjectileTrail.WATER) {
+            if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
+                return; // pegadas a la camara de quien lanza, unas gotas tapan media pantalla (DJT-252)
+            }
+            // El datapack soltaba 150 "dolphin" por tick en un punto; repartidas por el tramo bastan unas pocas.
+            scatter(level, ParticleTypes.DOLPHIN, from, to, 10, radius, random);
+            scatter(level, new DustParticleOptions(WATER_CYAN, 0.5F), from, to, 4, radius, random);
+            scatter(level, ParticleTypes.SPLASH, from, to, 4, radius, random);
         }
     }
 
@@ -124,7 +136,23 @@ public final class ProjectileTrailFx {
                     1.0F, 0.7F + level.random.nextFloat() * 0.2F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
                     0.6F, 1.2F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.WATER) {
+            splash(level, at, size);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.8F, 1.2F + level.random.nextFloat() * 0.2F);
         }
+    }
+
+    /** Salpicadura de agua: gotas que caen, espuma y algo de bruma (DJT-280). */
+    private static void splash(ServerLevel level, Vec3 at, double size) {
+        level.sendParticles(ParticleTypes.SPLASH,
+                at.x, at.y, at.z, (int) (60 * size), 0.4D * size, 0.3D * size, 0.4D * size, 0.2D);
+        level.sendParticles(new DustParticleOptions(WATER_FOAM, 1.0F),
+                at.x, at.y, at.z, (int) (16 * size), 0.35D * size, 0.35D * size, 0.35D * size, 0.0D);
+        level.sendParticles(new DustParticleOptions(WATER_CYAN, 1.2F),
+                at.x, at.y, at.z, (int) (16 * size), 0.45D * size, 0.45D * size, 0.45D * size, 0.0D);
+        level.sendParticles(ParticleTypes.CLOUD,
+                at.x, at.y, at.z, (int) (6 * size), 0.2D * size, 0.2D * size, 0.2D * size, 0.05D);
     }
 
     /**
@@ -167,6 +195,10 @@ public final class ProjectileTrailFx {
                         muzzle.z + level.random.nextGaussian() * 0.2D, 0,
                         look.x, look.y, look.z, 0.12D);
             }
+        } else if (trail == ProjectileTrail.WATER) {
+            // Agudo: agua a presion, no un chapuzon.
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.7F, 1.6F + level.random.nextFloat() * 0.2F);
         }
     }
 
@@ -191,6 +223,12 @@ public final class ProjectileTrailFx {
      * @param water {@code true} si choco con agua, {@code false} si se agoto su vida en vuelo
      */
     public static void fizzle(ServerLevel level, ProjectileTrail trail, Vec3 at, boolean water) {
+        if (trail == ProjectileTrail.WATER) { // no se apaga: se deshace en gotas, y contra el agua, con chapoteo
+            splash(level, at, water ? 1.0D : 0.5D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
+                    water ? 0.8F : 0.3F, 1.0F + level.random.nextFloat() * 0.2F);
+            return;
+        }
         if (!trail.isFire()) {
             return;
         }

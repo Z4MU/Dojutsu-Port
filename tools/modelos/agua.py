@@ -1,0 +1,63 @@
+"""Piezas comunes para pintar texturas de agua animadas (DJT-280). Las usan los <jutsu>_textura.py.
+
+Mismas reglas que llamas.py: tonos planos sin degradado, bordes recortados y ciclo exacto en FRAMES fotogramas. Solo el
+velo del borde es translucido.
+"""
+import numpy as np
+
+from llamas import FRAMES, rising, smooth_noise, tones
+
+FOAM, PALE, CYAN, DEEP = (240, 251, 255), (174, 228, 250), (92, 188, 238), (46, 140, 208)
+VEIL_ALPHA = 165
+
+
+def veil(img, colour=CYAN, alpha=VEIL_ALPHA):
+    """Vuelve translucidos los pixeles de ese color."""
+    img[(img[..., :3] == colour).all(-1) & (img[..., 3] > 0), 3] = alpha
+    return img
+
+
+def streaks(seed, rows, length, cut):
+    """FRAMES tiras de rows x length con vetas que corren hacia la derecha (una vuelta por ciclo).
+    cut(u, d): cuanto se resta segun lo recorrido (0 cola, 1 punta) y la distancia al eje (0..1)."""
+    rnd = np.random.default_rng(seed)
+    noise = smooth_noise(rnd, length, rows, 5, 0).T
+    y, x = np.mgrid[0:rows, 0:length] + 0.5
+    base = 1.25 - cut(x / length, np.abs(y / rows - 0.5) * 2)
+    out = []
+    for f in range(FRAMES):
+        heat = base + (np.roll(noise, f * length // FRAMES, 1) - 0.5) * 1.1
+        out.append(tones(heat, ((0.0, DEEP), (0.13, CYAN), (0.46, PALE), (0.84, FOAM))))
+    return out
+
+
+def splash(seed, high, wide, peaks):
+    """FRAMES lascas de espuma recortadas, base abajo. peaks: (sitio, alto, ancho), en fracciones."""
+    noise = smooth_noise(np.random.default_rng(seed), FRAMES, wide, 1, 0)
+    y, x = np.mgrid[0:high, 0:wide] + 0.5
+    up, x = 1 - y / high, x / wide
+    out = []
+    for f in range(FRAMES):
+        t = 2 * np.pi * f / FRAMES
+        top = np.max([h * (1 - (np.abs(x - c) / w) ** 1.3) + 0.07 * np.sin(t + 25 * c) for c, h, w in peaks], axis=0)
+        heat = (top - up) * 2.6 + (rising(noise, f, high) - 0.5) * 0.5 * (0.3 + up)
+        out.append(tones(heat, ((0.0, DEEP), (0.09, CYAN), (0.26, PALE), (0.50, FOAM))))
+    return out
+
+
+def rosette(seed, side, arms, hole=0.0):
+    """FRAMES coronas de salpicadura vistas de frente, con gotas que salen hacia fuera."""
+    rnd = np.random.default_rng(seed)
+    phase, reach = rnd.uniform(0, 2 * np.pi, arms), rnd.uniform(0.62, 0.98, arms)
+    y, x = (np.mgrid[0:side, 0:side] + 0.5) / side * 2 - 1
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    out = []
+    for f in range(FRAMES):
+        t = 2 * np.pi * f / FRAMES
+        heat = np.full(r.shape, -1.0)
+        for i in range(arms):
+            off = np.abs((a - 2 * np.pi * i / arms - 0.25 * np.sin(phase[i]) + np.pi) % (2 * np.pi) - np.pi) * r
+            heat = np.maximum(heat, np.minimum(0.17 - off, (reach[i] + 0.08 * np.sin(t + phase[i]) - r) * 0.6) * 5)
+        heat[r < hole] = -1
+        out.append(tones(heat, ((0.0, CYAN), (0.24, PALE), (0.5, FOAM))))
+    return out

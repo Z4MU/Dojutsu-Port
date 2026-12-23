@@ -1,0 +1,218 @@
+{
+ "libres": [
+  "water/water_severing_wave"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -7 199 3 -5 205 15 glass hollow",
+    "fill -6 200 4 -6 204 14 water",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "chorro_primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast water_severing_wave"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "chorro_lado",
+   "vista": "camara:5,202,8,90,0",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast water_severing_wave",
+    "@9 tick freeze"
+   ]
+  },
+  {
+   "nombre": "chorro_frente",
+   "vista": "camara:0.5,202,15,180,0",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "chorro_diag",
+   "vista": "camara:3.5,203,13,140,12",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "chorro_detras",
+   "vista": "camara:2,203,2,-12,8",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "chorro_noche",
+   "vista": "camara:5,202,8,90,0",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "time set midnight",
+    "dojutsujutsu cast water_severing_wave",
+    "@9 tick freeze"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "choque_muro",
+   "vista": "camara:6,202,18,50,8",
+   "fotos": [
+    17,
+    19,
+    22
+   ],
+   "comandos": [
+    "time set day",
+    "fill -2 200 22 2 204 22 stone",
+    "dojutsujutsu cast water_severing_wave"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "choque_vaca",
+   "vista": "camara:5,202,8,60,8",
+   "fotos": [
+    9,
+    11,
+    13
+   ],
+   "comandos": [
+    "summon cow 0.5 200 12 {NoAI:1b}",
+    "dojutsujutsu cast water_severing_wave"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "choque_agua",
+   "vista": "camara:5,203,8,50,15",
+   "fotos": [
+    9,
+    11,
+    13,
+    16
+   ],
+   "comandos": [
+    "fill -2 199 11 2 204 15 glass hollow",
+    "fill -1 200 11 1 203 14 water",
+    "dojutsujutsu cast water_severing_wave"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

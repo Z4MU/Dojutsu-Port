@@ -25,6 +25,13 @@ class ProjectileTrailTest {
     }
 
     @Test
+    void elAguaSeLeeYNoCuentaComoFuego() {
+        // DJT-280: ni crepita en vuelo ni se apaga con "fsss"
+        assertEquals(ProjectileTrail.WATER, ProjectileTrail.byName("water"));
+        assertFalse(ProjectileTrail.WATER.isFire());
+    }
+
+    @Test
     void losIdsDeRedYaPublicadosNoCambian() {
         // el ordinal viaja como byte: un estilo nuevo va al final o cambia lo que significan los ya sincronizados
         assertEquals(0, ProjectileTrail.NONE.id());

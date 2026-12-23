@@ -7234,3 +7234,14 @@ Sin placa en el centro y con el pie pegado al cuerpo. Modelo cerrado.
   ejecuta, pisa el modelo nuevo.
 
 El usuario aprobó el Golpe explosivo (DJT-257). Tests en verde. **Falta en partida:** `tools/pruebas/djt258.json`.
+
+## 2026-12-23 · DJT-280 — Water Severing Wave, un chorro de agua a presión
+
+- **Modelo:** es Suidanha, un chorro recto y fino que sale de la boca (ficha 3.39 de la investigación), no la ola ni la
+  esfera de la guía de arte. 23 piezas, 4,5 bloques de largo, con la espuma (`bola_*`) delante; hitbox 0,375.
+- **Transparencia:** solo parte del borde celeste (`VEIL_ALPHA` en `agua.py`). Es el primer modelo que la usa.
+- **Estela `water`:** `dolphin` como en el datapack, gotas y salpicadura al chocar, al tocar agua y al agotarse.
+- `agua.py`: piezas para pintar agua animada, como `llamas.py` para el fuego.
+- Sin cambiar aquí: velocidad, daño alrededor y duración, que vuelven a lo del datapack en otro ticket.
+
+Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt280.json`) y que el usuario apruebe la forma.

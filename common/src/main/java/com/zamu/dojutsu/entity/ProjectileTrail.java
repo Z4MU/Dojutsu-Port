@@ -28,7 +28,13 @@ public enum ProjectileTrail {
      *
      * <p>Va al final: el ordinal es el id de red y los estilos solo se anaden detras.
      */
-    DRAGON_FIRE;
+    DRAGON_FIRE,
+
+    /**
+     * Agua (DJT-280). La particula de vuelo es la de {@code water_severing_wave/run.mcfunction} ({@code dolphin}), con
+     * gotas que caen. Al chocar y al tocar el agua, salpica.
+     */
+    WATER;
 
     /** Si es un estilo de fuego: los que crepitan en vuelo y se apagan con "fsss" en el agua. */
     public boolean isFire() {
