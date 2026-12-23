@@ -7301,3 +7301,17 @@ el usuario sobre el borrador, con la espalda algo más clara. En el anime salen 
 - Sin cambiar aquí: velocidad, daño alrededor y duración, que vuelven a lo del datapack en otro ticket.
 
 Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt280.json`) y que el usuario apruebe la forma.
+
+## 2026-12-23 · DJT-260 — El Rasengan, en la mano
+
+Primer modelo de Viento y primero con texturas **translúcidas**. Bola de 0,5 bloques posada en la palma (antes, solo nubes).
+Aspecto revisado por el investigador: azul medio sin contorno, punto blanco con resplandor cian, vetas finas en varias
+direcciones y una corona de rayitas separada de la bola.
+
+- **Capas:** corteza de fuera muy transparente, cara interior casi opaca, resplandor y núcleo. Las piezas van en el modelo
+  de dentro a fuera, para que salgan bien aunque quien dibuje no ordene por distancia (Blockbench no lo hace).
+- **Solo caras exteriores:** con transparencia, las caras tapadas de cubos solapados se verían. Por eso son 240 piezas de
+  una cara y no una decena de cubos.
+- No cambia cómo se juega: la embestida, el daño y el coste son los mismos.
+
+**Falta en partida:** `tools/pruebas/djt260.json`.
