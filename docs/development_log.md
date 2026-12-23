@@ -7246,3 +7246,17 @@ bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
 
 Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
 vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
+
+## 2026-12-23 · DJT-270 — Rock Gun, un pedrusco que crece al volar
+
+Primer modelo de Tierra. Aspecto según la ficha 3.27 de la investigación visual (*Iwadeppō*); forma y color aprobados por
+el usuario sobre el borrador, con la espalda algo más clara. En el anime salen varias rocas; se deja una, como en el datapack.
+
+- **Modelo:** `rock_gun.bbmodel`, 8 piezas; contorno de ocho lados y una losa inclinada. La luz va pintada por facetas,
+  porque en vuelo no hay sombreado. `rock_gun_modelo.py` lo monta en Blockbench y `rock_gun_textura.py` pinta el `.png`.
+- **Crece** de 0,4 a 1,2 bloques (`growTo: 3`, `growTicks: 6`), y la hitbox con él.
+- **Estela `earth`** (nueva, al final del enum): los 10 trozos de terracota por tick del datapack y algo de polvo. Al chocar,
+  polvo y cascotes. Los sonidos de piedra al salir y al chocar son nuestros: el datapack no tenía.
+- **Sin cambiar, distinto del datapack:** cae en arco, dura 100 ticks y solo daña al chocar. Lo hará el chat principal.
+
+**Falta en partida:** `tools/pruebas/djt270.json`.

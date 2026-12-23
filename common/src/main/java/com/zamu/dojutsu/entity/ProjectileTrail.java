@@ -28,7 +28,13 @@ public enum ProjectileTrail {
      *
      * <p>Va al final: el ordinal es el id de red y los estilos solo se anaden detras.
      */
-    DRAGON_FIRE;
+    DRAGON_FIRE,
+
+    /**
+     * Tierra (DJT-270). {@code rock_gun/run.mcfunction} soltaba cada tick 10 trozos de {@code light_gray_terracotta};
+     * al chocar, el datapack no hacia nada y aqui levanta polvo y cascotes, como en el anime.
+     */
+    EARTH;
 
     /** Si es un estilo de fuego: los que crepitan en vuelo y se apagan con "fsss" en el agua. */
     public boolean isFire() {
