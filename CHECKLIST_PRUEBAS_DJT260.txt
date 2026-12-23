@@ -13,7 +13,8 @@ PREPARACION
 
 Para lanzarlo:  /dojutsujutsu cast rasengan      (dura 3 segundos; 10 de enfriamiento)
 
-  [ ] 1  Con F5: bola azul de medio bloque posada en la palma, sin meterse en el brazo. Centro blanco pequeno.
+  [ ] 1  Con F5: bola azul de medio bloque junto a la palma, sin tocar el brazo ni la pierna. Centro blanco pequeno. Si
+         llevas algo en la mano, se oculta mientras dura.
   [ ] 2  Alrededor de la bola hay una corona de rayitas, con un hueco vacio en medio. Se ve de dia contra el cielo.
   [ ] 3  Girando la camara alrededor no aparecen huecos, manchas ni capas que salten.
   [ ] 4  La bola gira deprisa y las vetas se mueven. No salen nubes blancas.

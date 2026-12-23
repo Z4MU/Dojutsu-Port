@@ -7298,6 +7298,6 @@ direcciones y una corona de rayitas separada de la bola.
   una cara y no una decena de cubos.
 - No cambia cómo se juega: la embestida, el daño y el coste son los mismos.
 
-**Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior, aún sin
-ver en partida: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
+**Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior,
+también visto: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
 La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 0.0]` (DJT-309), visto en los dos loaders.
