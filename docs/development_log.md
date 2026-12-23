@@ -7285,3 +7285,9 @@ vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8)
 - Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
   bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
 - Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
+
+### DJT-309 y DJT-308, segunda vuelta
+
+- `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
+  frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
+- `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
