@@ -165,6 +165,10 @@ public final class TeleportEffect implements JutsuEffect {
                         at.z + Math.sin(angle) * RING_RADIUS, params.ringDensity(), 0.15D, 0.5D, 0.15D, 0.02D);
             }
         }
-        VfxService.place(level, jutsu, at, caster.getYRot(), arriving);
+        if (arriving == null) {
+            VfxService.place(level, jutsu, at, caster.getYRot(), null);
+        } else {
+            VfxService.placeArrival(level, jutsu, at, caster.getYRot(), arriving);
+        }
     }
 }

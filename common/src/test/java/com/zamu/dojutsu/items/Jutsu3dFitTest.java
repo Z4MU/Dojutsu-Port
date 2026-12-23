@@ -243,7 +243,8 @@ class Jutsu3dFitTest {
 
     private static ProjectileGrowth growth(Projectile3d jutsu) {
         return jutsu.params().has("growTo") ? new ProjectileGrowth(jutsu.params().get("growTo").getAsFloat(),
-                jutsu.params().has("growTicks") ? jutsu.params().get("growTicks").getAsInt() : 20)
+                jutsu.params().has("growTicks") ? jutsu.params().get("growTicks").getAsInt() : 20,
+                jutsu.params().has("growDelay") ? jutsu.params().get("growDelay").getAsInt() : ProjectileGrowth.START_TICKS)
                 : ProjectileGrowth.NONE;
     }
 

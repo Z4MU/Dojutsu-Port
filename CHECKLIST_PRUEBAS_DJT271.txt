@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-271 (Earth Instantaneous Body, la corona de terrones)
+===============================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-tierra.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant earth
+      /dojutsunatures aff earth 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+El jutsu tiene 30 segundos de espera, compartidos con los otros Cuerpos Parpadeantes.
+
+  [ ] 1  /dojutsujutsu cast earth_instantaneous_body en primera persona: al llegar ves el corro de particulas y
+         ninguna corona encima de ti.
+  [ ] 2  Con F5 (de espaldas): al llegar, la tierra brota a tu alrededor, se abre y se hunde. Menos de un segundo.
+  [ ] 3  Los terrones se inclinan hacia fuera y no atraviesan al personaje.
+  [ ] 4  Son marron grisaceo y desiguales. No giran ni laten.
+  [ ] 5  Siguen las particulas de tierra y el sonido, al salir y al llegar.
+  [ ] 6  Con otro jugador: ve una corona donde estabas y otra donde llegas.
+  [ ] 7  Sobre escalones o media losa: puede hundirse o asomar un poco, pero no queda flotando entera.
+
+SIN HACER, A PROPOSITO: el polvo beige que queda en el aire en el anime. Se decide al ver esto en el juego.
