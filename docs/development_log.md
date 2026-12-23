@@ -7455,6 +7455,7 @@ DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, si
 
 Build y tests en verde. Visto en los dos loaders y **aprobado por el usuario en partida**, con un cambio: el charco final se
 encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotograma (13115) que repite el modelo del charco.
+También visto y aprobado. Cerrado.
 
 ## 2026-12-23 · DJT-283 — Water Prison, el agua sube y se cierra en una esfera
 
@@ -7472,5 +7473,5 @@ encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotogr
 - Los bloques se quitan cuando la esfera empieza a abrirse (DJT-316): si acabaran a la vez, el cubo de agua quedaría a la vista.
 
 Build y tests en verde. Visto en los dos loaders, y salió un fallo: a la altura de los ojos había dos huecos por los que se veían
-el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. **Falta:** volver a ver
-`prision_primera` y que lo pruebe el usuario.
+el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. Visto otra vez
+en los dos loaders y **aprobado por el usuario en partida**, con los dos chapoteos. Cerrado.
