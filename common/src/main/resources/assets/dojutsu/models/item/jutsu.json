@@ -130,6 +130,7 @@
     { "predicate": { "custom_model_data": 3308 }, "model": "dojutsu:item/jutsu_3d/earth_dragon_blast" },
     { "predicate": { "custom_model_data": 3309 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body" },
     { "predicate": { "custom_model_data": 3314 }, "model": "dojutsu:item/jutsu_3d/fireproof" },
+    { "predicate": { "custom_model_data": 3337 }, "model": "dojutsu:item/jutsu_3d/earth_wall" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },
     { "predicate": { "custom_model_data": 3347 }, "model": "dojutsu:item/jutsu_3d/exploding_dragon_strike" },
     { "predicate": { "custom_model_data": 3348 }, "model": "dojutsu:item/jutsu_3d/rising_water_slicer" },
@@ -157,6 +158,15 @@
     { "predicate": { "custom_model_data": 13089 }, "model": "dojutsu:item/jutsu_3d/earth_dragon_blast_9" },
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
-    { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" }
+    { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
+    { "predicate": { "custom_model_data": 13371 }, "model": "dojutsu:item/jutsu_3d/earth_wall_1" },
+    { "predicate": { "custom_model_data": 13372 }, "model": "dojutsu:item/jutsu_3d/earth_wall_2" },
+    { "predicate": { "custom_model_data": 13373 }, "model": "dojutsu:item/jutsu_3d/earth_wall_3" },
+    { "predicate": { "custom_model_data": 13374 }, "model": "dojutsu:item/jutsu_3d/earth_wall_4" },
+    { "predicate": { "custom_model_data": 13375 }, "model": "dojutsu:item/jutsu_3d/earth_wall_5" },
+    { "predicate": { "custom_model_data": 13376 }, "model": "dojutsu:item/jutsu_3d/earth_wall_6" },
+    { "predicate": { "custom_model_data": 13377 }, "model": "dojutsu:item/jutsu_3d/earth_wall_7" },
+    { "predicate": { "custom_model_data": 13378 }, "model": "dojutsu:item/jutsu_3d/earth_wall_8" },
+    { "predicate": { "custom_model_data": 13379 }, "model": "dojutsu:item/jutsu_3d/earth_wall_9" }
   ]
 }

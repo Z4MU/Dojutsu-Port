@@ -7495,3 +7495,13 @@ modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidade
 
 Aprobado por el usuario en partida, con su velocidad y sus sonidos. Pidió que de noche las losas no se vieran más claras que la
 caja: `vfxWorldLight` (DJT-317), visto en los dos loaders de día, de noche y con antorchas.
+
+## 2026-12-23 · DJT-275 — Earth Wall, una columna que sube del suelo (modelo)
+
+Borrador aprobado por el usuario, corregido con el investigador (ficha 3.28): roto mientras sube, recto al acabar. Final de bloques
+de tierra normales, tres tamaños según la afinidad como en el datapack y 30 s de espera (el mod no tenía ninguna).
+
+- **El modelo es UNA columna** de un bloque de ancho: con diez fotogramas por jutsu no caben tres muros. Cada fotograma es una
+  altura; el sexto (5) mide 5 bloques y el décimo (9), 8. Ahí se queda y salen los bloques.
+- **Sin girar:** luz pintada por cara, como Earth Prison. `vfxModelScale` 2.75 y `vfxWorldLight`.
+- 3337 y 13371 a 13379. Falta el código que coloca las columnas.
