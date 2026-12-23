@@ -1,0 +1,159 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/water/breathing_underwater.json": {
+   "id": "breathing_underwater",
+   "chakraCost": 20,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 0
+   },
+   "category": "water",
+   "effect": "buff",
+   "effectParams": {
+    "effects": [
+     {
+      "id": "minecraft:water_breathing",
+      "seconds": 60,
+      "amplifier": 0
+     }
+    ],
+    "sound": "minecraft:entity.drowned.swim",
+    "soundSource": "player",
+    "soundVolume": 0.5,
+    "soundPitch": 0.0,
+    "soundRange": 8.0,
+    "vfxParticle": "minecraft:bubble_pop",
+    "vfxCount": 1,
+    "vfxModel3d": true,
+    "vfxModelScale": 1.0,
+    "vfxModelOffsetY": 2.0,
+    "vfxGrow": false,
+    "vfxLifetimeTicks": 36,
+    "vfxRepeatUnderwater": 60,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 9,
+     "frameTicks": 4
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -32 -32 32 32",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -10 199 -10 10 199 10 grass_block",
+    "fill -10 200 -10 10 206 10 air",
+    "fill -4 199 2 4 205 10 glass hollow",
+    "fill -3 200 3 3 204 9 water",
+    "tp @s 0.5 200 -4.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "burbujas_fuera",
+   "vista": "frente",
+   "fotos": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    40,
+    66
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast breathing_underwater"
+   ]
+  },
+  {
+   "nombre": "burbujas_fuera_primera",
+   "vista": "primera",
+   "fotos": [
+    6,
+    14,
+    22
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast breathing_underwater"
+   ]
+  },
+  {
+   "nombre": "burbujas_agua",
+   "vista": "frente",
+   "fotos": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    50,
+    64,
+    68,
+    76,
+    84,
+    96
+   ],
+   "comandos": [
+    "tp @s 0.5 200 5.5 0 0",
+    "@2 dojutsujutsu cast breathing_underwater"
+   ]
+  },
+  {
+   "nombre": "burbujas_agua_primera",
+   "vista": "primera",
+   "fotos": [
+    6,
+    14,
+    22
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast breathing_underwater"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "tp @s 0.5 200 -4.5 0 0",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

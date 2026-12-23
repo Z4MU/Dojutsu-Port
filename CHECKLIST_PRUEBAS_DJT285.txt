@@ -2,7 +2,6 @@ CHECKLIST DE PRUEBAS - DJT-285 (Breathing Underwater: burbujas que salen de la b
 ====================================================================================
 
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
-Necesita DJT-319 (repetir las burbujas y ocultarselas a quien lanza): sin el, no salen.
 
 PREPARACION
 -----------
