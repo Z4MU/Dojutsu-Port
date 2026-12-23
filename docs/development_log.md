@@ -7528,7 +7528,10 @@ corregido por el investigador (ficha 3.12, que describía por error la bala de a
 - **Humo:** modelo 13461, subido 1,1 bloques en `display.ground`, porque `ImpactModel` lo centra en el suelo. Tonos lisos por
   bulto y algo translúcido: con manchas, o más oscuro y opaco, parecía piedra.
 
-**Pendiente:** verlo en partida (`tools/pruebas/djt263.json`), y decidir si la duración depende de la afinidad, como en el
+- **Estela ligera:** `"trailDensity": 0.15` (DJT-330), un copo por tick. Tan lenta, la estela normal se amontonaba detrás y le
+  tapaba la burbuja a quien la lanza.
+
+Visto en los dos loaders: vuelo, arrastre a 2 y 4 bloques y choque. **Pendiente:** que lo pruebe el usuario, y decidir si la duración depende de la afinidad, como en el
 datapack; ahora son 100 ticks fijos.
 
 ## 2026-12-23 · DJT-319 — Efectos que se quedan en un sitio, y modelos que se repiten bajo el agua

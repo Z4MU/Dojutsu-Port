@@ -2,6 +2,6 @@
   "affinity": { "nature": "wind", "amount": 100 }, "category": "wind", "effect": "projectile",
   "effectParams": { "stopInWater": true, "speed": 0.36, "lifetimeTicks": 100, "displayItem": "minecraft:phantom_membrane",
     "dragRadius": 3, "dragReach": 5, "launchGust": true,
-    "displayModel3d": true, "hitboxSize": 0.5, "growTo": 2.4, "growTicks": 15, "trail": "wind",
+    "displayModel3d": true, "hitboxSize": 0.5, "growTo": 2.4, "growTicks": 15, "trail": "wind", "trailDensity": 0.15,
     "animation": { "spin": 25, "pulseAmplitude": 0.0 },
     "impactModel3d": true, "impactScale": 1.0, "impactLifetimeTicks": 15, "impactFlash": true, "impactSmoke": 16 } }
