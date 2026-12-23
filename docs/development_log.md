@@ -7299,4 +7299,4 @@ Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario
 
 **Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
 verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
-lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders (e75a298); falta la prueba del usuario.
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders y **aprobado por el usuario en partida (2026-12-23)**. Cerrado.
