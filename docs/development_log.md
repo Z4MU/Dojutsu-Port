@@ -7077,3 +7077,8 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt255.json`.
 Tanda del chat principal con `tools/pruebas/djt255.json`; fotos revisadas. La ola se lee como ola, apoya en el suelo y
 se distingue del fuego que deja. El humo ya no tapa la Gran bola. Falta el visto bueno del usuario.
 **Para el ticket de la Bala de fuego:** en primera persona el polvo naranja de su estela la tapa entre los ticks 4 y 12.
+
+### DJT-255: la ola crece (2026-12-23)
+
+`growTo` 2 y `growTicks` 20 en `great_fire_annihilation`, por decisión del usuario: nace como antes y llega al doble,
+modelo y hitbox. Dañaba en un radio de 5 bloques y solo se veían 3 de ancho. Falta verla crecer en partida.

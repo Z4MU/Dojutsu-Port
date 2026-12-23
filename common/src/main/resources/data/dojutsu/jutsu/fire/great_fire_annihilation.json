@@ -18,6 +18,8 @@
     "displayItem": "minecraft:fire_charge",
     "displayModel3d": true,
     "hitboxSize": 1,
+    "growTo": 2,
+    "growTicks": 20,
     "trail": "fire",
     "animation": {
       "spin": 0,
