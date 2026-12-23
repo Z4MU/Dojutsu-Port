@@ -7371,3 +7371,37 @@ Comprobado en los dos loaders con modelos prestados (`tools/pruebas/djt311.json`
 Lo encontro el chat de Agua: la vaca de `choque_vaca` no recibia dano. Al crecer entre un tick y el siguiente, el centro del
 proyectil quedaba ya dentro de la caja del objetivo, y `AABB.clip` solo cuenta los tramos que entran. `RaycastHelper` cuenta
 ahora tambien a quien ya esta dentro. Afectaba a todos los que declaran `growTo`.
+
+## 2026-12-23 · DJT-280 — Water Severing Wave, un chorro de agua a presión
+
+- **Modelo:** es Suidanha, un chorro recto y fino que sale de la boca (ficha 3.39 de la investigación), no la ola ni la
+  esfera de la guía de arte. 23 piezas, 4,5 bloques de largo, con la espuma (`bola_*`) delante; hitbox 0,375.
+- **Transparencia:** solo parte del borde celeste (`VEIL_ALPHA` en `agua.py`). Es el primer modelo que la usa.
+- **Estela `water`:** `dolphin` como en el datapack, gotas y salpicadura al chocar, al tocar agua y al agotarse.
+- `agua.py`: piezas para pintar agua animada, como `llamas.py` para el fuego.
+- Sin cambiar aquí: velocidad, daño alrededor y duración, que vuelven a lo del datapack en otro ticket.
+
+Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario.
+
+**Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
+verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders y **aprobado por el usuario en partida (2026-12-23)**. Cerrado.
+
+## 2026-12-23 · DJT-281 — Rising Water Slicer, una hoja de picos de agua
+
+- **Modelo:** Mizu Kamikiri (ficha 3.38 de la investigación): cresta de picos en abanico, altos y casi rectos detrás y
+  tumbados delante. 18 piezas recortadas. El usuario eligió el color celeste; el anime es más blanco, pero se leía como hielo.
+- **Velocidad 0,36**, la del datapack (antes 1,2). Nace de 1,3 bloques de alto y llega a unos 3 (`growTo` 2,3 en 20 ticks). La
+  hitbox crece igual, de 0,6 a 1,38.
+- **Distinto del datapack:** `followGround`. Allí exigía estar en el suelo, pero iba hacia donde se miraba. Si al usuario no le
+  gusta, se quita.
+- Usa la estela `water` de DJT-280. Daño alrededor y duración por afinidad van en otro ticket.
+
+Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y noche, bien. Dos cosas salieron de ahí:
+
+- **Espuma al lanzar:** quedaba flotando a la altura de los ojos, lejos de la hoja. Los jutsus de agua a ras de suelo ya no la
+  sueltan.
+- **Vaca atravesada sin daño:** al crecer entre dos ticks, el centro de la hoja podía quedar ya dentro de la caja engordada del
+  objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
+
+Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.

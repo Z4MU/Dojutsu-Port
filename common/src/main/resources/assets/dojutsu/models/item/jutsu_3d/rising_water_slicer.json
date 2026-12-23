@@ -1,0 +1,246 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/rising_water_slicer",
+		"particle": "dojutsu:item/jutsu_3d/rising_water_slicer"
+	},
+	"elements": [
+		{
+			"name": "bola_base",
+			"from": [3.2, 0, 5],
+			"to": [12.8, 2.5, 17],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 11.75, 2.375, 12.375], "texture": "#0"},
+				"east": {"uv": [3, 11.75, 0, 12.375], "texture": "#0"},
+				"south": {"uv": [1, 11.75, 3.375, 12.375], "texture": "#0"},
+				"west": {"uv": [0, 11.75, 3, 12.375], "texture": "#0"},
+				"up": {"uv": [0, 11.75, 3, 12.75], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "hoja",
+			"from": [8, 0, -3],
+			"to": [8, 21, 23],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [6.5, 0, 0, 5.25], "texture": "#0"},
+				"west": {"uv": [0, 0, 6.5, 5.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hoja",
+			"from": [9.7, 0, -4],
+			"to": [9.7, 16, 21],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [13, 0, 6.5, 4], "texture": "#0"},
+				"west": {"uv": [6.5, 0, 13, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hoja",
+			"from": [6.3, 0, -2],
+			"to": [6.3, 16, 23],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [13, 0, 6.5, 4], "texture": "#0"},
+				"west": {"uv": [6.5, 0, 13, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hoja",
+			"from": [11.4, 0, -1.5],
+			"to": [11.4, 10, 23.5],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [6.5, 5.25, 0, 7.75], "texture": "#0"},
+				"west": {"uv": [0, 5.25, 6.5, 7.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "hoja",
+			"from": [4.6, 0, -4],
+			"to": [4.6, 10, 20.5],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [6.5, 5.25, 0, 7.75], "texture": "#0"},
+				"west": {"uv": [0, 5.25, 6.5, 7.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "abanico",
+			"from": [2, 0, -1],
+			"to": [14, 13, -1],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [14.5, 5.25, 11, 9], "texture": "#0"},
+				"south": {"uv": [11, 5.25, 14.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "abanico",
+			"from": [0.5, 0, 3],
+			"to": [15.5, 17, 3],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [11, 5.25, 6.5, 10.25], "texture": "#0"},
+				"south": {"uv": [6.5, 5.25, 11, 10.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "abanico",
+			"from": [0, 0, 7],
+			"to": [16, 18, 7],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, 0, 7]},
+			"faces": {
+				"north": {"uv": [6.5, 5.25, 11, 10.25], "texture": "#0"},
+				"south": {"uv": [11, 5.25, 6.5, 10.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "abanico",
+			"from": [1.5, 0, 12.5],
+			"to": [14.5, 14, 12.5],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, 0, 12.5]},
+			"faces": {
+				"north": {"uv": [14.5, 5.25, 11, 9], "texture": "#0"},
+				"south": {"uv": [11, 5.25, 14.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "abanico",
+			"from": [2.5, 0, 16],
+			"to": [13.5, 11, 16],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "x", "origin": [8, 0, 16]},
+			"faces": {
+				"north": {"uv": [11, 5.25, 14.5, 9], "texture": "#0"},
+				"south": {"uv": [14.5, 5.25, 11, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "abanico",
+			"from": [4, 0, 18.5],
+			"to": [12, 6.5, 18.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "x", "origin": [8, 0, 18.5]},
+			"faces": {
+				"north": {"uv": [14.5, 5.25, 11, 9], "texture": "#0"},
+				"south": {"uv": [11, 5.25, 14.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "lengua",
+			"from": [12, 0, -2],
+			"to": [12, 6, 11],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "z", "origin": [12, 0, -2]},
+			"faces": {
+				"east": {"uv": [4, 7.75, 0, 9.75], "texture": "#0"},
+				"west": {"uv": [0, 7.75, 4, 9.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "lengua",
+			"from": [12, 0, 10],
+			"to": [12, 6, 23],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "z", "origin": [12, 0, 10]},
+			"faces": {
+				"east": {"uv": [4, 9.75, 0, 11.75], "texture": "#0"},
+				"west": {"uv": [0, 9.75, 4, 11.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "lengua",
+			"from": [4, 0, -2],
+			"to": [4, 6, 11],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [4, 0, -2]},
+			"faces": {
+				"east": {"uv": [4, 7.75, 0, 9.75], "texture": "#0"},
+				"west": {"uv": [0, 7.75, 4, 9.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "lengua",
+			"from": [4, 0, 10],
+			"to": [4, 6, 23],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [4, 0, 10]},
+			"faces": {
+				"east": {"uv": [4, 9.75, 0, 11.75], "texture": "#0"},
+				"west": {"uv": [0, 9.75, 4, 11.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "proa",
+			"from": [2, 0, 19.5],
+			"to": [14, 5, 19.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "x", "origin": [8, 0, 19.5]},
+			"faces": {
+				"north": {"uv": [0, 7.75, 4, 9.75], "texture": "#0"},
+				"south": {"uv": [0, 7.75, 4, 9.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "popa",
+			"from": [2.5, 0, -1],
+			"to": [13.5, 5, -1],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "x", "origin": [8, 0, -1]},
+			"faces": {
+				"north": {"uv": [0, 9.75, 4, 11.75], "texture": "#0"},
+				"south": {"uv": [0, 9.75, 4, 11.75], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"ground": {
+			"translation": [0, 3.2, -3]
+		}
+	},
+	"groups": [
+		{
+			"name": "bola",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "hojas",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1, 2, 3, 4, 5]
+		},
+		{
+			"name": "abanicos",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [6, 7, 8, 9, 10, 11]
+		},
+		{
+			"name": "espuma",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [12, 13, 14, 15, 16, 17]
+		}
+	]
+}

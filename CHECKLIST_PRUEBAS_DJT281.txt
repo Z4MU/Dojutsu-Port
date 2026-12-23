@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-281 (Rising Water Slicer: hoja de picos de agua)
+===========================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant water
+      /dojutsunatures aff water 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+      /dojutsujutsu learn rising_water_slicer
+
+  [ ] 1  /dojutsujutsu cast rising_water_slicer : sale del suelo una cresta de picos celestes con filos blancos.
+  [ ] 2  Avanza DESPACIO (como en el datapack) y crece hasta unos 3 bloques de alto en un segundo.
+  [ ] 3  En primera persona se ve bien y no tapa la pantalla al salir.
+  [ ] 4  De lado (F5 u otro jugador): los picos altos van detras y los tumbados, delante.
+  [ ] 5  El agua sube por los picos; no hay cuadros negros ni opacos alrededor.
+  [ ] 6  Va pegada al suelo: sube y baja escalones de un bloque. (Cambio respecto al datapack: dime si no te gusta.)
+  [ ] 7  Contra un muro y contra un animal: salpica en blanco y azul, y suena a chapoteo.
+  [ ] 8  Al llegar al agua, se para y salpica.
+  [ ] 9  Al lanzar NO salen nubes blancas a los lados, a la altura de los ojos.
+  [ ] 10 De noche se ve igual de claro.

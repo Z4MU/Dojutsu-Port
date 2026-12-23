@@ -40,6 +40,12 @@ public final class ProjectileTrailFx {
     /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
     private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
 
+    /**
+     * Lo que se apartan del eje las gotas de {@link ProjectileTrail#WATER}, en bloques (DJT-280). El chorro es tan fino
+     * que, pegadas a el, quien lanza las veria todas en la mira; abiertas, forman un anillo a su alrededor.
+     */
+    private static final double WATER_WAKE_RADIUS = 0.35D;
+
     /** El de su estela, mas claro que la roca (DJT-270). */
     private static final Vector3f ROCK_TRAIL_DUST = new Vector3f(0.74F, 0.70F, 0.64F);
 
@@ -117,6 +123,17 @@ public final class ProjectileTrailFx {
             double tube = Math.max(EARTH_TRAIL_RADIUS, radius * 1.4D);
             scatter(level, rubble(), start, to.add(back), 3, tube, random);
             scatter(level, new DustParticleOptions(ROCK_TRAIL_DUST, 0.8F), start, to.add(back), 6, tube, random);
+        } else if (trail == ProjectileTrail.WATER) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
+                return; // pegadas a la camara de quien lanza, unas gotas tapan media pantalla (DJT-252)
+            }
+            // El datapack soltaba 150 "dolphin" por tick en un punto; repartidas por el tramo bastan unas pocas.
+            // La espuma son trozos de bola de nieve: el polvo (dust) varia cada canal de color por su cuenta y un
+            // blanco azulado salia verdoso o rosado (prueba en partida).
+            double wake = Math.max(radius, WATER_WAKE_RADIUS);
+            scatter(level, ParticleTypes.DOLPHIN, from, to, 10, wake, random);
+            scatter(level, ParticleTypes.SPLASH, from, to, 8, wake, random);
+            scatter(level, ParticleTypes.ITEM_SNOWBALL, from, to, 5, wake, random);
         }
     }
 
@@ -166,7 +183,21 @@ public final class ProjectileTrailFx {
                     at.x, at.y, at.z, (int) (12 * size), 0.5D * size, 0.3D * size, 0.5D * size, 0.04D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
                     1.5F, 0.6F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.WATER) {
+            splash(level, at, size);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.8F, 1.2F + level.random.nextFloat() * 0.2F);
         }
+    }
+
+    /** Salpicadura de agua: gotas que caen, espuma y algo de bruma (DJT-280). */
+    private static void splash(ServerLevel level, Vec3 at, double size) {
+        level.sendParticles(ParticleTypes.SPLASH,
+                at.x, at.y, at.z, (int) (60 * size), 0.4D * size, 0.3D * size, 0.4D * size, 0.2D);
+        level.sendParticles(ParticleTypes.ITEM_SNOWBALL,
+                at.x, at.y, at.z, (int) (24 * size), 0.35D * size, 0.35D * size, 0.35D * size, 0.1D);
+        level.sendParticles(ParticleTypes.CLOUD,
+                at.x, at.y, at.z, (int) (10 * size), 0.25D * size, 0.25D * size, 0.25D * size, 0.06D);
     }
 
     /**
@@ -174,8 +205,9 @@ public final class ProjectileTrailFx {
      *
      * @param at   posicion de los ojos de quien lanza
      * @param look direccion de la mirada, normalizada (DJT-243): para colocar efectos en la mano y no en el pecho
+     * @param alongGround si sale de los pies a ras de suelo, y no de los ojos
      */
-    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
+    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look, boolean alongGround) {
         if (trail == ProjectileTrail.EARTH) {
             level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
                     1.0F, 0.6F + level.random.nextFloat() * 0.1F);
@@ -226,6 +258,25 @@ public final class ProjectileTrailFx {
                 level.sendParticles(ParticleTypes.FLAME, start.x, start.y, start.z, 0,
                         push.x, push.y, push.z, 0.1D);
             }
+        } else if (trail == ProjectileTrail.WATER) {
+            // Agudo: agua a presion, no un chapuzon.
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.7F, 1.6F + level.random.nextFloat() * 0.2F);
+            if (alongGround) {
+                return; // la hoja se ve de sobra, y a la altura de los ojos la espuma quedaba lejos de ella (DJT-281)
+            }
+            // Un soplo de espuma a cada lado, hacia fuera y hacia delante: quien lanza ve el chorro de punta, y sin esto
+            // apenas nota que ha salido. A 2 bloques y separado del eje, no tapa la mira ni se ve enorme.
+            for (int i = 0; i < 12; i++) {
+                Vec3 out = outward(at, at.add(look), i % 2 == 0 ? 0.0D : Math.PI);
+                Vec3 from = at.add(look.scale(2.0D + level.random.nextDouble() * 0.6D))
+                        .add(out.scale(0.7D + level.random.nextDouble() * 0.3D))
+                        .add(0.0D, (level.random.nextDouble() - 0.6D) * 0.4D, 0.0D);
+                Vec3 push = look.scale(0.6D).add(out);
+                level.sendParticles(ParticleTypes.CLOUD, from.x, from.y, from.z, 0, push.x, push.y, push.z, 0.1D);
+                level.sendParticles(ParticleTypes.SPLASH, from.x, from.y, from.z, 3, 0.15D, 0.15D, 0.15D, 0.0D);
+                level.sendParticles(ParticleTypes.ITEM_SNOWBALL, from.x, from.y, from.z, 2, 0.15D, 0.15D, 0.15D, 0.0D);
+            }
         }
     }
 
@@ -262,6 +313,12 @@ public final class ProjectileTrailFx {
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
                         0.4F, 0.9F + level.random.nextFloat() * 0.2F);
             }
+            return;
+        }
+        if (trail == ProjectileTrail.WATER) { // no se apaga: se deshace en gotas, y contra el agua, con chapoteo
+            splash(level, at, water ? 1.0D : 0.5D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
+                    water ? 0.8F : 0.3F, 1.0F + level.random.nextFloat() * 0.2F);
             return;
         }
         if (!trail.isFire()) {

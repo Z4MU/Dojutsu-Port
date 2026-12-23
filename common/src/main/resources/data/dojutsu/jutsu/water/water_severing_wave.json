@@ -5,5 +5,7 @@
   "affinity": { "nature": "water", "amount": 160 },
   "category": "water",
   "effect": "projectile",
-  "effectParams": { "stopInWater": true, "speed": 1.0, "lifetimeTicks": 100, "radius": 4.0, "damage": 12.0, "displayItem": "minecraft:prismarine_shard" }
+  "effectParams": { "stopInWater": true, "speed": 1.0, "lifetimeTicks": 100, "radius": 4.0, "damage": 12.0, "displayItem": "minecraft:prismarine_shard",
+    "displayModel3d": true, "hitboxSize": 0.375, "trail": "water",
+    "animation": { "spin": 5, "pulseAmplitude": 0.02, "pulseRate": 1.2, "overshoot": 0 } }
 }
