@@ -7455,3 +7455,20 @@ Visto en los dos loaders con modelos prestados (`tools/pruebas/djt312.json`); el
 
 `arrivalFrames: N`: la llegada usa N fotogramas propios, numerados detras de los de la salida y con su ritmo (Fire Transport,
 DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta verlo en partida con el modelo de fuego.
+
+## 2026-12-23 · DJT-262 — El Rasenshuriken, un disco de viento y su cúpula
+
+Disco de 3 bloques que gira tumbado, con las aspas del resource pack original en relieve y la bola del Rasengan, más clara,
+en el centro. Al chocar abre una cúpula blanca de 6 bloques de radio. Borrador corregido por el investigador (ficha 3.17) y
+aprobado por el usuario, que eligió el radio.
+
+- **Aspas:** la textura original de 97 x 97, sin repintar (`tools/modelos/rasenshuriken_aspas_original.png`); el modelo
+  solo les da grosor. Entre ellas, un disco de aire casi transparente.
+- **Movimiento** (DJT-312): `axis: "y"`, `tilt: 15`, `spin: -28`. No 45 ni 90 por tick: con cuatro aspas parecería quieto.
+- **Cúpula:** modelo 14531 (el del segundo fotograma del disco), 516 piezas de una cara. Los trazos se calculan sobre los
+  bloques del modelo y no sobre una esfera lisa, que los rompía en cada escalón; nunca se cruzan, o parecen grietas en hielo.
+- **`display.ground` del disco a 1,001:** Blockbench omite la escala si es 1, y `Jutsu3dFitTest` necesita el bloque.
+- El daño, la velocidad y el radio de explosión no cambian. En vuelo golpea la bola (0,45 bloques), no las aspas.
+
+**Falta en partida:** `tools/pruebas/djt262.json`: sentido del giro, cúpula por dentro y estela. Los copos nacen a la mitad de
+`hitboxSize`, dentro de la bola; está pedido un radio propio para la estela.

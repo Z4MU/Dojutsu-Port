@@ -1,0 +1,193 @@
+{
+ "libres": [
+  "wind/rasenshuriken"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -12 199 -6 12 199 34 grass_block",
+    "fill -12 200 -6 12 210 34 air",
+    "fill -8 200 26 8 206 26 stone_bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "vuelo_primera",
+   "vista": "primera",
+   "fotos": [
+    5,
+    9,
+    14,
+    24,
+    30
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "vuelo_lado",
+   "vista": "camara:-5,202,10,-90,0",
+   "fotos": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "vuelo_arriba",
+   "vista": "camara:0.5,208,10,0,90",
+   "fotos": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "cupula_lado",
+   "vista": "camara:-11,206,8,-40,12",
+   "fotos": [
+    21,
+    23,
+    26,
+    34,
+    42,
+    50,
+    54
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "cupula_dentro",
+   "vista": "camara:0.5,201.6,23,180,0",
+   "fotos": [
+    24,
+    32
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "noche_vuelo",
+   "vista": "camara:-4,204,4,-35,20",
+   "fotos": [
+    7,
+    10
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "noche_cupula",
+   "vista": "camara:-11,206,8,-40,12",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}
