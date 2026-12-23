@@ -7512,3 +7512,13 @@ verlo en partida (`roca_agua`).
 ### DJT-259 cerrado (2026-12-23)
 
 El usuario la probó en el juego y la aprueba, también tal como se ve al lanzarla: no se añade balanceo lateral.
+
+## 2026-12-23 · DJT-271 — Earth Instantaneous Body, una corona de terrones
+
+Segundo modelo de Tierra. El anime no tiene versión de tierra de esta técnica: es la propuesta de la ficha 3.29, corregida
+con el investigador (*Hiding Like a Mole* como guía) y aprobada por el usuario sobre el segundo borrador.
+
+- **Modelo:** 4 losas inclinadas hacia fuera, 4 terrones, tierra removida y 8 trozos sueltos, todos desiguales. El centro
+  queda libre para quien salta. El suelo está en la y = 8 del modelo: `vfxModelOffsetY` 0.
+- **Cuatro fotogramas** de 4 ticks (brota, arriba, se abre, se hunde): 3309 y 13091 a 13093. Sin giro ni latido.
+- Siguen las partículas y el sonido del datapack. **Sin polvo**, decisión del usuario: se verá en partida.
