@@ -47,10 +47,12 @@ public class JutsuVisual extends Entity {
      *
      * @param at         donde va el centro del modelo
      * @param yaw        hacia donde mira su nariz, en grados
+     * @param grows      si se forma y se encoge solo; un modelo cuyos fotogramas ya lo hacen no lo necesita (DJT-311)
+     * @param intro      cuantos fotogramas son de aparicion: una vez al salir y del reves al acabar
      * @param hiddenFrom a quien no se le dibuja en primera persona porque aparece encima de el, o {@code null}
      */
     public static void spawn(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
-            int lifetimeTicks, Vec3 at, float yaw, Entity hiddenFrom) {
+            int lifetimeTicks, boolean grows, int intro, Vec3 at, float yaw, Entity hiddenFrom) {
         JutsuVisual visual = new JutsuVisual(ModEntities.JUTSU_VISUAL.get(), level);
         visual.moveTo(at.x, at.y, at.z, yaw, 0.0F);
         visual.entityData.set(DATA_MODEL, model);
@@ -64,6 +66,8 @@ public class JutsuVisual extends Entity {
         tag.putFloat("overshoot", animation.overshoot());
         tag.putInt("frames", animation.frames());
         tag.putInt("frameTicks", animation.frameTicks());
+        tag.putBoolean("grows", grows);
+        tag.putInt("intro", intro);
         visual.entityData.set(DATA_ANIMATION, tag);
         level.addFreshEntity(visual);
     }
@@ -78,6 +82,14 @@ public class JutsuVisual extends Entity {
 
     public int lifetime() {
         return entityData.get(DATA_LIFETIME);
+    }
+
+    public boolean grows() {
+        return entityData.get(DATA_ANIMATION).getBoolean("grows");
+    }
+
+    public int introFrames() {
+        return entityData.get(DATA_ANIMATION).getInt("intro");
     }
 
     public boolean isHiddenFrom(Entity viewer) {

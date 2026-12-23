@@ -1,0 +1,7 @@
+DJT-311 - Earth Dragon Blast y Water Prison sobre la victima
+
+[ ] 1. Earth Dragon Blast con varios mobs a menos de 10 bloques: dana a todos, algo despues de lanzar, y los frena 1 s.
+[ ] 2. Sin nadie cerca: "Nothing nearby" y no gasta chakra.
+[ ] 3. Water Prison: la victima se queda quieta 1 s y despues aparece la jaula. A los 25 s desaparece y el suelo vuelve.
+[ ] 4. Con otro jugador: si se teletransporta durante ese segundo, se libra.
+[ ] 5. Earth Prison sigue igual que antes.
