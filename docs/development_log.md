@@ -7305,3 +7305,9 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.
 - Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
   bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
 - Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
+
+### DJT-259: en partida, en los dos loaders (2026-12-23), sin cerrar
+
+Fotos revisadas. Los fotogramas de modelo funcionan: la curva del cuerpo cambia en los ticks 6, 8 y 10. Cabeza por delante,
+sin cuadros ni modelos de otra técnica. **Límite:** en primera persona se ve justo por detrás y parece una llama con picos,
+no un dragón. Falta que lo pruebe el usuario.
