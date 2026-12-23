@@ -7255,3 +7255,11 @@ vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8)
   llegue su modelo (DJT-294).
 - Con saltos tan largos, el destino se comprueba mejor: nunca sobre agua, lava, fuego o el vacio, ni fuera del borde del
   mundo; y en el Nether se busca hueco a la altura de quien salta, no en el tejado de piedra base.
+
+## 2026-12-23 · DJT-309 — Los modelos de la mano, sin la pierna ni el objeto de por medio
+
+- `"vfxHandOffset": [fuera, delante]` (bloques) separa el modelo de la palma en tercera persona, en la mano que sea. Lo pidio
+  Viento: la pierna atravesaba el Rasengan, y con el Big Ball se notaria mucho mas.
+- Mientras un jutsu con modelo va en la mano, no se dibuja el objeto que sujeta: asomaba por el centro del Chidori. En
+  primera persona se ve el brazo vacio. El objeto sigue en la mano; solo deja de verse.
+- NeoForge estrena configuracion de mixins (`dojutsu-neoforge.mixins.json`): no hay evento que esconda solo el objeto.

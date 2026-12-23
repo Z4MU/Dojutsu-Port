@@ -14,11 +14,11 @@ import net.minecraft.world.item.ItemStack;
  * @param attach        a que parte del cuerpo
  * @param model         item cuyo modelo se dibuja, o vacio si solo hay particulas
  * @param particle      id de la particula, o {@code ""} si no hay
- * @param scale         tamano del modelo
+ * @param placement     tamano del modelo y cuanto se separa de la mano
  * @param animation     giro, latido y fotogramas, los mismos que un proyectil (DJT-243)
  * @param durationTicks cuanto dura si nadie lo quita antes
  */
-public record AttachedVisual(VfxAttach attach, ItemStack model, String particle, float scale,
+public record AttachedVisual(VfxAttach attach, ItemStack model, String particle, VfxPlacement placement,
         ProjectileAnimationSpec animation, int durationTicks) {
 
     private static final StreamCodec<RegistryFriendlyByteBuf, ProjectileAnimationSpec> ANIMATION =
@@ -35,12 +35,12 @@ public record AttachedVisual(VfxAttach attach, ItemStack model, String particle,
             ByteBufCodecs.BYTE.map(VfxAttach::fromId, attach -> (byte) attach.ordinal()), AttachedVisual::attach,
             ItemStack.OPTIONAL_STREAM_CODEC, AttachedVisual::model,
             ByteBufCodecs.STRING_UTF8, AttachedVisual::particle,
-            ByteBufCodecs.FLOAT, AttachedVisual::scale,
+            VfxPlacement.CODEC, AttachedVisual::placement,
             ANIMATION, AttachedVisual::animation,
             ByteBufCodecs.VAR_INT, AttachedVisual::durationTicks,
             AttachedVisual::new);
 
     AttachedVisual withDuration(int ticks) {
-        return new AttachedVisual(attach, model, particle, scale, animation, ticks);
+        return new AttachedVisual(attach, model, particle, placement, animation, ticks);
     }
 }
