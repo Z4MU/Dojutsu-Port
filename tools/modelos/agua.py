@@ -61,3 +61,25 @@ def rosette(seed, side, arms, hole=0.0):
         heat[r < hole] = -1
         out.append(tones(heat, ((0.0, CYAN), (0.24, PALE), (0.5, FOAM))))
     return out
+
+
+def crest(seed, high, wide, peaks, sway=0.03):
+    """FRAMES hojas de picos afilados, base abajo: filo blanco, cuerpo celeste palido y vetas que suben.
+    peaks: (sitio, alto, ancho[, inclinacion]), en fracciones; la inclinacion lleva la punta hacia la derecha."""
+    rnd = np.random.default_rng(seed)
+    noise = smooth_noise(rnd, 48, wide, 7, 0)
+    y, x = np.mgrid[0:high, 0:wide] + 0.5
+    up, x = 1 - y / high, x / wide
+    out = []
+    for f in range(FRAMES):
+        t = 2 * np.pi * f / FRAMES
+        inside = np.max([(h * (1 + sway * np.sin(t + 40 * c)) * (1 - np.abs(x - (lean[0] if lean else 0) * up / h - c) / w)
+                          - up) * w / h for c, h, w, *lean in peaks], axis=0) * wide  # pixeles hasta el borde, medidos en horizontal
+        flow = rising(noise, f, high) - 0.5
+        img = tones(0.50 + 0.55 * up + flow * 1.25, ((-9, DEEP), (0.36, CYAN), (0.84, PALE), (1.32, FOAM)))
+        img[inside < 1.1 + 0.8 * up + flow] = PALE + (255,)
+        img[inside < 0.55 + 0.9 * up + 0.6 * flow] = FOAM + (255,)
+        img[up * high < 1.2 + 4 * flow] = FOAM + (255,)
+        img[inside <= 0] = 0
+        out.append(img)
+    return out

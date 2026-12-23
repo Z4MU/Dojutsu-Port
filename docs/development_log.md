@@ -7534,3 +7534,17 @@ parecerlo.
 - El rayo del cielo (`skyBolts`) y el daño no cambian.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt292.json`, que no prueba el golpe: hay que dar a mano.
+
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders y **aprobado por el usuario en partida (2026-12-23)**. Cerrado.
+
+## 2026-12-23 · DJT-281 — Rising Water Slicer, una hoja de picos de agua
+
+- **Modelo:** Mizu Kamikiri (ficha 3.38 de la investigación): cresta de picos en abanico, altos y casi rectos detrás y
+  tumbados delante. 18 piezas recortadas. El usuario eligió el color celeste; el anime es más blanco, pero se leía como hielo.
+- **Velocidad 0,36**, la del datapack (antes 1,2). Nace de 1,3 bloques de alto y llega a unos 3 (`growTo` 2,3 en 20 ticks). La
+  hitbox crece igual, de 0,6 a 1,38.
+- **Distinto del datapack:** `followGround`. Allí exigía estar en el suelo, pero iba hacia donde se miraba. Si al usuario no le
+  gusta, se quita.
+- Usa la estela `water` de DJT-280. Daño alrededor y duración por afinidad van en otro ticket.
+
+Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt281.json`).
