@@ -7356,3 +7356,9 @@ Aprobado por el usuario sobre el borrador. Ficha 3.25: a pesar del nombre, no ha
 - **Recuperado del datapack** (`hit_effects`): lentitud X de 1 segundo al golpeado. El port la había perdido.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt293.json`; el golpe y la lentitud, a mano.
+
+### DJT-292 y DJT-293: en partida, en los dos loaders (2026-12-23)
+
+Fotos revisadas. Lightning Bolt: siempre hay alguna chispa, también de espaldas. Drilling Hand: se lee como bola de púas,
+separada de la pierna, y en primera persona deja libre la mira pero llena la esquina inferior derecha. **Sin comprobar:** los
+dos golpes, la lentitud, el apagado y la noche de Drilling Hand.
