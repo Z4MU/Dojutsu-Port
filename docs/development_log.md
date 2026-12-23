@@ -7447,4 +7447,8 @@ direcciones y una corona de rayitas separada de la bola.
 también visto: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
 La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 0.0]` (DJT-309), visto en los dos loaders.
 
+### DJT-309 y DJT-308, segunda vuelta
 
+- `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
+  frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
+- `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
