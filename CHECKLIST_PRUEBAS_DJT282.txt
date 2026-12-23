@@ -1,0 +1,26 @@
+CHECKLIST DE PRUEBAS - DJT-282 (Water Instantaneous Body: la columna de agua que se desploma)
+============================================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant water
+      /dojutsunatures aff water 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+      /dojutsujutsu learn water_instantaneous_body
+
+El jutsu tiene 30 segundos de espera, compartidos con los otros Cuerpos Parpadeantes.
+
+  [ ] 1  /dojutsujutsu cast water_instantaneous_body en primera persona: al llegar ves el corro de particulas y
+         ninguna columna encima de ti.
+  [ ] 2  Con F5 (de espaldas): te envuelve una columna de agua, se desploma en una corona de gotas y queda un
+         charco con ondas que desaparece. Un segundo en total.
+  [ ] 3  La columna mide como una persona y el charco queda en el suelo, sin parpadear ni flotar.
+  [ ] 4  El velo de la columna y el charco se ven translucidos, sin cuadros negros.
+  [ ] 5  No gira ni late.
+  [ ] 6  Siguen las particulas y el sonido, al salir y al llegar.
+  [ ] 7  Con otro jugador: ve una columna donde estabas y otra donde llegas.
+  [ ] 8  Sobre escalones o media losa: puede hundirse o asomar un poco, pero no queda flotando entera.

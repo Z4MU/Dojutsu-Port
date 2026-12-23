@@ -83,3 +83,47 @@ def crest(seed, high, wide, peaks, sway=0.03):
         img[inside <= 0] = 0
         out.append(img)
     return out
+
+
+def drops(seed, high, wide, stems):
+    """FRAMES coronas de gotas: tallos finos con la cabeza redonda, mas ancha que la base. Base abajo.
+    stems: (sitio, alto, radio de la cabeza), en pixeles."""
+    noise = smooth_noise(np.random.default_rng(seed), 48, wide, 4, 0)
+    y, x = np.mgrid[0:high, 0:wide] + 0.5
+    up = high - y
+    out = []
+    for f in range(FRAMES):
+        t = 2 * np.pi * f / FRAMES
+        inside = 3.0 + 1.5 * np.sin(x * 0.9 + t) - up  # el borde de agua del que salen
+        for c, h, r in stems:
+            top = h - r + 0.7 * np.sin(t + c)
+            stem = np.where(up < top, r * (0.38 + 0.5 * np.clip(1 - up / 5, 0, 1)) - np.abs(x - c), -9)
+            inside = np.max([inside, stem, r - np.hypot(x - c, (up - top) * 0.85)], axis=0)
+        flow = rising(noise, f, high) - 0.5
+        img = tones(0.72 + flow * 1.2, ((-9, DEEP), (0.32, CYAN), (0.78, PALE)))
+        img[inside < 0.95 + 0.6 * flow] = PALE + (255,)
+        img[inside < 0.35 + 0.035 * up + 0.8 * flow] = FOAM + (255,)
+        img[inside <= 0] = 0
+        out.append(img)
+    return out
+
+
+def puddle(seed, side, rings=2, alpha=VEIL_ALPHA):
+    """FRAMES charcos vistos desde arriba: borde irregular, fondo translucido y aros blancos que se abren."""
+    rnd = np.random.default_rng(seed)
+    phase = rnd.uniform(0, 2 * np.pi, 4)
+    y, x = (np.mgrid[0:side, 0:side] + 0.5) / side * 2 - 1
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    edge = 0.86 + 0.05 * np.sin(3 * a + phase[0]) + 0.04 * np.sin(5 * a + phase[1]) + 0.03 * np.sin(9 * a + phase[2])
+    out = []
+    for f in range(FRAMES):
+        img = np.zeros((side, side, 4), np.uint8)
+        q = r / edge
+        img[q < 1] = CYAN + (alpha,)
+        img[(q > 0.55) & (q < 1)] = DEEP + (alpha,)
+        for k in range(rings):
+            at = (k + f / FRAMES) / rings
+            img[(np.abs(q - at) < 0.035 + 0.02 * np.sin(4 * a + k)) & (q < 1)] = PALE + (255,)
+        img[(q > 0.92) & (q < 1)] = FOAM + (255,)
+        out.append(img)
+    return out

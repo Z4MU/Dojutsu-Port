@@ -7350,3 +7350,14 @@ Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y 
   objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
 
 Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.
+
+## 2026-12-23 · DJT-282 — Water Instantaneous Body, una columna de agua que se desploma
+
+- **Modelo:** no hay imagen de esta técnica en el anime. La columna es propuesta del investigador (ficha 3.36) y la corona de
+  gotas redondas sale de la guía de arte. Borrador aprobado por el usuario sin cambios.
+- **Cinco fotogramas** de 4 ticks: columna, desplome, corona, corona baja y charco con ondas (3311 y 13111 a 13114). El suelo
+  es la y = 8 del modelo: `vfxModelOffsetY` 0. Sin giro ni latido.
+- `agua.py`: `drops` (coronas de gotas) y `puddle` (charcos vistos desde arriba), que también usará Water Prison.
+- Siguen el sonido y las partículas de siempre.
+
+Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt282.json`).

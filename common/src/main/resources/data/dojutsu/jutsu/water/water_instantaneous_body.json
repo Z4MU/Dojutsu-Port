@@ -7,5 +7,7 @@
   "effect": "teleport",
   "effectParams": { "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker",
     "sound": "minecraft:entity.player.splash.high_speed", "soundSource": "player",
-    "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0 }
+    "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0,
+    "vfxModel3d": true, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 20,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 5, "frameTicks": 4 } }
 }

@@ -1,0 +1,153 @@
+{
+ "datapack": {
+  "jutsu/water/water_instantaneous_body.json": {
+   "id": "water_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 0
+   },
+   "category": "water",
+   "effect": "teleport",
+   "effectParams": {
+    "minRange": 5.0,
+    "maxRange": 7.0,
+    "sound": "minecraft:entity.player.splash.high_speed",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "vfxModel3d": true,
+    "vfxModelOffsetY": 0,
+    "vfxLifetimeTicks": 20,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 5,
+     "frameTicks": 4
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]",
+    "forceload add 970 970 1030 1030",
+    "tp @s 1000 152 1000"
+   ]
+  },
+  {
+   "nombre": "suelo",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill 985 149 985 1015 149 1015 grass_block",
+    "tp @s 1000.5 150 1000.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "agua_salida",
+   "vista": "camara:996.5,152.2,1003.5,-126,28",
+   "fotos": [
+    3,
+    6,
+    10,
+    14,
+    18,
+    21,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast water_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "agua_llegada_espalda",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    6,
+    10,
+    14,
+    18,
+    21,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast water_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "agua_llegada_frente",
+   "vista": "frente",
+   "fotos": [
+    3,
+    6,
+    10,
+    14,
+    18,
+    21,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast water_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "agua_primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    6,
+    10,
+    14,
+    18,
+    21,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast water_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "agua_arriba",
+   "vista": "camara:1000.5,154,1000.5,0,90",
+   "fotos": [
+    6,
+    12,
+    20
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast water_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}
