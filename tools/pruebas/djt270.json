@@ -107,15 +107,17 @@
   },
   {
    "nombre": "roca_choque",
-   "vista": "camara:6,203,16,-35,5",
+   "vista": "camara:5,202.5,3,42,13",
    "fotos": [
+    4,
+    6,
+    8,
+    10,
     14,
-    18,
-    24,
-    34
+    24
    ],
    "comandos": [
-    "fill -8 200 24 8 206 24 stone",
+    "fill -8 200 8 8 206 8 stone",
     "dojutsujutsu cast rock_gun"
    ]
   },
@@ -128,15 +130,18 @@
    "comandos": [
     "tick unfreeze",
     "kill @e[type=dojutsu:ninja_projectile]",
-    "fill -8 200 24 8 206 24 air"
+    "fill -8 200 8 8 206 8 air"
    ]
   },
   {
    "nombre": "roca_agua",
-   "vista": "camara:5,203,10,-35,20",
+   "vista": "camara:5,203,4,42,24",
    "fotos": [
+    4,
     6,
+    8,
     9,
+    10,
     12,
     16
    ],
