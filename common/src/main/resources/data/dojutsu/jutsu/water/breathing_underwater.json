@@ -5,5 +5,10 @@
   "affinity": { "nature": "water", "amount": 50 },
   "category": "water",
   "effect": "buff",
-  "effectParams": { "vfxAttach": "none", "effects": [ { "id": "minecraft:water_breathing", "seconds": 60, "amplifier": 0 } ] }
+  "effectParams": { "effects": [ { "id": "minecraft:water_breathing", "seconds": 60, "amplifier": 0 } ],
+    "sound": "minecraft:entity.drowned.swim", "soundSource": "player", "soundVolume": 0.5, "soundPitch": 0.0, "soundRange": 8.0,
+    "vfxParticle": "minecraft:bubble_pop", "vfxCount": 1,
+    "vfxModel3d": true, "vfxModelScale": 1.0, "vfxModelOffsetY": 2.0, "vfxGrow": false, "vfxLifetimeTicks": 36,
+    "vfxRepeatUnderwater": 60,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 9, "frameTicks": 4 } }
 }

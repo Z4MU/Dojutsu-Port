@@ -1,0 +1,180 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/water/hidden_mist.json": {
+   "id": "hidden_mist",
+   "chakraCost": 60,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 0
+   },
+   "category": "water",
+   "effect": "field",
+   "effectParams": {
+    "radius": 20.0,
+    "durationTicks": 120,
+    "veil": true,
+    "effects": [
+     {
+      "id": "minecraft:blindness",
+      "seconds": 1,
+      "amplifier": 1
+     }
+    ],
+    "vfxParticle": "minecraft:poof",
+    "vfxCount": 40,
+    "vfxSpread": 4.0,
+    "vfxModel3d": true,
+    "vfxModelScale": 3.5,
+    "vfxModelOffsetY": 0,
+    "vfxGrow": false,
+    "vfxWorldLight": true,
+    "vfxIntroFrames": 4,
+    "vfxOutroFrames": 5,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 10,
+     "frameTicks": 8
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -32 -32 32 32",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "fill -28 199 -28 28 199 28 grass_block",
+    "fill -28 200 -28 28 208 28 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative",
+    "summon cow 0.5 200 9.5 {NoAI:1b,Silent:1b}",
+    "summon cow 0.5 200 26.5 {NoAI:1b,Silent:1b}"
+   ]
+  },
+  {
+   "nombre": "niebla_dentro",
+   "vista": "primera",
+   "fotos": [
+    4,
+    14,
+    22,
+    30,
+    50,
+    60,
+    72,
+    90,
+    106,
+    122,
+    126
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast hidden_mist",
+    "@40 execute as @e[type=cow,nbt={active_effects:[{id:\"minecraft:blindness\"}]}] run say CEGADA (solo la de cerca)",
+    "@45 execute if entity @s[nbt={active_effects:[{id:\"minecraft:blindness\"}]}] run say JUGADOR_CIEGO_MAL",
+    "@62 tp @s 9.5 200 3.5 110 0",
+    "@125 tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "niebla_arriba",
+   "vista": "camara:-24,214,-28,-40,22",
+   "fotos": [
+    4,
+    14,
+    22,
+    30,
+    50,
+    82,
+    90,
+    98,
+    106,
+    114,
+    122,
+    126
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast hidden_mist"
+   ]
+  },
+  {
+   "nombre": "niebla_fuera",
+   "vista": "camara:-27,201.6,0.5,-90,0",
+   "fotos": [
+    4,
+    14,
+    22,
+    30,
+    50,
+    82,
+    90,
+    98,
+    106,
+    114,
+    122,
+    126
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast hidden_mist"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "niebla_noche",
+   "vista": "camara:-24,214,-28,-40,22",
+   "fotos": [
+    30,
+    50,
+    98
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast hidden_mist"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "time set day",
+    "kill @e[type=cow]",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

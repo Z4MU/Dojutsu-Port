@@ -7863,6 +7863,8 @@ Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se desha
 DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
 
 
+
+
 ## 2026-12-23 · DJT-282 — Water Instantaneous Body, una columna de agua que se desploma
 
 - **Modelo:** no hay imagen de esta técnica en el anime. La columna es propuesta del investigador (ficha 3.36) y la corona de
@@ -7874,6 +7876,7 @@ DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, si
 
 Build y tests en verde. Visto en los dos loaders y **aprobado por el usuario en partida**, con un cambio: el charco final se
 encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotograma (13115) que repite el modelo del charco.
+También visto y aprobado. Cerrado.
 
 ## 2026-12-23 · DJT-283 — Water Prison, el agua sube y se cierra en una esfera
 
@@ -7917,6 +7920,34 @@ Build y tests en verde. Visto en los dos loaders, y salió un fallo: a la altura
 el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. **Falta:** volver a ver
 `prision_primera` y que lo pruebe el usuario.
 
+el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. Visto otra vez
+en los dos loaders y **aprobado por el usuario en partida**, con los dos chapoteos. Cerrado.
+
+## 2026-12-23 · DJT-284 — Hidden Mist, bancos de niebla que lo cubren todo
+
+- **Modelo:** 28 nubes de cubos, blancas y grises (ficha 3.37), que salen de quien lanza y cubren 20 bloques a la redonda. Las
+  altas llegan a 3 bloques. Borrador aprobado por el usuario.
+- **Diez fotogramas** (3483 y 14831 a 14839): cuatro de aparición, uno quieto y cinco de salida, que no son la entrada del revés:
+  la niebla se aclara a trozos, sin volver hacia quien la lanzó.
+- 42 bloques de lado: escala 4 en el modelo, el máximo de Minecraft, y `vfxModelScale` 3.5.
+- `tools/modelos/cubos.py`: las caras visibles de un modelo de cubos, juntas en rectángulos. La niebla completa son 881 caras.
+- El modelo es plano: en cuestas se mete en el suelo o queda en el aire.
+
+- Conectada con la familia `field` (DJT-319): 20 bloques y 30 segundos, aparición y final incluidos. Ocho ticks por fotograma:
+  aparece en 1,6 segundos y se aclara en 2. `vfxWorldLight`, para que de noche no brille.
+
+Build y tests en verde. **Falta:** verla en partida (`tools/pruebas/djt284.json`).
+
+## 2026-12-23 · DJT-285 — Breathing Underwater, burbujas que salen de la boca
+
+- **Modelo:** cuatro burbujas blancas de 0,08 a 0,19 bloques que salen de la boca, suben y revientan (propuesta del investigador;
+  la técnica no existe en la obra). Borrador aprobado por el usuario. Sin casco alrededor de la cabeza: taparía la vista.
+- **Nueve fotogramas** de 4 ticks (3312 y 13121 a 13128).
+- Decidido por el usuario: solo las ven los demás, se repiten cada 3 segundos bajo el agua, y se puede lanzar fuera de ella.
+
+- Conectada con `vfxRepeatUnderwater` (DJT-319) y con el sonido del datapack. La altura se cuenta desde los pies, de pie.
+
+Build y tests en verde. **Falta:** la altura al nadar y verlo en partida (`tools/pruebas/djt285.json`).
 
 ## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
 
@@ -7985,3 +8016,5 @@ datapack; ahora son 100 ticks fijos.
 
 Aprobado por el usuario en partida, con su velocidad y sus sonidos. Pidió que de noche las losas no se vieran más claras que la
 caja: `vfxWorldLight` (DJT-317), visto en los dos loaders de día, de noche y con antorchas.
+
+

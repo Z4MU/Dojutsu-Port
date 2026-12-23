@@ -1,0 +1,42 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/breathing_underwater",
+		"particle": "dojutsu:item/jutsu_3d/breathing_underwater"
+	},
+	"elements": [
+		{
+			"name": "reventon",
+			"from": [7.625, 9.425, 15.5],
+			"to": [10.775, 12.575, 15.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [9.2, 11, 15.5]},
+			"faces": {
+				"north": {"uv": [12, 0, 16, 4], "texture": "#0"},
+				"south": {"uv": [12, 0, 16, 4], "texture": "#0"}
+			}
+		},
+		{
+			"name": "reventon",
+			"from": [7.625, 9.425, 15.5],
+			"to": [10.775, 12.575, 15.5],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "y", "origin": [9.2, 11, 15.5]},
+			"faces": {
+				"north": {"uv": [12, 0, 16, 4], "texture": "#0"},
+				"south": {"uv": [12, 0, 16, 4], "texture": "#0"}
+			}
+		}
+	],
+	"display": {},
+	"groups": [
+		{
+			"name": "burbujas",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		}
+	]
+}
