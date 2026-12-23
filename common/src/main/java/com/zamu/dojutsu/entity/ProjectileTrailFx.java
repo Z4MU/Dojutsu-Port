@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.entity;
 
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -34,6 +36,9 @@ public final class ProjectileTrailFx {
     private static final Vector3f FIRE_LIGHT = new Vector3f(1.0F, 0.6F, 0.2F);
     // Rojo puro del polvo de fire_dragon_flame_bullet/run.mcfunction (DJT-250).
     private static final Vector3f DRAGON_RED = new Vector3f(1.0F, 0.0F, 0.0F);
+
+    /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
+    private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
 
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
     private static final int RING_FLAMES = 16;
@@ -92,6 +97,9 @@ public final class ProjectileTrailFx {
             scatter(level, ParticleTypes.LAVA, from, to, 1, tube, random);
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
+        } else if (trail == ProjectileTrail.EARTH) {
+            scatter(level, rubble(), from, to, 10, radius, random); // los 10 por tick del datapack
+            scatter(level, new DustParticleOptions(ROCK_DUST, 0.8F), from, to, 3, radius, random);
         }
     }
 
@@ -131,6 +139,16 @@ public final class ProjectileTrailFx {
                     1.0F, 0.7F + level.random.nextFloat() * 0.2F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
                     0.6F, 1.2F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.EARTH) {
+            // Cascotes que saltan y una nube de polvo que se queda un momento (DJT-270).
+            level.sendParticles(rubble(),
+                    at.x, at.y, at.z, (int) (60 * size), 0.5D * size, 0.4D * size, 0.5D * size, 0.15D);
+            level.sendParticles(new DustParticleOptions(ROCK_DUST, 2.5F),
+                    at.x, at.y, at.z, (int) (30 * size), 0.8D * size, 0.5D * size, 0.8D * size, 0.0D);
+            level.sendParticles(ParticleTypes.POOF,
+                    at.x, at.y, at.z, (int) (12 * size), 0.5D * size, 0.3D * size, 0.5D * size, 0.04D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
+                    1.5F, 0.6F + level.random.nextFloat() * 0.2F);
         }
     }
 
@@ -141,7 +159,10 @@ public final class ProjectileTrailFx {
      * @param look direccion de la mirada, normalizada (DJT-243): para colocar efectos en la mano y no en el pecho
      */
     public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
-        if (trail == ProjectileTrail.FIRE) {
+        if (trail == ProjectileTrail.EARTH) {
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
+                    1.0F, 0.8F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.FIRE) {
             // El disparo del blaze: el sonido de bola de fuego que cualquier jugador reconoce. Algo mas agudo para
             // distinguirlo de un blaze de verdad.
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS,
@@ -199,6 +220,13 @@ public final class ProjectileTrailFx {
      * @param water {@code true} si choco con agua, {@code false} si se agoto su vida en vuelo
      */
     public static void fizzle(ServerLevel level, ProjectileTrail trail, Vec3 at, boolean water) {
+        if (trail == ProjectileTrail.EARTH) { // una piedra no se apaga: chapotea, o se deshace en el aire
+            level.sendParticles(water ? ParticleTypes.SPLASH : rubble(),
+                    at.x, at.y, at.z, 24, 0.4D, 0.2D, 0.4D, 0.05D);
+            level.playSound(null, at.x, at.y, at.z, water ? SoundEvents.GENERIC_SPLASH : SoundEvents.STONE_BREAK,
+                    SoundSource.PLAYERS, water ? 0.8F : 0.4F, 0.9F + level.random.nextFloat() * 0.2F);
+            return;
+        }
         if (!trail.isFire()) {
             return;
         }
@@ -211,6 +239,11 @@ public final class ProjectileTrailFx {
             level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 10, 0.2D, 0.2D, 0.2D, 0.01D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.35F, 1.6F);
         }
+    }
+
+    /** Trozos de la terracota que soltaba {@code rock_gun/run.mcfunction}. */
+    private static ParticleOptions rubble() {
+        return new BlockParticleOption(ParticleTypes.BLOCK, Blocks.LIGHT_GRAY_TERRACOTTA.defaultBlockState());
     }
 
     /** Bloques alrededor de los ojos de un jugador en los que la estela de fuego de dragon no suelta nada. */
