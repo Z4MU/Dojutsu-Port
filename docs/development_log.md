@@ -7246,3 +7246,12 @@ bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
 
 Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
 vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
+
+## 2026-12-23 · DJT-308 — Los cinco Cuerpos Parpadeantes, como en el datapack
+
+- Saltan de 5 a 60 bloques (antes 3-10) y esperan 30 s (antes 5). La espera es **una sola para los cinco**, como
+  `d.rng_tp_cd`: `"cooldownGroup"` en `effectParams`, valido para cualquier tecnica.
+- **El de rayo ya no invoca un rayo** (decision del usuario: el del cielo es del Kirin). Chispas y un chasquido hasta que
+  llegue su modelo (DJT-294).
+- Con saltos tan largos, el destino se comprueba mejor: nunca sobre agua, lava, fuego o el vacio, ni fuera del borde del
+  mundo; y en el Nether se busca hueco a la altura de quien salta, no en el tejado de piedra base.
