@@ -22,6 +22,7 @@ PREPARACION
   [ ] 9  Con otro jugador: ve y oye lo mismo que tu.
 
   [ ] 10 Vuela en linea recta hacia donde miras, sin caer (DJT-310).
+  [ ] 11 Al lanzarla se nota el disparo (golpe grave y cascotes) y la roca se ve alejarse, no parada (DJT-310).
 
 NO ES DE ESTE TICKET: la roca solo dana al chocar. La duracion segun la afinidad y el dano a 5 bloques del datapack los
 hara el chat principal.

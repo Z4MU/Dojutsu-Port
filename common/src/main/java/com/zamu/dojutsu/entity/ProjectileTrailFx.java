@@ -51,6 +51,9 @@ public final class ProjectileTrailFx {
     /** Radio minimo del tubo de {@link ProjectileTrail#EARTH}: recien salida, la roca es mas pequena que esto. */
     private static final double EARTH_TRAIL_RADIUS = 0.6D;
 
+    /** Puntos de la corona de cascotes al lanzar la roca (DJT-310). */
+    private static final int EARTH_MUZZLE = 12;
+
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
     private static final int RING_FLAMES = 16;
 
@@ -205,7 +208,20 @@ public final class ProjectileTrailFx {
     public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
         if (trail == ProjectileTrail.EARTH) {
             level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
-                    1.0F, 0.8F + level.random.nextFloat() * 0.2F);
+                    1.0F, 0.6F + level.random.nextFloat() * 0.1F);
+            // El golpe sordo de algo que pesa: con solo la piedra rota parecia que se picaba un bloque (DJT-310).
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.IRON_GOLEM_ATTACK, SoundSource.PLAYERS,
+                    0.8F, 0.5F + level.random.nextFloat() * 0.1F);
+            // Cascotes y polvo en corona donde se forma la roca, abriendose: se ve salir algo antes que ella, y el
+            // centro queda libre para no taparla.
+            Vec3 muzzle = at.add(look.scale(MUZZLE_DISTANCE));
+            for (int i = 0; i < EARTH_MUZZLE; i++) {
+                Vec3 out = outward(muzzle, muzzle.add(look), Math.PI * 2.0D * i / EARTH_MUZZLE);
+                Vec3 start = muzzle.add(out.scale(EARTH_TRAIL_RADIUS * 1.4D));
+                level.sendParticles(rubble(), start.x, start.y, start.z, 1, 0.1D, 0.1D, 0.1D, 0.0D);
+                level.sendParticles(new DustParticleOptions(ROCK_TRAIL_DUST, 1.0F), start.x, start.y, start.z, 2,
+                        0.12D, 0.12D, 0.12D, 0.0D);
+            }
         } else if (trail == ProjectileTrail.FIRE) {
             // El disparo del blaze: el sonido de bola de fuego que cualquier jugador reconoce. Algo mas agudo para
             // distinguirlo de un blaze de verdad.

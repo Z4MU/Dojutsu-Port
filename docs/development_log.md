@@ -7548,3 +7548,12 @@ lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no
 - Usa la estela `water` de DJT-280. Daño alrededor y duración por afinidad van en otro ticket.
 
 Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt281.json`).
+
+### DJT-310, segunda vuelta: el disparo de Rock Gun (2026-12-23)
+
+El usuario lo probo: "se siente raro al disparar". La roca tardaba 0,2 s en verse y no alcanzaba su tamano hasta los 12
+ticks, a unos 14 bloques: crecia al ritmo al que se alejaba y parecia parada en el aire.
+
+- **`growDelay`** (def. 6): a que edad empieza a crecer un proyectil. Rock Gun usa 2 con `growTicks` 2 y `overshoot` 0.1:
+  tamano completo a unos 5 bloques, y desde ahi se la ve alejarse.
+- **Salida:** corona de cascotes y polvo donde se forma, y un golpe grave debajo de la piedra rota.

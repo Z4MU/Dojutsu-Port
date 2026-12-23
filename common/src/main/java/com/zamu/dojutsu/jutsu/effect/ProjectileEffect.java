@@ -45,7 +45,7 @@ import net.minecraft.world.phys.Vec3;
  * {@code casterEffects} (F11/DJT-241, pociones para quien lanza, como {@link MobEffectSpec}; def. ninguna) ·
  * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false) · {@code animation} (F11/DJT-243, giro,
  * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}) · {@code followGround}
- * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo} y {@code growTicks} (F11/DJT-302,
+ * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo}, {@code growTicks} y {@code growDelay} (F11/DJT-302,
  * crece al avanzar hasta multiplicar su tamano, modelo y hitbox; def. 1 = no crece, en 20 ticks).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
@@ -97,7 +97,8 @@ public final class ProjectileEffect implements JutsuEffect {
                     ProjectileAnimationSpec.parse(json),
                     GsonHelper.getAsBoolean(json, "followGround", false),
                     new ProjectileGrowth(GsonHelper.getAsFloat(json, "growTo", ProjectileGrowth.NONE.to()),
-                            GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS)),
+                            GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS),
+                            GsonHelper.getAsInt(json, "growDelay", ProjectileGrowth.START_TICKS)),
                     EffectSfx.parse(json));
         }
     }
