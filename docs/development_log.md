@@ -7305,3 +7305,8 @@ ella y nunca a menos de 2,5 bloques de unos ojos, y 6 de polvo claro. El estalli
 - Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
   bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
 - Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
+
+### DJT-270: Rock Gun, más grande (2026-12-23)
+
+En primera persona se alejaba al mismo ritmo que crecía y siempre parecía pequeña. Aprobado por el usuario: de 0,6 a 1,8
+bloques (antes, de 0,4 a 1,2). Solo cambian la escala del modelo y la hitbox. El vuelo recto lo pone el chat principal.

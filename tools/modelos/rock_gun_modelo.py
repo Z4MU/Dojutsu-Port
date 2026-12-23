@@ -10,7 +10,7 @@ import sys
 
 import montar
 
-S = 0.4                                                     # 16 pixeles de ancho x 0.4 = 0.4 bloques al salir
+S = 0.6                                                     # 16 pixeles de ancho x 0.6 = 0.6 bloques al salir
 LIGHT = (0.38, 0.86, 0.34)
 # nombre, desde, hasta, giro (eje y grados), dibujo
 ROCK = [
