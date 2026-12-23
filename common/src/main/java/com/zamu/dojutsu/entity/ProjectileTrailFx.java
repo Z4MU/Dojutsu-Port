@@ -71,6 +71,9 @@ public final class ProjectileTrailFx {
     /** Radio minimo del tubo de {@link ProjectileTrail#DRAGON_FIRE}: sus modelos llevan melena, mas ancha que la caja. */
     private static final double DRAGON_TRAIL_RADIUS = 0.9D;
 
+    /** Copos por tick de {@link ProjectileTrail#WIND}. */
+    private static final int WIND_FLAKES = 8;
+
     private ProjectileTrailFx() {
     }
 
@@ -81,9 +84,10 @@ public final class ProjectileTrailFx {
      * @param from centro del proyectil al empezar el tick
      * @param to   centro al acabarlo
      * @param radius medio lado de su caja ahora mismo: hay proyectiles que crecen (DJT-302)
+     * @param density de 0 a 1, cuanta suelta; hoy solo la mira {@link ProjectileTrail#WIND} (DJT-330)
      */
     public static void emitTrail(Level level, ProjectileTrail trail, Vec3 from, Vec3 to, double radius,
-            RandomSource random) {
+            float density, RandomSource random) {
         if (!level.isClientSide || trail == ProjectileTrail.NONE) {
             return;
         }
@@ -140,7 +144,7 @@ public final class ProjectileTrailFx {
             }
             // Del borde y a la altura del disco, no del centro: se leen como lo que cortan las aspas. Copos y no polvo
             // (dust), que varia cada canal de color por su cuenta y sacaba el blanco verdoso o rosado.
-            for (int i = 0; i < 8; i++) {
+            for (int i = 0; i < Math.round(WIND_FLAKES * density); i++) {
                 double angle = random.nextDouble() * Math.PI * 2.0D;
                 Vec3 at = from.lerp(to, random.nextDouble())
                         .add(Math.cos(angle) * radius, (random.nextDouble() - 0.5D) * 0.2D, Math.sin(angle) * radius);

@@ -8017,4 +8017,9 @@ datapack; ahora son 100 ticks fijos.
 Aprobado por el usuario en partida, con su velocidad y sus sonidos. Pidió que de noche las losas no se vieran más claras que la
 caja: `vfxWorldLight` (DJT-317), visto en los dos loaders de día, de noche y con antorchas.
 
+## 2026-12-23 · DJT-330 — Tres arreglos al ver los modelos en el juego
 
+- `"trailDensity"` (0 a 1, def. 1): cuantos copos suelta la estela de viento. Drilling Air Bullet es tan lenta que se amontonaban
+  delante de quien la lanza y le tapaban la burbuja.
+- `impactModel3d` contra un muro se quedaba a la altura del choque: la busqueda del suelo empezaba dentro de la pared.
+- Las burbujas de Breathing Underwater bajan con la cara al nadar o agacharse.
