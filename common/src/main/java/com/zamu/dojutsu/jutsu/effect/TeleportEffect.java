@@ -1,5 +1,13 @@
 package com.zamu.dojutsu.jutsu.effect;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.BlockParticleOption;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import net.minecraft.core.BlockPos;
@@ -32,25 +40,36 @@ public final class TeleportEffect implements JutsuEffect {
 
     private static final int ATTEMPTS = 10;
 
+    /** El datapack soltaba 1200 de golpe; con estas se lee igual. */
+    private static final int PARTICLES = 140;
+
     /** Parametros de la familia (puro y testeable). */
-    public record Params(double minRange, double maxRange, int invisibilitySeconds, EffectSfx sfx) {
+    public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
                     GsonHelper.getAsDouble(json, "minRange", 5.0D),
                     GsonHelper.getAsDouble(json, "maxRange", 10.0D),
                     GsonHelper.getAsInt(json, "invisibilitySeconds", 0),
+                    GsonHelper.getAsString(json, "vfxBlock", ""),
                     EffectSfx.parse(json));
+        }
+
+        /** Trozos de un bloque ({@code vfxBlock}, el "block dirt" de la tierra) o la particula de siempre. */
+        ParticleOptions particle(JutsuEntry jutsu) {
+            if (!block.isEmpty()) {
+                return new BlockParticleOption(ParticleTypes.BLOCK, BuiltInRegistries.BLOCK
+                        .get(ResourceLocation.parse(block)).defaultBlockState());
+            }
+            return jutsu.definition().affinityRequirement().isEmpty() ? ParticleTypes.POOF
+                    : EffectVfx.parse(jutsu.effectParams().getAsJsonObject()).particleFor(jutsu.definition());
         }
     }
 
     @Override
     public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
-        params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ()); // en el ORIGEN, antes de irse
-        // Poof en el origen (substitution/summon: particle poof).
-        level.sendParticles(ParticleTypes.POOF,
-                caster.getX(), caster.getY() + 1.5D, caster.getZ(), 80, 0.8D, 1.0D, 0.8D, 0.0D);
+        flash(level, caster, jutsu, params, null); // en el ORIGEN, antes de irse
         if (params.invisibilitySeconds() > 0) {
             caster.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,
                     params.invisibilitySeconds() * 20, 0, true, true));
@@ -65,9 +84,38 @@ public final class TeleportEffect implements JutsuEffect {
                     new BlockPos(x, 0, z));
             if (level.getBlockState(surface).isAir() && level.getBlockState(surface.above()).isAir()) {
                 caster.teleportTo(x + 0.5D, surface.getY(), z + 0.5D);
+                flash(level, caster, jutsu, params, caster); // y otra vez al llegar, como rng_tp_particles
                 return;
             }
         }
         // Sin destino valido tras N intentos: se queda (spreadplayers tambien podia fallar cerca).
+    }
+
+    /**
+     * El fogonazo de un extremo del viaje (F11/DJT-303): sonido, particulas y, si lo declara, el modelo. En el datapack
+     * {@code rng_tp_particles} se llamaba dos veces, al salir y al llegar; el port solo soltaba un "puf" al salir.
+     *
+     * @param arriving quien acaba de llegar ahi, o {@code null} en el origen. En su primera persona no se le ponen el
+     *                 modelo ni las particulas a la altura de los ojos: aparecen encima de el y le taparian la vista
+     */
+    private static void flash(ServerLevel level, LivingEntity caster, JutsuEntry jutsu, Params params,
+            LivingEntity arriving) {
+        Vec3 at = caster.position();
+        params.sfx().play(level, at.x, at.y, at.z);
+        if ("lightning".equals(jutsu.definition().category())) { // instantaneous_movement tambien pide rayo, pero no lo invoca
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level); // "summon lightning_bolt": un rayo de verdad
+            if (bolt != null) {
+                bolt.moveTo(at);
+                bolt.setVisualOnly(true);
+                level.addFreshEntity(bolt);
+            }
+        }
+        ParticleOptions particle = params.particle(jutsu);
+        for (ServerPlayer viewer : level.players()) {
+            boolean own = viewer == arriving;
+            level.sendParticles(viewer, particle, false, at.x, at.y + (own ? 0.3D : 1.0D), at.z,
+                    own ? 20 : PARTICLES, 0.45D, own ? 0.15D : 0.8D, 0.45D, 0.02D);
+        }
+        VfxService.place(level, jutsu, at, caster.getYRot(), arriving);
     }
 }

@@ -5,5 +5,5 @@
   "affinity": { "nature": "earth", "amount": 180 },
   "category": "earth",
   "effect": "teleport",
-  "effectParams": { "minRange": 8.0, "maxRange": 16.0 }
+  "effectParams": { "vfxBlock": "minecraft:dirt", "minRange": 8.0, "maxRange": 16.0 }
 }

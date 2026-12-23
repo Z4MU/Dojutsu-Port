@@ -1,0 +1,134 @@
+package com.zamu.dojutsu.entity;
+
+import com.zamu.dojutsu.registry.ModEntities;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Un modelo de jutsu puesto en un sitio durante un momento (F11/DJT-303): el fogonazo de un teletransporte, el efecto de
+ * una tecnica de area. Sin fisica, sin colision y sin guardarse con el mundo.
+ *
+ * <p>Sustituye al {@code ItemDisplay} de vanilla que usaba DJT-239, que sombreaba los modelos y no sabe animarlos ni
+ * formarlos poco a poco. Aqui tienen lo mismo que los proyectiles: color exacto, giro, latido y fotogramas.
+ */
+public class JutsuVisual extends Entity {
+
+    private static final EntityDataAccessor<ItemStack> DATA_MODEL =
+            SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Float> DATA_SCALE =
+            SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> DATA_LIFETIME =
+            SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.INT);
+    /** Id de entidad de quien no debe verlo en primera persona, o -1. */
+    private static final EntityDataAccessor<Integer> DATA_HIDDEN_FROM =
+            SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.INT);
+    /** La animacion, en el orden de {@link ProjectileAnimationSpec}. */
+    private static final EntityDataAccessor<CompoundTag> DATA_ANIMATION =
+            SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.COMPOUND_TAG);
+
+    private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
+
+    public JutsuVisual(EntityType<?> type, Level level) {
+        super(type, level);
+        this.noPhysics = true;
+        this.noCulling = true; // el modelo es mucho mayor que la entidad
+    }
+
+    /**
+     * Lo coloca en el mundo.
+     *
+     * @param at         donde va el centro del modelo
+     * @param yaw        hacia donde mira su nariz, en grados
+     * @param hiddenFrom a quien no se le dibuja en primera persona porque aparece encima de el, o {@code null}
+     */
+    public static void spawn(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
+            int lifetimeTicks, Vec3 at, float yaw, Entity hiddenFrom) {
+        JutsuVisual visual = new JutsuVisual(ModEntities.JUTSU_VISUAL.get(), level);
+        visual.moveTo(at.x, at.y, at.z, yaw, 0.0F);
+        visual.entityData.set(DATA_MODEL, model);
+        visual.entityData.set(DATA_SCALE, scale);
+        visual.entityData.set(DATA_LIFETIME, Math.max(1, lifetimeTicks));
+        visual.entityData.set(DATA_HIDDEN_FROM, hiddenFrom == null ? -1 : hiddenFrom.getId());
+        CompoundTag tag = new CompoundTag();
+        tag.putFloat("spin", animation.spinDegreesPerTick());
+        tag.putFloat("amplitude", animation.pulseAmplitude());
+        tag.putFloat("rate", animation.pulseRate());
+        tag.putFloat("overshoot", animation.overshoot());
+        tag.putInt("frames", animation.frames());
+        tag.putInt("frameTicks", animation.frameTicks());
+        visual.entityData.set(DATA_ANIMATION, tag);
+        level.addFreshEntity(visual);
+    }
+
+    public ItemStack model() {
+        return entityData.get(DATA_MODEL);
+    }
+
+    public float scale() {
+        return entityData.get(DATA_SCALE);
+    }
+
+    public int lifetime() {
+        return entityData.get(DATA_LIFETIME);
+    }
+
+    public boolean isHiddenFrom(Entity viewer) {
+        return viewer != null && viewer.getId() == entityData.get(DATA_HIDDEN_FROM);
+    }
+
+    public ProjectileAnimationSpec animation() {
+        if (animation == null) {
+            CompoundTag tag = entityData.get(DATA_ANIMATION);
+            animation = tag.isEmpty() ? ProjectileAnimationSpec.DEFAULT
+                    : new ProjectileAnimationSpec(tag.getFloat("spin"), tag.getFloat("amplitude"), tag.getFloat("rate"),
+                            tag.getFloat("overshoot"), tag.getInt("frames"), tag.getInt("frameTicks"));
+        }
+        return animation;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide && tickCount >= lifetime()) {
+            discard();
+        }
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(DATA_MODEL, ItemStack.EMPTY);
+        builder.define(DATA_SCALE, 1.0F);
+        builder.define(DATA_LIFETIME, 1);
+        builder.define(DATA_HIDDEN_FROM, -1);
+        builder.define(DATA_ANIMATION, new CompoundTag());
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_ANIMATION.equals(key)) {
+            animation = null;
+        }
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return false;
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag tag) {
+    }
+}

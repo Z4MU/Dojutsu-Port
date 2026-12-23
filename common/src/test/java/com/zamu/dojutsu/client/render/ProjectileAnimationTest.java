@@ -133,4 +133,14 @@ class ProjectileAnimationTest {
             assertEquals(0, ProjectileAnimation.frameIndex(age, 1, 2));
         }
     }
+
+    @Test
+    void unModeloPuestoSeFormaYSeDeshace() {
+        // DJT-303: 20 ticks de vida
+        assertEquals(0.0F, ProjectileAnimation.placedScale(0.0F, 20, 0.0F), EPS);
+        assertTrue(ProjectileAnimation.placedScale(1.0F, 20, 0.0F) > 0.0F); // desde el primer tick
+        assertEquals(1.0F, ProjectileAnimation.placedScale(10.0F, 20, 0.0F), EPS);
+        assertTrue(ProjectileAnimation.placedScale(18.0F, 20, 0.0F) < 1.0F);
+        assertEquals(0.0F, ProjectileAnimation.placedScale(20.0F, 20, 0.0F), EPS);
+    }
 }

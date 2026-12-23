@@ -125,6 +125,19 @@ public record EffectVfx(Optional<String> particle, int count, double spread, dou
     }
 
     /**
+     * El modelo de este jutsu, o vacio si no declara ninguno. {@code "vfxModel3d": true} usa el modelo 3D de la tecnica
+     * y {@code "vfxModel"}, un item cualquiera; un id que no exista se ignora: las particulas ya salen.
+     */
+    static ItemStack modelFor(JutsuEntry jutsu) {
+        JsonObject json = jutsu.effectParams().getAsJsonObject();
+        return GsonHelper.getAsBoolean(json, "vfxModel3d", false)
+                ? ProjectileEffect.worldModelStack(jutsu.id(), "minecraft:air")
+                : parse(json).model().map(ResourceLocation::tryParse)
+                        .flatMap(net.minecraft.core.registries.BuiltInRegistries.ITEM::getOptional)
+                        .map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
+    /**
      * El visual que va pegado al lanzador (F11/DJT-249), o vacio si este jutsu no lleva ninguno.
      *
      * <p>{@code "vfxAttach"} dice donde ({@code hand}, {@code body} o {@code none}); sin declararlo, donde diga la
@@ -139,11 +152,7 @@ public record EffectVfx(Optional<String> particle, int count, double spread, dou
             return Optional.empty();
         }
         EffectVfx vfx = parse(json);
-        ItemStack model = GsonHelper.getAsBoolean(json, "vfxModel3d", false)
-                ? ProjectileEffect.worldModelStack(jutsu.id(), "minecraft:air")
-                : vfx.model().map(ResourceLocation::tryParse)
-                        .flatMap(net.minecraft.core.registries.BuiltInRegistries.ITEM::getOptional)
-                        .map(ItemStack::new).orElse(ItemStack.EMPTY);
+        ItemStack model = modelFor(jutsu);
         return Optional.of(new AttachedVisual(attach, model,
                 vfx.count() > 0 ? vfx.particleIdFor(jutsu.definition()) : "", vfx.modelScale(),
                 ProjectileAnimationSpec.parse(json), durationTicks));
