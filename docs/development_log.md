@@ -6916,3 +6916,25 @@ integrados por fast-forward. Mi parte: `ground.translation.y` 7, para que la bas
 mitad de la hitbox) bajo el pivote y toque el suelo. Tapa 0,33 de pantalla al salir, cerca del 0,35: si se agranda,
 vigilarlo. El crecimiento a lo largo del vuelo (`growTo`) queda pendiente de verla en partida.
 
+
+### DJT-253: la ola probada en los dos loaders (2026-12-23), sin cerrar
+
+Pasada automática en NeoForge y Fabric con una clase temporal (no commiteada): 11 escenas por loader sobre un mundo de
+prueba, con capturas del propio juego y la posición de la entidad en cada tick.
+
+**Funciona, igual en los dos:** sale de los pies a 1,1 bloques; en horizontal mirando a 0°, 35° abajo y 60° arriba;
+deja fuego detrás; sube tres escalones seguidos y baja dos de golpe; choca con un muro de 2; cae por un barranco a 0,5
+por tick y sigue por el fondo; se apaga en la orilla; un cerdo de 10 de vida muere (daño 12). La Bala de fuego vuela
+como siempre.
+
+**Fallos:**
+- **Los modelos se oscurecen.** `shade: false` no vale para un ítem dibujado como entidad: la luz difusa por normales
+  se aplica igual, y `FULL_BRIGHT` solo cubre la luz del mundo. Medido: frente (255,169,44) → (186,122,31), un 73 %;
+  lado (210,56,10) → (104,28,5), un **50 %**. Comparten renderer los cinco modelos de fuego. Es del hub.
+- **El estallido contra un muro no se ve.** `followGround` pasa como punto de impacto `nextX/nextZ`, que ya está
+  dentro del muro (pies en z 13,6, muro en 14–15, impacto en 14,6). Es del hub.
+- **Tirones de un bloque:** 0 a 4 por lanzamiento (un tick parada y luego un paso de 2). También en la Bala de fuego,
+  así que no es de `followGround`. Con dos clientes a la vez en el mismo PC; falta verlo a ojo.
+- **Arte:** de lado parece un montón de ladrillos marrones, y en primera persona la tapa su propio rastro de fuego.
+
+Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
