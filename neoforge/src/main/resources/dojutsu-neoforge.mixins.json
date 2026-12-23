@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.zamu.dojutsu.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "client.HandRendererMixin",
+    "client.HeldItemLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

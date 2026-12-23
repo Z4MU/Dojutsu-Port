@@ -1,0 +1,201 @@
+{
+ "datapack": {
+  "jutsu/fire/fire_transport.json": {
+   "id": "fire_transport",
+   "chakraCost": 0,
+   "cooldownTicks": 600,
+   "affinity": {
+    "nature": "fire",
+    "amount": 0
+   },
+   "category": "fire",
+   "effect": "teleport",
+   "effectParams": {
+    "vfxParticle": "minecraft:smoke",
+    "sound": "minecraft:block.fire.extinguish",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "minRange": 5.0,
+    "maxRange": 60.0,
+    "cooldownGroup": "body_flicker"
+   }
+  },
+  "jutsu/lightning/lightning_instantaneous_body.json": {
+   "id": "lightning_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 600,
+   "affinity": {
+    "nature": "lightning",
+    "amount": 0
+   },
+   "category": "lightning",
+   "effect": "teleport",
+   "effectParams": {
+    "minRange": 5.0,
+    "maxRange": 60.0,
+    "cooldownGroup": "body_flicker",
+    "sound": "minecraft:entity.lightning_bolt.impact",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0
+   }
+  },
+  "jutsu/earth/earth_instantaneous_body.json": {
+   "id": "earth_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "teleport",
+   "effectParams": {
+    "vfxBlock": "minecraft:dirt",
+    "minRange": 5.0,
+    "maxRange": 60.0,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant earth",
+    "kill @e[type=cow]",
+    "forceload add 930 930 1070 1070",
+    "tp @s 1000 152 1000"
+   ]
+  },
+  {
+   "nombre": "suelo",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill 935 149 935 1065 149 1000 stone",
+    "fill 935 149 1001 1065 149 1065 stone",
+    "tp @s 1000.5 150 1000.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "rayo_salida",
+   "vista": "camara:995,152,1000.5,-90,10",
+   "fotos": [
+    6,
+    9
+   ],
+   "comandos": [
+    "@4 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "rayo_llegada",
+   "vista": "espalda",
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "@2 data get entity @s Pos[0]",
+    "@2 data get entity @s Pos[1]",
+    "@2 data get entity @s Pos[2]",
+    "@4 dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "saltos",
+   "vista": "primera",
+   "fotos": [
+    52
+   ],
+   "comandos": [
+    "@2 tp @s 1000.5 150 1000.5 0 0",
+    "@4 dojutsujutsu cast earth_instantaneous_body",
+    "@6 data get entity @s Pos[0]",
+    "@6 data get entity @s Pos[1]",
+    "@6 data get entity @s Pos[2]",
+    "@8 tp @s 1000.5 150 1000.5 0 0",
+    "@10 dojutsujutsu cast earth_instantaneous_body",
+    "@12 data get entity @s Pos[0]",
+    "@12 data get entity @s Pos[1]",
+    "@12 data get entity @s Pos[2]",
+    "@14 tp @s 1000.5 150 1000.5 0 0",
+    "@16 dojutsujutsu cast earth_instantaneous_body",
+    "@18 data get entity @s Pos[0]",
+    "@18 data get entity @s Pos[1]",
+    "@18 data get entity @s Pos[2]",
+    "@20 tp @s 1000.5 150 1000.5 0 0",
+    "@22 dojutsujutsu cast earth_instantaneous_body",
+    "@24 data get entity @s Pos[0]",
+    "@24 data get entity @s Pos[1]",
+    "@24 data get entity @s Pos[2]",
+    "@26 tp @s 1000.5 150 1000.5 0 0",
+    "@28 dojutsujutsu cast earth_instantaneous_body",
+    "@30 data get entity @s Pos[0]",
+    "@30 data get entity @s Pos[1]",
+    "@30 data get entity @s Pos[2]",
+    "@32 tp @s 1000.5 150 1000.5 0 0",
+    "@34 dojutsujutsu cast earth_instantaneous_body",
+    "@36 data get entity @s Pos[0]",
+    "@36 data get entity @s Pos[1]",
+    "@36 data get entity @s Pos[2]",
+    "@38 tp @s 1000.5 150 1000.5 0 0",
+    "@40 dojutsujutsu cast earth_instantaneous_body",
+    "@42 data get entity @s Pos[0]",
+    "@42 data get entity @s Pos[1]",
+    "@42 data get entity @s Pos[2]",
+    "@44 tp @s 1000.5 150 1000.5 0 0",
+    "@46 dojutsujutsu cast earth_instantaneous_body",
+    "@48 data get entity @s Pos[0]",
+    "@48 data get entity @s Pos[1]",
+    "@48 data get entity @s Pos[2]"
+   ]
+  },
+  {
+   "nombre": "nether",
+   "vista": "espalda",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "execute in the_nether run tp @s 8 60 8",
+    "@40 dojutsujutsu cast earth_instantaneous_body",
+    "@50 data get entity @s Pos[0]",
+    "@50 data get entity @s Pos[1]",
+    "@50 data get entity @s Pos[2]"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5",
+    "execute in overworld run forceload remove 930 930 1070 1070"
+   ]
+  }
+ ]
+}
