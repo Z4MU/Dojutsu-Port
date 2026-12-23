@@ -1,0 +1,423 @@
+{
+ "libres": [
+  "fire/fire_bullet",
+  "fire/fire_dragon_flame_bullet",
+  "fire/exploding_dragon_strike",
+  "fire/great_fireball",
+  "fire/great_fire_annihilation",
+  "fire/fireproof"
+ ],
+ "datapack": {
+  "jutsu/lightning/lightning_cutter.json": {
+   "id": "lightning_cutter",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "category": "lightning",
+   "affinity": {
+    "nature": "lightning",
+    "amount": 0
+   },
+   "effect": "primed_strike",
+   "effectParams": {
+    "primingTicks": 60,
+    "damage": 12.0,
+    "vfxModel3d": true,
+    "vfxModelScale": 0.5
+   }
+  },
+  "jutsu/wind/wind_cloak.json": {
+   "id": "wind_cloak",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "category": "wind",
+   "affinity": {
+    "nature": "wind",
+    "amount": 0
+   },
+   "effect": "buff",
+   "effectParams": {
+    "vfxModel3d": true,
+    "vfxCount": 0,
+    "effects": [
+     {
+      "id": "minecraft:speed",
+      "seconds": 3,
+      "amplifier": 0
+     }
+    ]
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-11,204,12,-90,14",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "fire_bullet_frente",
+   "vista": "camara:0.5,202.0,13.5,180,5",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "fire_bullet_lado",
+   "vista": "camara:5.5,202.0,8.5,90,5",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "fire_bullet_diag",
+   "vista": "camara:4,203.0,12.5,135,15",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 200 9 air replace fire",
+    "fill -8 201 10 8 201 15 air replace fire"
+   ]
+  },
+  {
+   "nombre": "fire_dragon_flame_bullet_frente",
+   "vista": "camara:0.5,202.0,15,180,5",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_dragon_flame_bullet",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "fire_dragon_flame_bullet_lado",
+   "vista": "camara:5.5,202.0,10,90,5",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "fire_dragon_flame_bullet_diag",
+   "vista": "camara:4,203.0,14,135,15",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 200 9 air replace fire",
+    "fill -8 201 10 8 201 15 air replace fire"
+   ]
+  },
+  {
+   "nombre": "exploding_dragon_strike_frente",
+   "vista": "camara:0.5,202.0,13.5,180,5",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast exploding_dragon_strike",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "exploding_dragon_strike_lado",
+   "vista": "camara:5.5,202.0,8.5,90,5",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "exploding_dragon_strike_diag",
+   "vista": "camara:4,203.0,12.5,135,15",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 200 9 air replace fire",
+    "fill -8 201 10 8 201 15 air replace fire"
+   ]
+  },
+  {
+   "nombre": "great_fireball_frente",
+   "vista": "camara:0.5,202.0,13.5,180,5",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fireball",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "great_fireball_lado",
+   "vista": "camara:5.5,202.0,8.5,90,5",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "great_fireball_diag",
+   "vista": "camara:4,203.0,12.5,135,15",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 200 9 air replace fire",
+    "fill -8 201 10 8 201 15 air replace fire"
+   ]
+  },
+  {
+   "nombre": "great_fire_annihilation_frente",
+   "vista": "camara:0.5,201.5,14.5,180,5",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "great_fire_annihilation_lado",
+   "vista": "camara:5.5,201.5,9.5,90,5",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "great_fire_annihilation_diag",
+   "vista": "camara:4,202.5,13.5,135,15",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 200 9 air replace fire",
+    "fill -8 201 10 8 201 15 air replace fire"
+   ]
+  },
+  {
+   "nombre": "muro",
+   "vista": "camara:-7,202.5,21,-90,12",
+   "fotos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks"
+   ]
+  },
+  {
+   "nombre": "ojo",
+   "vista": "frente",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi"
+   ]
+  },
+  {
+   "nombre": "fireproof_x3",
+   "vista": "frente",
+   "fotos": [
+    5,
+    25,
+    38,
+    60
+   ],
+   "comandos": [
+    "dojutsujutsu cast fireproof",
+    "@10 dojutsujutsu cast fireproof",
+    "@20 dojutsujutsu cast fireproof"
+   ]
+  },
+  {
+   "nombre": "aura_lado",
+   "vista": "camara:4,201.5,0.5,90,5",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "andando_aura",
+   "vista": "espalda",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "andando_aura_primera",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "pista",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "fill -8 200 24 8 201 24 air",
+    "forceload add -2 35 2 110"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "pitch": -3,
+   "fotos": [
+    52
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "pitch": -3,
+   "fotos": [
+    52
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "pitch": -3,
+   "fotos": [
+    52
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  },
+  {
+   "nombre": "tiro",
+   "vista": "primera",
+   "pitch": -3,
+   "fotos": [
+    52
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_bullet"
+   ]
+  }
+ ]
+}

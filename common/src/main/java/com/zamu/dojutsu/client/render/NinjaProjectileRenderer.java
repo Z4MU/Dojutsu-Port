@@ -87,7 +87,7 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
         ItemStack frame = frames.frame(stack, ProjectileAnimation.frameIndex(projectile.tickCount, anim.frames(),
                 anim.frameTicks()));
         items.renderStatic(frame, ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-                poseStack, buffers, projectile.level(), projectile.getId());
+                poseStack, new UnshadedBuffers(buffers), projectile.level(), projectile.getId());
         poseStack.popPose();
     }
 }

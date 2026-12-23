@@ -87,24 +87,38 @@ public final class ProjectileTrailFx {
         }
     }
 
-    /** Estallido al impactar, con su sonido. Lo llama el servidor; los clientes lo reciben como siempre. */
-    public static void burst(ServerLevel level, ProjectileTrail trail, Vec3 at) {
+    /**
+     * Estallido al impactar, con su sonido. Lo llama el servidor; los clientes lo reciben como siempre.
+     *
+     * @param size 1 para una bala; una ola abre el estallido a su medida (DJT-301)
+     */
+    public static void burst(ServerLevel level, ProjectileTrail trail, Vec3 at, double size) {
         if (trail == ProjectileTrail.FIRE) {
-            level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 40, 0.35D, 0.35D, 0.35D, 0.08D);
-            level.sendParticles(new DustParticleOptions(FIRE_DEEP, 1.5F), at.x, at.y, at.z, 20, 0.5D, 0.5D, 0.5D, 0.0D);
-            level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 6, 0.2D, 0.2D, 0.2D, 0.0D);
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 10, 0.3D, 0.3D, 0.3D, 0.02D);
+            level.sendParticles(ParticleTypes.FLAME,
+                    at.x, at.y, at.z, (int) (40 * size), 0.35D * size, 0.35D * size, 0.35D * size, 0.08D);
+            level.sendParticles(new DustParticleOptions(FIRE_DEEP, 1.5F),
+                    at.x, at.y, at.z, (int) (20 * size), 0.5D * size, 0.5D * size, 0.5D * size, 0.0D);
+            level.sendParticles(ParticleTypes.LAVA,
+                    at.x, at.y, at.z, (int) (6 * size), 0.2D * size, 0.2D * size, 0.2D * size, 0.0D);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE,
+                    at.x, at.y, at.z, (int) (10 * size), 0.3D * size, 0.3D * size, 0.3D * size, 0.02D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS,
                     1.0F, 0.9F + level.random.nextFloat() * 0.2F);
         } else if (trail == ProjectileTrail.DRAGON_FIRE) {
             // El "boom" de la lamina: el doble de llamas, salpicadura de lava y el sonido de una explosion pequena
             // (sin romper bloques: el datapack no lo hacia).
-            level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 80, 0.6D, 0.6D, 0.6D, 0.12D);
-            level.sendParticles(new DustParticleOptions(FIRE_DEEP, 2.0F), at.x, at.y, at.z, 30, 0.8D, 0.8D, 0.8D, 0.0D);
-            level.sendParticles(new DustParticleOptions(DRAGON_RED, 1.0F), at.x, at.y, at.z, 30, 0.6D, 0.6D, 0.6D, 0.0D);
-            level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 14, 0.4D, 0.4D, 0.4D, 0.0D);
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 5, 0.5D, 0.5D, 0.5D, 0.03D);
-            level.sendParticles(ParticleTypes.SMOKE, at.x, at.y, at.z, 16, 0.5D, 0.5D, 0.5D, 0.03D);
+            level.sendParticles(ParticleTypes.FLAME,
+                    at.x, at.y, at.z, (int) (80 * size), 0.6D * size, 0.6D * size, 0.6D * size, 0.12D);
+            level.sendParticles(new DustParticleOptions(FIRE_DEEP, 2.0F),
+                    at.x, at.y, at.z, (int) (30 * size), 0.8D * size, 0.8D * size, 0.8D * size, 0.0D);
+            level.sendParticles(new DustParticleOptions(DRAGON_RED, 1.0F),
+                    at.x, at.y, at.z, (int) (30 * size), 0.6D * size, 0.6D * size, 0.6D * size, 0.0D);
+            level.sendParticles(ParticleTypes.LAVA,
+                    at.x, at.y, at.z, (int) (14 * size), 0.4D * size, 0.4D * size, 0.4D * size, 0.0D);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE,
+                    at.x, at.y, at.z, (int) (5 * size), 0.5D * size, 0.5D * size, 0.5D * size, 0.03D);
+            level.sendParticles(ParticleTypes.SMOKE,
+                    at.x, at.y, at.z, (int) (16 * size), 0.5D * size, 0.5D * size, 0.5D * size, 0.03D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS,
                     1.0F, 0.7F + level.random.nextFloat() * 0.2F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,

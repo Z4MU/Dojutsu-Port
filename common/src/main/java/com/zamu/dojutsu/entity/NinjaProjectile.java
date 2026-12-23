@@ -419,7 +419,9 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         if (!this.level().isClientSide) {
             if (step.kind() == GroundFollow.Kind.WALL) {
                 BlockPos wall = BlockPos.containing(nextX, this.getY() + GroundFollow.STEP_UP, nextZ);
-                this.onHit(new BlockHitResult(new Vec3(nextX, from.y, nextZ),
+                // El impacto se da donde esta ahora la ola, no en nextX/nextZ: eso ya es dentro del muro, y las
+                // particulas del estallido nacian enterradas (DJT-301).
+                this.onHit(new BlockHitResult(from,
                         Direction.getNearest(-motion.x, 0.0D, -motion.z), wall, false));
                 return false;
             }
@@ -475,6 +477,19 @@ public class NinjaProjectile extends ThrowableItemProjectile {
             }
         }
         this.discard();
+    }
+
+    /**
+     * Posicion que manda el servidor cada 10 ticks (solo cliente). Vanilla la aplica tal cual, y como los dos relojes no
+     * van a la par, llega un tick adelantada o atrasada: el proyectil se paraba un instante o saltaba dos bloques aunque
+     * fuera por su sitio. Si solo es ese desfase, se ignora; si de verdad se ha desviado, se corrige (DJT-301).
+     */
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
+        if (!ProjectileMath.isClockSkew(this.position(), new Vec3(x, y, z), this.getDeltaMovement(),
+                this.followsGround())) {
+            super.lerpTo(x, y, z, yaw, pitch, steps);
+        }
     }
 
     /** Transitoria: nunca se persiste con el chunk (DoD de la ficha: desaparece al recargar). */

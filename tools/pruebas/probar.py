@@ -13,6 +13,8 @@ escenas.json:
 Un jutsu exige tener su naturaleza: /dojutsunatures grant <naturaleza>. Copia la cabecera de djt249_y_ola.json, que
 ademas construye un escenario con escalon y muro.
 vista: primera | espalda | frente | camara:x,y,z,yaw,pitch (coordenadas del mundo). "fotos": ticks tras los comandos.
+"@20 comando" se ejecuta 20 ticks despues. Una escena cuyo nombre empieza por "andando" camina hacia delante.
+Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 
 Lo que esto NO prueba: si un movimiento es suave, los sonidos, el teclado y dos jugadores.
 """
