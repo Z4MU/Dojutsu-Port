@@ -34,8 +34,18 @@ public final class AreaEffect implements JutsuEffect {
         }
     }
 
+    /** La tecnica pide tormenta ({@code "requiresThunder"}, el Kirin) y no la hay (F11/DJT-305). */
+    public static boolean lacksThunder(ServerLevel level, JutsuEntry jutsu) {
+        return jutsu.effectParams().isJsonObject()
+                && GsonHelper.getAsBoolean(jutsu.effectParams().getAsJsonObject(), "requiresThunder", false)
+                && !level.isThundering();
+    }
+
     @Override
     public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
+        if (lacksThunder(level, jutsu)) {
+            return false;
+        }
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         return !targets(level, caster, params).isEmpty();
     }

@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.jutsu;
 
 import com.mojang.logging.LogUtils;
+import com.zamu.dojutsu.jutsu.effect.AreaEffect;
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.chakra.ChakraService;
 import com.zamu.dojutsu.core.DomainEvents;
@@ -237,7 +238,8 @@ public final class JutsuCastPipeline {
             case EFFECT_UNAVAILABLE -> player.displayClientMessage(
                     Component.translatable("jutsu.dojutsu.effect_pending", jutsuName).withStyle(ChatFormatting.RED), true);
             case NO_TARGET -> player.displayClientMessage(
-                    Component.translatable("jutsu.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
+                    Component.translatable(AreaEffect.lacksThunder(player.serverLevel(), entry)
+                            ? "jutsu.dojutsu.needs_thunder" : "jutsu.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
             case UNKNOWN_JUTSU -> {
                 // Ya avisado en cast(player, jutsuId).
             }

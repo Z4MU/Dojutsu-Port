@@ -1,0 +1,121 @@
+{
+ "libres": [
+  "lightning/chidori",
+  "lightning/lightning_cutter",
+  "lightning/kirin"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind",
+    "effect clear @s",
+    "dojutsudojutsu deactivate"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-11,204,12,-90,14",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "colocar",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "quieto_ver",
+   "vista": "camara:-3.2,201.5,1.8,-90,5",
+   "fotos": [
+    5,
+    6,
+    10
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "tp @s 0.5 200 -0.5 0 0",
+    "@1 summon cow 0.5 200 1.6 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast chidori",
+    "@3 damage @e[tag=v,limit=1] 1 minecraft:player_attack by @s"
+   ]
+  },
+  {
+   "nombre": "quieto_ver_raikiri",
+   "vista": "camara:-3.2,201.5,1.8,-90,5",
+   "fotos": [
+    5,
+    6,
+    10
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "tp @s 0.5 200 -0.5 0 0",
+    "@1 summon cow 0.5 200 1.6 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast lightning_cutter",
+    "@3 damage @e[tag=v,limit=1] 1 minecraft:player_attack by @s"
+   ]
+  },
+  {
+   "nombre": "kirin_sin_tormenta",
+   "vista": "primera",
+   "fotos": [
+    9
+   ],
+   "comandos": [
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 0 0",
+    "kill @e[type=cow]",
+    "summon cow -3 200 5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 4 200 5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "kirin_tormenta",
+   "vista": "camara:-11,206,-8,-40,12",
+   "fotos": [
+    144,
+    148
+   ],
+   "comandos": [
+    "weather thunder",
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 0 0",
+    "kill @e[type=cow]",
+    "summon cow -3 200 5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 4 200 5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@140 dojutsujutsu cast kirin"
+   ]
+  }
+ ]
+}

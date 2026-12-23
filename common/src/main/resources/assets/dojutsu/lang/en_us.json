@@ -232,6 +232,7 @@
   "jutsu.dojutsu.unknown": "Unknown jutsu: %s",
   "jutsu.dojutsu.effect_pending": "%s has no effect implemented yet.",
   "jutsu.dojutsu.no_target": "Nothing nearby",
+  "jutsu.dojutsu.needs_thunder": "This jutsu can only be used during a thunderstorm!",
   "jutsu.dojutsu.primed.charge": "Run into something to use Jutsu!",
   "jutsu.dojutsu.primed": "Attack something to use Jutsu!",
   "jutsu.dojutsu.dancing_blade_risk": "Dancing Blade Risk",

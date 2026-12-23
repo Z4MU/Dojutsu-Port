@@ -5,7 +5,7 @@
   "affinity": { "nature": "lightning", "amount": 500 },
   "category": "lightning",
   "effect": "area",
-  "effectParams": { "skyBolts": 5,
+  "effectParams": { "requiresThunder": true, "skyBolts": 5,
     "radius": 8.0, "damage": 16.0,
     "effects": [ { "id": "minecraft:glowing", "seconds": 3, "amplifier": 0 } ]
   }

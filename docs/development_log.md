@@ -7200,3 +7200,12 @@ invoca cinco por victima y el nuestro no invocaba ninguno.
   la afinidad.
 - **Sin cambiar, distinto del datapack en el Kirin:** alli exigia tormenta, alcanzaba 20 bloques (aqui 8) y pedia 600 de
   afinidad (aqui 500, el tope).
+
+## 2026-12-23 · DJT-305 — El golpe del Chidori atraviesa, y el Kirin pide tormenta
+
+Aprobado por el usuario a partir de la investigacion visual (fichas 3.22 a 3.24).
+
+- **`impactArcs`** (`count`, `length`, `color`, `accent`): destello en el punto de contacto, arcos quebrados en abanico por
+  detras de la victima y chispas sobre ella 1 s. Chidori: 6 arcos cortos y blancos. Raikiri: 9 largos y azules, alguno
+  lila. El destello no lo ve quien golpea: lo tendria a medio bloque de los ojos.
+- **`requiresThunder`** en las areas: el Kirin solo sale con tormenta y si no lo dice, sin cobrar, como en el datapack.
