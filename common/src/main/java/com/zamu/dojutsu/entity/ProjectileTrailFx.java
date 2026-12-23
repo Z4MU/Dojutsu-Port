@@ -54,8 +54,10 @@ public final class ProjectileTrailFx {
      *
      * @param from centro del proyectil al empezar el tick
      * @param to   centro al acabarlo
+     * @param radius medio lado de su caja ahora mismo: hay proyectiles que crecen (DJT-302)
      */
-    public static void emitTrail(Level level, ProjectileTrail trail, Vec3 from, Vec3 to, RandomSource random) {
+    public static void emitTrail(Level level, ProjectileTrail trail, Vec3 from, Vec3 to, double radius,
+            RandomSource random) {
         if (!level.isClientSide || trail == ProjectileTrail.NONE) {
             return;
         }
@@ -65,8 +67,7 @@ public final class ProjectileTrailFx {
             scatter(level, new DustParticleOptions(FIRE_DEEP, 1.0F), from, to, 6, 0.25D, random);
             scatter(level, new DustParticleOptions(FIRE_LIGHT, 0.5F), from, to, 10, 0.35D, random);
             scatter(level, ParticleTypes.FLAME, from, to, 2, 0.15D, random);
-            // El humo sale de la cola: lo que queda detras cuando la bola ya ha pasado.
-            level.addParticle(ParticleTypes.SMOKE, from.x, from.y, from.z, 0.0D, 0.02D, 0.0D);
+            openSmoke(level, from, to, radius, 0.02D, random);
         } else if (trail == ProjectileTrail.DRAGON_FIRE) {
             // Nada pegado a los ojos de un jugador (DJT-252): con polvo de tamano 1.2 y tanta dispersion, en los
             // primeros ticks la estela nacia a menos de un bloque de la camara de quien lanza y cada particula se
@@ -83,7 +84,7 @@ public final class ProjectileTrailFx {
             // El datapack soltaba 10 gotas de lava por tick: a esa cuenta llueve lava. Una basta para que se lea.
             scatter(level, ParticleTypes.LAVA, from, to, 1, 0.2D, random);
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
-            level.addParticle(ParticleTypes.SMOKE, from.x, from.y, from.z, 0.0D, 0.03D, 0.0D);
+            openSmoke(level, from, to, radius, 0.03D, random);
         }
     }
 
@@ -216,6 +217,27 @@ public final class ProjectileTrailFx {
             }
         }
         return false;
+    }
+
+    /** Lo que se aparta el humo del eje de vuelo, en bloques. */
+    private static final double SMOKE_OFFSET = 0.9D;
+
+    /**
+     * Una voluta de humo de la cola, apartada del eje de vuelo y abriendose hacia fuera (DJT-255). Nacia en el centro,
+     * justo en la linea entre quien lanza y su bola, y le tapaba el dibujo. Solo hacia los lados y hacia arriba: a ras
+     * de suelo, hacia abajo quedaria enterrada.
+     */
+    private static void openSmoke(Level level, Vec3 from, Vec3 to, double radius, double rise,
+            RandomSource random) {
+        double offset = Math.max(SMOKE_OFFSET, radius); // por fuera del proyectil, tambien cuando crece
+        Vec3 flight = to.subtract(from);
+        Vec3 side = new Vec3(-flight.z, 0.0D, flight.x);
+        side = side.lengthSqr() < 1.0E-6D ? new Vec3(1.0D, 0.0D, 0.0D) : side.normalize(); // vuelo en vertical
+        Vec3 up = flight.lengthSqr() < 1.0E-6D ? new Vec3(0.0D, 1.0D, 0.0D) : side.cross(flight).normalize();
+        double angle = random.nextDouble() * Math.PI;
+        Vec3 out = side.scale(Math.cos(angle)).add(up.scale(Math.abs(Math.sin(angle)) * (up.y < 0.0D ? -1.0D : 1.0D)));
+        level.addParticle(ParticleTypes.SMOKE, from.x + out.x * offset, from.y + out.y * offset,
+                from.z + out.z * offset, out.x * 0.03D, rise + out.y * 0.03D, out.z * 0.03D);
     }
 
     private static void scatter(Level level, ParticleOptions particle, Vec3 from, Vec3 to, int count,
