@@ -28,5 +28,13 @@ class ProjectileGrowthTest {
         assertThrows(IllegalArgumentException.class, () -> new ProjectileGrowth(0.5F, 20));
         assertThrows(IllegalArgumentException.class, () -> new ProjectileGrowth(9, 20));
         assertThrows(IllegalArgumentException.class, () -> new ProjectileGrowth(2, 0));
+        assertThrows(IllegalArgumentException.class, () -> new ProjectileGrowth(2, 20, -1));
+    }
+
+    @Test
+    void puedeEmpezarACrecerAntes() {
+        ProjectileGrowth early = new ProjectileGrowth(3.0F, 2, 2);
+        assertEquals(1.0F, early.at(2));
+        assertEquals(3.0F, early.at(4));
     }
 }

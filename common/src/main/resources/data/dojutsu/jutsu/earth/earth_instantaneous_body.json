@@ -5,5 +5,7 @@
   "affinity": { "nature": "earth", "amount": 60 },
   "category": "earth",
   "effect": "teleport",
-  "effectParams": { "vfxBlock": "minecraft:dirt", "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker", "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0 }
+  "effectParams": { "vfxBlock": "minecraft:dirt", "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker", "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0,
+    "vfxModel3d": true, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 16,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 4 } }
 }

@@ -22,6 +22,14 @@ class ProjectileTrailTest {
         assertTrue(ProjectileTrail.FIRE.isFire());
         assertTrue(ProjectileTrail.DRAGON_FIRE.isFire());
         assertFalse(ProjectileTrail.NONE.isFire());
+        assertFalse(ProjectileTrail.EARTH.isFire()); // ni crepita ni se apaga con "fsss"
+    }
+
+    @Test
+    void elAguaSeLeeYNoCuentaComoFuego() {
+        // DJT-280: ni crepita en vuelo ni se apaga con "fsss"
+        assertEquals(ProjectileTrail.WATER, ProjectileTrail.byName("water"));
+        assertFalse(ProjectileTrail.WATER.isFire());
     }
 
     @Test
@@ -30,6 +38,14 @@ class ProjectileTrailTest {
         assertEquals(0, ProjectileTrail.NONE.id());
         assertEquals(1, ProjectileTrail.FIRE.id());
         assertEquals(2, ProjectileTrail.DRAGON_FIRE.id());
+        assertEquals(3, ProjectileTrail.EARTH.id());
+    }
+
+    @Test
+    void laDeVientoVaDetrasDeLasDeTierraYAgua() {
+        assertEquals(3, ProjectileTrail.EARTH.id());
+        assertEquals(4, ProjectileTrail.WATER.id());
+        assertEquals(5, ProjectileTrail.WIND.id());
     }
 
     @Test

@@ -1,0 +1,149 @@
+{
+ "datapack": {
+  "jutsu/earth/earth_instantaneous_body.json": {
+   "id": "earth_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "teleport",
+   "effectParams": {
+    "vfxBlock": "minecraft:dirt",
+    "minRange": 5.0,
+    "maxRange": 7.0,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "vfxModel3d": true,
+    "vfxModelOffsetY": 0,
+    "vfxLifetimeTicks": 16,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 4,
+     "frameTicks": 4
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "kill @e[type=cow]",
+    "forceload add 970 970 1030 1030",
+    "tp @s 1000 152 1000"
+   ]
+  },
+  {
+   "nombre": "suelo",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill 985 149 985 1015 149 1015 grass_block",
+    "tp @s 1000.5 150 1000.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "corona_salida",
+   "vista": "camara:996.5,152.2,1003.5,-126,28",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "corona_llegada_espalda",
+   "vista": "espalda",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "corona_llegada_frente",
+   "vista": "frente",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "corona_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    26
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "corona_arriba",
+   "vista": "camara:1000.5,154,1000.5,0,90",
+   "fotos": [
+    10,
+    14
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.entity;
 
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -34,6 +36,24 @@ public final class ProjectileTrailFx {
     private static final Vector3f FIRE_LIGHT = new Vector3f(1.0F, 0.6F, 0.2F);
     // Rojo puro del polvo de fire_dragon_flame_bullet/run.mcfunction (DJT-250).
     private static final Vector3f DRAGON_RED = new Vector3f(1.0F, 0.0F, 0.0F);
+
+    /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
+    private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
+
+    /**
+     * Lo que se apartan del eje las gotas de {@link ProjectileTrail#WATER}, en bloques (DJT-280). El chorro es tan fino
+     * que, pegadas a el, quien lanza las veria todas en la mira; abiertas, forman un anillo a su alrededor.
+     */
+    private static final double WATER_WAKE_RADIUS = 0.35D;
+
+    /** El de su estela, mas claro que la roca (DJT-270). */
+    private static final Vector3f ROCK_TRAIL_DUST = new Vector3f(0.74F, 0.70F, 0.64F);
+
+    /** Radio minimo del tubo de {@link ProjectileTrail#EARTH}: recien salida, la roca es mas pequena que esto. */
+    private static final double EARTH_TRAIL_RADIUS = 0.6D;
+
+    /** Puntos de la corona de cascotes al lanzar la roca (DJT-310). */
+    private static final int EARTH_MUZZLE = 12;
 
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
     private static final int RING_FLAMES = 16;
@@ -78,7 +98,7 @@ public final class ProjectileTrailFx {
             // Nada pegado a los ojos de un jugador (DJT-252): con polvo de tamano 1.2 y tanta dispersion, en los
             // primeros ticks la estela nacia a menos de un bloque de la camara de quien lanza y cada particula se
             // veia como un cuadrado de medio metro, tapando un tercio de la pantalla.
-            if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
                 return;
             }
             double tube = Math.max(DRAGON_TRAIL_RADIUS, radius);
@@ -92,6 +112,41 @@ public final class ProjectileTrailFx {
             scatter(level, ParticleTypes.LAVA, from, to, 1, tube, random);
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
+        } else if (trail == ProjectileTrail.EARTH) {
+            // El datapack soltaba 10 trozos por tick, pero el juego los oscurece y a quien lanza le tapaban la roca
+            // (prueba en partida de DJT-270): 3, por detras de ella y apartados, y polvo claro para que se lea.
+            Vec3 back = to.subtract(from).normalize().scale(-radius);
+            Vec3 start = from.add(back);
+            if (nearAnyEye(level, start, TRAIL_EYE_CLEARANCE)) {
+                return;
+            }
+            double tube = Math.max(EARTH_TRAIL_RADIUS, radius * 1.4D);
+            scatter(level, rubble(), start, to.add(back), 3, tube, random);
+            scatter(level, new DustParticleOptions(ROCK_TRAIL_DUST, 0.8F), start, to.add(back), 6, tube, random);
+        } else if (trail == ProjectileTrail.WATER) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
+                return; // pegadas a la camara de quien lanza, unas gotas tapan media pantalla (DJT-252)
+            }
+            // El datapack soltaba 150 "dolphin" por tick en un punto; repartidas por el tramo bastan unas pocas.
+            // La espuma son trozos de bola de nieve: el polvo (dust) varia cada canal de color por su cuenta y un
+            // blanco azulado salia verdoso o rosado (prueba en partida).
+            double wake = Math.max(radius, WATER_WAKE_RADIUS);
+            scatter(level, ParticleTypes.DOLPHIN, from, to, 10, wake, random);
+            scatter(level, ParticleTypes.SPLASH, from, to, 8, wake, random);
+            scatter(level, ParticleTypes.ITEM_SNOWBALL, from, to, 5, wake, random);
+        } else if (trail == ProjectileTrail.WIND) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
+                return;
+            }
+            // Del borde y a la altura del disco, no del centro: se leen como lo que cortan las aspas. Copos y no polvo
+            // (dust), que varia cada canal de color por su cuenta y sacaba el blanco verdoso o rosado.
+            for (int i = 0; i < 8; i++) {
+                double angle = random.nextDouble() * Math.PI * 2.0D;
+                Vec3 at = from.lerp(to, random.nextDouble())
+                        .add(Math.cos(angle) * radius, (random.nextDouble() - 0.5D) * 0.2D, Math.sin(angle) * radius);
+                level.addParticle(i % 3 == 0 ? ParticleTypes.ITEM_SNOWBALL : ParticleTypes.SNOWFLAKE,
+                        at.x, at.y, at.z, 0.0D, 0.0D, 0.0D);
+            }
         }
     }
 
@@ -131,7 +186,36 @@ public final class ProjectileTrailFx {
                     1.0F, 0.7F + level.random.nextFloat() * 0.2F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS,
                     0.6F, 1.2F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.EARTH) {
+            // Cascotes que saltan y una nube de polvo que se queda un momento (DJT-270).
+            level.sendParticles(rubble(),
+                    at.x, at.y, at.z, (int) (60 * size), 0.5D * size, 0.4D * size, 0.5D * size, 0.15D);
+            level.sendParticles(new DustParticleOptions(ROCK_DUST, 2.5F),
+                    at.x, at.y, at.z, (int) (30 * size), 0.8D * size, 0.5D * size, 0.8D * size, 0.0D);
+            level.sendParticles(ParticleTypes.POOF,
+                    at.x, at.y, at.z, (int) (12 * size), 0.5D * size, 0.3D * size, 0.5D * size, 0.04D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
+                    1.5F, 0.6F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.WATER) {
+            splash(level, at, size);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.8F, 1.2F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.WIND) {
+            level.sendParticles(ParticleTypes.POOF,
+                    at.x, at.y, at.z, (int) (30 * size), 0.6D * size, 0.4D * size, 0.6D * size, 0.12D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS,
+                    1.5F, 0.6F + level.random.nextFloat() * 0.2F);
         }
+    }
+
+    /** Salpicadura de agua: gotas que caen, espuma y algo de bruma (DJT-280). */
+    private static void splash(ServerLevel level, Vec3 at, double size) {
+        level.sendParticles(ParticleTypes.SPLASH,
+                at.x, at.y, at.z, (int) (60 * size), 0.4D * size, 0.3D * size, 0.4D * size, 0.2D);
+        level.sendParticles(ParticleTypes.ITEM_SNOWBALL,
+                at.x, at.y, at.z, (int) (24 * size), 0.35D * size, 0.35D * size, 0.35D * size, 0.1D);
+        level.sendParticles(ParticleTypes.CLOUD,
+                at.x, at.y, at.z, (int) (10 * size), 0.25D * size, 0.25D * size, 0.25D * size, 0.06D);
     }
 
     /**
@@ -139,9 +223,26 @@ public final class ProjectileTrailFx {
      *
      * @param at   posicion de los ojos de quien lanza
      * @param look direccion de la mirada, normalizada (DJT-243): para colocar efectos en la mano y no en el pecho
+     * @param alongGround si sale de los pies a ras de suelo, y no de los ojos
      */
-    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look) {
-        if (trail == ProjectileTrail.FIRE) {
+    public static void launch(ServerLevel level, ProjectileTrail trail, Vec3 at, Vec3 look, boolean alongGround) {
+        if (trail == ProjectileTrail.EARTH) {
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
+                    1.0F, 0.6F + level.random.nextFloat() * 0.1F);
+            // El golpe sordo de algo que pesa: con solo la piedra rota parecia que se picaba un bloque (DJT-310).
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.IRON_GOLEM_ATTACK, SoundSource.PLAYERS,
+                    0.8F, 0.5F + level.random.nextFloat() * 0.1F);
+            // Cascotes y polvo en corona donde se forma la roca, abriendose: se ve salir algo antes que ella, y el
+            // centro queda libre para no taparla.
+            Vec3 muzzle = at.add(look.scale(MUZZLE_DISTANCE));
+            for (int i = 0; i < EARTH_MUZZLE; i++) {
+                Vec3 out = outward(muzzle, muzzle.add(look), Math.PI * 2.0D * i / EARTH_MUZZLE);
+                Vec3 start = muzzle.add(out.scale(EARTH_TRAIL_RADIUS * 1.4D));
+                level.sendParticles(rubble(), start.x, start.y, start.z, 1, 0.1D, 0.1D, 0.1D, 0.0D);
+                level.sendParticles(new DustParticleOptions(ROCK_TRAIL_DUST, 1.0F), start.x, start.y, start.z, 2,
+                        0.12D, 0.12D, 0.12D, 0.0D);
+            }
+        } else if (trail == ProjectileTrail.FIRE) {
             // El disparo del blaze: el sonido de bola de fuego que cualquier jugador reconoce. Algo mas agudo para
             // distinguirlo de un blaze de verdad.
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS,
@@ -175,6 +276,28 @@ public final class ProjectileTrailFx {
                 level.sendParticles(ParticleTypes.FLAME, start.x, start.y, start.z, 0,
                         push.x, push.y, push.z, 0.1D);
             }
+        } else if (trail == ProjectileTrail.WATER) {
+            // Agudo: agua a presion, no un chapuzon.
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.7F, 1.6F + level.random.nextFloat() * 0.2F);
+            if (alongGround) {
+                return; // la hoja se ve de sobra, y a la altura de los ojos la espuma quedaba lejos de ella (DJT-281)
+            }
+            // Un soplo de espuma a cada lado, hacia fuera y hacia delante: quien lanza ve el chorro de punta, y sin esto
+            // apenas nota que ha salido. A 2 bloques y separado del eje, no tapa la mira ni se ve enorme.
+            for (int i = 0; i < 12; i++) {
+                Vec3 out = outward(at, at.add(look), i % 2 == 0 ? 0.0D : Math.PI);
+                Vec3 from = at.add(look.scale(2.0D + level.random.nextDouble() * 0.6D))
+                        .add(out.scale(0.7D + level.random.nextDouble() * 0.3D))
+                        .add(0.0D, (level.random.nextDouble() - 0.6D) * 0.4D, 0.0D);
+                Vec3 push = look.scale(0.6D).add(out);
+                level.sendParticles(ParticleTypes.CLOUD, from.x, from.y, from.z, 0, push.x, push.y, push.z, 0.1D);
+                level.sendParticles(ParticleTypes.SPLASH, from.x, from.y, from.z, 3, 0.15D, 0.15D, 0.15D, 0.0D);
+                level.sendParticles(ParticleTypes.ITEM_SNOWBALL, from.x, from.y, from.z, 2, 0.15D, 0.15D, 0.15D, 0.0D);
+            }
+        } else if (trail == ProjectileTrail.WIND) {
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WIND_CHARGE_THROW, SoundSource.PLAYERS,
+                    1.0F, 0.6F + level.random.nextFloat() * 0.1F);
         }
     }
 
@@ -199,6 +322,30 @@ public final class ProjectileTrailFx {
      * @param water {@code true} si choco con agua, {@code false} si se agoto su vida en vuelo
      */
     public static void fizzle(ServerLevel level, ProjectileTrail trail, Vec3 at, boolean water) {
+        if (trail == ProjectileTrail.EARTH) { // una piedra no se apaga: chapotea, o se deshace en el aire
+            if (water) {
+                // Espuma blanca ademas de gotas: azules sobre el agua, solas no se veian (prueba de DJT-310).
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.3D, at.z, 90, 0.7D, 0.2D, 0.7D, 0.2D);
+                level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.5D, at.z, 24, 0.5D, 0.4D, 0.5D, 0.06D);
+                level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
+                        1.2F, 0.7F + level.random.nextFloat() * 0.2F);
+            } else {
+                level.sendParticles(rubble(), at.x, at.y, at.z, 24, 0.4D, 0.2D, 0.4D, 0.05D);
+                level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
+                        0.4F, 0.9F + level.random.nextFloat() * 0.2F);
+            }
+            return;
+        }
+        if (trail == ProjectileTrail.WATER) { // no se apaga: se deshace en gotas, y contra el agua, con chapoteo
+            splash(level, at, water ? 1.0D : 0.5D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
+                    water ? 0.8F : 0.3F, 1.0F + level.random.nextFloat() * 0.2F);
+            return;
+        }
+        if (trail == ProjectileTrail.WIND) { // amaina
+            level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 12, 0.5D, 0.2D, 0.5D, 0.04D);
+            return;
+        }
         if (!trail.isFire()) {
             return;
         }
@@ -213,8 +360,13 @@ public final class ProjectileTrailFx {
         }
     }
 
-    /** Bloques alrededor de los ojos de un jugador en los que la estela de fuego de dragon no suelta nada. */
-    private static final double DRAGON_TRAIL_CLEARANCE = 2.5D;
+    /** Trozos de la terracota que soltaba {@code rock_gun/run.mcfunction}. */
+    private static ParticleOptions rubble() {
+        return new BlockParticleOption(ParticleTypes.BLOCK, Blocks.LIGHT_GRAY_TERRACOTTA.defaultBlockState());
+    }
+
+    /** Bloques alrededor de los ojos de un jugador en los que las estelas de dragon y de tierra no sueltan nada. */
+    private static final double TRAIL_EYE_CLEARANCE = 2.5D;
 
     /** Si el punto esta a menos de {@code radius} de los ojos de algun jugador del nivel (en cliente: los visibles). */
     private static boolean nearAnyEye(Level level, Vec3 at, double radius) {

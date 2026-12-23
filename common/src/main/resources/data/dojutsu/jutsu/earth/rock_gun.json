@@ -5,5 +5,7 @@
   "affinity": { "nature": "earth", "amount": 30 },
   "category": "earth",
   "effect": "projectile",
-  "effectParams": { "stopInWater": true, "speed": 1.5, "gravity": 0.03, "lifetimeTicks": 100, "damage": 7.0, "displayItem": "minecraft:cobblestone" }
+  "effectParams": { "stopInWater": true, "speed": 1.2, "gravity": 0.0, "lifetimeTicks": 100, "damage": 7.0, "displayItem": "minecraft:cobblestone",
+    "displayModel3d": true, "hitboxSize": 0.6, "growTo": 3, "growTicks": 2, "growDelay": 2, "trail": "earth",
+    "animation": { "spin": 4, "pulseAmplitude": 0, "overshoot": 0.1 } }
 }

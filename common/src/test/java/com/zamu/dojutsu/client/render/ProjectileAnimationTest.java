@@ -143,4 +143,15 @@ class ProjectileAnimationTest {
         assertTrue(ProjectileAnimation.placedScale(18.0F, 20, 0.0F) < 1.0F);
         assertEquals(0.0F, ProjectileAnimation.placedScale(20.0F, 20, 0.0F), EPS);
     }
+
+    @Test
+    void unaPrisionSeFormaSeQuedaYSeDeshaceAlReves() {
+        int[] expected = {0, 0, 1, 1, 2, 2, 3, 3, 2, 2, 3, 3, 2, 2, 1, 1, 0, 0}; // 2 de aparicion y 2 que se repiten
+        for (int age = 0; age < 18; age++) {
+            int frame = ProjectileAnimation.placedFrameIndex(age, 18, 4, 2, 2);
+            assertEquals(expected[age], frame, "edad " + age);
+        }
+        assertEquals(0, ProjectileAnimation.placedFrameIndex(25, 18, 4, 2, 2)); // el cliente va algo por detras
+        assertEquals(ProjectileAnimation.frameIndex(7, 3, 2), ProjectileAnimation.placedFrameIndex(7, 30, 3, 2, 0));
+    }
 }
