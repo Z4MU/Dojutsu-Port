@@ -7311,3 +7311,7 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.
 Fotos revisadas. Los fotogramas de modelo funcionan: la curva del cuerpo cambia en los ticks 6, 8 y 10. Cabeza por delante,
 sin cuadros ni modelos de otra técnica. **Límite:** en primera persona se ve justo por detrás y parece una llama con picos,
 no un dragón. Falta que lo pruebe el usuario.
+
+### DJT-259 cerrado (2026-12-23)
+
+El usuario la probó en el juego y la aprueba, también tal como se ve al lanzarla: no se añade balanceo lateral.
