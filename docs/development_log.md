@@ -7355,3 +7355,9 @@ solo y al golpear (la vaca pasa de 100 a 88). En primera persona ocupa la esquin
 De lado, de frente y en diagonal se lee bien, y levanta polvo al chocar. En primera persona los trozos de la estela salían
 muy oscuros y tapaban la roca. Aprobado por el usuario: 3 trozos por tick en vez de 10, por detrás de la roca, apartados de
 ella y nunca a menos de 2,5 bloques de unos ojos, y 6 de polvo claro. El estallido no cambia. Falta verlo.
+
+Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario.
+
+**Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
+verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. **Falta:** verlo en partida.
