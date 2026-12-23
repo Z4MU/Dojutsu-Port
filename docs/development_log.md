@@ -7868,3 +7868,7 @@ En las primeras fotos se notaba el paso del modelo a los bloques. Dos causas:
 - **La escena:** las cajas salían donde se acababa de quitar otra y la luz aún no había vuelto (en DJT-316, la vaca sale negra).
   Los bloques se veían a 0,76. No se oscurece el modelo por eso: a pleno sol saldría más oscuro que ellos. `djt274.json` usa
   ahora un sitio limpio para cada caja, a mediodía.
+
+Build y tests en verde. Visto en los dos loaders, y salió un fallo: a la altura de los ojos había dos huecos por los que se veían
+el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. **Falta:** volver a ver
+`prision_primera` y que lo pruebe el usuario.
