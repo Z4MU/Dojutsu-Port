@@ -7376,3 +7376,9 @@ por el usuario y la ficha 3.4 del investigador (Karyū Endan).
 - `fire_dragon_flame_bullet_piezas.py` monta y exporta los 8 fotogramas.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.
+
+### DJT-308, arreglo tras la prueba del usuario
+
+- Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
+  bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
+- Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
