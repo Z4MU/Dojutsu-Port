@@ -1,0 +1,45 @@
+package com.zamu.dojutsu.jutsu.effect;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.zamu.dojutsu.entity.ProjectileSpin;
+import org.junit.jupiter.api.Test;
+
+/** El disco y la cupula del Rasenshuriken (F11/DJT-312). */
+class ImpactModelTest {
+
+    @Test
+    void sinDeclararloNoHayNiCupulaNiDisco() {
+        assertTrue(ImpactModel.parse(json("{}")).isEmpty());
+        assertEquals(ProjectileSpin.DEFAULT, ProjectileSpin.parse(json("{}")));
+    }
+
+    @Test
+    void leeLaCupulaQuietaPorDefecto() {
+        ImpactModel model = ImpactModel.parse(json("{\"impactModel3d\": true, \"impactScale\": 4}")).orElseThrow();
+        assertEquals(4.0F, model.scale());
+        assertEquals(30, model.lifetimeTicks());
+        assertEquals(0.0F, model.animation().spinDegreesPerTick());
+    }
+
+    @Test
+    void noConviveConFotogramasPorqueUsaSuNumero() {
+        assertThrows(IllegalArgumentException.class,
+                () -> ImpactModel.parse(json("{\"impactModel3d\": true, \"animation\": {\"frames\": 2}}")));
+    }
+
+    @Test
+    void leeElGiroDeDisco() {
+        assertEquals(new ProjectileSpin(true, 15.0F),
+                ProjectileSpin.parse(json("{\"animation\": {\"axis\": \"y\", \"tilt\": 15, \"spin\": -28}}")));
+        assertThrows(IllegalArgumentException.class, () -> ProjectileSpin.parse(json("{\"animation\": {\"axis\": \"x\"}}")));
+    }
+
+    private static JsonObject json(String text) {
+        return JsonParser.parseString(text).getAsJsonObject();
+    }
+}

@@ -4,11 +4,13 @@ import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.entity.ProjectileGrowth;
+import com.zamu.dojutsu.entity.ProjectileSpin;
 import com.zamu.dojutsu.entity.ProjectileTrail;
 import com.zamu.dojutsu.entity.ProjectileTrailFx;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import com.zamu.dojutsu.registry.ModItems;
 import com.zamu.dojutsu.items.JutsuModelData;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
@@ -45,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
  * {@code casterEffects} (F11/DJT-241, pociones para quien lanza, como {@link MobEffectSpec}; def. ninguna) ·
  * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false) · {@code animation} (F11/DJT-243, giro,
  * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}) · {@code followGround}
- * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo} y {@code growTicks} (F11/DJT-302,
+ * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo}, {@code growTicks} y {@code growDelay} (F11/DJT-302,
  * crece al avanzar hasta multiplicar su tamano, modelo y hitbox; def. 1 = no crece, en 20 ticks).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
@@ -77,7 +79,8 @@ public final class ProjectileEffect implements JutsuEffect {
             int fireTicks, boolean igniteGround, float damage, String displayItem, boolean displayModel3d,
             float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
             boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround,
-            ProjectileGrowth growth, EffectSfx sfx) {
+            ProjectileGrowth growth, EffectSfx sfx,
+            ProjectileSpin spin, Optional<ImpactModel> impactModel, float trailRadius) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -97,8 +100,10 @@ public final class ProjectileEffect implements JutsuEffect {
                     ProjectileAnimationSpec.parse(json),
                     GsonHelper.getAsBoolean(json, "followGround", false),
                     new ProjectileGrowth(GsonHelper.getAsFloat(json, "growTo", ProjectileGrowth.NONE.to()),
-                            GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS)),
-                    EffectSfx.parse(json));
+                            GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS),
+                            GsonHelper.getAsInt(json, "growDelay", ProjectileGrowth.START_TICKS)),
+                    EffectSfx.parse(json), ProjectileSpin.parse(json), ImpactModel.parse(json),
+                    GsonHelper.getAsFloat(json, "trailRadius", 0.0F));
         }
     }
 
@@ -117,7 +122,9 @@ public final class ProjectileEffect implements JutsuEffect {
                         ? worldModelStack(jutsu.id(), params.displayItem())
                         : displayStack(params.displayItem()))
                 .withTrail(params.trail())
+                .withTrailRadius(params.trailRadius())
                 .withAnimation(params.animation())
+                .withSpin(params.spin())
                 .withGrowth(params.growth())
                 .withStopInWater(params.stopInWater())
                 .withExpireCallback(p -> ProjectileTrailFx.fizzle(level, params.trail(),
@@ -136,6 +143,7 @@ public final class ProjectileEffect implements JutsuEffect {
                     // Contra una entidad, el estallido va en la bola (justo delante del objetivo), no en sus pies.
                     Vec3 at = hit.getType() == HitResult.Type.ENTITY
                             ? p.getBoundingBox().getCenter() : hit.getLocation();
+                    params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), at, p));
                     if (params.followGround()) {
                         // Una ola es mucho mas ancha y alta que su caja, y va sobre su propio fuego: a ras de suelo y
                         // con el tamano del de una bala, el estallido quedaba tapado (DJT-301).

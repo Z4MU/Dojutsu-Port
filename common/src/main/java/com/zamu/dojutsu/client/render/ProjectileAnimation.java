@@ -104,7 +104,9 @@ public final class ProjectileAnimation {
      */
     public static int placedFrameIndex(int ageTicks, int lifetimeTicks, int frames, int frameTicks, int intro) {
         if (intro <= 0 || frames <= 1) {
-            return frameIndex(ageTicks, frames, frameTicks);
+            // Pasada su vida se queda en el ultimo: el servidor lo retira un pelin despues de que el cliente acabe de
+            // contar, y volver al primero se veria como un parpadeo (DJT-314).
+            return frameIndex(Math.min(ageTicks, Math.max(0, lifetimeTicks - 1)), frames, frameTicks);
         }
         int opening = Math.min(intro, frames);
         int left = (lifetimeTicks - 1 - ageTicks) / frameTicks;

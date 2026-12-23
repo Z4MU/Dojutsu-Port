@@ -98,6 +98,28 @@ public final class VfxService {
         place(level, jutsu, at, yaw, hiddenFrom, 0, 1.0F);
     }
 
+    /**
+     * El modelo de quien acaba de llegar de un teletransporte (F11/DJT-314). {@code arrivalFrames}: cuantos fotogramas propios
+     * tiene la llegada, numerados justo detras de los de la salida y con su mismo ritmo. Sin ellos, el mismo en los dos sitios.
+     */
+    static void placeArrival(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity arriving) {
+        JsonObject json = jutsu.effectParams().getAsJsonObject();
+        ProjectileAnimationSpec leaving = ProjectileAnimationSpec.parse(json);
+        int frames = Math.min(GsonHelper.getAsInt(json, "arrivalFrames", 0),
+                ProjectileAnimationSpec.MAX_FRAMES - leaving.frames());
+        ItemStack model = EffectVfx.modelFor(jutsu);
+        if (frames <= 0 || model.isEmpty()) {
+            place(level, jutsu, at, yaw, arriving);
+            return;
+        }
+        EffectVfx vfx = EffectVfx.parse(json);
+        ProjectileAnimationSpec animation = new ProjectileAnimationSpec(leaving.spinDegreesPerTick(),
+                leaving.pulseAmplitude(), leaving.pulseRate(), leaving.overshoot(), frames, leaving.frameTicks());
+        JutsuVisual.spawn(level, model, vfx.modelScale(), animation, frames * leaving.frameTicks(),
+                GsonHelper.getAsBoolean(json, "vfxGrow", true), 0, leaving.frames(),
+                at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, arriving);
+    }
+
     private static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom,
             int durationTicks, float scale) {
         ItemStack model = EffectVfx.modelFor(jutsu);
@@ -108,7 +130,7 @@ public final class VfxService {
         JsonObject json = jutsu.effectParams().getAsJsonObject();
         JutsuVisual.spawn(level, model, vfx.modelScale() * scale, ProjectileAnimationSpec.parse(json),
                 durationTicks > 0 ? durationTicks : vfx.lifetimeTicks(),
-                GsonHelper.getAsBoolean(json, "vfxGrow", true), GsonHelper.getAsInt(json, "vfxIntroFrames", 0),
+                GsonHelper.getAsBoolean(json, "vfxGrow", true), GsonHelper.getAsInt(json, "vfxIntroFrames", 0), 0,
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, hiddenFrom);
     }
 
