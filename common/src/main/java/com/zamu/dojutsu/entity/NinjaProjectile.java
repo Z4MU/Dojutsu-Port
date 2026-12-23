@@ -147,6 +147,8 @@ public class NinjaProjectile extends ThrowableItemProjectile {
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> DATA_GROW_TICKS =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_GROW_DELAY =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.INT);
 
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
@@ -264,12 +266,14 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     public NinjaProjectile withGrowth(ProjectileGrowth growth) {
         this.entityData.set(DATA_GROW_TO, growth.to());
         this.entityData.set(DATA_GROW_TICKS, growth.ticks());
+        this.entityData.set(DATA_GROW_DELAY, growth.delay());
         return this;
     }
 
     /** Como crece (sincronizado). */
     public ProjectileGrowth growth() {
-        return new ProjectileGrowth(this.entityData.get(DATA_GROW_TO), this.entityData.get(DATA_GROW_TICKS));
+        return new ProjectileGrowth(this.entityData.get(DATA_GROW_TO), this.entityData.get(DATA_GROW_TICKS),
+                this.entityData.get(DATA_GROW_DELAY));
     }
 
     /**
@@ -544,6 +548,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_SIZE, 0.0F);
         builder.define(DATA_GROW_TO, ProjectileGrowth.NONE.to());
         builder.define(DATA_GROW_TICKS, ProjectileGrowth.NONE.ticks());
+        builder.define(DATA_GROW_DELAY, ProjectileGrowth.NONE.delay());
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
         builder.define(DATA_FOLLOW_GROUND, false);
         ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;

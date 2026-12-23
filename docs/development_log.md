@@ -7331,3 +7331,12 @@ con el investigador (*Hiding Like a Mole* como guía) y aprobada por el usuario 
   queda libre para quien salta. El suelo está en la y = 8 del modelo: `vfxModelOffsetY` 0.
 - **Cuatro fotogramas** de 4 ticks (brota, arriba, se abre, se hunde): 3309 y 13091 a 13093. Sin giro ni latido.
 - Siguen las partículas y el sonido del datapack. **Sin polvo**, decisión del usuario: se verá en partida.
+
+### DJT-310, segunda vuelta: el disparo de Rock Gun (2026-12-23)
+
+El usuario lo probo: "se siente raro al disparar". La roca tardaba 0,2 s en verse y no alcanzaba su tamano hasta los 12
+ticks, a unos 14 bloques: crecia al ritmo al que se alejaba y parecia parada en el aire.
+
+- **`growDelay`** (def. 6): a que edad empieza a crecer un proyectil. Rock Gun usa 2 con `growTicks` 2 y `overshoot` 0.1:
+  tamano completo a unos 5 bloques, y desde ahi se la ve alejarse.
+- **Salida:** corona de cascotes y polvo donde se forma, y un golpe grave debajo de la piedra rota.
