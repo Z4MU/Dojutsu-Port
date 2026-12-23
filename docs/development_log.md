@@ -7241,3 +7241,8 @@ Fotos de `djt258.json` revisadas: la Bala de fuego y la Gran bola se ven bien, y
 Golpe explosivo **seguía tapada**, por dos causas ya corregidas: el fogonazo de salida soltaba 10 llamas en la línea de
 tiro (ahora, una corona que se abre) y el tubo de la estela medía como la caja, más estrecho que la melena (mínimo 0,9
 bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
+
+## 2026-12-23 · DJT-307 — El modelo de la mano miraba al hombro
+
+Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
+vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
