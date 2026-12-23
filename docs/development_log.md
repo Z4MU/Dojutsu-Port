@@ -7151,3 +7151,12 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt257.json`, que incluye l
 Visto en los dos loaders el primero: ya no hay boca, pero quedaba una placa en el centro (dos llamas estaban dentro de
 `bola_base`) y la fila del pie se veía separada. Llamas sacadas por delante y pie pegado. Tests en verde; falta verlo
 en partida con `tools/pruebas/djt257.json`.
+
+### DJT-256 y DJT-257: en partida, en los dos loaders (2026-12-23)
+
+- **Fireproof** en supervivencia (lo probó el chat principal): cobra 80; a los 5 s y a los 9,5 s se rechaza sin cobrar, y
+  a los 10,5 s vuelve a funcionar.
+- **Golpe explosivo:** fotos revisadas. Ojos, colmillos y morro se leen de frente, de lado y en diagonal; melena sin cuadros.
+  **Pendiente:** en primera persona, desde el tick 8, el polvo de `DRAGON_FIRE` tapa la cabeza. Es la misma causa que en la
+  Bala de fuego (`scatter` sobre el eje de vuelo): se arregla allí para las dos estelas.
+- El segundo retoque de la ola (8f76044) no entró en esta tanda.
