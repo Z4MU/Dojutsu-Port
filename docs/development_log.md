@@ -7244,4 +7244,8 @@ El usuario aprobó el Golpe explosivo (DJT-257). Tests en verde. **Falta en part
 - `agua.py`: piezas para pintar agua animada, como `llamas.py` para el fuego.
 - Sin cambiar aquí: velocidad, daño alrededor y duración, que vuelven a lo del datapack en otro ticket.
 
-Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt280.json`) y que el usuario apruebe la forma.
+Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario.
+
+**Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
+verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. **Falta:** verlo en partida.

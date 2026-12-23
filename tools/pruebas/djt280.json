@@ -41,6 +41,8 @@
    "nombre": "chorro_primera",
    "vista": "primera",
    "fotos": [
+    1,
+    2,
     3,
     4,
     5,
@@ -66,12 +68,40 @@
    ]
   },
   {
+   "nombre": "chorro_arriba",
+   "vista": "primera",
+   "pitch": -60,
+   "fotos": [
+    2,
+    5,
+    8
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 -60",
+    "dojutsujutsu cast water_severing_wave"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
    "nombre": "chorro_lado",
    "vista": "camara:5,202,8,90,0",
    "fotos": [
     14
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast water_severing_wave",
     "@9 tick freeze"
    ]
