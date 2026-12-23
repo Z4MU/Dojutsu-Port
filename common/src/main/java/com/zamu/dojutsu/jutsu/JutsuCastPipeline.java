@@ -1,5 +1,8 @@
 package com.zamu.dojutsu.jutsu;
 
+import net.minecraft.util.GsonHelper;
+import java.util.Collection;
+import java.util.List;
 import com.mojang.logging.LogUtils;
 import com.zamu.dojutsu.jutsu.effect.AreaEffect;
 import com.zamu.dojutsu.DojutsuMod;
@@ -199,8 +202,11 @@ public final class JutsuCastPipeline {
                 : () -> effect.apply(player.serverLevel(), player, entry);
         java.util.function.BooleanSupplier applicable = effect == null ? () -> true
                 : () -> effect.canApply(player.serverLevel(), player, entry);
-        Runnable cooldownApplier = () -> data.setJutsu(
-                data.jutsu().withCooldown(entry.id(), now, entry.definition().cooldownTicks()));
+        Runnable cooldownApplier = () -> {
+            for (String id : sharingCooldown(entry, JutsuRegistry.all().values())) {
+                data.setJutsu(data.jutsu().withCooldown(id, now, entry.definition().cooldownTicks()));
+            }
+        };
         CastOutcome outcome = cast(player.getUUID(), entry, new PlayerCastContext(data, now),
                 amount -> ChakraService.consume(data, amount), effectRunner, applicable, cooldownApplier,
                 DomainEvents.bus());
@@ -211,6 +217,23 @@ public final class JutsuCastPipeline {
                     player.getGameProfile().getName(), entry.id(), entry.definition().chakraCost());
         }
         return outcome;
+    }
+
+    /**
+     * Las tecnicas que entran en espera al lanzar esta: ella y las que declaren su mismo {@code "cooldownGroup"} en
+     * {@code effectParams} (F11/DJT-308). En el datapack, los cinco Cuerpos Parpadeantes usan un solo contador.
+     */
+    static List<String> sharingCooldown(JutsuEntry entry, Collection<JutsuEntry> all) {
+        String group = cooldownGroup(entry);
+        if (group.isEmpty()) {
+            return List.of(entry.id());
+        }
+        return all.stream().filter(other -> group.equals(cooldownGroup(other))).map(JutsuEntry::id).toList();
+    }
+
+    private static String cooldownGroup(JutsuEntry entry) {
+        return entry.effectParams().isJsonObject()
+                ? GsonHelper.getAsString(entry.effectParams().getAsJsonObject(), "cooldownGroup", "") : "";
     }
 
     /** Mensajes fieles al datapack por resultado (actionbar; fallos generales con el yunque). */
