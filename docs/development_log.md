@@ -7508,3 +7508,7 @@ de día: el cambio de hora va ahora en una escena previa. Falta que lo pruebe el
 
 En las fotos de DJT-310 la roca sí cae al agua, pero las gotas azules no se distinguían. Más gotas y espuma blanca. Falta
 verlo en partida (`roca_agua`).
+
+### DJT-259 cerrado (2026-12-23)
+
+El usuario la probó en el juego y la aprueba, también tal como se ve al lanzarla: no se añade balanceo lateral.
