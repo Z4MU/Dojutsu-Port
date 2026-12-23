@@ -124,13 +124,22 @@
    ]
   },
   {
+   "nombre": "anochece",
+   "vista": "espalda",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
    "nombre": "raikiri_noche",
    "vista": "espalda",
    "fotos": [
     12
    ],
    "comandos": [
-    "time set midnight",
     "effect clear @s",
     "tp @s 0.5 200 -3.5 0 0",
     "dojutsujutsu cast lightning_cutter"

@@ -7321,3 +7321,9 @@ Aprobado por el usuario sobre el borrador. Sale de la ficha 3.23 y de las respue
 - **No incluido:** el anillo de luz a los pies al cargar; se decide cuando el usuario lo vea en el juego.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt291.json`.
+
+### DJT-291: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal; fotos revisadas. El abanico cae al suelo por los lados y por detrás, los rayos que cruzan la pierna
+no quedan raros (sin `vfxHandOffset`), la mira queda libre y se apaga solo y al golpear. En Fabric la escena de noche salió
+de día: el cambio de hora va ahora en una escena previa. Falta que lo pruebe el usuario.
