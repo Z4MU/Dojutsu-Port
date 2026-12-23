@@ -268,6 +268,8 @@ public final class DojutsuLifecycle {
         LifecycleEvent.SERVER_LEVEL_LOAD.register(DojutsuLifecycle::onLevelLoad);
         // Una sola cola global reparte los encuentros con los Sabios entre todos los conectados (F9/DJT-200).
         LifecycleEvent.SERVER_STARTED.register(SageEncounterService::scheduleQueue);
+        // Las jaulas que quedaron en pie al cerrar el mundo siguen contando (F11/DJT-306).
+        LifecycleEvent.SERVER_STARTED.register(com.zamu.dojutsu.jutsu.effect.PrisonCages::resume);
         // Los Arboles Divinos crecen con el mundo, no con una entidad transitoria (F9/DJT-215).
         TickEvent.SERVER_POST.register(GodTreeService::tick);
         // El drop-crafting mira entidades item del mundo, no jugadores: no cabe en el PlayerTickPipeline (F9/DJT-206).
