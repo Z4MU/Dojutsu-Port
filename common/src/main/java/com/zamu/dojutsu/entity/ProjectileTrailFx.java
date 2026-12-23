@@ -45,6 +45,12 @@ public final class ProjectileTrailFx {
      */
     private static final double MUZZLE_DISTANCE = 2.5D;
 
+    /** Llamas de la corona de ese fogonazo. */
+    private static final int MUZZLE_FLAMES = 10;
+
+    /** Radio minimo del tubo de {@link ProjectileTrail#DRAGON_FIRE}: sus modelos llevan melena, mas ancha que la caja. */
+    private static final double DRAGON_TRAIL_RADIUS = 0.9D;
+
     private ProjectileTrailFx() {
     }
 
@@ -75,14 +81,15 @@ public final class ProjectileTrailFx {
             if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
                 return;
             }
+            double tube = Math.max(DRAGON_TRAIL_RADIUS, radius);
             // Mas ancha que la de la Bala de fuego (la bola mide 1 bloque y las puas llegan mas lejos), con el rojo
             // puro del datapack donde aquella llevaba el naranja claro.
-            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.2F), from, to, 8, radius, random);
-            scatter(level, new DustParticleOptions(DRAGON_RED, 0.6F), from, to, 12, radius, random);
-            scatter(level, ParticleTypes.FLAME, from, to, 4, radius, random);
-            scatter(level, ParticleTypes.CRIT, from, to, 1, radius, random);
+            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.2F), from, to, 8, tube, random);
+            scatter(level, new DustParticleOptions(DRAGON_RED, 0.6F), from, to, 12, tube, random);
+            scatter(level, ParticleTypes.FLAME, from, to, 4, tube, random);
+            scatter(level, ParticleTypes.CRIT, from, to, 1, tube, random);
             // El datapack soltaba 10 gotas de lava por tick: a esa cuenta llueve lava. Una basta para que se lea.
-            scatter(level, ParticleTypes.LAVA, from, to, 1, radius, random);
+            scatter(level, ParticleTypes.LAVA, from, to, 1, tube, random);
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
         }
@@ -160,12 +167,13 @@ public final class ProjectileTrailFx {
             }
             // 2) Un fogonazo donde la bala empieza a formarse, empujado en la direccion del tiro (DJT-243 da look).
             Vec3 muzzle = at.add(look.scale(MUZZLE_DISTANCE));
-            for (int i = 0; i < 10; i++) {
-                level.sendParticles(ParticleTypes.FLAME,
-                        muzzle.x + level.random.nextGaussian() * 0.2D,
-                        muzzle.y + level.random.nextGaussian() * 0.2D,
-                        muzzle.z + level.random.nextGaussian() * 0.2D, 0,
-                        look.x, look.y, look.z, 0.12D);
+            // En corona y abriendose: en el eje, las llamas seguian al dragon y lo tapaban a quien lanza (DJT-258).
+            for (int i = 0; i < MUZZLE_FLAMES; i++) {
+                Vec3 out = outward(muzzle, muzzle.add(look), Math.PI * 2.0D * i / MUZZLE_FLAMES);
+                Vec3 start = muzzle.add(out.scale(DRAGON_TRAIL_RADIUS));
+                Vec3 push = look.add(out);
+                level.sendParticles(ParticleTypes.FLAME, start.x, start.y, start.z, 0,
+                        push.x, push.y, push.z, 0.1D);
             }
         }
     }

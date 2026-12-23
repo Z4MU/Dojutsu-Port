@@ -7234,3 +7234,10 @@ Sin placa en el centro y con el pie pegado al cuerpo. Modelo cerrado.
   ejecuta, pisa el modelo nuevo.
 
 El usuario aprobó el Golpe explosivo (DJT-257). Tests en verde. **Falta en partida:** `tools/pruebas/djt258.json`.
+
+### DJT-258: en partida, en los dos loaders (2026-12-23)
+
+Fotos de `djt258.json` revisadas: la Bala de fuego y la Gran bola se ven bien, y sus partículas las rodean. La cabeza del
+Golpe explosivo **seguía tapada**, por dos causas ya corregidas: el fogonazo de salida soltaba 10 llamas en la línea de
+tiro (ahora, una corona que se abre) y el tubo de la estela medía como la caja, más estrecho que la melena (mínimo 0,9
+bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
