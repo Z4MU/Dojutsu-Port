@@ -7263,3 +7263,9 @@ vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8)
 - Mientras un jutsu con modelo va en la mano, no se dibuja el objeto que sujeta: asomaba por el centro del Chidori. En
   primera persona se ve el brazo vacio. El objeto sigue en la mano; solo deja de verse.
 - NeoForge estrena configuracion de mixins (`dojutsu-neoforge.mixins.json`): no hay evento que esconda solo el objeto.
+
+### DJT-308, arreglo tras la prueba del usuario
+
+- Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
+  bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
+- Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.

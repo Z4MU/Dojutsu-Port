@@ -52,6 +52,10 @@ public final class TeleportEffect implements JutsuEffect {
     /** El datapack soltaba 1200 de golpe; con estas se lee igual. */
     private static final int PARTICLES = 140;
 
+    /** El corro que ve en primera persona quien llega: en cuantos puntos y a que distancia de sus ojos. */
+    private static final int RING = 24;
+    private static final double RING_RADIUS = 1.8D;
+
     /** Parametros de la familia (puro y testeable). */
     public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, EffectSfx sfx) {
 
@@ -135,8 +139,8 @@ public final class TeleportEffect implements JutsuEffect {
      * El fogonazo de un extremo del viaje (F11/DJT-303): sonido, particulas y, si lo declara, el modelo. En el datapack
      * {@code rng_tp_particles} se llamaba dos veces, al salir y al llegar; el port solo soltaba un "puf" al salir.
      *
-     * @param arriving quien acaba de llegar ahi, o {@code null} en el origen. En su primera persona no se le ponen el
-     *                 modelo ni las particulas a la altura de los ojos: aparecen encima de el y le taparian la vista
+     * @param arriving quien acaba de llegar ahi, o {@code null} en el origen. A el no se le pone el modelo encima, y
+     *                 las particulas le salen en corro: pegadas a los ojos le taparian la vista
      */
     private static void flash(ServerLevel level, LivingEntity caster, JutsuEntry jutsu, Params params,
             LivingEntity arriving) {
@@ -144,9 +148,17 @@ public final class TeleportEffect implements JutsuEffect {
         params.sfx().play(level, at.x, at.y, at.z);
         ParticleOptions particle = params.particle(jutsu);
         for (ServerPlayer viewer : level.players()) {
-            boolean own = viewer == arriving;
-            level.sendParticles(viewer, particle, false, at.x, at.y + (own ? 0.3D : 1.0D), at.z,
-                    own ? 20 : PARTICLES, 0.45D, own ? 0.15D : 0.8D, 0.45D, 0.02D);
+            // Con "force", como el datapack: sin el, el cliente tira las que nacen a mas de 32 bloques de su camara, y al
+            // llegar de un salto largo la camara aun esta en el origen (DJT-308).
+            if (viewer != arriving) {
+                level.sendParticles(viewer, particle, true, at.x, at.y + 1.0D, at.z, PARTICLES, 0.45D, 0.8D, 0.45D, 0.02D);
+                continue;
+            }
+            for (int i = 0; i < RING; i++) { // un corro alrededor: se ve al llegar y no tapa los ojos
+                double angle = Math.PI * 2 * i / RING;
+                level.sendParticles(viewer, particle, true, at.x + Math.cos(angle) * RING_RADIUS, at.y + 0.9D,
+                        at.z + Math.sin(angle) * RING_RADIUS, 6, 0.15D, 0.5D, 0.15D, 0.02D);
+            }
         }
         VfxService.place(level, jutsu, at, caster.getYRot(), arriving);
     }
