@@ -39,9 +39,6 @@ public final class ProjectileTrailFx {
 
     /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
     private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
-    // Los dos azules claros de la textura del chorro (tools/modelos/agua.py, DJT-280).
-    private static final Vector3f WATER_CYAN = new Vector3f(0.36F, 0.74F, 0.93F);
-    private static final Vector3f WATER_FOAM = new Vector3f(0.94F, 0.98F, 1.0F);
     /**
      * Lo que se apartan del eje las gotas de {@link ProjectileTrail#WATER}, en bloques (DJT-280). El chorro es tan fino
      * que, pegadas a el, quien lanza las veria todas en la mira; abiertas, forman un anillo a su alrededor.
@@ -112,16 +109,6 @@ public final class ProjectileTrailFx {
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
         } else if (trail == ProjectileTrail.EARTH) {
-            scatter(level, rubble(), from, to, 10, radius, random); // los 10 por tick del datapack
-            scatter(level, new DustParticleOptions(ROCK_DUST, 0.8F), from, to, 3, radius, random);
-        } else if (trail == ProjectileTrail.WATER) {
-            if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
-                return; // pegadas a la camara de quien lanza, unas gotas tapan media pantalla (DJT-252)
-            }
-            // El datapack soltaba 150 "dolphin" por tick en un punto; repartidas por el tramo bastan unas pocas.
-            scatter(level, ParticleTypes.DOLPHIN, from, to, 10, radius, random);
-            scatter(level, new DustParticleOptions(WATER_CYAN, 0.5F), from, to, 4, radius, random);
-            scatter(level, ParticleTypes.SPLASH, from, to, 4, radius, random);
             // El datapack soltaba 10 trozos por tick, pero el juego los oscurece y a quien lanza le tapaban la roca
             // (prueba en partida de DJT-270): 3, por detras de ella y apartados, y polvo claro para que se lea.
             Vec3 back = to.subtract(from).normalize().scale(-radius);
@@ -132,6 +119,11 @@ public final class ProjectileTrailFx {
             double tube = Math.max(EARTH_TRAIL_RADIUS, radius * 1.4D);
             scatter(level, rubble(), start, to.add(back), 3, tube, random);
             scatter(level, new DustParticleOptions(ROCK_TRAIL_DUST, 0.8F), start, to.add(back), 6, tube, random);
+        } else if (trail == ProjectileTrail.WATER) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
+                return; // pegadas a la camara de quien lanza, unas gotas tapan media pantalla (DJT-252)
+            }
+            // El datapack soltaba 150 "dolphin" por tick en un punto; repartidas por el tramo bastan unas pocas.
             // La espuma son trozos de bola de nieve: el polvo (dust) varia cada canal de color por su cuenta y un
             // blanco azulado salia verdoso o rosado (prueba en partida).
             double wake = Math.max(radius, WATER_WAKE_RADIUS);
