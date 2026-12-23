@@ -7332,3 +7332,12 @@ Primer modelo de Rayo, sin lámina: sale de la ficha 3.22 y de lo que contestó 
 **Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior, aún sin
 ver en partida: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
 **Conocido:** con el brazo quieto, la pierna atraviesa un lado de la bola (la palma queda a 2 píxeles de ella).
+
+### DJT-290: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal con `djt290.json`; fotos revisadas. Tapa la mano, la sigue al correr, brilla de noche y se apaga
+solo y al golpear (la vaca pasa de 100 a 88). En primera persona ocupa la esquina derecha y deja libre la mira.
+
+- **Con un objeto en la mano, asoma** por el centro de la masa. No es del modelo: habría que ocultar el objeto mientras dura
+  el golpe, en el sistema compartido. Pendiente de decidir.
+- Algún rayo atraviesa el torso y se le ve la punta por la espalda. Se deja: acortarlos hacia el cuerpo estropea la estrella.
