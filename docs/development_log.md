@@ -6916,3 +6916,31 @@ integrados por fast-forward. Mi parte: `ground.translation.y` 7, para que la bas
 mitad de la hitbox) bajo el pivote y toque el suelo. Tapa 0,33 de pantalla al salir, cerca del 0,35: si se agranda,
 vigilarlo. El crecimiento a lo largo del vuelo (`growTo`) queda pendiente de verla en partida.
 
+
+## 2026-12-23 · DJT-248 — El dojutsu se ve en la cara
+
+Hasta ahora ningún ojo se dibujaba: encenderlo y apagarlo (DJT-230) solo cambiaba bonos. DJT-237 (el editor de
+posición) constaba como bloqueado por falta de overlay **y de arte**; lo segundo no era cierto, el resource pack
+original trae los iris de 64×64. Se portan los 26 que usa el mod.
+
+- **Aspecto** (`EyeAppearance`, pura): textura `textures/eye/<id>.png`. El Sharingan base enseña 1, 2 o 3 tomoe según
+  el uso (144001 / 216000, los umbrales de su coste) y la forma eterna añade `_eternal`.
+- **Lo ven todos** (`EyeLookPayload`): es lo primero del estado ninja que no va solo a su dueño. Viaja al cambiar, al
+  entrar y al salir. `PlayerNinjaData.setEye` levanta una marca **solo si cambia el aspecto**; el tick mira ese
+  booleano. Se manda a todo el servidor y no a quien lo tiene a la vista: son unos bytes muy de vez en cuando y evita
+  depender de los eventos de rastreo de cada loader.
+- **Render** (`EyeOverlayLayer`): dos cuadrados sobre la cara, por debajo de la capa exterior de la skin, cascos y
+  máscaras. `entityTranslucentEmissive` y no `eyes`: ese suma luz y el negro no se vería, así que el Sharingan
+  perdería los tomoe.
+- **Posición** (`EyePlacement`): un píxel sobre el iris de las skins estándar. Los modelos que colocaban el ojo en el
+  original no vienen en el RP, así que es decisión propia, comparada con 1.5 y 2 píxeles sobre cinco skins.
+
+**Fallo encontrado al arrancar el juego, que los tests no veían:** la marca de eterno sobrevive a cambiar de ojo, así
+que un Rinnegan que viene de un Mangekyō Eterno pedía `rinnegan_eternal` y salía invisible. Si la forma eterna no
+tiene textura se usa la normal.
+
+**Pendiente:** skins con los ojos en otro sitio (DJT-237, ya desbloqueado) o pintados en la capa exterior, que tapa el
+overlay.
+
+Comprobado **arrancando los dos clientes** con capturas del propio juego: Sharingan, Mangekyō, Eterno, Rinnegan de
+noche, casco y apagado. Falta con dos jugadores. `build` multiloader verde.

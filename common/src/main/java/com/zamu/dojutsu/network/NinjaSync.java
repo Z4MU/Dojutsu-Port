@@ -6,6 +6,7 @@ import com.zamu.dojutsu.data.ObservableField;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.ChakraState;
 import com.zamu.dojutsu.data.state.JutsuKnowledge;
+import com.zamu.dojutsu.dojutsu.EyeLookService;
 import com.zamu.dojutsu.platform.NetworkService;
 import com.zamu.dojutsu.platform.PlatformServices;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +35,8 @@ public final class NinjaSync {
         data.dirtyTracker().clear();
         // El snapshot completo SIEMPRE lleva las dos listas: es de donde parte el cliente.
         PlatformServices.NETWORK.sendToPlayer(player, snapshot(true, data, true, true));
+        // Entrar, reaparecer o resetear el ninja puede cambiar el agregado entero sin pasar por setEye (DJT-248).
+        EyeLookService.broadcast(player);
     }
 
     /** Envia un delta con los campos observables cambiados; no hace nada si no hay cambios. */

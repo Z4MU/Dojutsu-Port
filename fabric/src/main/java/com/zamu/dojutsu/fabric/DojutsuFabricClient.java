@@ -1,12 +1,15 @@
 package com.zamu.dojutsu.fabric;
 
 import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.registry.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import com.zamu.dojutsu.client.render.NinjaProjectileRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
@@ -32,5 +35,11 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SHINOBI.get(), ShinobiRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         EntityRendererRegistry.register(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
+        // El dojutsu sobre la cara (F11/DJT-248), en los dos modelos de jugador: brazos anchos y finos.
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof PlayerRenderer playerRenderer) {
+                helper.register(new EyeOverlayLayer(playerRenderer));
+            }
+        });
     }
 }

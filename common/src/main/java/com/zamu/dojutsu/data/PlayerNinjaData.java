@@ -18,6 +18,7 @@ import com.zamu.dojutsu.data.state.StoryState;
 import com.zamu.dojutsu.data.state.SusanooState;
 import com.zamu.dojutsu.data.state.ThrowingState;
 import com.zamu.dojutsu.data.state.VisionState;
+import com.zamu.dojutsu.dojutsu.EyeAppearance;
 import java.util.Objects;
 
 /**
@@ -92,6 +93,9 @@ public final class PlayerNinjaData {
 
     /** Seguimiento de campos observables cambiados para el delta sync (transitorio, no se serializa). */
     private final DirtyTracker dirtyTracker = new DirtyTracker();
+
+    /** El aspecto del ojo cambio y aun no se ha repartido a los demas (F11/DJT-248). Transitorio: no se guarda. */
+    private boolean eyeLookChanged;
 
     /** Crea el estado de un jugador nuevo, con defaults y en la version actual del esquema. */
     public PlayerNinjaData() {
@@ -303,12 +307,24 @@ public final class PlayerNinjaData {
      * Reemplaza el estado de ojos (dojutsu). La llamaran los servicios de F5 (despertar/evolucion DJT-114/115,
      * strain DJT-116, menu DJT-117), la unica puerta prevista para {@link EyeState}.
      *
-     * <p><b>No marca observable</b> todavia (mismo criterio que {@code setNatures}/{@code setClan}): en DJT-113
-     * ningun consumidor de cliente lee el ojo. El menu ocular (DJT-117) y el HUD anadiran su
-     * {@code ObservableField.EYE} y el marcado aqui cuando lo necesiten — cambio de una linea.
+     * <p><b>No marca observable</b> en el {@link DirtyTracker}: ese es el sync del jugador <b>consigo mismo</b>, y
+     * se limpia con cada delta de chakra. Lo que se ve desde fuera -que ojo lleva encendido- va a <b>todos</b> y
+     * tiene su propia marca, que solo se levanta si cambia el aspecto (F11/DJT-248); los contadores de uso y fatiga
+     * pasan por aqui sin levantarla.
      */
     public void setEye(EyeState eye) {
-        this.eye = Objects.requireNonNull(eye, "eye");
+        Objects.requireNonNull(eye, "eye");
+        if (!EyeAppearance.sameLook(this.eye, eye)) {
+            eyeLookChanged = true;
+        }
+        this.eye = eye;
+    }
+
+    /** Si el ojo que se ve en la cara cambio desde la ultima consulta; consultarlo baja la marca (DJT-248). */
+    public boolean consumeEyeLookChanged() {
+        boolean changed = eyeLookChanged;
+        eyeLookChanged = false;
+        return changed;
     }
 
     /**

@@ -2,6 +2,7 @@ package com.zamu.dojutsu;
 
 import com.mojang.logging.LogUtils;
 import com.zamu.dojutsu.client.ClientDialogue;
+import com.zamu.dojutsu.client.ClientEyeLooks;
 import com.zamu.dojutsu.client.ClientEyeMenu;
 import com.zamu.dojutsu.client.ClientJutsuBook;
 import com.zamu.dojutsu.client.ClientNinjaData;
@@ -132,6 +133,7 @@ public final class DojutsuMod {
             ClientJutsuBook.clear();
             ClientDialogue.clear();
             ClientWaterWalk.clear();
+            ClientEyeLooks.clear();
         });
 
         // Keybinds del mod (abrir menu ninja; input real remapeable).
