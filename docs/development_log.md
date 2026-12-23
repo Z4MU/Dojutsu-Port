@@ -7259,4 +7259,6 @@ direcciones y una corona de rayitas separada de la bola.
   una cara y no una decena de cubos.
 - No cambia cómo se juega: la embestida, el daño y el coste son los mismos.
 
-**Falta en partida:** `tools/pruebas/djt260.json`.
+**Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior, aún sin
+ver en partida: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
+**Conocido:** con el brazo quieto, la pierna atraviesa un lado de la bola (la palma queda a 2 píxeles de ella).

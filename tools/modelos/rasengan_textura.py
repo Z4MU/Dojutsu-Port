@@ -19,7 +19,7 @@ import numpy as np
 
 from llamas import FRAMES, save
 
-WHITE, CYAN, VEIN, RAY = (255, 255, 255), (168, 236, 255), (156, 204, 250), (184, 216, 234)
+WHITE, CYAN, VEIN, RAY = (255, 255, 255), (168, 236, 255), (156, 204, 250), (112, 184, 236)
 DEEP, BLUE, SOFT = (78, 150, 232), (92, 164, 240), (112, 180, 246)     # manchas suaves, casi del mismo tono
 SHEET, SIZE, ARCS, RAYS = 128, 32, 7, 60
 rnd = np.random.default_rng(260)
@@ -75,7 +75,7 @@ def corona(f):
     off = np.abs(dy * np.cos(a) - dx * np.sin(a))               # separacion al eje de su rayita, en pixeles
     wave = np.sin(2 * np.pi * f / FRAMES + n * 2.4)
     img = np.zeros((64, 64, 4), np.uint8)
-    img[(off < 0.6) & (dist > 25.6) & (dist < 30.6 + 0.9 * wave)] = RAY + (125,)
+    img[(off < 0.6) & (dist > 25.6) & (dist < 30.6 + 0.9 * wave)] = RAY + (200,)
     return img
 
 

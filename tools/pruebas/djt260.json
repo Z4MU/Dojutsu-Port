@@ -31,7 +31,7 @@
     "fill -8 199 -6 8 199 34 grass_block",
     "fill -8 200 -6 8 206 34 air",
     "tp @s 0.5 200 0.5 0 0",
-    "gamemode creative"
+    "gamemode survival"
    ]
   },
   {
@@ -44,6 +44,7 @@
     24
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ]
   },
@@ -64,6 +65,7 @@
     23
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ]
   },
@@ -83,6 +85,7 @@
     15
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ]
   },
@@ -117,6 +120,7 @@
     8
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ],
    "pitch": -35
@@ -163,6 +167,7 @@
     15
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ]
   },
@@ -183,6 +188,7 @@
     12
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ]
   },
@@ -212,6 +218,7 @@
     16
    ],
    "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
     "dojutsujutsu cast rasengan"
    ]
   },
