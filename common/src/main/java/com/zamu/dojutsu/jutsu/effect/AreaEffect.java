@@ -13,21 +13,24 @@ import net.minecraft.world.entity.LivingEntity;
  * recibe slow_falling 6s nivel 8 — el "dano" del datapack era la caida).
  *
  * <p>Parametros: {@code radius} (def. 5) · {@code launchY} (teleport vertical, def. 0) ·
- * {@code damage} (dano directo, def. 0) · {@code effects} (lista de {@link MobEffectSpec}).
+ * {@code damage} (dano directo, def. 0) · {@code effects} (lista de {@link MobEffectSpec}) ·
+ * {@code skyBolts} (rayos del cielo sobre cada objetivo, def. 0).
  * El caster nunca se incluye. Requiere al menos un objetivo ({@code canApply} — el
  * "Nothing nearby" del datapack se valida antes de cobrar).
  */
 public final class AreaEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
-    public record Params(double radius, double launchY, float damage, List<MobEffectSpec> effects) {
+    public record Params(double radius, double launchY, float damage, List<MobEffectSpec> effects,
+            int skyBolts) {
 
         public static Params parse(JsonObject json) {
             return new Params(
                     GsonHelper.getAsDouble(json, "radius", 5.0D),
                     GsonHelper.getAsDouble(json, "launchY", 0.0D),
                     GsonHelper.getAsFloat(json, "damage", 0.0F),
-                    MobEffectSpec.parseList(json, "effects"));
+                    MobEffectSpec.parseList(json, "effects"),
+                    SkyBolts.count(json));
         }
     }
 
@@ -44,6 +47,7 @@ public final class AreaEffect implements JutsuEffect {
         // dano y no se veia. Se dibuja alrededor del caster y del tamano del radio real del efecto.
         VfxService.playAt(level, jutsu, caster, params.radius());
         for (LivingEntity target : targets(level, caster, params)) {
+            SkyBolts.strike(level, target, params.skyBolts(), caster);
             if (params.launchY() > 0) {
                 target.teleportTo(target.getX(), target.getY() + params.launchY(), target.getZ());
             }

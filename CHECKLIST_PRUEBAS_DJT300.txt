@@ -9,7 +9,7 @@ PREPARACION
   /dojutsujutsu learn chidori   y   /dojutsujutsu learn rasengan     -> asignalos y lanzalos con V
 
 EMBESTIDA
-  [x] 1  (foto) V con el Chidori y corre contra un mob: golpea solo y cae el rayo.
+  [x] 1  (foto) V con el Chidori y corre contra un mob: golpea solo, con chispas y SIN rayo del cielo (DJT-304).
   [x] 2  (foto) Cuanto mas rapido, mas dano; con Mangekyo corres mas.
   [ ] 3  Quieto, golpea a mano: tambien descarga, pero flojo.
   [ ] 4  Falla (3 s sin chocar): se deshace y pierdes el chakra.

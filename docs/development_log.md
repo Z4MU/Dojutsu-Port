@@ -7189,3 +7189,14 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt257.json`, que incluye l
 Visto en los dos loaders el primero: ya no hay boca, pero quedaba una placa en el centro (dos llamas estaban dentro de
 `bola_base`) y la fila del pie se veía separada. Llamas sacadas por delante y pie pegado. Tests en verde; falta verlo
 en partida con `tools/pruebas/djt257.json`.
+
+## 2026-12-23 · DJT-304 — El rayo del cielo es del Kirin, no del Chidori
+
+Lo vio el usuario al probar la embestida. El port hacia caer un rayo con **todo** golpe cargado de rayo; ni el datapack
+(`chidori/hit_effects`, `lightning_cutter/hit_effects`: chispas y lentitud) ni el anime lo hacen. Al reves, `kirin/summon`
+invoca cinco por victima y el nuestro no invocaba ninguno.
+
+- `"skyBolts": n` en `effectParams`, para golpes y areas. Lo llevan `lightning_bolt` (1) y `kirin` (5). Ya no se deduce de
+  la afinidad.
+- **Sin cambiar, distinto del datapack en el Kirin:** alli exigia tormenta, alcanzaba 20 bloques (aqui 8) y pedia 600 de
+  afinidad (aqui 500, el tope).
