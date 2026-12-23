@@ -1,0 +1,26 @@
+CHECKLIST DE PRUEBAS - DJT-291 (modelo del Raikiri)
+===================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-rayo.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant lightning
+      /dojutsunatures aff lightning 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  Entre lanzamientos hay 20 segundos de espera.
+
+  [ ] 1  /dojutsujutsu cast lightning_cutter , con F5: masa blanca en la mano y rayos largos de borde azul que caen a los
+         lados y hacia atras, como un paraguas. Alguno llega al suelo.
+  [ ] 2  Los rayos SALTAN de sitio todo el rato, con una o dos puntas lilas. Sin cuadros alrededor ni piezas moradas.
+  [ ] 3  Al lado de /dojutsujutsu cast chidori se distinguen de un vistazo: el Raikiri, mas azul y mucho mas largo.
+  [ ] 4  En primera persona la mira queda libre y se ve por donde corres.
+  [ ] 5  Al correr va pegado a la mano, y los rayos no se ven raros al atravesar la pierna.
+  [ ] 6  De noche brilla igual que de dia.
+  [ ] 7  Al chocar con alguien se apaga en el momento, y el destello y los arcos del golpe salen como antes.
+  [ ] 8  Si no golpeas a nadie, se apaga solo a los 3 segundos.
+  [ ] 9  Con una espada en la mano, la espada no se ve mientras dura y vuelve al acabar.
+  [ ] 10 Con la mano principal izquierda sale en esa mano.

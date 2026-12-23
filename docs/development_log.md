@@ -7347,7 +7347,7 @@ Tanda del chat principal con `djt290.json`; fotos revisadas. Tapa la mano, la si
 solo y al golpear (la vaca pasa de 100 a 88). En primera persona ocupa la esquina derecha y deja libre la mira.
 
 - **Con un objeto en la mano, asoma** por el centro de la masa. No es del modelo: habría que ocultar el objeto mientras dura
-  el golpe, en el sistema compartido. Pendiente de decidir.
+  el golpe, en el sistema compartido. Hecho en DJT-309.
 - Algún rayo atraviesa el torso y se le ve la punta por la espalda. Se deja: acortarlos hacia el cuerpo estropea la estrella.
 
 ## 2026-12-23 · DJT-309 — Los modelos de la mano, sin la pierna ni el objeto de por medio
@@ -7463,3 +7463,17 @@ bloques (antes, de 0,4 a 1,2). Solo cambian la escala del modelo y la hitbox. El
 - A 1,2 bloques por tick y sin gravedad, como `rock_gun/move.mcfunction` (doce pasos de 0,1). Antes caia en arco y, al
   crecer hasta 1,8 bloques, tocaba el suelo enseguida.
 - Pendiente, del datapack: duracion segun la afinidad y dano a todos a 5 bloques en cada tick.
+
+## 2026-12-23 · DJT-291 — El Raikiri tiene modelo
+
+Aprobado por el usuario sobre el borrador. Sale de la ficha 3.23 y de las respuestas del investigador.
+
+- **Núcleo algo menor que el del Chidori y rayos de hasta 1,6 bloques**, con ramas: a los lados y hacia atrás, en arco hasta
+  el suelo, como un paraguas. Hacia delante solo hay cortos, para no tapar la mira. Blanco con borde `#60A8F0`.
+- **Puntas lilas:** una o dos a la vez, guiño al icono. En la serie son arcos enteros y lejos de la mano.
+- En la serie el largo no separa siempre las dos técnicas: aquí es una elección para distinguirlas.
+- **Modelo a mitad de tamaño** con `vfxModelScale` 2: los rayos no cabían en [-16, 32]. Textura de 256×256, 16 dibujos.
+- `rayos.py` gana `arch` y `fan` (rayos que caen y se ramifican).
+- **No incluido:** el anillo de luz a los pies al cargar; se decide cuando el usuario lo vea en el juego.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt291.json`.

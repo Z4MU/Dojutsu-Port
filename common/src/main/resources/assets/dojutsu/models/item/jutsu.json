@@ -135,6 +135,7 @@
     { "predicate": { "custom_model_data": 3401 }, "model": "dojutsu:item/jutsu_3d/great_fire_annihilation" },
     { "predicate": { "custom_model_data": 3451 }, "model": "dojutsu:item/jutsu_3d/rasengan" },
     { "predicate": { "custom_model_data": 3452 }, "model": "dojutsu:item/jutsu_3d/chidori" },
+    { "predicate": { "custom_model_data": 3460 }, "model": "dojutsu:item/jutsu_3d/lightning_cutter" },
     { "predicate": { "custom_model_data": 13381 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet_1" },
     { "predicate": { "custom_model_data": 13382 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet_2" },
     { "predicate": { "custom_model_data": 13383 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet_3" },
