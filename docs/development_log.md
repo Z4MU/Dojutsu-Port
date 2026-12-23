@@ -7751,4 +7751,13 @@ de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y d
 
 **Falta en partida:** `tools/pruebas/djt320.json`.
 
+## 2026-12-23 · DJT-282 — Water Instantaneous Body, una columna de agua que se desploma
 
+- **Modelo:** no hay imagen de esta técnica en el anime. La columna es propuesta del investigador (ficha 3.36) y la corona de
+  gotas redondas sale de la guía de arte. Borrador aprobado por el usuario sin cambios.
+- **Cinco fotogramas** de 4 ticks: columna, desplome, corona, corona baja y charco con ondas (3311 y 13111 a 13114). El suelo
+  es la y = 8 del modelo: `vfxModelOffsetY` 0. Sin giro ni latido.
+- `agua.py`: `drops` (coronas de gotas) y `puddle` (charcos vistos desde arriba), que también usará Water Prison.
+- Siguen el sonido y las partículas de siempre.
+
+Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt282.json`).
