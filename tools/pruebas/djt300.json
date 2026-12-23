@@ -1,0 +1,212 @@
+{
+ "libres": [
+  "lightning/chidori",
+  "wind/rasengan",
+  "wind/big_ball_rasengan"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind",
+    "effect clear @s",
+    "dojutsudojutsu deactivate"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-11,204,12,-90,14",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "colocar",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "corriendo_chidori",
+   "vista": "espalda",
+   "fotos": [
+    12,
+    24,
+    27,
+    30,
+    40
+   ],
+   "comandos": [
+    "dojutsujutsu cast chidori",
+    "@39 data get entity @e[tag=v,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "colocar",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "andando_chidori",
+   "vista": "espalda",
+   "fotos": [
+    30,
+    42,
+    46,
+    55
+   ],
+   "comandos": [
+    "dojutsujutsu cast chidori",
+    "@54 data get entity @e[tag=v,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "colocar",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "dojutsudojutsu activate mangekyo_sasuke"
+   ]
+  },
+  {
+   "nombre": "corriendo_chidori_mangekyo",
+   "vista": "espalda",
+   "fotos": [
+    12,
+    24,
+    27,
+    30,
+    40
+   ],
+   "comandos": [
+    "dojutsujutsu cast chidori",
+    "@31 data get entity @e[tag=v,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "colocar",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "quieto_chidori",
+   "vista": "espalda",
+   "fotos": [
+    50,
+    66
+   ],
+   "comandos": [
+    "dojutsujutsu cast chidori",
+    "@65 data get entity @e[tag=v,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "cerca",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "dojutsudojutsu deactivate",
+    "tp @s 0.5 200 2.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:0b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "quieto_rasengan",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    6,
+    9,
+    13,
+    18,
+    30
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan",
+    "@29 data get entity @e[tag=v,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "cerca",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "tp @s 0.5 200 2.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:0b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "quieto_rasengan_grande",
+   "vista": "espalda",
+   "fotos": [
+    4,
+    9,
+    15,
+    30
+   ],
+   "comandos": [
+    "dojutsujutsu cast big_ball_rasengan",
+    "@29 data get entity @e[tag=v,limit=1] Health"
+   ]
+  }
+ ]
+}

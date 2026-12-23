@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-300 (embestida) y DJT-301 (color y tirones)
+=====================================================================
+
+Rama: djt-300-embestida. (foto) = ya comprobado por Claude en los dos loaders.
+
+PREPARACION
+  /gamemode survival     /dojutsuchakra setmax 1000
+  /dojutsunatures grant lightning    /dojutsunatures aff lightning 500     (y lo mismo con wind y fire)
+  /dojutsujutsu learn chidori   y   /dojutsujutsu learn rasengan     -> asignalos y lanzalos con V
+
+EMBESTIDA
+  [x] 1  (foto) V con el Chidori y corre contra un mob: golpea solo y cae el rayo.
+  [x] 2  (foto) Cuanto mas rapido, mas dano; con Mangekyo corres mas.
+  [ ] 3  Quieto, golpea a mano: tambien descarga, pero flojo.
+  [ ] 4  Falla (3 s sin chocar): se deshace y pierdes el chakra.
+  [ ] 5  Corre de lado o hacia atras rozando a un mob: NO golpea.
+  [x] 6  (foto) V con el Rasengan: impulso hacia delante, el mob sale por los aires y NO cae ningun rayo.
+  [ ] 7  Que tal se siente: la distancia del impulso, la velocidad y el empuje. Se ajustan facil, dime como lo quieres.
+  [ ] 8  Contra otro jugador (LAN): dano, empujon y que tu lo veas llegar.
+
+COLOR Y TIRONES
+  [x] 9  (foto) Los jutsus de fuego se ven naranjas y amarillos, no marrones.
+  [ ] 10 Las balas vuelan suaves, sin pararse ni saltar. (Medido: sin anomalias.)
+  [x] 11 (foto) La ola estalla delante del muro.

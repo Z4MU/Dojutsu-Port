@@ -150,6 +150,9 @@ public final class DojutsuLifecycle {
         // (no se pierde). Los numeros son data-driven, uno por ojo. F11/DJT-238.
         dispatcher.pipeline().register(new EyePassiveCostService());
 
+        // F11/DJT-300: embestida del Chidori y el Rasengan (TickPhase.JUTSU_TIMERS). Sin golpe armado no hace nada.
+        dispatcher.pipeline().register(new PrimedStrikeManager.ContactTick());
+
         // F11/DJT-248: reparte a todos el ojo que se ve en la cara, solo cuando cambia (TickPhase.UNLOCKS, la ultima).
         dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.EyeLookService());
 

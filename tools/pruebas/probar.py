@@ -13,7 +13,9 @@ escenas.json:
 Un jutsu exige tener su naturaleza: /dojutsunatures grant <naturaleza>. Copia la cabecera de djt249_y_ola.json, que
 ademas construye un escenario con escalon y muro.
 vista: primera | espalda | frente | camara:x,y,z,yaw,pitch (coordenadas del mundo). "fotos": ticks tras los comandos.
-"@20 comando" se ejecuta 20 ticks despues. Una escena cuyo nombre empieza por "andando" camina hacia delante.
+"@20 comando" se ejecuta 20 ticks despues. Una escena cuyo nombre empieza por "andando" o "corriendo" avanza.
+Para moverse o chocar usa espalda, frente o primera: con "camara:" Minecraft no mueve al jugador ni manda su posicion.
+"data get ..." escribe el numero en la salida (DATO).
 Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 
 Lo que esto NO prueba: si un movimiento es suave, los sonidos, el teclado y dos jugadores.
@@ -145,7 +147,7 @@ def main():
                 print("Se paso de %d s y se ha cortado" % LIMITE)
         print("codigo", p.returncode)
         for linea in open(registro, encoding="utf-8", errors="replace"):
-            if re.search(r"COMANDO FALLIDO|error: |What went wrong|Mixin apply|---- Minecraft Crash|\bFATAL\b|Unknown or incomplete", linea):
+            if re.search(r"DATO |COMANDO FALLIDO|error: |What went wrong|Mixin apply|---- Minecraft Crash|\bFATAL\b|Unknown or incomplete", linea):
                 print(linea.rstrip()[:220])
         for v in glob.glob(os.path.join(SALIDA, "*.png")):
             os.remove(v)

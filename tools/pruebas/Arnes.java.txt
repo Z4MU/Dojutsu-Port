@@ -40,7 +40,14 @@ public final class ArnesDePruebas {
             int cuando = espacio < 0 ? 0 : Integer.parseInt(c.substring(1, espacio));
             if (t == 12 + cuando) { ejecutar(mc, c.substring(espacio + 1)); }
         }
-        mc.options.keyUp.setDown(e.nombre().startsWith("andando"));
+        boolean corre = e.nombre().startsWith("corriendo");
+        mc.options.keyUp.setDown(t > 12 && (corre || e.nombre().startsWith("andando")));
+        mc.options.keySprint.setDown(corre);
+        if (corre || e.nombre().startsWith("andando")) {
+            System.out.printf(java.util.Locale.ROOT, "PASO %s %d %.3f atributo %.4f sprint %b%n", e.nombre(), t - 12,
+                    mc.player.getZ() - mc.player.zo, mc.player.getAttributeValue(
+                            net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), mc.player.isSprinting());
+        }
         t++;
         if (e.fotos().contains(t - 1)) {
             Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), t - 1 - 12),
@@ -91,6 +98,7 @@ public final class ArnesDePruebas {
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
             if (p != null) { server.getCommands().performPrefixedCommand(
                     p.createCommandSourceStack().withPermission(4).withCallback((bien, n) -> {
+                        if (comando.startsWith("data get")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + n); return; }
                         if (!bien || n == 0) { System.out.println("COMANDO FALLIDO: " + comando); } }), comando); } });
     }
 }

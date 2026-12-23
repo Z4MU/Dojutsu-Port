@@ -22,7 +22,8 @@ class PrimedStrikeTest {
 
     @Test
     void elGolpeArmadoVivoHastaExpirarLaVentana() {
-        PrimedStrikeManager.Primed primed = new PrimedStrikeManager.Primed("chidori", 10.0F, 1060L);
+        PrimedStrikeManager.Primed primed = new PrimedStrikeManager.Primed("chidori", null, 1060L,
+                java.util.Optional.empty());
         assertTrue(primed.isLiveAt(1000L));
         assertTrue(primed.isLiveAt(1059L));
         assertFalse(primed.isLiveAt(1060L)); // al tick de expiracion ya no descarga
@@ -33,8 +34,31 @@ class PrimedStrikeTest {
     void losParametrosDeLosPilotosCoincidenConLosJson() {
         assertParams("lightning/lightning_bolt", 6.0F, 30);
         assertParams("lightning/chidori", 10.0F, 60);
-        assertParams("lightning/lightning_cutter", 12.0F, 40);
+        assertParams("lightning/lightning_cutter", 12.0F, 60); // d.lighcut_timer 60 (DJT-300; el port tenia 40)
         assertParams("lightning/drilling_hand_of_sage_lightning", 14.0F, 60);
+    }
+
+    @Test
+    void cadaGolpeSeDescargaASuManera() {
+        // F11/DJT-300
+        assertEquals(StrikeStyle.CHARGE, style("lightning/chidori"));
+        assertEquals(StrikeStyle.CHARGE, style("lightning/lightning_cutter"));
+        assertEquals(StrikeStyle.LUNGE, style("wind/rasengan"));
+        assertEquals(StrikeStyle.LUNGE, style("wind/big_ball_rasengan"));
+        assertEquals(StrikeStyle.PUNCH, style("lightning/lightning_bolt"));
+        assertFalse(StrikeStyle.PUNCH.strikesOnContact());
+    }
+
+    @Test
+    void conSharinganAvanzadoElChidoriCorreMas() {
+        // chidori/ready.mcfunction: effect give @s speed 3 2, solo con eye_4 o un Mangekyo
+        PrimedStrikeEffect.Params p = PrimedStrikeEffect.Params.parse(effectParams("lightning/chidori"));
+        assertEquals(java.util.List.of(new MobEffectSpec("minecraft:speed", 3, 2)), p.sharinganEffects());
+        assertEquals(java.util.List.of(new MobEffectSpec("minecraft:speed", 3, 0)), p.casterEffects());
+    }
+
+    private static StrikeStyle style(String subpath) {
+        return PrimedStrikeEffect.Params.parse(effectParams(subpath)).style();
     }
 
     @Test
