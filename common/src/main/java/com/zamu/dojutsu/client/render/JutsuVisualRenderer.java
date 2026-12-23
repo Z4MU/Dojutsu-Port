@@ -50,7 +50,8 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
                 frames.frame(visual.model(),
                         visual.firstFrame() + ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(), anim.frames(),
                                 anim.frameTicks(), visual.introFrames())),
-                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                ItemDisplayContext.GROUND, visual.usesWorldLight() ? visual.visibleLight(packedLight)
+                        : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());
         poseStack.popPose();
     }

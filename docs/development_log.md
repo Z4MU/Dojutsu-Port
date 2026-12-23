@@ -7442,3 +7442,9 @@ Earth Prison (DJT-274).
 
 Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
 DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
+
+## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
+
+`"vfxWorldLight": true`, opcional, en los modelos puestos en el mundo. Todos se dibujaban a plena luz, y de noche las losas de
+Earth Prison (DJT-274) se veian mas claras que la caja de granito que dejan. Cuando los bloques lo tapan conserva la ultima luz
+que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
