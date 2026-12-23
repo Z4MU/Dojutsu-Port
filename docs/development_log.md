@@ -7327,3 +7327,15 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt291.json`.
 Tanda del chat principal; fotos revisadas. El abanico cae al suelo por los lados y por detrás, los rayos que cruzan la pierna
 no quedan raros (sin `vfxHandOffset`), la mira queda libre y se apaga solo y al golpear. En Fabric la escena de noche salió
 de día: el cambio de hora va ahora en una escena previa. Falta que lo pruebe el usuario.
+
+## 2026-12-23 · DJT-292 — Lightning Bolt tiene chispas
+
+Aprobado por el usuario sobre el borrador. Sin equivalente claro en la serie (ficha 3.18): es el golpe más débil y debe
+parecerlo.
+
+- **Sin núcleo:** 9 planos de 0,8 bloques, cuatro alrededor de la mano, uno en la punta de los dedos y cuatro que salen de
+  ella, con una chispa corta cada uno. En cada fotograma una de cada cinco no se pinta, y por eso parpadean.
+- Blanco y celeste, como el Chidori; descartado el crema del icono. `vfxModelScale` 1,25. Sin latido.
+- El rayo del cielo (`skyBolts`) y el daño no cambian.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt292.json`, que no prueba el golpe: hay que dar a mano.

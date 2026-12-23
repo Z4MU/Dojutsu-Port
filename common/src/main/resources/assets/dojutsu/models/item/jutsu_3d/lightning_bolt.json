@@ -1,0 +1,118 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/lightning_bolt",
+		"particle": "dojutsu:item/jutsu_3d/lightning_bolt"
+	},
+	"elements": [
+		{
+			"name": "chispa_fuera",
+			"from": [10.08, 3, -0.1],
+			"to": [10.08, 13, 9.9],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [0, 0, 5, 5], "texture": "#0"},
+				"west": {"uv": [5, 0, 0, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chispa_dentro",
+			"from": [5.92, 3, -0.1],
+			"to": [5.92, 13, 9.9],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [5, 0, 10, 5], "texture": "#0"},
+				"west": {"uv": [10, 0, 5, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chispa_delante",
+			"from": [3, 10.08, -0.1],
+			"to": [13, 10.08, 9.9],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [10, 0, 15, 5], "texture": "#0"},
+				"down": {"uv": [10, 5, 15, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chispa_detras",
+			"from": [3, 5.92, -0.1],
+			"to": [13, 5.92, 9.9],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [0, 5, 5, 10], "texture": "#0"},
+				"down": {"uv": [0, 10, 5, 5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chispa_dedos",
+			"from": [3, 3, 7.1],
+			"to": [13, 13, 7.1],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [10, 5, 5, 10], "texture": "#0"},
+				"south": {"uv": [5, 5, 10, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "punta_a",
+			"from": [8, 3, 1.4],
+			"to": [8, 13, 11.4],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [10, 5, 15, 10], "texture": "#0"},
+				"west": {"uv": [15, 5, 10, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "punta_b",
+			"from": [3, 8, 1.4],
+			"to": [13, 8, 11.4],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 6.4]},
+			"faces": {
+				"up": {"uv": [0, 10, 5, 15], "texture": "#0"},
+				"down": {"uv": [0, 15, 5, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "punta_c",
+			"from": [3, 8, 1.4],
+			"to": [13, 8, 11.4],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 6.4]},
+			"faces": {
+				"up": {"uv": [5, 10, 10, 15], "texture": "#0"},
+				"down": {"uv": [5, 15, 10, 10], "texture": "#0"}
+			}
+		},
+		{
+			"name": "punta_d",
+			"from": [3, 8, 1.4],
+			"to": [13, 8, 11.4],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [10, 10, 15, 15], "texture": "#0"},
+				"down": {"uv": [10, 15, 15, 10], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "chispas",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+		}
+	]
+}
