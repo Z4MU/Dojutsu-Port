@@ -7673,3 +7673,15 @@ Aprobado por el usuario sobre el borrador. Ficha 3.25: a pesar del nombre, no ha
 - **Recuperado del datapack** (`hit_effects`): lentitud X de 1 segundo al golpeado. El port la había perdido.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt293.json`; el golpe y la lentitud, a mano.
+
+## 2026-12-23 · DJT-272 — Earth Dragon Blast, unas fauces de barro
+
+Tercer modelo de Tierra, según la ficha 3.31. Muerde desde el suelo, como los colmillos del datapack, y no escupe barro como
+en el anime. Borrador aprobado por el usuario: tamaño, cuernos y dientes claros.
+
+- **Modelo:** la cabeza mira hacia arriba con la víctima en medio; el cráneo queda del lado de quien lanza. Unos 2,6 bloques
+  de alto: el suelo está en la y = -10 y `display.ground` lo sube 18, así que `vfxModelOffsetY` es 0.
+- **Diez fotogramas** de 2 ticks: 3308 y 13081 a 13089. Muerde en el quinto (tick 8, el de `damageDelayTicks`). El modelo sale
+  y se hunde él solo: `vfxGrow` false.
+- **Luz pintada** hacia -Z, para que la cara, que es lo que ve quien lanza, no quede en sombra.
+- **Partículas:** polvo (`dust_plume`) en vez de las estrellitas `crit` de la afinidad.

@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-272 (Earth Dragon Blast, las fauces de barro)
+========================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-tierra.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant earth
+      /dojutsunatures aff earth 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+El jutsu tiene 30 segundos de espera. Ponte a menos de 10 bloques de uno o varios mobs.
+
+  [ ] 1  /dojutsujutsu cast earth_dragon_blast: bajo cada mob el suelo se abre en barro y sale una cabeza de dragon.
+  [ ] 2  Abre la boca con el mob dentro, la cierra y se hunde. Todo dura 1 segundo.
+  [ ] 3  El dano llega cuando muerde, no al lanzar.
+  [ ] 4  Desde donde lanzas le ves la cara: ojos naranjas, cuernos y cresta. Mira hacia arriba.
+  [ ] 5  Es de barro marron con brillos, los dientes claros y la garganta casi blanca. No gira ni late.
+  [ ] 6  Sale de golpe del suelo y se hunde: no crece ni encoge como un globo.
+  [ ] 7  Con un golem de hierro: la cabeza es mas grande.
+  [ ] 8  Con otro jugador de victima: en primera persona no la ve; los demas si.
+  [ ] 9  Sobre escalones o media losa: puede hundirse o asomar un poco, pero no queda flotando entera.
