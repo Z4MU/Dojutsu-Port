@@ -7339,3 +7339,9 @@ parecerlo.
 - El rayo del cielo (`skyBolts`) y el daño no cambian.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt292.json`, que no prueba el golpe: hay que dar a mano.
+
+### DJT-292: en partida, y una chispa por lado (2026-12-23)
+
+Vista en los dos loaders: salen en la mano, no tapan la mira y se apagan solas. De espaldas había momentos sin ninguna: la
+chispa de ese lado estaba en blanco. Las cuatro que rodean la mano ya no faltan nunca; solo parpadean las de los dedos.
+Mismo tamaño. Aprobado por el usuario; falta ver el arreglo en partida y probar el golpe a mano.
