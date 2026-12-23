@@ -1,0 +1,23 @@
+CHECKLIST DE PRUEBAS - DJT-285 (Breathing Underwater: burbujas que salen de la boca)
+====================================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
+Necesita DJT-319 (repetir las burbujas y ocultarselas a quien lanza): sin el, no salen.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant water
+      /dojutsunatures aff water 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+      /dojutsujutsu learn breathing_underwater
+
+Las burbujas solo las ven los demas: miralas en tercera persona (F5) o con otro jugador.
+
+  [ ] 1  /dojutsujutsu cast breathing_underwater fuera del agua: suena y salen cuatro burbujas blancas de la boca, una vez.
+  [ ] 2  Suben algo mas de medio bloque y revientan en rayitas.
+  [ ] 3  Bajo el agua se repiten cada 3 segundos, hasta que acaba el minuto.
+  [ ] 4  Nadando salen a la altura de la cara, no por encima de la cabeza.
+  [ ] 5  En primera persona no las ves.
+  [ ] 6  Respiras bajo el agua 60 segundos.

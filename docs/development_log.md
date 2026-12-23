@@ -7487,3 +7487,12 @@ en los dos loaders y **aprobado por el usuario en partida**, con los dos chapote
 - El modelo es plano: en cuestas se mete en el suelo o queda en el aire.
 
 **Falta:** el comportamiento del datapack y la salida con su propio ritmo (DJT-319), los campos `vfx*` del JSON y verlo en partida.
+
+## 2026-12-23 · DJT-285 — Breathing Underwater, burbujas que salen de la boca
+
+- **Modelo:** cuatro burbujas blancas de 0,08 a 0,19 bloques que salen de la boca, suben y revientan (propuesta del investigador;
+  la técnica no existe en la obra). Borrador aprobado por el usuario. Sin casco alrededor de la cabeza: taparía la vista.
+- **Nueve fotogramas** de 4 ticks (3312 y 13121 a 13128).
+- Decidido por el usuario: solo las ven los demás, se repiten cada 3 segundos bajo el agua, y se puede lanzar fuera de ella.
+
+**Falta:** repetirlas, ocultarlas y medir la altura desde los ojos (DJT-319), los campos `vfx*` y el sonido del JSON, y verlo en partida.
