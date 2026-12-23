@@ -7235,6 +7235,57 @@ Sin placa en el centro y con el pie pegado al cuerpo. Modelo cerrado.
 
 El usuario aprobó el Golpe explosivo (DJT-257). Tests en verde. **Falta en partida:** `tools/pruebas/djt258.json`.
 
+### DJT-258: en partida, en los dos loaders (2026-12-23)
+
+Fotos de `djt258.json` revisadas: la Bala de fuego y la Gran bola se ven bien, y sus partículas las rodean. La cabeza del
+Golpe explosivo **seguía tapada**, por dos causas ya corregidas: el fogonazo de salida soltaba 10 llamas en la línea de
+tiro (ahora, una corona que se abre) y el tubo de la estela medía como la caja, más estrecho que la melena (mínimo 0,9
+bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
+
+## 2026-12-23 · DJT-306 — Las prisiones de tierra y agua vuelven a encerrar
+
+El port las tenia como un area que ralentizaba. En el datapack encierran al ser vivo mas cercano (10 bloques).
+
+- **Familia nueva `prison`** (`PrisonEffect`): `range`, `shell`, `fill`, `radius`, `height`, `durationTicks`. Earth Prison:
+  granito 3x4x3, permanente. Water Prison: barrera 5x5x5 con 3x3x3 de agua, 500 ticks.
+- **Distinto del original, aprobado por el usuario:** la de agua devuelve el terreno y cada jaula lleva su tiempo.
+- `PrisonCages` (`SavedData` por dimension) guarda lo tapado: cerrar el mundo con una jaula en pie no deja paredes
+  irrompibles para siempre.
+- **Tambien distinto:** los bloques con contenido y los irrompibles no se tocan, y la victima se sube al suelo de la caja
+  (alli quedaba con los pies dentro de la pared).
+- `VfxService.playFor`: el modelo sale en la jaula y dura lo mismo. `vfxModelOffsetY` cuenta desde el suelo de la jaula;
+  su centro esta a 2.5 en la de agua.
+- Probado en los dos loaders (`djt306.json`, `djt306_reabrir.json`): el terreno queda identico a una copia previa, con
+  cofre lleno y antorcha, tambien tras cerrar y reabrir. Sin probar: con otro jugador dentro y dos jaulas solapadas.
+
+## 2026-12-23 · DJT-307 — El modelo de la mano miraba al hombro
+
+Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
+vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
+
+## 2026-12-23 · DJT-308 — Los cinco Cuerpos Parpadeantes, como en el datapack
+
+- Saltan de 5 a 60 bloques (antes 3-10) y esperan 30 s (antes 5). La espera es **una sola para los cinco**, como
+  `d.rng_tp_cd`: `"cooldownGroup"` en `effectParams`, valido para cualquier tecnica.
+- **El de rayo ya no invoca un rayo** (decision del usuario: el del cielo es del Kirin). Chispas y un chasquido hasta que
+  llegue su modelo (DJT-294).
+- Con saltos tan largos, el destino se comprueba mejor: nunca sobre agua, lava, fuego o el vacio, ni fuera del borde del
+  mundo; y en el Nether se busca hueco a la altura de quien salta, no en el tejado de piedra base.
+
+## 2026-12-23 · DJT-309 — Los modelos de la mano, sin la pierna ni el objeto de por medio
+
+- `"vfxHandOffset": [fuera, delante]` (bloques) separa el modelo de la palma en tercera persona, en la mano que sea. Lo pidio
+  Viento: la pierna atravesaba el Rasengan, y con el Big Ball se notaria mucho mas.
+- Mientras un jutsu con modelo va en la mano, no se dibuja el objeto que sujeta: asomaba por el centro del Chidori. En
+  primera persona se ve el brazo vacio. El objeto sigue en la mano; solo deja de verse.
+- NeoForge estrena configuracion de mixins (`dojutsu-neoforge.mixins.json`): no hay evento que esconda solo el objeto.
+
+### DJT-308, arreglo tras la prueba del usuario
+
+- Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
+  bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
+- Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
+
 ## 2026-12-23 · DJT-280 — Water Severing Wave, un chorro de agua a presión
 
 - **Modelo:** es Suidanha, un chorro recto y fino que sale de la boca (ficha 3.39 de la investigación), no la ola ni la
@@ -7248,4 +7299,4 @@ Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario
 
 **Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
 verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
-lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. **Falta:** verlo en partida.
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders (e75a298); falta la prueba del usuario.

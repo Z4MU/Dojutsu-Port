@@ -6,6 +6,7 @@ import com.zamu.dojutsu.client.ClientAttachedVisuals;
 import com.zamu.dojutsu.jutsu.effect.AttachedVisual;
 import com.zamu.dojutsu.jutsu.effect.AttachmentBook;
 import com.zamu.dojutsu.jutsu.effect.VfxAttach;
+import com.zamu.dojutsu.jutsu.effect.VfxPlacement;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -40,8 +41,10 @@ public final class AttachedVisualLayer extends RenderLayer<AbstractClientPlayer,
             poseStack.pushPose();
             if (entry.value().attach() == VfxAttach.HAND) {
                 getParentModel().translateToHand(player.getMainArm(), poseStack);
-                poseStack.translate(0.0F, PALM, 0.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F)); // la nariz del modelo sale de la palma
+                VfxPlacement placement = entry.value().placement();
+                // En el espacio del brazo, el lado derecho del jugador es -X y delante es -Z.
+                poseStack.translate(-AttachedVisualRenderer.side(player) * placement.outward(), PALM, -placement.ahead());
+                poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F)); // +Y del brazo es hacia la mano: la nariz sale de la palma
             } else {
                 getParentModel().body.translateAndRotate(poseStack);
                 poseStack.translate(0.0F, BODY_CENTER, 0.0F);

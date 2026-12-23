@@ -1,0 +1,127 @@
+package com.zamu.dojutsu.jutsu.effect;
+
+import com.google.gson.JsonObject;
+import com.zamu.dojutsu.jutsu.JutsuEntry;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Familia PRISION (F11/DJT-306): encierra al ser vivo mas cercano en una caja de bloques, como {@code earth_prison} y
+ * {@code water_prison} en el datapack. Sin nadie a mano no se lanza ni cobra.
+ *
+ * <p>Parametros: {@code range} (def. 10) · {@code shell} (bloque de las paredes) · {@code fill} (que hay dentro, def. aire)
+ * · {@code radius} (1 = 3 de ancho, 2 = 5) · {@code height} (alto total) · {@code durationTicks} (0 = se queda hasta que
+ * alguien la rompa).
+ *
+ * <p>Dos cosas se apartan del original, aprobadas por el usuario: al acabar se <b>devuelve el terreno</b>
+ * ({@link PrisonCages}), y cada jaula lleva su tiempo (alli, el reloj de un jugador retiraba las de todos). Los cofres y
+ * demas bloques con contenido, y los irrompibles, no se tocan nunca.
+ */
+public final class PrisonEffect implements JutsuEffect {
+
+    /** Sin avisar a los vecinos ni soltar objetos: lo que se quita vuelve luego tal cual. */
+    static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+
+    /** Parametros de la familia (puro y testeable). */
+    public record Params(double range, String shell, String fill, int radius, int height, int durationTicks,
+            EffectSfx sfx) {
+
+        public static Params parse(JsonObject json) {
+            return new Params(
+                    GsonHelper.getAsDouble(json, "range", 10.0D),
+                    GsonHelper.getAsString(json, "shell", "minecraft:granite"),
+                    GsonHelper.getAsString(json, "fill", "minecraft:air"),
+                    Math.clamp(GsonHelper.getAsInt(json, "radius", 1), 1, 4),
+                    Math.clamp(GsonHelper.getAsInt(json, "height", 4), 3, 9),
+                    Math.max(0, GsonHelper.getAsInt(json, "durationTicks", 0)),
+                    EffectSfx.parse(json));
+        }
+    }
+
+    /** Las posiciones de la caja apoyada en {@code floor}: primero las paredes y despues el interior. */
+    static List<BlockPos> cells(BlockPos floor, int radius, int height, boolean walls) {
+        List<BlockPos> cells = new ArrayList<>();
+        for (int y = 0; y < height; y++) {
+            for (int x = -radius; x <= radius; x++) {
+                for (int z = -radius; z <= radius; z++) {
+                    boolean wall = y == 0 || y == height - 1 || Math.abs(x) == radius || Math.abs(z) == radius;
+                    if (wall == walls) {
+                        cells.add(floor.offset(x, y, z));
+                    }
+                }
+            }
+        }
+        return cells;
+    }
+
+    @Override
+    public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
+        return target(level, caster, Params.parse(jutsu.effectParams().getAsJsonObject()).range()).isPresent();
+    }
+
+    @Override
+    public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
+        Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
+        LivingEntity target = target(level, caster, params.range()).orElse(null);
+        if (target == null) {
+            return;
+        }
+        // +0.2: de pie sobre tierra de cultivo o arena de almas, los pies quedan un poco por debajo del bloque.
+        BlockPos floor = BlockPos.containing(target.getX(), target.getY() + 0.2D, target.getZ());
+        Map<BlockPos, BlockState> box = new LinkedHashMap<>();
+        BlockState shell = block(params.shell(), Blocks.GRANITE);
+        BlockState fill = block(params.fill(), Blocks.AIR);
+        cells(floor, params.radius(), params.height(), true).forEach(pos -> box.put(pos, shell));
+        cells(floor, params.radius(), params.height(), false).forEach(pos -> box.put(pos, fill));
+
+        if (params.durationTicks() > 0) {
+            PrisonCages.of(level).raise(level, box, params.durationTicks());
+        } else {
+            box.forEach((pos, state) -> {
+                if (isReplaceable(level, pos)) {
+                    level.setBlock(pos, state, Block.UPDATE_ALL);
+                }
+            });
+        }
+        // El suelo de la caja ocupa el bloque de los pies: se le sube a el, o quedaria metido en la pared.
+        target.stopRiding();
+        target.teleportTo(floor.getX() + 0.5D, floor.getY() + 1.0D, floor.getZ() + 0.5D);
+
+        Vec3 at = Vec3.atBottomCenterOf(floor);
+        params.sfx().play(level, at.x, at.y, at.z);
+        VfxService.playFor(level, jutsu, at, params.radius(), params.durationTicks());
+    }
+
+    /** Ni bloques con contenido (vaciarian su inventario) ni irrompibles. */
+    static boolean isReplaceable(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return !level.isOutsideBuildHeight(pos) && !state.hasBlockEntity() && state.getDestroySpeed(level, pos) >= 0.0F;
+    }
+
+    private static BlockState block(String id, Block fallback) {
+        ResourceLocation key = ResourceLocation.tryParse(id);
+        return (key == null ? fallback : BuiltInRegistries.BLOCK.getOptional(key).orElse(fallback)).defaultBlockState();
+    }
+
+    private static Optional<LivingEntity> target(ServerLevel level, LivingEntity caster, double range) {
+        return level.getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(range),
+                e -> e != caster && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand)
+                        && e.distanceToSqr(caster) <= range * range)
+                .stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(caster)));
+    }
+}
