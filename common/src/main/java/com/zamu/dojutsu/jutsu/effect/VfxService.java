@@ -63,6 +63,17 @@ public final class VfxService {
                 fitScale(target.getBbWidth(), target.getBbHeight()));
     }
 
+    /** El visual encima de quien lanza, que no lo ve en primera persona (F11/DJT-319). */
+    static void playOver(ServerLevel level, JutsuEntry jutsu, LivingEntity caster) {
+        burst(level, jutsu, caster.position(), 1.0D);
+        placeOver(level, jutsu, caster);
+    }
+
+    /** Lo mismo, solo el modelo: para repetirlo. */
+    static void placeOver(ServerLevel level, JutsuEntry jutsu, LivingEntity caster) {
+        place(level, jutsu, caster.position(), caster.getYHeadRot(), caster);
+    }
+
     /** Por cuanto agrandar un modelo hecho para un jugador; nunca lo encoge, y al dragon del End no lo cubre. */
     static float fitScale(float width, float height) {
         return Math.clamp(Math.max(width / 0.9F, height / 1.9F), 1.0F, 3.0F);
@@ -135,6 +146,10 @@ public final class VfxService {
                 durationTicks > 0 ? durationTicks : vfx.lifetimeTicks(),
                 GsonHelper.getAsBoolean(json, "vfxGrow", true), GsonHelper.getAsInt(json, "vfxIntroFrames", 0), 0,
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, hiddenFrom);
+        int outro = GsonHelper.getAsInt(json, "vfxOutroFrames", 0);
+        if (outro > 0) {
+            visual.endWith(outro);
+        }
         if (GsonHelper.getAsBoolean(json, "vfxWorldLight", false)) {
             visual.useWorldLight();
         }

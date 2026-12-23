@@ -156,5 +156,10 @@ class ProjectileAnimationTest {
         assertEquals(0, ProjectileAnimation.placedFrameIndex(0, 15, 5, 3, 0));
         assertEquals(4, ProjectileAnimation.placedFrameIndex(14, 15, 5, 3, 0));
         assertEquals(4, ProjectileAnimation.placedFrameIndex(17, 15, 5, 3, 0)); // no vuelve al principio
+        // Con salida propia (DJT-319): 2 de entrada, 1 quieto y 2 de salida
+        int[] salida = {0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4};
+        for (int age = 0; age < salida.length; age++) {
+            assertEquals(salida[age], ProjectileAnimation.placedFrameIndex(age, 12, 5, 2, 2, 2), "tick " + age);
+        }
     }
 }

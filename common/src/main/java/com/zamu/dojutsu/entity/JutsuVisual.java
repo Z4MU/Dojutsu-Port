@@ -90,6 +90,17 @@ public class JutsuVisual extends Entity {
         entityData.set(DATA_WORLD_LIGHT, true);
     }
 
+    /** Cuantos de sus ultimos fotogramas son de salida (F11/DJT-319). */
+    public void endWith(int outroFrames) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
+        tag.putInt("outro", outroFrames);
+        entityData.set(DATA_ANIMATION, tag);
+    }
+
+    public int outroFrames() {
+        return entityData.get(DATA_ANIMATION).getInt("outro");
+    }
+
     public boolean usesWorldLight() {
         return entityData.get(DATA_WORLD_LIGHT);
     }
