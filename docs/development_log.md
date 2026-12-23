@@ -7349,3 +7349,9 @@ solo y al golpear (la vaca pasa de 100 a 88). En primera persona ocupa la esquin
 - Mientras un jutsu con modelo va en la mano, no se dibuja el objeto que sujeta: asomaba por el centro del Chidori. En
   primera persona se ve el brazo vacio. El objeto sigue en la mano; solo deja de verse.
 - NeoForge estrena configuracion de mixins (`dojutsu-neoforge.mixins.json`): no hay evento que esconda solo el objeto.
+
+### DJT-270: en partida, en los dos loaders (2026-12-23)
+
+De lado, de frente y en diagonal se lee bien, y levanta polvo al chocar. En primera persona los trozos de la estela salían
+muy oscuros y tapaban la roca. Aprobado por el usuario: 3 trozos por tick en vez de 10, por detrás de la roca, apartados de
+ella y nunca a menos de 2,5 bloques de unos ojos, y 6 de polvo claro. El estallido no cambia. Falta verlo.
