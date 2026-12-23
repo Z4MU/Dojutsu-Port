@@ -7936,3 +7936,27 @@ Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el 
 - **No incluido:** la silueta negra con la que aparece en Storm 4; pide código compartido.
 
 **Falta en partida:** `tools/pruebas/djt294.json`.
+
+## 2026-12-23 · DJT-318 — Un proyectil puede atrapar y arrastrar
+
+Para Drilling Air Bullet (DJT-263), que el usuario quiere como en el datapack: lenta, sin dano y llevandose a quien alcanza.
+- `"dragRadius"` / `"dragReach"`: atrapa al primero a menos de 3 bloques y, cuando ya lleva a alguien, a los demas a menos de 5.
+  Los suelta al chocar o al agotarse, donde deja tambien su `impactModel3d`. No mete a nadie dentro de un bloque.
+- `"launchGust"`: soplo de aire a 2,5 bloques de quien lanza. `"impactFlash"` e `"impactSmoke"`: destello y humo que sube, con
+  `impactModel3d`.
+
+Visto en los dos loaders con un modelo prestado y atrapando a 5 (`tools/pruebas/djt318.json`): arrastra, suelta contra el muro y en
+el aire. El ajuste a 3 y 5 se comprueba con el modelo de verdad.
+
+## 2026-12-23 · DJT-319 — Efectos que se quedan en un sitio, y modelos que se repiten bajo el agua
+
+Para Hidden Mist (DJT-284) y Breathing Underwater (DJT-285).
+- Familia nueva `"field"`: `radius`, `durationTicks`, `effects` (a quien no es jugador ni quien lanza, mientras siga dentro) y
+  `veil` (a los jugadores, particulas `poof` en vez de la pocion; a quien lanza, menos). Es `hidden_mist/run`. El area de siempre
+  es un golpe instantaneo y no servia.
+- `"vfxOutroFrames": N`: los N ultimos fotogramas salen una vez al acabar, en vez de los de aparicion del reves.
+- En la familia `buff`: `"vfxRepeatUnderwater": ticks` suelta el modelo al lanzar y cada tantos ticks bajo el agua, sin que
+  quien lanza lo vea en primera persona; y `sound` y compania.
+
+Visto en los dos loaders con modelos prestados (`tools/pruebas/djt319.json`): la vaca de dentro queda ciega y la de fuera no, se
+le pasa al acabar, y las burbujas no salen fuera del agua. En Minecraft la ceguera apenas cambia lo que hace un mob.
