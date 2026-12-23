@@ -1,0 +1,227 @@
+{
+ "libres": [
+  "wind/rasengan"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "rasengan_primera",
+   "vista": "primera",
+   "fotos": [
+    2,
+    5,
+    20,
+    24
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "rasengan_frente",
+   "vista": "frente",
+   "fotos": [
+    2,
+    20,
+    23
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "rasengan_lado",
+   "vista": "camara:-1.8,201,0.5,-90,8",
+   "fotos": [
+    12,
+    15
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ]
+  },
+  {
+   "nombre": "rasengan_diagonal",
+   "vista": "camara:-1.6,202.2,2.4,-140,30",
+   "fotos": [
+    5
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "rasengan_lejos",
+   "vista": "camara:-7,202,6,-128,5",
+   "fotos": [
+    5
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "rasengan_frente_picado",
+   "vista": "frente",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ],
+   "pitch": -35
+  },
+  {
+   "nombre": "rasengan_frente_contrapicado",
+   "vista": "frente",
+   "fotos": [
+    6
+   ],
+   "comandos": [],
+   "pitch": 30
+  },
+  {
+   "nombre": "rasengan_espalda_picado",
+   "vista": "espalda",
+   "fotos": [
+    6
+   ],
+   "comandos": [],
+   "pitch": 35
+  },
+  {
+   "nombre": "rasengan_espalda_contrapicado",
+   "vista": "espalda",
+   "fotos": [
+    6
+   ],
+   "comandos": [],
+   "pitch": -30
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "rasengan_espalda",
+   "vista": "espalda",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "rasengan_noche",
+   "vista": "camara:-1.8,201,0.5,-90,8",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ]
+  },
+  {
+   "nombre": "rasengan_noche_frente",
+   "vista": "frente",
+   "fotos": [
+    5
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  },
+  {
+   "nombre": "corriendo_rasengan",
+   "vista": "espalda",
+   "fotos": [
+    10,
+    16
+   ],
+   "comandos": [
+    "dojutsujutsu cast rasengan"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  }
+ ]
+}

@@ -7246,3 +7246,17 @@ bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
 
 Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
 vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
+
+## 2026-12-23 · DJT-260 — El Rasengan, en la mano
+
+Primer modelo de Viento y primero con texturas **translúcidas**. Bola de 0,5 bloques posada en la palma (antes, solo nubes).
+Aspecto revisado por el investigador: azul medio sin contorno, punto blanco con resplandor cian, vetas finas en varias
+direcciones y una corona de rayitas separada de la bola.
+
+- **Capas:** corteza de fuera muy transparente, cara interior casi opaca, resplandor y núcleo. Las piezas van en el modelo
+  de dentro a fuera, para que salgan bien aunque quien dibuje no ordene por distancia (Blockbench no lo hace).
+- **Solo caras exteriores:** con transparencia, las caras tapadas de cubos solapados se verían. Por eso son 240 piezas de
+  una cara y no una decena de cubos.
+- No cambia cómo se juega: la embestida, el daño y el coste son los mismos.
+
+**Falta en partida:** `tools/pruebas/djt260.json`.

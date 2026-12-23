@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-260 (Rasengan en la mano)
+====================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast rasengan      (dura 3 segundos; 10 de enfriamiento)
+
+  [ ] 1  Con F5: bola azul de medio bloque posada en la palma, sin meterse en el brazo. Centro blanco pequeno.
+  [ ] 2  Alrededor de la bola hay una corona de rayitas, con un hueco vacio en medio. Se ve de dia contra el cielo.
+  [ ] 3  Girando la camara alrededor no aparecen huecos, manchas ni capas que salten.
+  [ ] 4  La bola gira deprisa y las vetas se mueven. No salen nubes blancas.
+  [ ] 5  En primera persona se ve abajo, a un lado, y no tapa la mira.
+  [ ] 6  Corre, salta y agachate: sigue en la mano.
+  [ ] 7  Golpea a un mob: la embestida y el empujon son los de siempre, y la bola desaparece.
+  [ ] 8  Sin golpear a nadie, desaparece a los 3 segundos.
+  [ ] 9  De noche y dentro del agua se ve igual de bien.
+  [ ] 10 Desde lejos (10-15 bloques, otro jugador) la corona no parpadea.

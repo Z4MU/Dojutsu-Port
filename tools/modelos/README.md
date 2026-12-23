@@ -106,3 +106,10 @@ Exporta con *File > Export > Java Block/Item* a `assets/dojutsu/models/item/juts
 - `llamas.py`: pinta fuego animado (16 fotogramas y su `.mcmeta`). Lo usan los `*_textura.py`.
 - `montar.py`: monta, exporta y fotografía un proyecto en Blockbench a través de `blockbench.py`.
 - `fire_bullet.py` está **obsoleto** desde DJT-258: no lo ejecutes, pisa el modelo hecho en Blockbench.
+
+## Modelos translúcidos (DJT-260)
+
+- Se hacen con el alfa de la textura; ejemplo, `rasengan_textura.py`.
+- No solapes cubos: se verían sus caras de dentro. Deja solo las caras exteriores.
+- Ordena las piezas de dentro a fuera. Blockbench dibuja en ese orden y, si no, salen huecos.
+- Para que el borde tenga cuerpo y el centro sea claro: fuera casi transparente y la cara interior casi opaca.
