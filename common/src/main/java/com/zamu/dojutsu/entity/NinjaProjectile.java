@@ -128,6 +128,10 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Float> DATA_TRAIL_RADIUS =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
 
+    /** Cuanta estela suelta, de 0 a 1 (F11/DJT-330): si es lenta, toda se amontona entre ella y quien lanza. */
+    private static final EntityDataAccessor<Float> DATA_TRAIL_DENSITY =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+
     // Animacion del modelo 3D (F11/DJT-243). Sincronizada: el cliente no tiene los JSON de jutsu.
     private static final EntityDataAccessor<Float> DATA_SPIN =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
@@ -349,6 +353,11 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         return this;
     }
 
+    public NinjaProjectile withTrailDensity(float density) {
+        this.entityData.set(DATA_TRAIL_DENSITY, Math.clamp(density, 0.0F, 1.0F));
+        return this;
+    }
+
     private double trailRadius() {
         float own = this.entityData.get(DATA_TRAIL_RADIUS);
         return own > 0.0F ? own : this.getBbWidth() / 2.0D;
@@ -471,7 +480,8 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         // quien lo lanza; ahi las particulas solo taparian la vista.
         if (this.level().isClientSide && this.tickCount >= 2) {
             ProjectileTrailFx.emitTrail(this.level(), this.trail(), centerBefore,
-                    this.getBoundingBox().getCenter(), this.trailRadius(), this.random);
+                    this.getBoundingBox().getCenter(), this.trailRadius(),
+                    this.entityData.get(DATA_TRAIL_DENSITY), this.random);
         }
         if (this.level().isClientSide && ProjectileTrail.flightSoundDue(this.tickCount)) {
             ProjectileTrailFx.flightSound(this.level(), this.trail(), this, this.random);
@@ -594,6 +604,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_GROW_DELAY, ProjectileGrowth.NONE.delay());
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
         builder.define(DATA_TRAIL_RADIUS, 0.0F);
+        builder.define(DATA_TRAIL_DENSITY, 1.0F);
         builder.define(DATA_FOLLOW_GROUND, false);
         builder.define(DATA_DISC, false);
         builder.define(DATA_TILT, 0.0F);

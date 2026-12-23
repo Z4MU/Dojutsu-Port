@@ -34,6 +34,8 @@ public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpe
     /** Hasta donde se busca el suelo: el choque contra una persona es a la altura del pecho. */
     private static final double GROUND_SEARCH = 2.5D;
 
+    private static final double WALL_CLEARANCE = 0.3D;
+
     /** Lo que tarda en encogerse un modelo puesto en el mundo: el estallido blanco va con ello. */
     private static final int FADE_TICKS = 4;
 
@@ -79,7 +81,9 @@ public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpe
         }
         ItemStack model = new ItemStack(ModItems.JUTSU.get());
         model.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(JutsuModelData.frameModelOf(base, 1)));
-        BlockHitResult ground = level.clip(new ClipContext(at.add(0.0D, 0.1D, 0.0D), at.subtract(0.0D, GROUND_SEARCH, 0.0D),
+        // Un poco hacia atras: contra un muro, el punto del choque esta en su cara y la busqueda chocaria con el (DJT-330)
+        Vec3 clear = at.subtract(projectile.getDeltaMovement().normalize().scale(WALL_CLEARANCE));
+        BlockHitResult ground = level.clip(new ClipContext(clear.add(0.0D, 0.1D, 0.0D), clear.subtract(0.0D, GROUND_SEARCH, 0.0D),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
         Vec3 center = ground.getType() == HitResult.Type.MISS ? at : ground.getLocation();
         JutsuVisual.spawn(level, model, scale, animation, lifetimeTicks, true, 0, 0, center, 0.0F, null);
