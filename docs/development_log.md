@@ -7505,3 +7505,13 @@ de tierra normales, tres tamaños según la afinidad como en el datapack y 30 s 
   altura; el sexto (5) mide 5 bloques y el décimo (9), 8. Ahí se queda y salen los bloques.
 - **Sin girar:** luz pintada por cara, como Earth Prison. `vfxModelScale` 2.75 y `vfxWorldLight`.
 - 3337 y 13371 a 13379. Falta el código que coloca las columnas.
+
+## 2026-12-23 · DJT-273 — Earth Golem, un gólem de rocas (modelo)
+
+Vuelve la criatura del datapack (el port ponía un cuadrado de piedra). Borrador aprobado por el usuario, corregido con el
+investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, manos de dedos gordos y ojos de piedra.
+
+- **Es una entidad, no un modelo de item:** geometría en `tools/modelos/earth_golem_capa.java.txt`, con las piezas y los puntos de
+  giro de `IronGolemModel` para usar sus animaciones. Textura de 256 x 256 en `textures/entity/earth_golem.png`.
+- La textura va sin luz pintada: a las entidades las ilumina el juego.
+- Falta el código: la entidad, su renderer y la salida del suelo.
