@@ -1,0 +1,104 @@
+{
+ "libres": [
+  "lightning/chidori",
+  "lightning/kirin",
+  "fire/great_fire_annihilation"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant wind",
+    "effect clear @s",
+    "dojutsudojutsu deactivate"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "camara:-11,204,12,-90,14",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 smooth_sandstone",
+    "fill -8 200 -6 8 206 34 air",
+    "fill -8 200 10 8 200 15 smooth_sandstone",
+    "fill -8 200 24 8 201 24 bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "colocar",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 -3.5 0 0",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "corriendo_chidori",
+   "vista": "espalda",
+   "fotos": [
+    27,
+    29,
+    31,
+    33,
+    40
+   ],
+   "comandos": [
+    "dojutsujutsu cast chidori",
+    "@39 data get entity @e[tag=v,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "kirin",
+   "vista": "camara:-11,206,-8,-40,12",
+   "fotos": [
+    6,
+    9,
+    14
+   ],
+   "comandos": [
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 0 0",
+    "kill @e[type=cow]",
+    "summon cow -3 200 5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 4 200 5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "ola_crece_frente",
+   "vista": "camara:0.5,203,28,180,8",
+   "fotos": [
+    18,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "fill -8 200 -6 8 206 34 air",
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 0 0",
+    "@4 dojutsujutsu cast great_fire_annihilation"
+   ]
+  }
+ ]
+}
