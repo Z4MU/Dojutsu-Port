@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-274 (Earth Prison, las losas que se cierran)
+=======================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-tierra.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant earth
+      /dojutsunatures aff earth 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+El jutsu tiene 30 segundos de espera. Encierra al ser vivo mas cercano, a menos de 10 bloques.
+
+  [ ] 1  /dojutsujutsu cast earth_prison cerca de un mob: el suelo se agrieta a su alrededor y el mob no puede andar.
+  [ ] 2  Suben ocho losas desiguales, inclinadas hacia fuera, y saltan trozos de piedra.
+  [ ] 3  Se enderezan y dos losas grandes caen por arriba como una tapa.
+  [ ] 4  Queda la caja de granito de 3 x 4 x 3, con el mob dentro y vivo. No le hace dano.
+  [ ] 5  Al aparecer los bloques no se ve ningun hueco ni parpadeo.
+  [ ] 6  Suena un temblor al empezar y un golpe grave al cerrarse, con polvo.
+  [ ] 7  La caja se queda hasta que alguien la rompa.
+  [ ] 8  Con otro jugador: si se teletransporta antes de que se cierre, se libra.
+  [ ] 9  Sin nadie cerca: "Nothing nearby" y no gasta chakra.

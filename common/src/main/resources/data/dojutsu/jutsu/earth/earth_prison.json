@@ -5,5 +5,9 @@
   "affinity": { "nature": "earth", "amount": 30 },
   "category": "earth",
   "effect": "prison",
-  "effectParams": { "range": 10.0, "shell": "minecraft:granite", "radius": 1, "height": 4 }
+  "effectParams": { "range": 10.0, "shell": "minecraft:granite", "radius": 1, "height": 4, "closeTicks": 18,
+    "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.6, "soundRange": 16.0,
+    "vfxParticle": "minecraft:dust_plume", "vfxCount": 30, "vfxSpread": 3.0,
+    "vfxModel3d": true, "vfxModelScale": 1.5, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 20, "vfxGrow": false,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 2 } }
 }

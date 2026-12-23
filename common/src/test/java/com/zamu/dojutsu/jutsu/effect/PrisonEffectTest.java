@@ -24,7 +24,7 @@ class PrisonEffectTest {
         PrisonEffect.Params params = params("earth/earth_prison");
         assertEquals("minecraft:granite", params.shell());
         assertEquals(0, params.durationTicks());
-        assertEquals(0, params.closeTicks());
+        assertEquals(18, params.closeTicks()); // DJT-274: antes de que se retire el modelo (20)
         assertEquals(3 * 4 * 3 - 2, walls(params).size()); // fill ~1 ~ ~1 ~-1 ~3 ~-1 granite hollow
         assertEquals(List.of(FLOOR.above(1), FLOOR.above(2)), inside(params));
     }
