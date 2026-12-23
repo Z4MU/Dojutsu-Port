@@ -7503,3 +7503,8 @@ destellos. Corregido por el investigador sobre un borrador (ficha 3.15) y aproba
 Tanda del chat principal; fotos revisadas. El abanico cae al suelo por los lados y por detrás, los rayos que cruzan la pierna
 no quedan raros (sin `vfxHandOffset`), la mira queda libre y se apaga solo y al golpear. En Fabric la escena de noche salió
 de día: el cambio de hora va ahora en una escena previa. Falta que lo pruebe el usuario.
+
+### DJT-270: el chapoteo de Rock Gun (2026-12-23)
+
+En las fotos de DJT-310 la roca sí cae al agua, pero las gotas azules no se distinguían. Más gotas y espuma blanca. Falta
+verlo en partida (`roca_agua`).

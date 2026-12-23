@@ -281,10 +281,17 @@ public final class ProjectileTrailFx {
      */
     public static void fizzle(ServerLevel level, ProjectileTrail trail, Vec3 at, boolean water) {
         if (trail == ProjectileTrail.EARTH) { // una piedra no se apaga: chapotea, o se deshace en el aire
-            level.sendParticles(water ? ParticleTypes.SPLASH : rubble(),
-                    at.x, at.y, at.z, 24, 0.4D, 0.2D, 0.4D, 0.05D);
-            level.playSound(null, at.x, at.y, at.z, water ? SoundEvents.GENERIC_SPLASH : SoundEvents.STONE_BREAK,
-                    SoundSource.PLAYERS, water ? 0.8F : 0.4F, 0.9F + level.random.nextFloat() * 0.2F);
+            if (water) {
+                // Espuma blanca ademas de gotas: azules sobre el agua, solas no se veian (prueba de DJT-310).
+                level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.3D, at.z, 90, 0.7D, 0.2D, 0.7D, 0.2D);
+                level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.5D, at.z, 24, 0.5D, 0.4D, 0.5D, 0.06D);
+                level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
+                        1.2F, 0.7F + level.random.nextFloat() * 0.2F);
+            } else {
+                level.sendParticles(rubble(), at.x, at.y, at.z, 24, 0.4D, 0.2D, 0.4D, 0.05D);
+                level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
+                        0.4F, 0.9F + level.random.nextFloat() * 0.2F);
+            }
             return;
         }
         if (trail == ProjectileTrail.WATER) { // no se apaga: se deshace en gotas, y contra el agua, con chapoteo
