@@ -7361,3 +7361,18 @@ Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario
 **Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
 verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
 lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. **Falta:** verlo en partida.
+
+## 2026-12-23 · DJT-259 — La Bala de llama de dragón es un dragón
+
+Era una bola de púas (la forma del icono). Ahora es una serpiente de fuego de más de 3 bloques, con el borrador aprobado
+por el usuario y la ficha 3.4 del investigador (Karyū Endan).
+
+- **66 piezas:** cabeza estrecha de 0,8 bloques con la boca abierta, ojos blancos y perilla; cuerpo grueso en S; picos
+  sueltos en el lomo; cola deshecha en lenguas. Sin cuernos ni bigotes, para no confundirla con el Golpe explosivo.
+- **Primer jutsu con fotogramas de modelo:** 8 posiciones de la onda, 2 ticks cada una (overrides 13381 a 13387).
+  `JutsuModelDataTest` acepta ahora los fotogramas de un jutsu real; los números huérfanos siguen fallando.
+- `spin` 14 → 0 (daría vueltas de campana), sin estallido al salir y latido más suave. Hitbox (1,0), daño y coste, iguales.
+- La cola y la ondulación son propuesta nuestra: no se ven en la única imagen de referencia.
+- `fire_dragon_flame_bullet_piezas.py` monta y exporta los 8 fotogramas.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.

@@ -28,10 +28,12 @@
     ],
     "stopInWater": true,
     "animation": {
-      "spin": 14,
-      "pulseAmplitude": 0.06,
-      "pulseRate": 1.2,
-      "overshoot": 0.1
+      "spin": 0,
+      "pulseAmplitude": 0.03,
+      "pulseRate": 1.0,
+      "overshoot": 0,
+      "frames": 8,
+      "frameTicks": 2
     }
   }
 }

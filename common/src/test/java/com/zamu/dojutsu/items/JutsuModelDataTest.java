@@ -101,6 +101,9 @@ class JutsuModelDataTest {
         Set<Integer> validWorld = new HashSet<>();
         for (String id : ALL_TEXTURED) {
             validWorld.add(JutsuModelData.worldModelOf(id));
+            for (int frame = 1; frame < JutsuModelData.FRAMES_PER_JUTSU; frame++) {
+                validWorld.add(JutsuModelData.frameModelOf(JutsuModelData.worldModelOf(id), frame)); // DJT-259
+            }
         }
         try (InputStream in = JutsuModelDataTest.class.getResourceAsStream(
                 "/assets/dojutsu/models/item/jutsu.json")) {
