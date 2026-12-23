@@ -7384,6 +7384,24 @@ por el usuario y la ficha 3.4 del investigador (Karyū Endan).
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.
 
+
+## 2026-12-23 · DJT-308 — Los cinco Cuerpos Parpadeantes, como en el datapack
+
+- Saltan de 5 a 60 bloques (antes 3-10) y esperan 30 s (antes 5). La espera es **una sola para los cinco**, como
+  `d.rng_tp_cd`: `"cooldownGroup"` en `effectParams`, valido para cualquier tecnica.
+- **El de rayo ya no invoca un rayo** (decision del usuario: el del cielo es del Kirin). Chispas y un chasquido hasta que
+  llegue su modelo (DJT-294).
+- Con saltos tan largos, el destino se comprueba mejor: nunca sobre agua, lava, fuego o el vacio, ni fuera del borde del
+  mundo; y en el Nether se busca hueco a la altura de quien salta, no en el tejado de piedra base.
+
+## 2026-12-23 · DJT-309 — Los modelos de la mano, sin la pierna ni el objeto de por medio
+
+- `"vfxHandOffset": [fuera, delante]` (bloques) separa el modelo de la palma en tercera persona, en la mano que sea. Lo pidio
+  Viento: la pierna atravesaba el Rasengan, y con el Big Ball se notaria mucho mas.
+- Mientras un jutsu con modelo va en la mano, no se dibuja el objeto que sujeta: asomaba por el centro del Chidori. En
+  primera persona se ve el brazo vacio. El objeto sigue en la mano; solo deja de verse.
+- NeoForge estrena configuracion de mixins (`dojutsu-neoforge.mixins.json`): no hay evento que esconda solo el objeto.
+
 ### DJT-308, arreglo tras la prueba del usuario
 
 - Quien se teletransportaba no veia el efecto. Las particulas iban sin `force` y el cliente tira las que nacen a mas de 32
@@ -7405,3 +7423,9 @@ Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario
 **Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
 verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
 lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders (e75a298); falta la prueba del usuario.
+
+### DJT-259: en partida, en los dos loaders (2026-12-23), sin cerrar
+
+Fotos revisadas. Los fotogramas de modelo funcionan: la curva del cuerpo cambia en los ticks 6, 8 y 10. Cabeza por delante,
+sin cuadros ni modelos de otra técnica. **Límite:** en primera persona se ve justo por detrás y parece una llama con picos,
+no un dragón. Falta que lo pruebe el usuario.
