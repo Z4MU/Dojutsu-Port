@@ -7446,3 +7446,19 @@ DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta ver
 
 Build y tests en verde. Visto en los dos loaders y **aprobado por el usuario en partida**, con un cambio: el charco final se
 encogía nada más salir y no se veía. Ahora dura 4 ticks más: un sexto fotograma (13115) que repite el modelo del charco.
+
+## 2026-12-23 · DJT-283 — Water Prison, el agua sube y se cierra en una esfera
+
+- **Modelo:** charco, lenguas torcidas que suben y se cierran, y esfera de 5 bloques con la espiral blanca (ficha 3.33 y propuesta
+  del investigador). Borrador aprobado por el usuario. Al acabar, los mismos fotogramas del revés.
+- **Seis fotogramas:** cinco de cierre (20 ticks, `vfxIntroFrames` 5) y la esfera (3310 y 13101 a 13105). La espiral gira con la
+  textura animada, sin gastar fotogramas.
+- **La esfera es de cubos de medio bloque** y solo lleva las caras de fuera: con las de dentro, el agua se vería doble. La textura
+  se pinta según el punto de la esfera donde cae cada píxel, para que los dibujos sigan de una cara a otra. La textura
+  translúcida deja ver a la víctima.
+- `vfxModelOffsetY` 2,5: el centro del modelo es el de la esfera, y así cabe entera.
+- `tools/modelos/fotogramas.py`: escribir y montar los fotogramas que comparten textura; lo usa también DJT-282.
+- **Pedido al hub:** quitar los bloques cuando la esfera empieza a abrirse. Jaula y modelo acaban a la vez, y el cubo de agua
+  quedaría a la vista un segundo. También el sonido del cierre (DJT-316).
+
+Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt283.json`).

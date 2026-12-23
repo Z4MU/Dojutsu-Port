@@ -1,0 +1,212 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/water/water_prison.json": {
+   "id": "water_prison",
+   "chakraCost": 30,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 0
+   },
+   "category": "water",
+   "effect": "prison",
+   "effectParams": {
+    "range": 10.0,
+    "shell": "minecraft:barrier",
+    "fill": "minecraft:water",
+    "radius": 2,
+    "height": 5,
+    "durationTicks": 60,
+    "closeTicks": 20,
+    "vfxModel3d": true,
+    "vfxModelScale": 1.0,
+    "vfxModelOffsetY": 2.5,
+    "vfxGrow": false,
+    "vfxIntroFrames": 5,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 6,
+     "frameTicks": 4
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant water",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "prision_lado",
+   "vista": "camara:8.5,203.5,5.5,90,14",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    23,
+    40,
+    68,
+    72,
+    76,
+    80,
+    84,
+    90,
+    110
+   ],
+   "comandos": [
+    "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon pig 0.5 200 9.5 {Tags:[\"v\"],NoAI:1b,Silent:1b}",
+    "@2 dojutsujutsu cast water_prison"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "prision_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    23,
+    40,
+    68,
+    72,
+    76,
+    80,
+    84,
+    90,
+    110
+   ],
+   "comandos": [
+    "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon pig 0.5 200 9.5 {Tags:[\"v\"],NoAI:1b,Silent:1b}",
+    "@2 dojutsujutsu cast water_prison"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "prision_arriba",
+   "vista": "camara:4.5,206.5,1.5,45,45",
+   "fotos": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    23,
+    40,
+    68,
+    72,
+    76,
+    80,
+    84,
+    90,
+    110
+   ],
+   "comandos": [
+    "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon pig 0.5 200 9.5 {Tags:[\"v\"],NoAI:1b,Silent:1b}",
+    "@2 dojutsujutsu cast water_prison"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "anochecer",
+   "vista": "primera",
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "prision_noche",
+   "vista": "camara:8.5,203.5,5.5,90,14",
+   "fotos": [
+    12,
+    40
+   ],
+   "comandos": [
+    "summon cow 0.5 200 5.5 {Tags:[\"v\"],NoAI:1b,Silent:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast water_prison"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    110
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "time set day",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

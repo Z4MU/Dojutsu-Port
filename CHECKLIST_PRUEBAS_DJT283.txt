@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-283 (Water Prison: el agua sube y se cierra en una esfera)
+=====================================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-agua.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant water
+      /dojutsunatures aff water 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+      /dojutsujutsu learn water_prison
+
+Ponte a menos de 10 bloques de un animal. La prision dura 25 segundos.
+
+  [ ] 1  /dojutsujutsu cast water_prison : sale un charco bajo el animal, suben lenguas de agua torcidas y se cierran
+         arriba. Un segundo en total.
+  [ ] 2  Queda una esfera de unos 5 bloques, con la espiral blanca girando y picos de espuma en la base.
+  [ ] 3  El animal se ve dentro. El cubo de agua no asoma por fuera de la esfera.
+  [ ] 4  Con dos animales, solo atrapa al mas cercano.
+  [ ] 5  Al acabar, la esfera se abre, cae y vuelve a ser un charco. El terreno queda como estaba.
+  [ ] 6  Desde muy cerca y de noche se ve bien, sin cuadros negros ni parpadeos.
+  [ ] 7  Con otro jugador: que te atrape a ti y mira como se ve desde dentro.

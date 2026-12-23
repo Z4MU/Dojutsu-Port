@@ -6,9 +6,9 @@ desploma en una corona de gotas y acaba en un charco con ondas.
 
 El suelo es y = 8, el centro del modelo: asi, al formarse y al encogerse, crece desde los pies.
 """
-import json
-import os
 import sys
+
+import fotogramas
 
 NAME = "water_instantaneous_body"
 SCALE = 1.5
@@ -89,35 +89,8 @@ def frames():
     return [x.els for x in (a, b, c, d, e)]
 
 
-def model(els):
-    out = []
-    for e in els:
-        el = {"name": e["name"], "from": e["from"], "to": e["to"], "shade": False,
-              "faces": {k: dict(v, texture="#0") for k, v in e["faces"].items()}}
-        if e["rot"]:
-            el["rotation"] = {"axis": e["rot"][0], "angle": e["rot"][1], "origin": e["rot"][2]}
-        out.append(el)
-    t = "dojutsu:item/jutsu_3d/" + NAME
-    return {"textures": {"0": t, "particle": t}, "elements": out, "display": DISPLAY}
-
-
-def file_name(frame):
-    return NAME + ("_%d" % frame if frame else "")
-
-
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        for i, els in enumerate(frames()):
-            with open(os.path.join(sys.argv[1], file_name(i) + ".json"), "w", encoding="utf-8") as f:
-                json.dump(model(els), f)
+        fotogramas.write(NAME, frames(), DISPLAY, sys.argv[1])
     else:
-        import montar
-        for i, els in enumerate(frames()):
-            name = file_name(i)
-            if not montar.bb.js("ModelProject.all.some(p => p.name == '%s')" % name):
-                montar.bb.call("create_project", {"name": name, "format": "java_block"})
-                montar.bb.js("(()=>{ new Texture({name:'%s.png'}).fromPath('%scommon/src/main/resources/assets/dojutsu/textures/"
-                             "item/jutsu_3d/%s.png').add(false); return 1 })()" % (NAME, montar.R, NAME))
-            groups = list(dict.fromkeys(e["g"] for e in els))
-            print(name, montar.build(name, els, groups, DISPLAY, texture=NAME), "cubos")
-            montar.export(name)
+        fotogramas.build(NAME, frames(), DISPLAY)
