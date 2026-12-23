@@ -7341,3 +7341,11 @@ solo y al golpear (la vaca pasa de 100 a 88). En primera persona ocupa la esquin
 - **Con un objeto en la mano, asoma** por el centro de la masa. No es del modelo: habría que ocultar el objeto mientras dura
   el golpe, en el sistema compartido. Pendiente de decidir.
 - Algún rayo atraviesa el torso y se le ve la punta por la espalda. Se deja: acortarlos hacia el cuerpo estropea la estrella.
+
+## 2026-12-23 · DJT-309 — Los modelos de la mano, sin la pierna ni el objeto de por medio
+
+- `"vfxHandOffset": [fuera, delante]` (bloques) separa el modelo de la palma en tercera persona, en la mano que sea. Lo pidio
+  Viento: la pierna atravesaba el Rasengan, y con el Big Ball se notaria mucho mas.
+- Mientras un jutsu con modelo va en la mano, no se dibuja el objeto que sujeta: asomaba por el centro del Chidori. En
+  primera persona se ve el brazo vacio. El objeto sigue en la mano; solo deja de verse.
+- NeoForge estrena configuracion de mixins (`dojutsu-neoforge.mixins.json`): no hay evento que esconda solo el objeto.
