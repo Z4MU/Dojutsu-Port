@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-261 (Big Ball Rasengan)
+==================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast big_ball_rasengan      (dura 3 segundos; 20 de enfriamiento)
+
+  [ ] 1  Con F5: el brazo se queda en alto y la bola, de 1,5 bloques, encima de la palma.
+  [ ] 2  Centro blanco grande, bola celeste, azul solo en el borde y destellos rectos alrededor.
+  [ ] 3  Girando la camara alrededor no aparecen huecos, marcos ni capas que salten.
+  [ ] 4  Gira mas despacio que el Rasengan pequeno.
+  [ ] 5  En primera persona se ve a un lado y deja libre la mira.
+  [ ] 6  Corre, salta y agachate: el brazo sigue en alto y la bola no toca el suelo ni el cuerpo.
+  [ ] 7  Golpea a un mob: la embestida y el empujon son los de siempre, y la bola desaparece.
+  [ ] 8  Sin golpear a nadie, a los 3 segundos desaparece y el brazo baja.
+  [ ] 9  Lanza el Rasengan normal: se distinguen a simple vista.
+  [ ] 10 De noche se ve igual de bien.

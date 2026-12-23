@@ -7431,6 +7431,12 @@ Fotos revisadas. Los fotogramas de modelo funcionan: la curva del cuerpo cambia 
 sin cuadros ni modelos de otra técnica. **Límite:** en primera persona se ve justo por detrás y parece una llama con picos,
 no un dragón. Falta que lo pruebe el usuario.
 
+### DJT-309 y DJT-308, segunda vuelta
+
+- `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
+  frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
+- `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
+
 ## 2026-12-23 · DJT-260 — El Rasengan, en la mano
 
 Primer modelo de Viento y primero con texturas **translúcidas**. Bola de 0,5 bloques posada en la palma (antes, solo nubes).
@@ -7477,3 +7483,17 @@ Aprobado por el usuario sobre el borrador. Sale de la ficha 3.23 y de las respue
 - **No incluido:** el anillo de luz a los pies al cargar; se decide cuando el usuario lo vea en el juego.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt291.json`.
+
+## 2026-12-23 · DJT-261 — El Big Ball Rasengan, con el brazo en alto
+
+Bola de 1,5 bloques, celeste clara con el azul solo en el canto, centro blanco de casi media bola y rayas rectas como
+destellos. Corregido por el investigador sobre un borrador (ficha 3.15) y aprobado por el usuario.
+
+- **Postura elegida por el usuario:** brazo en alto y la bola encima de la palma. Usa `"vfxArmPitch": 163` (DJT-309); sin
+  él, la bola sale colgando del brazo y se mete en el suelo.
+- **Canto azul sin contorno pintado:** una esfera celeste algo menor, solo con caras interiores, tapa el azul salvo en el
+  borde. Se ve igual desde cualquier lado.
+- **Rayas:** cada una es una pieza girada (a 22,5 grados); dibujadas en un plano salían en zigzag.
+- No cambia cómo se juega. Con techo bajo, la bola lo atraviesa a la vista.
+
+**Falta en partida:** `tools/pruebas/djt261.json`.

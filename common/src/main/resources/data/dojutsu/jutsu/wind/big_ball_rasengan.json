@@ -1,3 +1,4 @@
 { "id": "big_ball_rasengan", "chakraCost": 200, "cooldownTicks": 400,
   "affinity": { "nature": "wind", "amount": 200 }, "category": "wind", "effect": "primed_strike",
-  "effectParams": { "strike": "lunge", "lunge": 0.8, "launch": 1.8, "launchUp": 0.8, "targetEffects": [ { "id": "minecraft:slowness", "seconds": 1, "amplifier": 10 } ], "primingTicks": 60, "damage": 16.0, "sound": "dojutsu:jutsu.rasengan", "soundVolume": 0.6 } }
+  "effectParams": { "strike": "lunge", "lunge": 0.8, "launch": 1.8, "launchUp": 0.8, "targetEffects": [ { "id": "minecraft:slowness", "seconds": 1, "amplifier": 10 } ], "primingTicks": 60, "damage": 16.0, "sound": "dojutsu:jutsu.rasengan", "soundVolume": 0.6,
+    "vfxModel3d": true, "vfxCount": 0, "vfxArmPitch": 163, "animation": { "spin": 9, "pulseAmplitude": 0.02, "pulseRate": 0.6, "overshoot": 0.2 } } }
