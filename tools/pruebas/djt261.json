@@ -1,0 +1,178 @@
+{
+ "libres": [
+  "wind/big_ball_rasengan"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "bola_primera",
+   "vista": "primera",
+   "fotos": [
+    2,
+    5,
+    20
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast big_ball_rasengan"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bola_frente",
+   "vista": "frente",
+   "fotos": [
+    3,
+    20
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast big_ball_rasengan"
+   ]
+  },
+  {
+   "nombre": "bola_frente_abajo",
+   "vista": "frente",
+   "fotos": [
+    6
+   ],
+   "comandos": [],
+   "pitch": 25
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bola_espalda",
+   "vista": "espalda",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast big_ball_rasengan"
+   ]
+  },
+  {
+   "nombre": "bola_espalda_arriba",
+   "vista": "espalda",
+   "fotos": [
+    6
+   ],
+   "comandos": [],
+   "pitch": 35
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bola_lado",
+   "vista": "camara:-4.5,201.6,0.5,-90,0",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast big_ball_rasengan"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "corriendo_bola",
+   "vista": "espalda",
+   "fotos": [
+    10,
+    16
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast big_ball_rasengan"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "bola_noche",
+   "vista": "frente",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsujutsu cast big_ball_rasengan"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}

@@ -7301,3 +7301,17 @@ direcciones y una corona de rayitas separada de la bola.
 **Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior,
 también visto: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
 La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 0.0]` (DJT-309), visto en los dos loaders.
+
+## 2026-12-23 · DJT-261 — El Big Ball Rasengan, con el brazo en alto
+
+Bola de 1,5 bloques, celeste clara con el azul solo en el canto, centro blanco de casi media bola y rayas rectas como
+destellos. Corregido por el investigador sobre un borrador (ficha 3.15) y aprobado por el usuario.
+
+- **Postura elegida por el usuario:** brazo en alto y la bola encima de la palma. Usa `"vfxArmPitch": 163`, que lleva el chat
+  principal; sin él, la bola sale colgando del brazo y se mete en el suelo.
+- **Canto azul sin contorno pintado:** una esfera celeste algo menor, solo con caras interiores, tapa el azul salvo en el
+  borde. Se ve igual desde cualquier lado.
+- **Rayas:** cada una es una pieza girada (a 22,5 grados); dibujadas en un plano salían en zigzag.
+- No cambia cómo se juega. Con techo bajo, la bola lo atraviesa a la vista.
+
+**Falta en partida:** `tools/pruebas/djt261.json`.
