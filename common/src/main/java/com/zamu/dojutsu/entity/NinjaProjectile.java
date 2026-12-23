@@ -142,6 +142,12 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Boolean> DATA_FOLLOW_GROUND =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BOOLEAN);
 
+    // Crecimiento en vuelo (F11/DJT-302). Sincronizado: cliente y servidor calculan el mismo tamano a cada edad.
+    private static final EntityDataAccessor<Float> DATA_GROW_TO =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> DATA_GROW_TICKS =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.INT);
+
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
 
@@ -254,6 +260,33 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         return this.entityData.get(DATA_FOLLOW_GROUND);
     }
 
+    /** Crece mientras avanza, modelo y hitbox a la vez (F11/DJT-302). La hitbox se queda en {@link #MAX_HITBOX_SIZE}. */
+    public NinjaProjectile withGrowth(ProjectileGrowth growth) {
+        this.entityData.set(DATA_GROW_TO, growth.to());
+        this.entityData.set(DATA_GROW_TICKS, growth.ticks());
+        return this;
+    }
+
+    /** Como crece (sincronizado). */
+    public ProjectileGrowth growth() {
+        return new ProjectileGrowth(this.entityData.get(DATA_GROW_TO), this.entityData.get(DATA_GROW_TICKS));
+    }
+
+    /**
+     * Ajusta la caja al tamano de esta edad. Al volar conserva el <b>centro</b>, para no desviarse; a ras de suelo
+     * conserva los pies, para crecer hacia arriba y no enterrarse.
+     */
+    private void grow() {
+        if (this.entityData.get(DATA_GROW_TO) <= 1.0F) {
+            return;
+        }
+        Vec3 center = this.getBoundingBox().getCenter();
+        this.refreshDimensions();
+        if (!this.followsGround()) {
+            this.setPos(center.x, center.y - this.getBbHeight() / 2.0D, center.z);
+        }
+    }
+
     /** Como se anima el modelo 3D en vuelo (F11/DJT-243); sin llamarlo, la animacion de siempre. */
     public NinjaProjectile withAnimation(ProjectileAnimationSpec animation) {
         Objects.requireNonNull(animation, "animation");
@@ -331,6 +364,8 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         if (this.isRemoved()) {
             return;
         }
+
+        this.grow();
 
         // Deteccion y expiracion: solo con autoridad de servidor.
         if (!this.level().isClientSide) {
@@ -507,6 +542,8 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         super.defineSynchedData(builder); // el item de display del throwable vanilla
         builder.define(DATA_GRAVITY, 0.0F);
         builder.define(DATA_SIZE, 0.0F);
+        builder.define(DATA_GROW_TO, ProjectileGrowth.NONE.to());
+        builder.define(DATA_GROW_TICKS, ProjectileGrowth.NONE.ticks());
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
         builder.define(DATA_FOLLOW_GROUND, false);
         ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;
@@ -523,7 +560,11 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     public EntityDimensions getDimensions(Pose pose) {
         // entityData es null si vanilla pregunta durante el constructor de Entity
         float size = this.entityData == null ? 0.0F : this.entityData.get(DATA_SIZE);
-        return size > 0.0F ? EntityDimensions.fixed(size, size) : super.getDimensions(pose);
+        if (size <= 0.0F) {
+            return super.getDimensions(pose);
+        }
+        float grown = Math.min(size * this.growth().at(this.tickCount), MAX_HITBOX_SIZE);
+        return EntityDimensions.fixed(grown, grown);
     }
 
     /** El cliente recibe el tamano despues de crear la entidad: hay que recalcular la caja al llegar. */

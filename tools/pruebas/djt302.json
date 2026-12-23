@@ -1,0 +1,125 @@
+{
+ "libres": [
+  "fire/great_fireball",
+  "fire/great_fire_annihilation"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "crece_lado",
+   "vista": "camara:13,204,14,90,10",
+   "fotos": [
+    4,
+    8,
+    14,
+    20,
+    27
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fireball"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "crece_primera",
+   "vista": "primera",
+   "fotos": [
+    5,
+    8,
+    12,
+    18,
+    26
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fireball"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "ola_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    7,
+    10,
+    14,
+    20
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fire_annihilation"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air",
+    "summon cow 3.2 200 25.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}"
+   ]
+  },
+  {
+   "nombre": "cajas",
+   "vista": "camara:0.5,204,10,0,14",
+   "fotos": [
+    18,
+    24
+   ],
+   "comandos": [
+    "dojutsujutsu cast great_fireball"
+   ]
+  }
+ ]
+}

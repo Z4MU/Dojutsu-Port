@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import com.zamu.dojutsu.client.render.ProjectileAnimation;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.ProjectileGrowth;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -124,7 +125,7 @@ class Jutsu3dFitTest {
             }
             double ahead = Launch.of(jutsu.params()).ahead();
             for (float age = 0.0F; age < 30.0F; age += 0.05F) {
-                double scale = ProjectileAnimation.spawnScale(age, anim.overshoot()) * (1.0F + anim.pulseAmplitude());
+                double scale = ProjectileAnimation.spawnScale(age, anim.overshoot()) * growth(jutsu).at(age) * (1.0F + anim.pulseAmplitude());
                 double tailEnd = ahead + age * speed - tail * scale;
                 assertTrue(scale == 0.0D || tailEnd > 0.3D, jutsu.id() + ": a la edad " + age
                         + " la cola (" + tail + " bloques) llega a " + tailEnd + " bloques de la camara");
@@ -161,7 +162,7 @@ class Jutsu3dFitTest {
                 List<double[]> corners = cornersInBlocks(modelFor(JutsuModelData.frameModelOf(base, frame),
                         jutsu.id()));
                 for (float age = 0.0F; age < 30.0F; age += 0.05F) {
-                    double scale = ProjectileAnimation.spawnScale(age, anim.overshoot())
+                    double scale = ProjectileAnimation.spawnScale(age, anim.overshoot()) * growth(jutsu).at(age)
                             * (1.0F + anim.pulseAmplitude());
                     if (scale == 0.0D) {
                         continue;
@@ -239,6 +240,12 @@ class Jutsu3dFitTest {
     }
 
     // ------------------------------------------------------------------
+
+    private static ProjectileGrowth growth(Projectile3d jutsu) {
+        return jutsu.params().has("growTo") ? new ProjectileGrowth(jutsu.params().get("growTo").getAsFloat(),
+                jutsu.params().has("growTicks") ? jutsu.params().get("growTicks").getAsInt() : 20)
+                : ProjectileGrowth.NONE;
+    }
 
     /** Lo que se alarga el modelo por detras del centro de la bola, en bloques. */
     private static double tailBlocks(JsonObject model) {
