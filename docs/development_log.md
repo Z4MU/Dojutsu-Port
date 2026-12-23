@@ -7316,3 +7316,8 @@ bloques (antes, de 0,4 a 1,2). Solo cambian la escala del modelo y la hitbox. El
 - A 1,2 bloques por tick y sin gravedad, como `rock_gun/move.mcfunction` (doce pasos de 0,1). Antes caia en arco y, al
   crecer hasta 1,8 bloques, tocaba el suelo enseguida.
 - Pendiente, del datapack: duracion segun la afinidad y dano a todos a 5 bloques en cada tick.
+
+### DJT-270: el chapoteo de Rock Gun (2026-12-23)
+
+En las fotos de DJT-310 la roca sí cae al agua, pero las gotas azules no se distinguían. Más gotas y espuma blanca. Falta
+verlo en partida (`roca_agua`).
