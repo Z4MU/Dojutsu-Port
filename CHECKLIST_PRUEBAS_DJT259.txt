@@ -1,0 +1,21 @@
+CHECKLIST DE PRUEBAS - DJT-259 (Bala de llama de dragon, la serpiente)
+======================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsunatures grant fire
+      /dojutsunatures aff fire 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  [ ] 1  /dojutsujutsu cast fire_dragon_flame_bullet : sale un dragon con forma de serpiente, no la bola de puas.
+  [ ] 2  El cuerpo ONDULA mientras vuela, sin saltos raros y sin girar sobre si mismo.
+  [ ] 3  Las llamas del lomo y de la cola se mueven, sin cuadros alrededor.
+  [ ] 4  Vuela con la cabeza por delante, tambien hacia arriba y hacia abajo.
+  [ ] 5  En primera persona no tapa la pantalla al salir, y se nota que es un dragon.
+  [ ] 6  Explota y prende igual que antes.
+  [ ] 7  Con otro jugador: lo ve igual que tu.

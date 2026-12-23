@@ -7251,3 +7251,18 @@ vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8)
 
 `djt258b.json` visto en los dos loaders: el Golpe explosivo se ve entero en primera persona en los ticks 4, 8 y 12, con el
 fogonazo y la estela alrededor. El usuario aprobó la Bala de fuego con las fotos, sin verla en movimiento.
+
+## 2026-12-23 · DJT-259 — La Bala de llama de dragón es un dragón
+
+Era una bola de púas (la forma del icono). Ahora es una serpiente de fuego de más de 3 bloques, con el borrador aprobado
+por el usuario y la ficha 3.4 del investigador (Karyū Endan).
+
+- **66 piezas:** cabeza estrecha de 0,8 bloques con la boca abierta, ojos blancos y perilla; cuerpo grueso en S; picos
+  sueltos en el lomo; cola deshecha en lenguas. Sin cuernos ni bigotes, para no confundirla con el Golpe explosivo.
+- **Primer jutsu con fotogramas de modelo:** 8 posiciones de la onda, 2 ticks cada una (overrides 13381 a 13387).
+  `JutsuModelDataTest` acepta ahora los fotogramas de un jutsu real; los números huérfanos siguen fallando.
+- `spin` 14 → 0 (daría vueltas de campana), sin estallido al salir y latido más suave. Hitbox (1,0), daño y coste, iguales.
+- La cola y la ondulación son propuesta nuestra: no se ven en la única imagen de referencia.
+- `fire_dragon_flame_bullet_piezas.py` monta y exporta los 8 fotogramas.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt259.json`.

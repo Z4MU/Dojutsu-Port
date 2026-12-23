@@ -1,0 +1,145 @@
+{
+ "libres": [
+  "fire/fire_dragon_flame_bullet"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "serpiente_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    6,
+    8,
+    12,
+    16
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_dragon_flame_bullet"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "serpiente_lado",
+   "vista": "camara:7,202,9,90,0",
+   "fotos": [
+    4,
+    6,
+    8,
+    10
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_dragon_flame_bullet"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "serpiente_frente",
+   "vista": "camara:0.5,202,18,180,0",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "dojutsujutsu cast fire_dragon_flame_bullet",
+    "@8 tick freeze"
+   ]
+  },
+  {
+   "nombre": "serpiente_lado_quieta",
+   "vista": "camara:6,202.5,8.5,90,4",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "serpiente_diag",
+   "vista": "camara:4.5,203.5,14,145,12",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "serpiente_detras",
+   "vista": "camara:0.5,203.5,2,0,8",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "tick unfreeze",
+    "kill @e[type=dojutsu:ninja_projectile]",
+    "fill -8 200 -6 8 201 34 air"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}
