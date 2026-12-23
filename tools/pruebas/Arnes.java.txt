@@ -21,7 +21,7 @@ public final class ArnesDePruebas {
         mc.options.pauseOnLostFocus = false;
         if (mc.player == null || mc.getSingleplayerServer() == null) { return; }
         if (escenas == null) { escenas = leer(mc); }
-        if (mc.screen != null) { mc.setScreen(null); }
+        if (mc.screen != null && (actual < 0 || !escenas.get(actual).nombre().startsWith("pantalla"))) { mc.setScreen(null); }
         for (var e : mc.level.entitiesForRendering()) { // para medir tirones: una linea por proyectil y tick
             if (e instanceof com.zamu.dojutsu.entity.NinjaProjectile p) {
                 System.out.printf(java.util.Locale.ROOT, "POS %d %d %.3f %.3f %.3f%n", p.getId(), p.tickCount,
@@ -86,7 +86,31 @@ public final class ArnesDePruebas {
         } catch (Exception ex) { throw new IllegalStateException(ex); }
     }
 
+    /** Ordenes de cliente, para probar pantallas (la escena debe llamarse "pantalla..."). */
+    private static boolean deCliente(Minecraft mc, String c) {
+        String[] p = c.split(" ");
+        switch (p[0]) {
+            case "MENU" -> mc.setScreen(new com.zamu.dojutsu.client.screen.NinjaMenuScreen(Integer.parseInt(p[1])));
+            case "OJO" -> mc.setScreen(new com.zamu.dojutsu.client.screen.EyeAlignScreen(null));
+            case "CERRAR" -> mc.screen.onClose();
+            case "RUEDA" -> mc.screen.mouseScrolled(0, 0, 0, Double.parseDouble(p[1]));
+            case "ARRASTRA" -> { // en fraccion de pantalla: x0 y0 x1 y1
+                double[] n = new double[4];
+                for (int i = 0; i < 4; i++) {
+                    n[i] = Double.parseDouble(p[i + 1]) * (i % 2 == 0 ? mc.screen.width : mc.screen.height);
+                }
+                mc.screen.mouseClicked(n[0], n[1], 0); mc.screen.mouseDragged(n[2], n[3], 0, 0, 0);
+                mc.screen.mouseReleased(n[2], n[3], 0);
+            }
+            case "DATO" -> System.out.println("DATO local=" + com.zamu.dojutsu.client.EyeAlignment.current()
+                    + " repartido=" + com.zamu.dojutsu.client.ClientEyeLooks.get(mc.player.getUUID()));
+            default -> { return false; }
+        }
+        return true;
+    }
+
     private static void ejecutar(Minecraft mc, String comando) {
+        if (deCliente(mc, comando)) { return; }
         var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
             if (p != null) { server.getCommands().performPrefixedCommand(

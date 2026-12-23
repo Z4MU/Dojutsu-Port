@@ -49,6 +49,11 @@ final class EyeAbilitiesTab implements MenuTab {
     @Override
     public void init(NinjaMenuScreen screen) {
         this.screen = screen;
+        // Tambien sin ojo activo: se puede dejar colocado antes de despertarlo (DJT-237).
+        screen.addTabWidget(Button.builder(Component.translatable("screen.dojutsu.eye_align.open"),
+                        b -> Minecraft.getInstance().setScreen(new EyeAlignScreen(screen)))
+                .bounds(screen.width / 2 + 54, screen.height - 28, 100, 20)
+                .build());
         if (!ClientEyeMenu.hasActiveEye()) {
             return; // sin ojo activo no hay nada que elegir; render() lo explica
         }

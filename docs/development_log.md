@@ -7117,3 +7117,20 @@ Tanda del chat principal con `tools/pruebas/djt256.json`; fotos revisadas.
 - **Ola:** crece hacia arriba sin hundirse. De frente y al doble quedaban placas lisas y el hueco parecía una boca: se
   añaden 11 llamas (pecho, labio y lenguas que cuelgan) y parches más pequeños en la textura del frente. **Este retoque
   aún no se ha visto en partida.**
+
+## 2026-12-23 · DJT-237 — Editor de la posicion del ojo
+
+Pestana **Eye** del menu (M) → **Eye Position**. La cara de la skin ampliada, donde se arrastran los dos ojos en espejo; la
+rueda cambia el tamano; tres deslizadores afinan de cuarto en cuarto de pixel; a la derecha, el jugador entero.
+
+- **Se guarda en `config/dojutsu-eye.properties`**, no en la partida (decision D2 del plan): depende de la skin, que es la
+  misma en todos los servidores. El cliente la manda al entrar (`EyePlacementPayload`) y el servidor la reparte dentro de
+  `EyeLookPayload`, como mucho cada 10 ticks por jugador.
+- **Limites en el constructor de `EyePlacement`**: el ojo nunca sale de la cara ni se monta en el otro, y un cliente
+  modificado no puede mandar otra cosa.
+- El envio al entrar espera al primer paquete propio del servidor: en Fabric, antes no se sabe que canales entiende.
+- Se cambia el plan en un punto: la vista del jugador sigue al raton, como en el inventario, en vez de rotarse a mano.
+- Arnes: ordenes de cliente `MENU`, `OJO`, `ARRASTRA`, `RUEDA`, `CERRAR` y `DATO` para probar pantallas.
+
+Probado en los dos loaders con un jugador: lo que reparte el servidor coincide con lo elegido, tambien al entrar con una
+posicion guardada. **Pendiente:** verlo desde un segundo jugador (criterio de cierre del plan).

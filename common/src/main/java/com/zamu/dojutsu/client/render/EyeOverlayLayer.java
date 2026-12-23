@@ -4,7 +4,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.client.ClientEyeLooks;
+import com.zamu.dojutsu.client.EyeAlignment;
 import com.zamu.dojutsu.dojutsu.EyeAppearance;
+import com.zamu.dojutsu.dojutsu.EyePlacement;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -52,11 +54,16 @@ public final class EyeOverlayLayer extends RenderLayer<AbstractClientPlayer, Pla
     public void render(PoseStack poseStack, MultiBufferSource buffers, int packedLight, AbstractClientPlayer player,
             float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw,
             float headPitch) {
-        String look = ClientEyeLooks.get(player.getUUID());
+        ClientEyeLooks.Look shown = ClientEyeLooks.get(player.getUUID());
+        boolean own = player == Minecraft.getInstance().player;
+        String look = shown != null ? shown.texture() : own ? EyeAlignment.preview() : null;
         if (look == null || player.isInvisible() || !getParentModel().head.visible) {
             return;
         }
-        Optional<RenderType> type = renderTypes.computeIfAbsent(look, EyeOverlayLayer::renderTypeOf);
+        // El propio sale de este ordenador: en el editor se mueve al instante, sin esperar al servidor (DJT-237).
+        EyePlacement placement = own ? EyeAlignment.current() : shown.placement();
+        Optional<RenderType> type = renderTypes.computeIfAbsent(look,
+                key -> textureOf(key).map(texture -> RenderType.beaconBeam(texture, true)));
         if (type.isEmpty()) {
             return;
         }
@@ -64,8 +71,8 @@ public final class EyeOverlayLayer extends RenderLayer<AbstractClientPlayer, Pla
         poseStack.pushPose();
         getParentModel().head.translateAndRotate(poseStack);
         VertexConsumer consumer = buffers.getBuffer(type.get());
-        drawEye(poseStack.last(), consumer, EyePlacement.DEFAULT.quad(true), overlay);
-        drawEye(poseStack.last(), consumer, EyePlacement.DEFAULT.quad(false), overlay);
+        drawEye(poseStack.last(), consumer, placement.quad(true), overlay);
+        drawEye(poseStack.last(), consumer, placement.quad(false), overlay);
         poseStack.popPose();
     }
 
@@ -88,15 +95,15 @@ public final class EyeOverlayLayer extends RenderLayer<AbstractClientPlayer, Pla
     }
 
     /** La textura del aspecto y, si no existe en forma eterna, la normal del mismo ojo. */
-    private static Optional<RenderType> renderTypeOf(String look) {
-        return textureType(look).or(() -> textureType(EyeAppearance.withoutEternal(look)));
+    public static Optional<ResourceLocation> textureOf(String look) {
+        return existing(look).or(() -> existing(EyeAppearance.withoutEternal(look)));
     }
 
-    private static Optional<RenderType> textureType(String look) {
+    private static Optional<ResourceLocation> existing(String look) {
         ResourceLocation texture = ResourceLocation.tryBuild(DojutsuMod.MOD_ID, "textures/eye/" + look + ".png");
         if (texture == null || Minecraft.getInstance().getResourceManager().getResource(texture).isEmpty()) {
             return Optional.empty();
         }
-        return Optional.of(RenderType.beaconBeam(texture, true));
+        return Optional.of(texture);
     }
 }
