@@ -7477,3 +7477,9 @@ de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y d
 - **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
+
+### DJT-320: en partida, en los dos loaders (2026-12-23), sin cerrar
+
+Fotos revisadas. Salida: brota, envuelve, se estrecha y acaba en hilo (el hilo, visto en Fabric; en NeoForge la foto cayó un
+poco antes). Llegada: se abre y se rompe en llamas sueltas, y en el tick 20 no queda nada. Los pies tocan el suelo y en primera
+persona no tapa la vista. Sin mirar: de frente, desde arriba y con dos jugadores. Falta que lo pruebe el usuario.
