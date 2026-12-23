@@ -1,0 +1,9 @@
+PRUEBAS DJT-237 — EDITOR DE LA POSICION DEL OJO
+
+  [ ] 1. Tecla M -> pestana Eye -> boton "Eye Position": se ve la cara de TU skin.
+  [ ] 2. Arrastra un ojo hasta el tuyo: el otro lo sigue en espejo. La rueda cambia el tamano.
+  [ ] 3. Done, F5: el ojo esta donde lo dejaste (con el dojutsu encendido).
+         /dojutsudojutsu activate sharingan
+  [ ] 4. Sal del mundo, entra en OTRO mundo: sigue en su sitio.
+  [ ] 5. Con dos jugadores: el otro lo ve en el mismo sitio que tu. Prueba tambien a que entre despues de ti.
+  [ ] 6. Reset vuelve a la posicion de fabrica.

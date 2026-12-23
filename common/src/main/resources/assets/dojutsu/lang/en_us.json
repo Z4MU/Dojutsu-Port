@@ -591,5 +591,11 @@
   "screen.dojutsu.hud_editor": "HUD Layout",
   "screen.dojutsu.hud_editor.hint": "Drag to move · Right-click to show/hide",
   "screen.dojutsu.hud_editor.reset": "Reset",
+  "screen.dojutsu.eye_align": "Eye Position",
+  "screen.dojutsu.eye_align.open": "Eye Position",
+  "screen.dojutsu.eye_align.hint": "Drag the eyes to match your skin · Scroll to resize",
+  "screen.dojutsu.eye_align.separation": "Separation: %s",
+  "screen.dojutsu.eye_align.height": "Height: %s",
+  "screen.dojutsu.eye_align.size": "Size: %s",
   "screen.dojutsu.hud_editor.hidden": "(hidden)"
 }

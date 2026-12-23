@@ -1,0 +1,116 @@
+{
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doFireTick false",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 34 grass_block",
+    "fill -8 200 -6 8 206 34 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative",
+    "dojutsudojutsu activate sharingan",
+    "@8 DATO"
+   ]
+  },
+  {
+   "nombre": "pantalla_menu",
+   "vista": "primera",
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "MENU 2"
+   ]
+  },
+  {
+   "nombre": "pantalla_fabrica",
+   "vista": "primera",
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "OJO"
+   ]
+  },
+  {
+   "nombre": "pantalla_arrastrado",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "ARRASTRA 0.2 0.35 0.18 0.3",
+    "RUEDA 1",
+    "RUEDA 1"
+   ]
+  },
+  {
+   "nombre": "pantalla_cerrar",
+   "vista": "primera",
+   "fotos": [
+    24
+   ],
+   "comandos": [
+    "CERRAR",
+    "@20 DATO"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "vista": "frente",
+   "fotos": [
+    4
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "pantalla_sin_ojo",
+   "vista": "primera",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "dojutsudojutsu deactivate",
+    "@3 OJO"
+   ]
+  },
+  {
+   "nombre": "pantalla_restaurar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "dojutsudojutsu activate sharingan",
+    "RUEDA -1",
+    "RUEDA -1",
+    "RUEDA -1",
+    "ARRASTRA 0.45 0.96 0.45 0.96",
+    "CERRAR",
+    "@24 DATO"
+   ]
+  }
+ ]
+}

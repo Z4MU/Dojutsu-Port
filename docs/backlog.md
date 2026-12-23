@@ -982,7 +982,7 @@ tanto como lo que sí.
 
 ---
 
-## Fase 11 — UX e interfaces (DJT-230…238) — ✅ CERRADA (queda DJT-237, bloqueado por arte)
+## Fase 11 — UX e interfaces (DJT-230…238) — ✅ CERRADA (DJT-237: falta la prueba con dos jugadores)
 
 Nace de cinco ideas de UX del usuario (2026-08-08). Plan y desviaciones:
 [`PLAN_UI_ETAPAS_5-1-4-3.txt`](../PLAN_UI_ETAPAS_5-1-4-3.txt). La idea 2 —modelos 3D de los jutsus— va aparte,
@@ -1001,7 +1001,7 @@ podía vivir en el cliente sin romper R12— y una petición del usuario a mitad
 | **DJT-234** | **Rueda radial + 8 huecos rápidos** (`quickSlots` en `JutsuKnowledge`) + teclas **ALT+1..8** | ✅ (**1073 tests**) |
 | **DJT-235** | **Libro de jutsus**: fichas del `JutsuRegistry` por red y asignación de huecos | ✅ (**1080 tests**) |
 | **DJT-236** | **Fusión de pantallas**: menú ninja, habilidades oculares y libro pasan a **pestañas bajo M**; **N y P quedan libres** | ✅ (**1080 tests**) |
-| DJT-237 | **Editor de posición de la textura del ojo** (etapa D del plan) | ⬜ **BLOQUEADA** — no existe render de overlay ocular ni texturas de ojo en assets; la etapa las da por hechas |
+| DJT-237 | **Editor de posición de la textura del ojo** (etapa D del plan) | ✅ Código terminado y probado con un jugador en ambos loaders. Falta verlo desde un segundo jugador |
 | **DJT-238** | **Coste pasivo de chakra del ojo** (deuda de DJT-116): drenaje data-driven por clan, despertar, `eyematch` y tomoe | ✅ (**1097 tests**; validado en partida en ambos loaders. Salda la deuda que `EyeDefinition` declaraba desde DJT-113) |
 
 **Validada en partida (2026-08-28):** las **182 comprobaciones** de los dos checklists pasan en **NeoForge

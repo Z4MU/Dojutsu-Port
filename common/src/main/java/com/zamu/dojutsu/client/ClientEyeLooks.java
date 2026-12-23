@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.client;
 
+import com.zamu.dojutsu.dojutsu.EyePlacement;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,18 +15,22 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class ClientEyeLooks {
 
-    private static final Map<UUID, String> LOOKS = new ConcurrentHashMap<>();
+    /** Que ojo se le ve y donde lo lleva. */
+    public record Look(String texture, EyePlacement placement) {
+    }
+
+    private static final Map<UUID, Look> LOOKS = new ConcurrentHashMap<>();
 
     private ClientEyeLooks() {
     }
 
     /** Anota el aspecto observado; vacio lo olvida (ojo apagado o jugador desconectado). */
-    public static void set(UUID player, Optional<String> texture) {
-        texture.ifPresentOrElse(key -> LOOKS.put(player, key), () -> LOOKS.remove(player));
+    public static void set(UUID player, Optional<String> texture, EyePlacement placement) {
+        texture.ifPresentOrElse(key -> LOOKS.put(player, new Look(key, placement)), () -> LOOKS.remove(player));
     }
 
-    /** Clave de textura del ojo que se le ve, o {@code null}. Se consulta por jugador y frame: sin envoltorio. */
-    public static String get(UUID player) {
+    /** El ojo que se le ve, o {@code null}. Se consulta por jugador y frame: sin envoltorio. */
+    public static Look get(UUID player) {
         return LOOKS.get(player);
     }
 

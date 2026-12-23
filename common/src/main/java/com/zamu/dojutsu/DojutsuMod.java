@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.zamu.dojutsu.client.ClientAttachedVisuals;
 import com.zamu.dojutsu.client.ClientDialogue;
 import com.zamu.dojutsu.client.ClientEyeLooks;
+import com.zamu.dojutsu.client.EyeAlignment;
 import com.zamu.dojutsu.client.ClientEyeMenu;
 import com.zamu.dojutsu.client.ClientJutsuBook;
 import com.zamu.dojutsu.client.ClientNinjaData;
@@ -135,8 +136,11 @@ public final class DojutsuMod {
             ClientDialogue.clear();
             ClientWaterWalk.clear();
             ClientEyeLooks.clear();
+            EyeAlignment.forgetServer();
             ClientAttachedVisuals.clear();
         });
+
+        EyeAlignment.load(); // donde lleva el ojo en la cara (F11/DJT-237)
 
         // Keybinds del mod (abrir menu ninja; input real remapeable).
         KeyBindings.register();

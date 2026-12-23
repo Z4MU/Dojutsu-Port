@@ -70,7 +70,7 @@
 >   porque el registro es data-driven y sólo existe en servidor; aquí se reparten los huecos.
 > - **DJT-236 ✅** — **las tres pantallas de preparación pasan a pestañas bajo M** (Ninja / Jutsus / Eye).
 >   **N y P quedan libres**: el mod usa **13** teclas donde antes usaba 15, con más funcionalidad.
-> - **DJT-237 ⬜ BLOQUEADO** — editor de posición de la textura del ojo: **no existe** render de overlay ocular
+> - **DJT-237 ✅** (hecho el 2026-12-23; falta verlo con dos jugadores) — antes bloqueado: editor de posición de la textura del ojo: **no existe** render de overlay ocular
 >   sobre el jugador ni texturas de ojo en assets, y la etapa da por hechas las dos cosas.
 > - **Validación en partida ✅** — las **182 comprobaciones** de `CHECKLIST_PRUEBAS_F11.txt` (A y C) y
 >   `CHECKLIST_PRUEBAS_F11_ETAPA_B.txt` (B) pasan en **los dos loaders**, sin incidencias.
@@ -181,7 +181,7 @@ Fase 3 define al ninja (naturalezas, clanes, onboarding).
 | **F3** | Definición del ninja | ✅ **Completada** (DJT-050…063, validada en runtime) |
 | **F4** | Combate | ✅ **Completada** (DJT-070…112; contenido cargado y validado en runtime en ambos loaders; ver §3.4a) |
 | F5–F10 | Contenido incremental (plantillas) | ⬜ No iniciada |
-| **F11** | UX e interfaces (DJT-230…238) | ✅ **Cerrada** (230…236 y 238 ✅, **1097 tests**, validada en partida en ambos loaders). DJT-237 bloqueado por falta de arte |
+| **F11** | UX e interfaces (DJT-230…238) | ✅ **Cerrada** (230…236 y 238 ✅, **1097 tests**, validada en partida en ambos loaders). DJT-237 ✅, falta la prueba con dos jugadores |
 
 ## 3. Historias y subtareas (F0)
 
