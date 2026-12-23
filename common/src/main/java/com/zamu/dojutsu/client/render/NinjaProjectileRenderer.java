@@ -78,7 +78,8 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
         ProjectileAnimationSpec anim = projectile.animation();
         poseStack.mulPose(Axis.ZP.rotationDegrees(ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
         float scale = ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
-                * ProjectileAnimation.spawnScale(age, anim.overshoot());
+                * ProjectileAnimation.spawnScale(age, anim.overshoot())
+                * projectile.growth().at(age); // DJT-302
         if (scale <= 0.0F) {
             poseStack.popPose();
             return; // aun no ha empezado a formarse

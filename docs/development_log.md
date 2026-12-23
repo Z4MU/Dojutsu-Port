@@ -7059,3 +7059,15 @@ El usuario aprobó el estilo de DJT-254 y el orden de los siguientes modelos.
   siguientes.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt255.json`.
+
+## 2026-12-23 · DJT-302 — La Gran bola crece, y la ola deja ver
+
+- **`growTo` / `growTicks`**: un proyectil puede crecer mientras avanza, **modelo y hitbox a la vez**, calculado igual en
+  cliente y servidor a partir de la edad (`ProjectileGrowth`). Empieza en el tick 6, cuando ya está formado y lejos de la
+  cara. Volando conserva el centro; a ras de suelo, los pies. La Gran bola va de 1.94 a 3.88 bloques en 20 ticks: en el
+  anime mide de 2 a 4 veces a quien la lanza. Divergencia consciente con el datapack, pedida por el usuario.
+  `Jutsu3dFitTest` tiene en cuenta el crecimiento.
+- **La ola** prendía el suelo desde los 2 bloques, en línea recta desde los pies de quien la lanza, y las llamas le tapaban
+  la mitad baja de la pantalla. Ahora desde los 5.
+
+`build` multiloader verde. Escenas en `tools/pruebas/djt302.json`.

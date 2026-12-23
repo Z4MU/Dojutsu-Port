@@ -3,6 +3,7 @@ package com.zamu.dojutsu.jutsu.effect;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.ProjectileGrowth;
 import com.zamu.dojutsu.entity.ProjectileTrail;
 import com.zamu.dojutsu.entity.ProjectileTrailFx;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
@@ -44,7 +45,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code casterEffects} (F11/DJT-241, pociones para quien lanza, como {@link MobEffectSpec}; def. ninguna) ·
  * {@code stopInWater} (F11/DJT-242, el agua lo detiene; def. false) · {@code animation} (F11/DJT-243, giro,
  * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}) · {@code followGround}
- * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false).
+ * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo} y {@code growTicks} (F11/DJT-302,
+ * crece al avanzar hasta multiplicar su tamano, modelo y hitbox; def. 1 = no crece, en 20 ticks).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
  * un "fsss" al chocar con agua o al agotarse en el aire (ver {@link ProjectileTrailFx}).
@@ -74,7 +76,8 @@ public final class ProjectileEffect implements JutsuEffect {
     public record Params(double speed, double gravity, int lifetimeTicks, double radius,
             int fireTicks, boolean igniteGround, float damage, String displayItem, boolean displayModel3d,
             float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
-            boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround, EffectSfx sfx) {
+            boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround,
+            ProjectileGrowth growth, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -93,6 +96,8 @@ public final class ProjectileEffect implements JutsuEffect {
                     GsonHelper.getAsBoolean(json, "stopInWater", false),
                     ProjectileAnimationSpec.parse(json),
                     GsonHelper.getAsBoolean(json, "followGround", false),
+                    new ProjectileGrowth(GsonHelper.getAsFloat(json, "growTo", ProjectileGrowth.NONE.to()),
+                            GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS)),
                     EffectSfx.parse(json));
         }
     }
@@ -113,6 +118,7 @@ public final class ProjectileEffect implements JutsuEffect {
                         : displayStack(params.displayItem()))
                 .withTrail(params.trail())
                 .withAnimation(params.animation())
+                .withGrowth(params.growth())
                 .withStopInWater(params.stopInWater())
                 .withExpireCallback(p -> ProjectileTrailFx.fizzle(level, params.trail(),
                         p.getBoundingBox().getCenter(), false))
@@ -167,7 +173,7 @@ public final class ProjectileEffect implements JutsuEffect {
             }
         }
         if (params.igniteGround() && farEnoughToIgnite(projectile.getBoundingBox().getCenter(),
-                caster.getEyePosition())) {
+                caster.getEyePosition(), params.followGround() ? MIN_WAVE_IGNITE_DISTANCE : MIN_IGNITE_DISTANCE)) {
             BlockPos base = params.followGround()
                     ? groundIgnitionOrigin(projectile.getBoundingBox())
                     : ignitionOrigin(projectile.getBoundingBox());
@@ -195,9 +201,18 @@ public final class ProjectileEffect implements JutsuEffect {
      */
     static final double MIN_IGNITE_DISTANCE = 2.0D;
 
+    /**
+     * La de una ola a ras de suelo (F11/DJT-302). Deja el fuego en linea recta desde los pies de quien la lanza, y a dos
+     * bloques las primeras llamas le tapaban la mitad baja de la pantalla.
+     */
+    static final double MIN_WAVE_IGNITE_DISTANCE = 5.0D;
+
+    /** Lo que tarda en crecer si el jutsu no lo dice. */
+    private static final int DEFAULT_GROW_TICKS = 20;
+
     /** Si la bala ya esta lo bastante lejos de quien la lanza como para prender el suelo (DJT-246). */
-    static boolean farEnoughToIgnite(Vec3 projectileCenter, Vec3 casterEyes) {
-        return projectileCenter.distanceToSqr(casterEyes) >= MIN_IGNITE_DISTANCE * MIN_IGNITE_DISTANCE;
+    static boolean farEnoughToIgnite(Vec3 projectileCenter, Vec3 casterEyes, double distance) {
+        return projectileCenter.distanceToSqr(casterEyes) >= distance * distance;
     }
 
     /**
