@@ -7345,3 +7345,14 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt292.json`, que no prueba
 Vista en los dos loaders: salen en la mano, no tapan la mira y se apagan solas. De espaldas había momentos sin ninguna: la
 chispa de ese lado estaba en blanco. Las cuatro que rodean la mano ya no faltan nunca; solo parpadean las de los dedos.
 Mismo tamaño. Aprobado por el usuario; falta ver el arreglo en partida y probar el golpe a mano.
+
+## 2026-12-23 · DJT-293 — Drilling Hand tiene modelo, y frena como en el datapack
+
+Aprobado por el usuario sobre el borrador. Ficha 3.25: a pesar del nombre, no hay taladro.
+
+- **Bola casi blanca de unos 0,9 bloques** alrededor del puño (4 cubos cruzados), púas finas de punta azul y rayos gruesos
+  hacia arriba y a los lados. Unos 2 bloques en total. En la serie el puño se transparenta; aquí la bola es opaca.
+- A mitad de tamaño con `vfxModelScale` 2, y separada de la pierna con `vfxHandOffset` [0,15, 0,1].
+- **Recuperado del datapack** (`hit_effects`): lentitud X de 1 segundo al golpeado. El port la había perdido.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt293.json`; el golpe y la lentitud, a mano.
