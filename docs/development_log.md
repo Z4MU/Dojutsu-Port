@@ -7685,3 +7685,11 @@ en el anime. Borrador aprobado por el usuario: tamaño, cuernos y dientes claros
   y se hunde él solo: `vfxGrow` false.
 - **Luz pintada** hacia -Z, para que la cara, que es lo que ve quien lanza, no quede en sombra.
 - **Partículas:** polvo (`dust_plume`) en vez de las estrellitas `crit` de la afinidad.
+
+## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
+
+- **`trailRadius`** (proyectil, bloques): de donde nace la estela cuando el modelo es mas ancho que la caja con la que golpea
+  (las aspas del Rasenshuriken). Sin el, medio `hitboxSize`, como antes.
+- **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
+  lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
+- Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.

@@ -153,5 +153,8 @@ class ProjectileAnimationTest {
         }
         assertEquals(0, ProjectileAnimation.placedFrameIndex(25, 18, 4, 2, 2)); // el cliente va algo por detras
         assertEquals(ProjectileAnimation.frameIndex(7, 3, 2), ProjectileAnimation.placedFrameIndex(7, 30, 3, 2, 0));
+        assertEquals(0, ProjectileAnimation.placedFrameIndex(0, 15, 5, 3, 0));
+        assertEquals(4, ProjectileAnimation.placedFrameIndex(14, 15, 5, 3, 0));
+        assertEquals(4, ProjectileAnimation.placedFrameIndex(17, 15, 5, 3, 0)); // no vuelve al principio
     }
 }

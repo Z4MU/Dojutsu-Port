@@ -80,7 +80,7 @@ public final class ProjectileEffect implements JutsuEffect {
             float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
             boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround,
             ProjectileGrowth growth, EffectSfx sfx,
-            ProjectileSpin spin, Optional<ImpactModel> impactModel) {
+            ProjectileSpin spin, Optional<ImpactModel> impactModel, float trailRadius) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -102,7 +102,8 @@ public final class ProjectileEffect implements JutsuEffect {
                     new ProjectileGrowth(GsonHelper.getAsFloat(json, "growTo", ProjectileGrowth.NONE.to()),
                             GsonHelper.getAsInt(json, "growTicks", DEFAULT_GROW_TICKS),
                             GsonHelper.getAsInt(json, "growDelay", ProjectileGrowth.START_TICKS)),
-                    EffectSfx.parse(json), ProjectileSpin.parse(json), ImpactModel.parse(json));
+                    EffectSfx.parse(json), ProjectileSpin.parse(json), ImpactModel.parse(json),
+                    GsonHelper.getAsFloat(json, "trailRadius", 0.0F));
         }
     }
 
@@ -121,6 +122,7 @@ public final class ProjectileEffect implements JutsuEffect {
                         ? worldModelStack(jutsu.id(), params.displayItem())
                         : displayStack(params.displayItem()))
                 .withTrail(params.trail())
+                .withTrailRadius(params.trailRadius())
                 .withAnimation(params.animation())
                 .withSpin(params.spin())
                 .withGrowth(params.growth())
