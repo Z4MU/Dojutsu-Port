@@ -7164,3 +7164,15 @@ en partida con `tools/pruebas/djt257.json`.
 ### DJT-255: segundo retoque de la ola, visto en los dos loaders (2026-12-23)
 
 Sin placa en el centro y con el pie pegado al cuerpo. Modelo cerrado.
+
+## 2026-12-23 · DJT-258 — La Bala de fuego, con cola de lenguas, y las estelas que tapaban
+
+- **Modelo:** la cola era un cono escalonado que acababa en rojo ("una zanahoria"). Ahora son 12 lenguas de 7 a 16
+  unidades y un contorno de llamas alrededor de la bola. 30 piezas; los `bola_*` no cambian, ni la hitbox (0,8).
+- **Color:** naranja claro con manchas, sin rojos, como en el anime. Textura animada de 64×64.
+- **Estelas `fire` y `dragon_fire`:** las partículas nacían en el eje de vuelo, justo entre quien lanza y su proyectil.
+  Ahora nacen en un tubo alrededor, a la medida de su caja. Afecta a todos los proyectiles de fuego.
+- El modelo ya se hace en Blockbench (`fire_bullet.bbmodel`). `fire_bullet.py`, el generador antiguo, queda obsoleto: si se
+  ejecuta, pisa el modelo nuevo.
+
+El usuario aprobó el Golpe explosivo (DJT-257). Tests en verde. **Falta en partida:** `tools/pruebas/djt258.json`.

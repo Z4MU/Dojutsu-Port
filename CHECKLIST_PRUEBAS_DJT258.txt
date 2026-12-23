@@ -1,0 +1,21 @@
+CHECKLIST DE PRUEBAS - DJT-258 (Bala de fuego, y las estelas que tapaban)
+=========================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-fuego.
+
+PREPARACION
+-----------
+      /gamerule doFireTick false
+      /gamemode survival
+      /dojutsunatures grant fire
+      /dojutsunatures aff fire 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  [ ] 1  /dojutsujutsu cast fire_bullet : bola clara con una cola de lenguas de fuego de distinto largo.
+  [ ] 2  Las lenguas se MUEVEN hacia atras, sin cuadros alrededor.
+  [ ] 3  En primera persona se ve la bala mientras se aleja: las particulas la rodean, no la tapan.
+  [ ] 4  Lo mismo con /dojutsujutsu cast exploding_dragon_strike
+  [ ] 5  Lo mismo con /dojutsujutsu cast fire_dragon_flame_bullet y great_fireball
+  [ ] 6  Disparando hacia arriba y hacia abajo, las particulas siguen rodeando la bala.
+  [ ] 7  Explota y prende igual que antes.

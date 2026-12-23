@@ -64,9 +64,9 @@ public final class ProjectileTrailFx {
         if (trail == ProjectileTrail.FIRE) {
             // El datapack soltaba 120 particulas por tick (20 + 100). Aqui bastan menos porque se reparten por
             // el segmento en vez de amontonarse en un punto.
-            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.0F), from, to, 6, 0.25D, random);
-            scatter(level, new DustParticleOptions(FIRE_LIGHT, 0.5F), from, to, 10, 0.35D, random);
-            scatter(level, ParticleTypes.FLAME, from, to, 2, 0.15D, random);
+            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.0F), from, to, 6, radius, random);
+            scatter(level, new DustParticleOptions(FIRE_LIGHT, 0.5F), from, to, 10, radius, random);
+            scatter(level, ParticleTypes.FLAME, from, to, 2, radius, random);
             openSmoke(level, from, to, radius, 0.02D, random);
         } else if (trail == ProjectileTrail.DRAGON_FIRE) {
             // Nada pegado a los ojos de un jugador (DJT-252): con polvo de tamano 1.2 y tanta dispersion, en los
@@ -77,12 +77,12 @@ public final class ProjectileTrailFx {
             }
             // Mas ancha que la de la Bala de fuego (la bola mide 1 bloque y las puas llegan mas lejos), con el rojo
             // puro del datapack donde aquella llevaba el naranja claro.
-            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.2F), from, to, 8, 0.4D, random);
-            scatter(level, new DustParticleOptions(DRAGON_RED, 0.6F), from, to, 12, 0.3D, random);
-            scatter(level, ParticleTypes.FLAME, from, to, 4, 0.25D, random);
-            scatter(level, ParticleTypes.CRIT, from, to, 1, 0.2D, random);
+            scatter(level, new DustParticleOptions(FIRE_DEEP, 1.2F), from, to, 8, radius, random);
+            scatter(level, new DustParticleOptions(DRAGON_RED, 0.6F), from, to, 12, radius, random);
+            scatter(level, ParticleTypes.FLAME, from, to, 4, radius, random);
+            scatter(level, ParticleTypes.CRIT, from, to, 1, radius, random);
             // El datapack soltaba 10 gotas de lava por tick: a esa cuenta llueve lava. Una basta para que se lea.
-            scatter(level, ParticleTypes.LAVA, from, to, 1, 0.2D, random);
+            scatter(level, ParticleTypes.LAVA, from, to, 1, radius, random);
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
         }
@@ -230,25 +230,34 @@ public final class ProjectileTrailFx {
     private static void openSmoke(Level level, Vec3 from, Vec3 to, double radius, double rise,
             RandomSource random) {
         double offset = Math.max(SMOKE_OFFSET, radius); // por fuera del proyectil, tambien cuando crece
-        Vec3 flight = to.subtract(from);
-        Vec3 side = new Vec3(-flight.z, 0.0D, flight.x);
-        side = side.lengthSqr() < 1.0E-6D ? new Vec3(1.0D, 0.0D, 0.0D) : side.normalize(); // vuelo en vertical
-        Vec3 up = flight.lengthSqr() < 1.0E-6D ? new Vec3(0.0D, 1.0D, 0.0D) : side.cross(flight).normalize();
-        double angle = random.nextDouble() * Math.PI;
-        Vec3 out = side.scale(Math.cos(angle)).add(up.scale(Math.abs(Math.sin(angle)) * (up.y < 0.0D ? -1.0D : 1.0D)));
+        Vec3 out = outward(from, to, random.nextDouble() * Math.PI);
         level.addParticle(ParticleTypes.SMOKE, from.x + out.x * offset, from.y + out.y * offset,
                 from.z + out.z * offset, out.x * 0.03D, rise + out.y * 0.03D, out.z * 0.03D);
     }
 
+    /**
+     * Direccion perpendicular al vuelo.
+     *
+     * @param angle 0 y pi son los lados; entre ambos, hacia arriba; de pi a 2 pi, hacia abajo
+     */
+    private static Vec3 outward(Vec3 from, Vec3 to, double angle) {
+        Vec3 flight = to.subtract(from);
+        Vec3 side = new Vec3(-flight.z, 0.0D, flight.x);
+        side = side.lengthSqr() < 1.0E-6D ? new Vec3(1.0D, 0.0D, 0.0D) : side.normalize(); // vuelo en vertical
+        Vec3 up = flight.lengthSqr() < 1.0E-6D ? new Vec3(0.0D, 1.0D, 0.0D) : side.cross(flight).normalize();
+        return side.scale(Math.cos(angle)).add(up.scale(Math.sin(angle) * (up.y < 0.0D ? -1.0D : 1.0D)));
+    }
+
+    /**
+     * Reparte particulas por el tramo recorrido, en un tubo alrededor del proyectil y no en su eje (DJT-258). En el eje
+     * quedaban justo entre quien lanza y su bala, y la tapaban; en el tubo, al alejarse, el modelo se ve por dentro.
+     */
     private static void scatter(Level level, ParticleOptions particle, Vec3 from, Vec3 to, int count,
-            double spread, RandomSource random) {
+            double radius, RandomSource random) {
         for (int i = 0; i < count; i++) {
-            double t = random.nextDouble();
-            level.addParticle(particle,
-                    from.x + (to.x - from.x) * t + random.nextGaussian() * spread,
-                    from.y + (to.y - from.y) * t + random.nextGaussian() * spread,
-                    from.z + (to.z - from.z) * t + random.nextGaussian() * spread,
-                    0.0D, 0.0D, 0.0D);
+            Vec3 at = from.lerp(to, random.nextDouble()).add(outward(from, to, random.nextDouble() * Math.PI * 2.0D)
+                    .scale(radius * (1.05D + random.nextDouble() * 0.45D)));
+            level.addParticle(particle, at.x, at.y, at.z, 0.0D, 0.0D, 0.0D);
         }
     }
 }
