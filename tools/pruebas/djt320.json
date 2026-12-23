@@ -1,0 +1,153 @@
+{
+ "datapack": {
+  "jutsu/fire/fire_transport.json": {
+   "id": "fire_transport",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "fire",
+    "amount": 0
+   },
+   "category": "fire",
+   "effect": "teleport",
+   "effectParams": {
+    "vfxParticle": "minecraft:smoke",
+    "sound": "minecraft:block.fire.extinguish",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "minRange": 5.0,
+    "maxRange": 7.0,
+    "cooldownGroup": "body_flicker",
+    "vfxModel3d": true,
+    "vfxModelOffsetY": 1.25,
+    "vfxLifetimeTicks": 15,
+    "arrivalFrames": 5,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 5,
+     "frameTicks": 3
+    },
+    "vfxGrow": false
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "gamerule doFireTick false",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "forceload add 970 970 1030 1030",
+    "tp @s 1000 152 1000"
+   ]
+  },
+  {
+   "nombre": "suelo",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill 985 149 985 1015 149 1015 grass_block",
+    "fill 985 150 985 1015 156 1015 air",
+    "tp @s 1000.5 150 1000.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "remolino_salida",
+   "vista": "camara:996.5,152.2,1003.5,-126,18",
+   "fotos": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    20
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "remolino_llegada_espalda",
+   "vista": "espalda",
+   "fotos": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    20
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "remolino_llegada_frente",
+   "vista": "frente",
+   "fotos": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    20
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "remolino_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    20
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "remolino_arriba",
+   "vista": "camara:1000.5,155,1000.5,0,90",
+   "fotos": [
+    7,
+    13
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast fire_transport"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": []
+  }
+ ]
+}

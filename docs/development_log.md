@@ -7455,3 +7455,17 @@ Visto en los dos loaders con modelos prestados (`tools/pruebas/djt312.json`); el
 
 `arrivalFrames: N`: la llegada usa N fotogramas propios, numerados detras de los de la salida y con su ritmo (Fire Transport,
 DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta verlo en partida con el modelo de fuego.
+
+## 2026-12-23 · DJT-320 — Fire Transport, un remolino de fuego
+
+Último modelo de Fuego. En Naruto no hay teletransporte de fuego: la propuesta (ficha 3.3 del investigador) junta el remolino
+de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y dos finales aprobados por el usuario.
+
+- **Modelo:** dos cintas de llamas en espiral, núcleo y llamas al pie; hasta 2,5 bloques de alto. Los pies están en la
+  y = -12 del modelo: `vfxModelOffsetY` 1.25.
+- **Diez fotogramas** de 3 ticks: 0 a 4 al irse (3315 y 13151 a 13154: brota, envuelve, se estrecha, hilo) y 5 a 9 al llegar
+  (13155 a 13159: se abre y se rompe en llamas sueltas), con `arrivalFrames` (DJT-314).
+- `vfxGrow` false: ya se abre y se cierra con sus fotogramas. Humo, sonido, coste, enfriamiento y alcance, iguales.
+- `fire_transport_piezas.py` monta y exporta las diez posturas; el `.bbmodel` guarda la 0.
+
+**Falta en partida:** `tools/pruebas/djt320.json`.
