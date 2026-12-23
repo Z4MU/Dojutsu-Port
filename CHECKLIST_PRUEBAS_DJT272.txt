@@ -21,4 +21,5 @@ El jutsu tiene 30 segundos de espera. Ponte a menos de 10 bloques de uno o vario
   [ ] 6  Sale de golpe del suelo y se hunde: no crece ni encoge como un globo.
   [ ] 7  Con un golem de hierro: la cabeza es mas grande.
   [ ] 8  Con otro jugador de victima: en primera persona no la ve; los demas si.
-  [ ] 9  Sobre escalones o media losa: puede hundirse o asomar un poco, pero no queda flotando entera.
+  [ ] 9  Al morder suena un chasquido, como los colmillos del invocador. Uno por cada mob, a la vez que el dano.
+  [ ] 10 Sobre escalones o media losa: puede hundirse o asomar un poco, pero no queda flotando entera.

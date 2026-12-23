@@ -7623,12 +7623,23 @@ ahora tambien a quien ya esta dentro. Afectaba a todos los que declaran `growTo`
 
 Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y noche, bien. Dos cosas salieron de ahí:
 
+## 2026-12-23 · DJT-272 — Earth Dragon Blast, unas fauces de barro
+
 - **Espuma al lanzar:** quedaba flotando a la altura de los ojos, lejos de la hoja. Los jutsus de agua a ras de suelo ya no la
   sueltan. Falta volver a verlo en partida.
 - **Sin arreglar aquí (código compartido):** la hoja atravesó a una vaca sin darle. Al crecer entre dos ticks, su centro puede
   quedar ya dentro de la caja engordada del objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Pasa en un 4,5 %
   de las distancias entre 3 y 10 bloques (cálculo, no partida). El arreglo va en `RaycastHelper`.
 
+
+
+- **Modelo:** la cabeza mira hacia arriba con la víctima en medio; el cráneo queda del lado de quien lanza. Unos 2,6 bloques
+  de alto: el suelo está en la y = -10 y `display.ground` lo sube 18, así que `vfxModelOffsetY` es 0.
+- **Diez fotogramas** de 2 ticks: 3308 y 13081 a 13089. Muerde en el quinto (tick 8, el de `damageDelayTicks`). El modelo sale
+  y se hunde él solo: `vfxGrow` false.
+- **Luz pintada** hacia -Z, para que la cara, que es lo que ve quien lanza, no quede en sombra.
+- **Partículas:** polvo (`dust_plume`) en vez de las estrellitas `crit` de la afinidad.
+- **Sonido:** el de los `evoker_fangs` del datapack, en cada víctima y al morder (DJT-315).
 ## 2026-12-23 · DJT-280 — Water Severing Wave, un chorro de agua a presión
 
 - **Modelo:** es Suidanha, un chorro recto y fino que sale de la boca (ficha 3.39 de la investigación), no la ola ni la

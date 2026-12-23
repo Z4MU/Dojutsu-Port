@@ -7,6 +7,7 @@
   "effect": "area",
   "effectParams": { "radius": 10.0, "damage": 11.0, "damageDelayTicks": 8, "vfxOn": "targets",
     "effects": [{ "id": "minecraft:slowness", "seconds": 1, "amplifier": 255 }],
+    "sound": "minecraft:entity.evoker_fangs.attack", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.95, "soundRange": 16.0,
     "vfxParticle": "minecraft:dust_plume", "vfxCount": 12,
     "vfxModel3d": true, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 20, "vfxGrow": false,
     "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 2 } }
