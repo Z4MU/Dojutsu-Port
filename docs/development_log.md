@@ -7246,3 +7246,8 @@ bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
 
 Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
 vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
+
+### DJT-258 cerrado (2026-12-23)
+
+`djt258b.json` visto en los dos loaders: el Golpe explosivo se ve entero en primera persona en los ticks 4, 8 y 12, con el
+fogonazo y la estela alrededor. El usuario aprobó la Bala de fuego con las fotos, sin verla en movimiento.
