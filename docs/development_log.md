@@ -7134,3 +7134,30 @@ Tanda del chat principal con `tools/pruebas/djt256.json`; fotos revisadas.
 - **Ola:** crece hacia arriba sin hundirse. De frente y al doble quedaban placas lisas y el hueco parecía una boca: se
   añaden 11 llamas (pecho, labio y lenguas que cuelgan) y parches más pequeños en la textura del frente. **Este retoque
   aún no se ha visto en partida.**
+
+## 2026-12-23 · DJT-300 — El Chidori se embiste y el Rasengan lanza
+
+Idea del usuario: que el Chidori y el Rasengan no sean un puñetazo cargado sino una carga, como en el anime y como las
+lanzas de Minecraft. **Divergencia consciente** con el datapack, donde había que golpear.
+
+| `strike` | Quién | Qué hace |
+|---|---|---|
+| `punch` | los otros 7 | Como siempre: el siguiente golpe a mano |
+| `charge` | Chidori, Raikiri | 3 s para correr; al chocar golpea solo |
+| `lunge` | Rasengan, Big Ball | Impulso hacia delante al formarse; al que alcanza sale despedido |
+
+- **El daño depende de la velocidad a la que se acercan** los dos (`ChargeMath`), como las lanzas: de la mitad, parado, a
+  vez y media. Medido en el juego con el Chidori (base 10): andando 10, corriendo 12, con Mangekyō 15.
+- **Preparado para las lanzas de vanilla** (`kinetic_weapon`, desde la 1.21.11): cuándo se choca lo decide un
+  `ContactDetector` y qué pasa, un `StrikeImpact`. Al actualizar se escribe otro detector que escuche a vanilla.
+- **La velocidad se mide con posiciones**, promediando 4 ticks: el servidor no conoce la de un jugador, y sus posiciones
+  llegan a rachas.
+- El puño sigue valiendo para todos, con el golpe mínimo en `charge` y `lunge`.
+
+**Recuperado del datapack:** Velocidad III durante 3 s al armar el Chidori o el Raikiri con Mangekyō o Sharingan de tres
+tomoe (sin ellos, Velocidad I, que es añadido); lentitud X de un segundo al golpeado; y la ventana del Raikiri, que son 60
+ticks y el port tenía en 40.
+
+**Corregido:** al Rasengan, y a todo golpe cargado que no fuera de rayo, le caía un rayo encima.
+
+`build` multiloader verde. Escenas en `tools/pruebas/djt300.json`.

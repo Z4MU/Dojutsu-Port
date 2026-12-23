@@ -5,5 +5,5 @@
   "affinity": { "nature": "lightning", "amount": 120 },
   "category": "lightning",
   "effect": "primed_strike",
-  "effectParams": { "primingTicks": 60, "damage": 10.0, "sound": "dojutsu:jutsu.chidori", "soundVolume": 0.6 }
+  "effectParams": { "strike": "charge", "casterEffects": [ { "id": "minecraft:speed", "seconds": 3, "amplifier": 0 } ], "sharinganEffects": [ { "id": "minecraft:speed", "seconds": 3, "amplifier": 2 } ], "targetEffects": [ { "id": "minecraft:slowness", "seconds": 1, "amplifier": 10 } ], "primingTicks": 60, "damage": 10.0, "sound": "dojutsu:jutsu.chidori", "soundVolume": 0.6 }
 }
