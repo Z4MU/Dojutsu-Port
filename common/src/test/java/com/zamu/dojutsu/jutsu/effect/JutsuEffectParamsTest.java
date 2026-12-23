@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.InputStream;
@@ -28,6 +29,16 @@ class JutsuEffectParamsTest {
         } catch (Exception e) {
             throw new IllegalStateException("no se pudo cargar " + path, e);
         }
+    }
+
+    @Test
+    void elDragonDeTierraMuerdeATodosLosQueTieneCerca() {
+        AreaEffect.Params p = AreaEffect.Params.parse(effectParams("earth/earth_dragon_blast"));
+        assertEquals(10.0D, p.radius());
+        assertTrue(p.onTargets());
+        assertEquals(8, p.damageDelayTicks()); // cuando se cierran las fauces
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 255)), p.effects());
+        assertFalse(AreaEffect.Params.parse(effectParams("wind/vacuum_wave")).onTargets());
     }
 
     @Test
@@ -76,8 +87,8 @@ class JutsuEffectParamsTest {
     @Test
     void losProyectilesQueElDatapackParabaEnElAguaSeParan() {
         // F11/DJT-242. Sale de grep sobre los move/run del datapack: los que marcan d.hit si el bloque de delante es
-        // #dojutsu:waters. Los otros cuatro proyectiles del port (Honoikazuchi, Rasenshuriken, C1 y el dragon de
-        // tierra) no tienen esa linea y siguen cruzando el agua.
+        // #dojutsu:waters. Los otros tres proyectiles del port (Honoikazuchi, Rasenshuriken y
+        // C1) no tienen esa linea y siguen cruzando el agua.
         String[] stop = {"boil/boiling_mist_dragon", "crystal/crystal_needles", "dark/judgment", "earth/rock_gun",
                 "fire/exploding_dragon_strike", "fire/fire_bullet", "fire/fire_dragon_flame_bullet",
                 "fire/great_fireball", "fire/great_fire_annihilation", "lava/lava_snake_bullet",
@@ -87,8 +98,7 @@ class JutsuEffectParamsTest {
         for (String id : stop) {
             assertTrue(ProjectileEffect.Params.parse(effectParams(id)).stopInWater(), id);
         }
-        for (String id : new String[] {"blaze/honoikazuchi", "wind/rasenshuriken", "explosion/c1",
-                "earth/earth_dragon_blast"}) {
+        for (String id : new String[] {"blaze/honoikazuchi", "wind/rasenshuriken", "explosion/c1"}) {
             assertFalse(ProjectileEffect.Params.parse(effectParams(id)).stopInWater(), id);
         }
     }

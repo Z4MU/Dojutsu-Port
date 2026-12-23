@@ -97,6 +97,27 @@ public final class ProjectileAnimation {
                 * smoothstep((lifetimeTicks - ageTicks) / PLACED_FADE_TICKS);
     }
 
+    /**
+     * Fotograma de un modelo puesto en un sitio (DJT-311). Los {@code intro} primeros salen una vez al formarse y, del
+     * reves, al acabar; entre medias se repiten los demas. Asi una prision sube desde el charco, se queda y se desploma.
+     * Con {@code intro} 0 se repiten todos, como en un proyectil.
+     */
+    public static int placedFrameIndex(int ageTicks, int lifetimeTicks, int frames, int frameTicks, int intro) {
+        if (intro <= 0 || frames <= 1) {
+            return frameIndex(ageTicks, frames, frameTicks);
+        }
+        int opening = Math.min(intro, frames);
+        int left = (lifetimeTicks - 1 - ageTicks) / frameTicks;
+        if (left < opening) {
+            return Math.min(Math.max(0, left), Math.max(0, ageTicks / frameTicks));
+        }
+        int step = ageTicks / frameTicks;
+        if (step < opening || frames == opening) {
+            return Math.clamp(step, 0, opening - 1);
+        }
+        return opening + (step - opening) % (frames - opening);
+    }
+
     /** Escala del latido, alrededor de 1. */
     public static float pulseScale(float ageTicks) {
         return pulseScale(ageTicks, PULSE_AMPLITUDE, PULSE_RATE);

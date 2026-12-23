@@ -5,5 +5,5 @@
   "affinity": { "nature": "water", "amount": 30 },
   "category": "water",
   "effect": "prison",
-  "effectParams": { "range": 10.0, "shell": "minecraft:barrier", "fill": "minecraft:water", "radius": 2, "height": 5, "durationTicks": 500 }
+  "effectParams": { "range": 10.0, "shell": "minecraft:barrier", "fill": "minecraft:water", "radius": 2, "height": 5, "durationTicks": 500, "closeTicks": 20 }
 }
