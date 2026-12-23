@@ -7326,7 +7326,7 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt291.json`.
 
 Tanda del chat principal; fotos revisadas. El abanico cae al suelo por los lados y por detrás, los rayos que cruzan la pierna
 no quedan raros (sin `vfxHandOffset`), la mira queda libre y se apaga solo y al golpear. En Fabric la escena de noche salió
-de día: el cambio de hora va ahora en una escena previa. Falta que lo pruebe el usuario.
+de día: el cambio de hora va ahora en una escena previa. **Probado y aprobado por el usuario, sin anillo. Cerrado.**
 
 ## 2026-12-23 · DJT-292 — Lightning Bolt tiene chispas
 
