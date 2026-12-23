@@ -7516,3 +7516,12 @@ DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta ver
 - **DJT-293 cerrado:** el usuario probó Drilling Hand en partida y aprueba el modelo con su tamaño actual.
 - **DJT-292 sigue abierto:** el rayo del cielo de Lightning Bolt al golpear se queda como en el datapack mientras el usuario
   lo piensa.
+
+## 2026-12-23 · DJT-316 — La prision suena y levanta polvo al cerrarse
+
+`"close": { "sound", "soundVolume", "soundPitch", "soundRange", "dust" }` en la familia prision, opcional: pasa en el instante en
+que aparece la caja (`closeTicks`). `dust` es cuantos trozos del bloque de la pared saltan a ras de suelo, por fuera. Lo pidio
+Earth Prison (DJT-274).
+
+Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
+DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.

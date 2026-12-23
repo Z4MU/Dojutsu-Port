@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +33,8 @@ import net.minecraft.world.phys.Vec3;
  * <p>Parametros: {@code range} (def. 10) · {@code shell} (bloque de las paredes) · {@code fill} (que hay dentro, def. aire)
  * · {@code radius} (1 = 3 de ancho, 2 = 5) · {@code height} (alto total) · {@code durationTicks} (0 = se queda hasta que
  * alguien la rompa) · {@code closeTicks} (def. 0, F11/DJT-311: lo que tarda en cerrarse; hasta entonces solo se ve el
- * modelo y la victima no puede andar).
+ * modelo y la victima no puede andar) · {@code close} (F11/DJT-316, opcional: lo que pasa en el instante de cerrarse, con
+ * las claves de {@link EffectSfx} para el sonido y {@code dust}, cuantos trozos de pared saltan a ras de suelo).
  *
  * <p>Dos cosas se apartan del original, aprobadas por el usuario: al acabar se <b>devuelve el terreno</b>
  * ({@link PrisonCages}), y cada jaula lleva su tiempo (alli, el reloj de un jugador retiraba las de todos). Los cofres y
@@ -44,9 +47,10 @@ public final class PrisonEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double range, String shell, String fill, int radius, int height, int durationTicks,
-            int closeTicks, EffectSfx sfx) {
+            int closeTicks, EffectSfx sfx, EffectSfx closeSfx, int closeDust, boolean opens) {
 
         public static Params parse(JsonObject json) {
+            JsonObject close = GsonHelper.getAsJsonObject(json, "close", new JsonObject());
             return new Params(
                     GsonHelper.getAsDouble(json, "range", 10.0D),
                     GsonHelper.getAsString(json, "shell", "minecraft:granite"),
@@ -55,7 +59,17 @@ public final class PrisonEffect implements JutsuEffect {
                     Math.clamp(GsonHelper.getAsInt(json, "height", 4), 3, 9),
                     Math.max(0, GsonHelper.getAsInt(json, "durationTicks", 0)),
                     Math.clamp(GsonHelper.getAsInt(json, "closeTicks", 0), 0, 60),
-                    EffectSfx.parse(json));
+                    EffectSfx.parse(json), EffectSfx.parse(close),
+                    Math.clamp(GsonHelper.getAsInt(close, "dust", 0), 0, 200),
+                    GsonHelper.getAsInt(json, "vfxIntroFrames", 0) > 0);
+        }
+
+        /**
+         * Cuanto dura el modelo; 0, lo que declare la tecnica. Si tiene fotogramas de entrada ({@code vfxIntroFrames}) se
+         * deshace al reves al final, y eso va <b>despues</b> de retirar los bloques, o taparian la animacion (DJT-316).
+         */
+        int modelTicks() {
+            return durationTicks == 0 ? 0 : closeTicks + durationTicks + (opens ? closeTicks : 0);
         }
     }
 
@@ -92,7 +106,7 @@ public final class PrisonEffect implements JutsuEffect {
         Vec3 at = Vec3.atBottomCenterOf(floor);
         params.sfx().play(level, at.x, at.y, at.z);
         VfxService.playFor(level, jutsu, at, params.radius(),
-                params.durationTicks() > 0 ? params.closeTicks() + params.durationTicks() : 0);
+                params.modelTicks());
         target.stopRiding();
         if (params.closeTicks() == 0) {
             close(level, params, floor, target);
@@ -123,10 +137,27 @@ public final class PrisonEffect implements JutsuEffect {
                 }
             });
         }
+        slam(level, params, floor, shell);
         // El suelo de la caja ocupa el bloque de los pies: se le sube a el, o quedaria metido en la pared.
         if (target.isAlive() && target.level() == level
                 && target.distanceToSqr(Vec3.atBottomCenterOf(floor)) <= Mth.square(params.radius() + 1.0D)) {
             target.teleportTo(floor.getX() + 0.5D, floor.getY() + 1.0D, floor.getZ() + 0.5D);
+        }
+    }
+
+    /** El golpe de las paredes al juntarse: sonido y cascotes por fuera de la caja, a ras de suelo. */
+    private static void slam(ServerLevel level, Params params, BlockPos floor, BlockState shell) {
+        Vec3 at = Vec3.atBottomCenterOf(floor);
+        params.closeSfx().play(level, at.x, at.y, at.z);
+        double half = params.radius() + 0.7D;
+        for (int i = 0; i < params.closeDust(); i++) {
+            double along = (level.random.nextDouble() * 2.0D - 1.0D) * half;
+            double side = level.random.nextBoolean() ? half : -half;
+            boolean onX = level.random.nextBoolean();
+            // Dos de cada tres son el polvo que levanta la maza: los trozos sueltos caen enseguida y no se ven.
+            level.sendParticles(new BlockParticleOption(i % 3 == 0 ? ParticleTypes.BLOCK : ParticleTypes.DUST_PILLAR,
+                    shell), at.x + (onX ? side : along), at.y + 0.2D,
+                    at.z + (onX ? along : side), 1, 0.05D, 0.1D, 0.05D, 0.1D);
         }
     }
 
