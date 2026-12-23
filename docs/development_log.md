@@ -7788,6 +7788,22 @@ dos golpes, la lentitud, el apagado y la noche de Drilling Hand.
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
 
+## 2026-12-23 · DJT-270, DJT-271 y DJT-272 — Aprobados por el usuario en partida
+
+Rock Gun, Earth Instantaneous Body y Earth Dragon Blast. Cerrados.
+
+## 2026-12-23 · DJT-274 — Earth Prison, losas que se cierran
+
+La caja de granito del datapack aparecía de golpe. Ahora se cierra en 0,9 s, con la idea de la ficha 3.26. Propuesta y borrador
+aprobados por el usuario. No cambia a quién encierra ni que la caja se queda hasta que alguien la rompa.
+
+- **Modelo:** grietas, ocho losas inclinadas hacia fuera y dos que caen como una tapa. El último fotograma es la misma caja de
+  3 x 4 x 3, agrandada 0,006 bloques para tapar los de verdad cuando salen.
+- **`vfxModelScale` 1.5:** a escala 1 un modelo no pasa de 3 bloques. El suelo está en la y = -12.
+- **Granito propio** en cuatro luces, las que Minecraft da a cada cara: el modelo va sin sombreado y los bloques no.
+- **Diez fotogramas** de 2 ticks: 3306 y 13061 a 13069. `closeTicks` 18 y modelo de 20: los bloques salen detrás de él.
+- **Sonido y polvo:** temblor (`jutsu.earth` grave) al lanzar; al cerrarse, el golpe pesado de la maza y 100 cascotes (DJT-316).
+
 ## 2026-12-23 · DJT-316 — La prision suena y levanta polvo al cerrarse
 
 `"close": { "sound", "soundVolume", "soundPitch", "soundRange", "dust" }` en la familia prision, opcional: pasa en el instante en
