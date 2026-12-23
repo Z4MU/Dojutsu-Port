@@ -15,9 +15,9 @@ from llamas import BLOTCH, DEEP, FRAMES, LIGHT, ORANGE, YELLOW, flame, rising, s
 SKIN = ((-9, BLOTCH), (0.08, DEEP), (0.30, ORANGE), (0.60, LIGHT), (0.74, YELLOW))
 
 
-def skin(seed, width, height, glow):
+def skin(seed, width, height, glow, patch=9):
     """Fuego macizo que sube, en parches amarillos sobre naranja. glow(x, y): calor base, con y = 0 abajo."""
-    noise = smooth_noise(np.random.default_rng(seed), 32, width, 9, 3)
+    noise = smooth_noise(np.random.default_rng(seed), 32, width, patch, 3)
     y, x = np.mgrid[0:height, 0:width] + 0.5
     base = glow(x / width, 1 - y / height)
     return [tones(base + (rising(noise, f, height) - 0.5) * 0.95, SKIN) for f in range(FRAMES)]
@@ -25,7 +25,7 @@ def skin(seed, width, height, glow):
 
 # Frente: pie muy claro, hueco oscuro bajo la cresta (da la curva de la ola) y cresta clara.
 front = skin(11, 48, 40, lambda x, y: 0.56 - 0.62 * np.exp(-((y - 0.56) / 0.13) ** 2) * (1 - 1.6 * np.abs(x - 0.5) ** 1.5)
-             + 0.28 * np.exp(-(y / 0.22) ** 2) + 0.16 * (y > 0.72))
+             + 0.28 * np.exp(-(y / 0.22) ** 2) + 0.10 * (y > 0.72), 6)
 # Espalda: lo que ve quien lanza. Toda viva, mas clara hacia arriba.
 back = skin(12, 48, 40, lambda x, y: 0.42 + 0.22 * y)
 side = skin(13, 36, 40, lambda x, y: 0.40 + 0.24 * np.exp(-(y / 0.25) ** 2) + 0.18 * (y > 0.75))

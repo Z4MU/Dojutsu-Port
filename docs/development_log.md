@@ -7107,3 +7107,13 @@ Tests en verde. **Falta en partida:** `tools/pruebas/djt256.json`, junto con la 
 - Diferencia con el datapack: 140 particulas por extremo en vez de 1200.
 
 Probado en NeoForge y Fabric con un modelo prestado. Escenas en `tools/pruebas/djt303.json`.
+
+### DJT-255 y DJT-256: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal con `tools/pruebas/djt256.json`; fotos revisadas.
+
+- **Fireproof:** bien orientada, cara y pecho libres, sigue puesta poco antes de los 10 s y después desaparece. No se ve
+  en primera persona. Coste y enfriamiento, sin probar en partida.
+- **Ola:** crece hacia arriba sin hundirse. De frente y al doble quedaban placas lisas y el hueco parecía una boca: se
+  añaden 11 llamas (pecho, labio y lenguas que cuelgan) y parches más pequeños en la textura del frente. **Este retoque
+  aún no se ha visto en partida.**
