@@ -7257,3 +7257,8 @@ El port las tenia como un area que ralentizaba. En el datapack encierran al ser 
   su centro esta a 2.5 en la de agua.
 - Probado en los dos loaders (`djt306.json`, `djt306_reabrir.json`): el terreno queda identico a una copia previa, con
   cofre lleno y antorcha, tambien tras cerrar y reabrir. Sin probar: con otro jugador dentro y dos jaulas solapadas.
+
+## 2026-12-23 · DJT-307 — El modelo de la mano miraba al hombro
+
+Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
+vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.

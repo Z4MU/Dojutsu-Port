@@ -41,7 +41,7 @@ public final class AttachedVisualLayer extends RenderLayer<AbstractClientPlayer,
             if (entry.value().attach() == VfxAttach.HAND) {
                 getParentModel().translateToHand(player.getMainArm(), poseStack);
                 poseStack.translate(0.0F, PALM, 0.0F);
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F)); // la nariz del modelo sale de la palma
+                poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F)); // +Y del brazo es hacia la mano: la nariz sale de la palma
             } else {
                 getParentModel().body.translateAndRotate(poseStack);
                 poseStack.translate(0.0F, BODY_CENTER, 0.0F);
