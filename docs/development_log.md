@@ -7246,3 +7246,16 @@ bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
 
 Lo encontro el chat de Viento. En tercera persona el +Z de los modelos en la mano apuntaba hacia el hombro (giro de +90 en
 vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8). No se notaba con modelos simetricos.
+
+## 2026-12-23 · DJT-290 — El Chidori tiene modelo
+
+Primer modelo de Rayo, sin lámina: sale de la ficha 3.22 y de lo que contestó el investigador. El usuario aprobó el borrador.
+
+- **Masa blanca que tapa la mano** (4 cubos cruzados, centrados 3 unidades detrás de la palma) y 6 planos de rayos por su
+  centro. Rayos de 0,5 a 0,8 bloques desde el centro, más largos hacia el brazo. Blanco con borde celeste; nada de lila.
+- **Los rayos saltan:** cada fotograma de la textura (16, de 128×128, 2 ticks) es un dibujo distinto. Basta un modelo; no
+  hacen falta fotogramas de modelo. `spin` 0.
+- `tools/modelos/rayos.py`: líneas quebradas y estrellas, para el resto de Rayo. `chidori_textura.py` pinta la textura y
+  lleva las piezas que `montar.py` monta en Blockbench.
+- Sustituye a las chispas de la mano (`vfxCount` 0). La embestida, el daño y el golpe no cambian.
+- **No incluido:** la cinta de luz que en la serie deja al correr; el modelo es el mismo parado y corriendo.
