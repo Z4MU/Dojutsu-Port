@@ -1,0 +1,198 @@
+{
+ "libres": [
+  "wind/drilling_air_bullet"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -10 14 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -12 199 -6 12 199 50 grass_block",
+    "fill -12 200 -6 12 207 50 air",
+    "fill -8 200 16 8 206 16 stone_bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "primera_vuelo",
+   "vista": "primera",
+   "fotos": [
+    4,
+    7,
+    10,
+    16,
+    24,
+    36,
+    46,
+    49,
+    53,
+    64
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "lado",
+   "vista": "camara:-7,202.2,7,-90,0",
+   "fotos": [
+    10,
+    16,
+    21,
+    26
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "espera",
+   "vista": "primera",
+   "fotos": [
+    45
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "vacas_2_4_7",
+   "vista": "camara:9,205,-1,45,25",
+   "fotos": [
+    1,
+    12,
+    18,
+    24,
+    32,
+    42,
+    48,
+    54,
+    64
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon cow 2.5 200 5.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "summon cow -3.5 200 8.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "summon cow 7.5 200 8.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "@2 dojutsujutsu cast drilling_air_bullet",
+    "@62 execute as @e[type=cow] run data get entity @s Pos",
+    "@62 execute as @e[type=cow] run data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "vacas_primera",
+   "vista": "primera",
+   "fotos": [
+    12,
+    20,
+    30,
+    42,
+    50,
+    64
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon cow 2.5 200 5.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "summon cow -3.5 200 8.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "summon cow 7.5 200 8.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "@2 dojutsujutsu cast drilling_air_bullet",
+    "@62 execute as @e[type=cow] run data get entity @s Pos",
+    "@62 execute as @e[type=cow] run data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "choque",
+   "vista": "camara:-7,203,9,-50,8",
+   "fotos": [
+    40,
+    45,
+    47,
+    49,
+    52,
+    56,
+    60,
+    66
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "noche_espera",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "noche_lado",
+   "vista": "camara:-6,202.2,5,-60,0",
+   "fotos": [
+    12,
+    18
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "noche_choque",
+   "vista": "camara:-7,203,9,-50,8",
+   "fotos": [
+    30,
+    34,
+    40
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}

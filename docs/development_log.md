@@ -7780,7 +7780,8 @@ aprobado por el usuario, que eligió el radio.
 
 Visto en los dos loaders y aprobado por el usuario en partida, con un cambio ya hecho: la cúpula se aclara **solo por
 dentro** (opacidad del 89 % al 44 %), porque quien quedaba dentro lo veía todo blanco.
-**Falta ver en fotos:** `cupula_dentro` con el cambio, `vuelo_arriba` (sentido del giro) y las de noche.
+**Cerrado:** los dos retoques vistos en los dos loaders, el giro medido en fotos (horario, puntas atrasadas) y la cúpula por
+dentro aprobada por el usuario en partida.
 
 ## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
 
@@ -7960,3 +7961,20 @@ Para Hidden Mist (DJT-284) y Breathing Underwater (DJT-285).
 
 Visto en los dos loaders con modelos prestados (`tools/pruebas/djt319.json`): la vaca de dentro queda ciega y la de fuera no, se
 le pasa al acabar, y las burbujas no salen fuera del agua. En Minecraft la ceguera apenas cambia lo que hace un mob.
+
+## 2026-12-23 · DJT-263 — Drilling Air Bullet, una burbuja que arrastra
+
+Burbuja de aire hueca con un remolino de arcos blancos y estelas rectas; al chocar, una bola de humo gris de 3 bloques. Aspecto
+corregido por el investigador (ficha 3.12, que describía por error la bala de agua de Gamabunta) y aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario:** como el datapack. Velocidad 0,36 (antes 1,8), sin daño (antes 9), 800 ticks de
+  enfriamiento (antes 200), y arrastra a quien atrapa hasta chocar (`dragRadius` 3, `dragReach` 5, DJT-318).
+- **Nace pequeña y crece:** de 0,5 a 1,2 bloques en 15 ticks (`growTo` 2,4). A esa velocidad, a tamaño completo tapaba la
+  pantalla. La hitbox crece igual.
+- **Solo caras exteriores:** con una capa interior translúcida se dibujaba una cuadrícula sobre la burbuja.
+- **Arcos en hélice**, a unos 27 grados: perpendiculares al vuelo parecían aros de barril.
+- **Humo:** modelo 13461, subido 1,1 bloques en `display.ground`, porque `ImpactModel` lo centra en el suelo. Tonos lisos por
+  bulto y algo translúcido: con manchas, o más oscuro y opaco, parecía piedra.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt263.json`), y decidir si la duración depende de la afinidad, como en el
+datapack; ahora son 100 ticks fijos.

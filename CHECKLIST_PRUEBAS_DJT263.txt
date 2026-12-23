@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-263 (Drilling Air Bullet)
+====================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 100
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast drilling_air_bullet      (40 segundos de enfriamiento)
+
+  [ ] 1  Al lanzarla sale un soplo de aire y una burbuja pequena que crece hasta 1,2 bloques. No tapa la pantalla.
+  [ ] 2  Es transparente, con un remolino blanco que gira y estelas rectas detras. Avanza despacio.
+  [ ] 3  Se distingue contra el cielo, contra la hierba y de noche.
+  [ ] 4  Un mob a 2 bloques de su camino queda atrapado y viaja con ella.
+  [ ] 5  Cuando ya lleva a uno, atrapa tambien a los que esten a 4 bloques. A mas de 6, no.
+  [ ] 6  No hace dano a quien arrastra.
+  [ ] 7  Al chocar con un bloque suelta a todos y deja un destello blanco y una bola de humo gris que se va enseguida.
+  [ ] 8  El humo parece humo, no una roca.
+  [ ] 9  Lanzada al cielo, a los 5 segundos revienta sola.
+  [ ] 10 Lanzada al agua, revienta al tocarla.
