@@ -7475,3 +7475,10 @@ Para Hidden Mist (DJT-284) y Breathing Underwater (DJT-285).
 
 Visto en los dos loaders con modelos prestados (`tools/pruebas/djt319.json`): la vaca de dentro queda ciega y la de fuera no, se
 le pasa al acabar, y las burbujas no salen fuera del agua. En Minecraft la ceguera apenas cambia lo que hace un mob.
+
+## 2026-12-23 · DJT-330 — Tres arreglos al ver los modelos en el juego
+
+- `"trailDensity"` (0 a 1, def. 1): cuantos copos suelta la estela de viento. Drilling Air Bullet es tan lenta que se amontonaban
+  delante de quien la lanza y le tapaban la burbuja.
+- `impactModel3d` contra un muro se quedaba a la altura del choque: la busqueda del suelo empezaba dentro de la pared.
+- Las burbujas de Breathing Underwater bajan con la cara al nadar o agacharse.
