@@ -7452,3 +7452,14 @@ La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 
 - `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
   frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
 - `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
+
+### DJT-270: Rock Gun, más grande (2026-12-23)
+
+En primera persona se alejaba al mismo ritmo que crecía y siempre parecía pequeña. Aprobado por el usuario: de 0,6 a 1,8
+bloques (antes, de 0,4 a 1,2). Solo cambian la escala del modelo y la hitbox. El vuelo recto lo pone el chat principal.
+
+## 2026-12-23 · DJT-310 — Rock Gun vuela recta
+
+- A 1,2 bloques por tick y sin gravedad, como `rock_gun/move.mcfunction` (doce pasos de 0,1). Antes caia en arco y, al
+  crecer hasta 1,8 bloques, tocaba el suelo enseguida.
+- Pendiente, del datapack: duracion segun la afinidad y dano a todos a 5 bloques en cada tick.

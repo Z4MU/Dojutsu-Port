@@ -12,7 +12,7 @@ PREPARACION
       /dojutsuchakra full
 
   [ ] 1  /dojutsujutsu cast rock_gun : sale un pedrusco gris pardo, no un bloque de adoquin.
-  [ ] 2  Sale pequeno y crece en el aire. Tras unos 12 ticks (medio segundo) mide algo mas de un bloque.
+  [ ] 2  Sale pequeno y crece en el aire. Tras unos 12 ticks (medio segundo) mide casi dos bloques (1,8).
   [ ] 3  Gira despacio y no late.
   [ ] 4  Suelta trocitos grises alrededor, sin tapar la roca.
   [ ] 5  En primera persona no tapa la pantalla al salir y la parte de atras se ve bien, no negra.
@@ -21,5 +21,7 @@ PREPARACION
   [ ] 8  La Bala de fuego se ve y suena igual que antes (/dojutsunatures grant fire y cast fire_bullet).
   [ ] 9  Con otro jugador: ve y oye lo mismo que tu.
 
-NO ES DE ESTE TICKET: la roca aun cae en arco y solo dana al chocar. El vuelo recto, la duracion y el dano a 5 bloques
-del datapack los hace el chat principal.
+  [ ] 10 Vuela en linea recta hacia donde miras, sin caer (DJT-310).
+
+NO ES DE ESTE TICKET: la roca solo dana al chocar. La duracion segun la afinidad y el dano a 5 bloques del datapack los
+hara el chat principal.
