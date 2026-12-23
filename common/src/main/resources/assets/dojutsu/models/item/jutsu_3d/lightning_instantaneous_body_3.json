@@ -1,0 +1,48 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/lightning_instantaneous_body",
+		"particle": "dojutsu:item/jutsu_3d/lightning_instantaneous_body"
+	},
+	"elements": [
+		{
+			"name": "chispa_a",
+			"from": [2, 15, 8],
+			"to": [14, 21, 8],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [7, 9, 4, 10.5], "texture": "#0"},
+				"south": {"uv": [4, 9, 7, 10.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chispa_b",
+			"from": [8, 15, 2],
+			"to": [8, 21, 14],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [4, 10.5, 7, 12], "texture": "#0"},
+				"west": {"uv": [7, 10.5, 4, 12], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "rayos",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		},
+		{
+			"name": "suelo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		}
+	]
+}

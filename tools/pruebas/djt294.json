@@ -1,0 +1,215 @@
+{
+ "datapack": {
+  "jutsu/lightning/lightning_instantaneous_body.json": {
+   "id": "lightning_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "lightning",
+    "amount": 0
+   },
+   "category": "lightning",
+   "effect": "teleport",
+   "effectParams": {
+    "minRange": 5.0,
+    "maxRange": 7.0,
+    "cooldownGroup": "body_flicker",
+    "sound": "minecraft:entity.lightning_bolt.impact",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "vfxModel3d": true,
+    "vfxModelScale": 2.0,
+    "vfxModelOffsetY": 0,
+    "vfxLifetimeTicks": 8,
+    "vfxGrow": false,
+    "arrivalFrames": 3,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 4,
+     "frameTicks": 2
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant lightning",
+    "kill @e[type=cow]",
+    "forceload add 970 970 1030 1030",
+    "tp @s 1000 152 1000"
+   ]
+  },
+  {
+   "nombre": "suelo",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill 985 149 985 1015 149 1015 grass_block",
+    "tp @s 1000.5 150 1000.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "salida",
+   "vista": "camara:996.5,152.2,1003.5,-126,28",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "llegada_espalda",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "llegada_frente",
+   "vista": "frente",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "anochece",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set midnight",
+    "tp @s 1000.5 150 1000.5 0 0"
+   ]
+  },
+  {
+   "nombre": "noche_salida",
+   "vista": "camara:996.5,152.2,1003.5,-126,28",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "noche_llegada",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 1000.5 150 1000.5 0 0",
+    "@2 dojutsujutsu cast lightning_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}

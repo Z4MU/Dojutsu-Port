@@ -7495,6 +7495,7 @@ bloques (antes, de 0,4 a 1,2). Solo cambian la escala del modelo y la hitbox. El
   crecer hasta 1,8 bloques, tocaba el suelo enseguida.
 - Pendiente, del datapack: duracion segun la afinidad y dano a todos a 5 bloques en cada tick.
 
+
 ## 2026-12-23 · DJT-291 — El Raikiri tiene modelo
 
 Aprobado por el usuario sobre el borrador. Sale de la ficha 3.23 y de las respuestas del investigador.
@@ -7577,6 +7578,41 @@ lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no
 Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt281.json`).
 
 
+
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt293.json`; el golpe y la lentitud, a mano.
+
+### DJT-292 y DJT-293: en partida, en los dos loaders (2026-12-23)
+
+Fotos revisadas. Lightning Bolt: siempre hay alguna chispa, también de espaldas. Drilling Hand: se lee como bola de púas,
+separada de la pierna, y en primera persona deja libre la mira pero llena la esquina inferior derecha. **Sin comprobar:** los
+dos golpes, la lentitud, el apagado y la noche de Drilling Hand.
+
+### DJT-270: Rock Gun, más grande (2026-12-23)
+
+En primera persona se alejaba al mismo ritmo que crecía y siempre parecía pequeña. Aprobado por el usuario: de 0,6 a 1,8
+bloques (antes, de 0,4 a 1,2). Solo cambian la escala del modelo y la hitbox. El vuelo recto lo pone el chat principal.
+
+## 2026-12-23 · DJT-310 — Rock Gun vuela recta
+
+- A 1,2 bloques por tick y sin gravedad, como `rock_gun/move.mcfunction` (doce pasos de 0,1). Antes caia en arco y, al
+  crecer hasta 1,8 bloques, tocaba el suelo enseguida.
+- Pendiente, del datapack: duracion segun la afinidad y dano a todos a 5 bloques en cada tick.
+
+### DJT-270: el chapoteo de Rock Gun (2026-12-23)
+
+En las fotos de DJT-310 la roca sí cae al agua, pero las gotas azules no se distinguían. Más gotas y espuma blanca. Falta
+verlo en partida (`roca_agua`).
+
+## 2026-12-23 · DJT-271 — Earth Instantaneous Body, una corona de terrones
+
+Segundo modelo de Tierra. El anime no tiene versión de tierra de esta técnica: es la propuesta de la ficha 3.29, corregida
+con el investigador (*Hiding Like a Mole* como guía) y aprobada por el usuario sobre el segundo borrador.
+
+- **Modelo:** 4 losas inclinadas hacia fuera, 4 terrones, tierra removida y 8 trozos sueltos, todos desiguales. El centro
+  queda libre para quien salta. El suelo está en la y = 8 del modelo: `vfxModelOffsetY` 0.
+- **Cuatro fotogramas** de 4 ticks (brota, arriba, se abre, se hunde): 3309 y 13091 a 13093. Sin giro ni latido.
+- Siguen las partículas y el sonido del datapack. **Sin polvo**, decisión del usuario: se verá en partida.
 
 ### DJT-310, segunda vuelta: el disparo de Rock Gun (2026-12-23)
 
@@ -7810,6 +7846,12 @@ aprobados por el usuario. No cambia a quién encierra ni que la caja se queda ha
 - **Diez fotogramas** de 2 ticks: 3306 y 13061 a 13069. `closeTicks` 18 y modelo de 20: los bloques salen detrás de él.
 - **Sonido y polvo:** temblor (`jutsu.earth` grave) al lanzar; al cerrarse, el golpe pesado de la maza y 100 cascotes (DJT-316).
 
+### DJT-292 y DJT-293: estado (2026-12-23)
+
+- **DJT-293 cerrado:** el usuario probó Drilling Hand en partida y aprueba el modelo con su tamaño actual.
+- **DJT-292 sigue abierto:** el rayo del cielo de Lightning Bolt al golpear se queda como en el datapack mientras el usuario
+  lo piensa.
+
 ## 2026-12-23 · DJT-316 — La prision suena y levanta polvo al cerrarse
 
 `"close": { "sound", "soundVolume", "soundPitch", "soundRange", "dust" }` en la familia prision, opcional: pasa en el instante en
@@ -7881,3 +7923,16 @@ que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
 
 Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
 modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
+
+## 2026-12-23 · DJT-294 — El Cuerpo instantáneo de rayo tiene modelo
+
+Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el investigador vio en Storm 4.
+
+- **Al irse** (8 ticks): cuatro rayos cruzados, se juntan, haz, chispa a la altura del pecho. **Al llegar** (6 ticks,
+  `arrivalFrames: 3`): rodean el cuerpo, se abren y se deshacen. Repetir la salida al revés no valía: el cuerpo la tapa.
+- Siete modelos con una sola textura; `lightning_instantaneous_body_textura.py` la pinta y lleva las piezas de cada uno.
+  Modelos y no textura animada, para que empiece siempre por el primer fotograma.
+- `vfxGrow` false: la forma ya cambia sola y dura muy poco. Salto, espera, sonido y chispas, sin cambios.
+- **No incluido:** la silueta negra con la que aparece en Storm 4; pide código compartido.
+
+**Falta en partida:** `tools/pruebas/djt294.json`.

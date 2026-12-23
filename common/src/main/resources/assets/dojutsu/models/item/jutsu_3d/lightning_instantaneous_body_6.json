@@ -1,0 +1,125 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/lightning_instantaneous_body",
+		"particle": "dojutsu:item/jutsu_3d/lightning_instantaneous_body"
+	},
+	"elements": [
+		{
+			"name": "rayo_0_a",
+			"from": [0, 8, 10],
+			"to": [6, 26, 10],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [3, 8, 10]},
+			"faces": {
+				"north": {"uv": [1.5, 4.5, 0, 9], "texture": "#0"},
+				"south": {"uv": [0, 4.5, 1.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_0_b",
+			"from": [3, 8, 7],
+			"to": [3, 26, 13],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [3, 8, 10]},
+			"faces": {
+				"east": {"uv": [0, 4.5, 1.5, 9], "texture": "#0"},
+				"west": {"uv": [1.5, 4.5, 0, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_1_a",
+			"from": [10, 8, 6.5],
+			"to": [16, 26, 6.5],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [13, 8, 6.5]},
+			"faces": {
+				"north": {"uv": [3, 4.5, 1.5, 9], "texture": "#0"},
+				"south": {"uv": [1.5, 4.5, 3, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_1_b",
+			"from": [13, 8, 3.5],
+			"to": [13, 26, 9.5],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [13, 8, 6.5]},
+			"faces": {
+				"east": {"uv": [1.5, 4.5, 3, 9], "texture": "#0"},
+				"west": {"uv": [3, 4.5, 1.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_2_a",
+			"from": [7.5, 8, 12],
+			"to": [13.5, 26, 12],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [10.5, 8, 12]},
+			"faces": {
+				"north": {"uv": [4.5, 4.5, 3, 9], "texture": "#0"},
+				"south": {"uv": [3, 4.5, 4.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_2_b",
+			"from": [10.5, 8, 9],
+			"to": [10.5, 26, 15],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [10.5, 8, 12]},
+			"faces": {
+				"east": {"uv": [3, 4.5, 4.5, 9], "texture": "#0"},
+				"west": {"uv": [4.5, 4.5, 3, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_3_a",
+			"from": [2.5, 8, 4],
+			"to": [8.5, 26, 4],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [5.5, 8, 4]},
+			"faces": {
+				"north": {"uv": [6, 4.5, 4.5, 9], "texture": "#0"},
+				"south": {"uv": [4.5, 4.5, 6, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "rayo_3_b",
+			"from": [5.5, 8, 1],
+			"to": [5.5, 26, 7],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [5.5, 8, 4]},
+			"faces": {
+				"east": {"uv": [4.5, 4.5, 6, 9], "texture": "#0"},
+				"west": {"uv": [6, 4.5, 4.5, 9], "texture": "#0"}
+			}
+		},
+		{
+			"name": "luz",
+			"from": [2.4, 8.15, 2.4],
+			"to": [13.6, 8.15, 13.6],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [0, 9, 4, 13], "texture": "#0"},
+				"down": {"uv": [0, 9, 4, 13], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "rayos",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7]
+		},
+		{
+			"name": "suelo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [8]
+		}
+	]
+}
