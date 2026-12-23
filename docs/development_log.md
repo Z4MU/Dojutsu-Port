@@ -7277,6 +7277,7 @@ fogonazo y la estela alrededor. El usuario aprobó la Bala de fuego con las foto
 - Con saltos tan largos, el destino se comprueba mejor: nunca sobre agua, lava, fuego o el vacio, ni fuera del borde del
   mundo; y en el Nether se busca hueco a la altura de quien salta, no en el tejado de piedra base.
 
+
 ## 2026-12-23 · DJT-270 — Rock Gun, un pedrusco que crece al volar
 
 Primer modelo de Tierra. Aspecto según la ficha 3.27 de la investigación visual (*Iwadeppō*); forma y color aprobados por
@@ -7299,6 +7300,12 @@ el usuario sobre el borrador, con la espalda algo más clara. En el anime salen 
 - **Estela `water`:** `dolphin` como en el datapack, gotas y salpicadura al chocar, al tocar agua y al agotarse.
 - `agua.py`: piezas para pintar agua animada, como `llamas.py` para el fuego.
 - Sin cambiar aquí: velocidad, daño alrededor y duración, que vuelven a lo del datapack en otro ticket.
+
+De lado, de frente y en diagonal se lee bien, y levanta polvo al chocar. En primera persona los trozos de la estela salían
+muy oscuros y tapaban la roca. Aprobado por el usuario: 3 trozos por tick en vez de 10, por detrás de la roca, apartados de
+ella y nunca a menos de 2,5 bloques de unos ojos, y 6 de polvo claro. El estallido no cambia. Falta verlo.
+
+## 2026-12-23 · DJT-308 — Los cinco Cuerpos Parpadeantes, como en el datapack
 
 Build y tests en verde. **Falta:** verlo en partida (`tools/pruebas/djt280.json`) y que el usuario apruebe la forma.
 
