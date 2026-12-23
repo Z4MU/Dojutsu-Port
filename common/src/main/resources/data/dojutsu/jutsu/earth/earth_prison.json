@@ -9,6 +9,6 @@
     "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.6, "soundRange": 16.0,
     "close": { "sound": "minecraft:item.mace.smash_ground_heavy", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.7, "soundRange": 16.0, "dust": 100 },
     "vfxParticle": "minecraft:dust_plume", "vfxCount": 30, "vfxSpread": 3.0,
-    "vfxModel3d": true, "vfxModelScale": 1.5, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 20, "vfxGrow": false,
+    "vfxModel3d": true, "vfxModelScale": 1.5, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 20, "vfxGrow": false, "vfxWorldLight": true,
     "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 2 } }
 }

@@ -7902,6 +7902,7 @@ persona no tapa la vista. Sin mirar: de frente, desde arriba y con dos jugadores
 
 El usuario lo probó en el juego y lo aprueba sin cambios. Con él quedan terminados los modelos de Fuego previstos.
 
+
 ### DJT-274: el color de la caja (2026-12-23)
 
 En las primeras fotos se notaba el paso del modelo a los bloques. Dos causas:
@@ -7915,6 +7916,7 @@ En las primeras fotos se notaba el paso del modelo a los bloques. Dos causas:
 Build y tests en verde. Visto en los dos loaders, y salió un fallo: a la altura de los ojos había dos huecos por los que se veían
 el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia abajo; ya están. **Falta:** volver a ver
 `prision_primera` y que lo pruebe el usuario.
+
 
 ## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
 
@@ -7978,3 +7980,8 @@ corregido por el investigador (ficha 3.12, que describía por error la bala de a
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt263.json`), y decidir si la duración depende de la afinidad, como en el
 datapack; ahora son 100 ticks fijos.
+
+### DJT-274: cerrado (2026-12-23)
+
+Aprobado por el usuario en partida, con su velocidad y sus sonidos. Pidió que de noche las losas no se vieran más claras que la
+caja: `vfxWorldLight` (DJT-317), visto en los dos loaders de día, de noche y con antorchas.
