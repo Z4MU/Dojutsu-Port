@@ -7042,3 +7042,20 @@ persona no tapa la vista. A igual pose, NeoForge y Fabric muestran la lava en mo
 
 **Pendiente:** el humo de la estela `fire` nace en el centro de la bola, justo en la línea de quien lanza, y le tapa el
 dibujo. Conviene abrirlo hacia los lados.
+
+## 2026-12-23 · DJT-255 — La Gran aniquilación, con el estilo nuevo, y el humo a los lados
+
+El usuario aprobó el estilo de DJT-254 y el orden de los siguientes modelos.
+
+- **La ola se enrosca.** Cuerpo de 22 cajas en capas con perfil de ola: base ancha, pecho que retrocede, cresta que
+  avanza y un labio que cae. Los lados quedan más atrás que el centro, así que el frente es una proa.
+- **28 llamas recortadas:** cresta dentada, lenguas por la espalda, barridas hacia delante en los lados y espuma al pie.
+- **Textura animada de 128×128** proyectada sobre el cuerpo: parches amarillos sobre naranja, también por detrás, que
+  es lo que ve quien lanza. Lo oscuro se reduce al hueco bajo la cresta.
+- Misma hitbox (1,0), escala y apoyo en el suelo que en DJT-253.
+- **Humo:** en `fire` y `dragon_fire` nace a 0,9 bloques del eje de vuelo y se abre. Antes salía justo entre quien
+  lanza y su bola, y tapaba el dibujo.
+- `tools/modelos/llamas.py` (pintar fuego animado) y `montar.py` (montar, exportar y fotografiar en Blockbench), para los
+  siguientes.
+
+Tests en verde. **Falta en partida:** `tools/pruebas/djt255.json`.

@@ -1,0 +1,48 @@
+"""Montar en Blockbench un modelo de caras proyectadas y planos de llama."""
+import json, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blockbench import Blockbench
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/") + "/"
+bb = Blockbench()
+def open_project(name):
+    if not bb.js("(()=>{const p=ModelProject.all.find(p=>p.name=='%s'); if(p){p.select();return true} return false})()" % name):
+        bb.js("Blockbench.read(['%stools/modelos/%s.bbmodel'],{readtype:'text'},f=>loadModelFile(f[0])); 1" % (R, name)); time.sleep(3)
+    assert bb.js("Project.name") == name
+def build(name, els, groups, display=None):
+    open_project(name)
+    js = """(()=>{ const E=%s; Undo.initEdit({outliner:true,elements:Cube.all,textures:Texture.all}); Project.java_block_version='1.9.0';
+Cube.all.slice().forEach(c=>c.remove()); Group.all.slice().forEach(g=>g.remove()); Project.texture_width=16; Project.texture_height=16;
+const t=Texture.all[0]; t.fromPath('%scommon/src/main/resources/assets/dojutsu/textures/item/jutsu_3d/%s.png');
+t.namespace='dojutsu'; t.folder='item/jutsu_3d'; t.particle=true; t.uv_width=16; t.uv_height=16; t.frame_time=2;
+const G={}; %s.forEach(n=>G[n]=new Group({name:n,origin:[8,8,8]}).init());
+E.forEach(e=>{ const faces={}; ['north','south','east','west','up','down'].forEach(s=>{ const f=e.faces[s];
+ faces[s]= f? {uv:f.uv,rotation:f.rotation||0,texture:t.uuid} : {texture:null}; });
+ const r=[0,0,0]; if(e.rot) r['xyz'.indexOf(e.rot[0])]=e.rot[1];
+ new Cube({name:e.name,from:e.from,to:e.to,origin:e.rot?e.rot[2]:[8,8,8],rotation:r,shade:false,autouv:0,box_uv:false,faces}).init().addTo(G[e.g]); });
+Canvas.updateAll(); Undo.finishEdit('%s'); return Cube.all.length; })()""" % (json.dumps(els), R, name, json.dumps(groups), name)
+    n = bb.js(js)
+    for slot, d in (display or {}).items(): bb.call("set_display_transform", dict(slot=slot, **d))
+    return n
+def export(name):
+    for c, p in (("java_block", "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d/%s.json"), ("project", "tools/modelos/%s.bbmodel")):
+        assert "wrote" in bb.call("export_model", {"codec_id": c, "path": R + p % name, "overwrite": True, "max_content_length": 0})
+def shots(out, cams, frame=None, size=470, crop=.5):
+    """Fotos sin sombreado (como en el juego desde DJT-301)."""
+    from PIL import Image
+    prev = bb.js("(()=>{const v=settings.shading.value; settings.shading.set(false); return v})()")
+    off = [v["id"] for v in json.loads(bb.call("list_views"))["views"] if v["kind"] == "offscreen"]
+    v = off[0] if off else json.loads(bb.call("create_offscreen_view", {}))["view"]["id"]
+    ims = []
+    try:
+        if frame is not None: bb.js("(()=>{const t=Texture.all[0]; t.currentFrame=%d; TextureAnimator.update([t]); return 1})()" % frame)
+        time.sleep(.3)
+        for p, t in cams:
+            bb.call("set_camera_angle", {"view": v, "projection": "perspective", "position": p, "target": t, "max_size": 700}, out + ".tmp.png")
+            im = Image.open(out + ".tmp.png").convert("RGBA"); b = Image.new("RGBA", im.size, (120, 160, 215, 255)); b.alpha_composite(im)
+            w, h = b.size; c = int(h * crop); ims.append(b.crop((w//2-c, h//2-c, w//2+c, h//2+c)).resize((size, size)).convert("RGB"))
+    finally:
+        bb.js("(()=>{settings.shading.set(%s); return 1})()" % json.dumps(prev))
+    o = Image.new("RGB", (size * min(3, len(ims)), size * -(-len(ims) // 3)))
+    for i, im in enumerate(ims): o.paste(im, (i % 3 * size, i // 3 * size))
+    if out.endswith(".png"): o.save(out)
+    return o
