@@ -7510,3 +7510,9 @@ DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta ver
 - **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
   lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
 - Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.
+
+### DJT-292 y DJT-293: estado (2026-12-23)
+
+- **DJT-293 cerrado:** el usuario probó Drilling Hand en partida y aprueba el modelo con su tamaño actual.
+- **DJT-292 sigue abierto:** el rayo del cielo de Lightning Bolt al golpear se queda como en el datapack mientras el usuario
+  lo piensa.
