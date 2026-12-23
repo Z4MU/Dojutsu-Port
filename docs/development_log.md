@@ -7260,3 +7260,9 @@ el usuario sobre el borrador, con la espalda algo más clara. En el anime salen 
 - **Sin cambiar, distinto del datapack:** cae en arco, dura 100 ticks y solo daña al chocar. Lo hará el chat principal.
 
 **Falta en partida:** `tools/pruebas/djt270.json`.
+
+### DJT-270: en partida, en los dos loaders (2026-12-23)
+
+De lado, de frente y en diagonal se lee bien, y levanta polvo al chocar. En primera persona los trozos de la estela salían
+muy oscuros y tapaban la roca. Aprobado por el usuario: 3 trozos por tick en vez de 10, por detrás de la roca, apartados de
+ella y nunca a menos de 2,5 bloques de unos ojos, y 6 de polvo claro. El estallido no cambia. Falta verlo.

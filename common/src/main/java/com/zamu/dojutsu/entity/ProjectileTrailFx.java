@@ -40,6 +40,12 @@ public final class ProjectileTrailFx {
     /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
     private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
 
+    /** El de su estela, mas claro que la roca (DJT-270). */
+    private static final Vector3f ROCK_TRAIL_DUST = new Vector3f(0.74F, 0.70F, 0.64F);
+
+    /** Radio minimo del tubo de {@link ProjectileTrail#EARTH}: recien salida, la roca es mas pequena que esto. */
+    private static final double EARTH_TRAIL_RADIUS = 0.6D;
+
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
     private static final int RING_FLAMES = 16;
 
@@ -83,7 +89,7 @@ public final class ProjectileTrailFx {
             // Nada pegado a los ojos de un jugador (DJT-252): con polvo de tamano 1.2 y tanta dispersion, en los
             // primeros ticks la estela nacia a menos de un bloque de la camara de quien lanza y cada particula se
             // veia como un cuadrado de medio metro, tapando un tercio de la pantalla.
-            if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
+            if (nearAnyEye(level, from, TRAIL_EYE_CLEARANCE)) {
                 return;
             }
             double tube = Math.max(DRAGON_TRAIL_RADIUS, radius);
@@ -98,8 +104,16 @@ public final class ProjectileTrailFx {
             // Humo pequeno: el grande, uno por tick, formaba cuadros negros que tapaban el modelo (prueba de DJT-250).
             openSmoke(level, from, to, radius, 0.03D, random);
         } else if (trail == ProjectileTrail.EARTH) {
-            scatter(level, rubble(), from, to, 10, radius, random); // los 10 por tick del datapack
-            scatter(level, new DustParticleOptions(ROCK_DUST, 0.8F), from, to, 3, radius, random);
+            // El datapack soltaba 10 trozos por tick, pero el juego los oscurece y a quien lanza le tapaban la roca
+            // (prueba en partida de DJT-270): 3, por detras de ella y apartados, y polvo claro para que se lea.
+            Vec3 back = to.subtract(from).normalize().scale(-radius);
+            Vec3 start = from.add(back);
+            if (nearAnyEye(level, start, TRAIL_EYE_CLEARANCE)) {
+                return;
+            }
+            double tube = Math.max(EARTH_TRAIL_RADIUS, radius * 1.4D);
+            scatter(level, rubble(), start, to.add(back), 3, tube, random);
+            scatter(level, new DustParticleOptions(ROCK_TRAIL_DUST, 0.8F), start, to.add(back), 6, tube, random);
         }
     }
 
@@ -246,8 +260,8 @@ public final class ProjectileTrailFx {
         return new BlockParticleOption(ParticleTypes.BLOCK, Blocks.LIGHT_GRAY_TERRACOTTA.defaultBlockState());
     }
 
-    /** Bloques alrededor de los ojos de un jugador en los que la estela de fuego de dragon no suelta nada. */
-    private static final double DRAGON_TRAIL_CLEARANCE = 2.5D;
+    /** Bloques alrededor de los ojos de un jugador en los que las estelas de dragon y de tierra no sueltan nada. */
+    private static final double TRAIL_EYE_CLEARANCE = 2.5D;
 
     /** Si el punto esta a menos de {@code radius} de los ojos de algun jugador del nivel (en cliente: los visibles). */
     private static boolean nearAnyEye(Level level, Vec3 at, double radius) {
