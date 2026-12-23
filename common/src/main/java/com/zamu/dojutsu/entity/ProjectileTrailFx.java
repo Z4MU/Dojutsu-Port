@@ -39,6 +39,9 @@ public final class ProjectileTrailFx {
 
     /** Polvo de roca, el gris pardo del modelo de Rock Gun (DJT-270). */
     private static final Vector3f ROCK_DUST = new Vector3f(0.53F, 0.48F, 0.42F);
+    // Los dos azules claros de la textura del chorro (tools/modelos/agua.py, DJT-280).
+    private static final Vector3f WATER_CYAN = new Vector3f(0.36F, 0.74F, 0.93F);
+    private static final Vector3f WATER_FOAM = new Vector3f(0.94F, 0.98F, 1.0F);
 
     /** Llamas del anillo de salida de {@link ProjectileTrail#DRAGON_FIRE}. */
     private static final int RING_FLAMES = 16;
@@ -100,6 +103,14 @@ public final class ProjectileTrailFx {
         } else if (trail == ProjectileTrail.EARTH) {
             scatter(level, rubble(), from, to, 10, radius, random); // los 10 por tick del datapack
             scatter(level, new DustParticleOptions(ROCK_DUST, 0.8F), from, to, 3, radius, random);
+        } else if (trail == ProjectileTrail.WATER) {
+            if (nearAnyEye(level, from, DRAGON_TRAIL_CLEARANCE)) {
+                return; // pegadas a la camara de quien lanza, unas gotas tapan media pantalla (DJT-252)
+            }
+            // El datapack soltaba 150 "dolphin" por tick en un punto; repartidas por el tramo bastan unas pocas.
+            scatter(level, ParticleTypes.DOLPHIN, from, to, 10, radius, random);
+            scatter(level, new DustParticleOptions(WATER_CYAN, 0.5F), from, to, 4, radius, random);
+            scatter(level, ParticleTypes.SPLASH, from, to, 4, radius, random);
         }
     }
 
@@ -149,7 +160,23 @@ public final class ProjectileTrailFx {
                     at.x, at.y, at.z, (int) (12 * size), 0.5D * size, 0.3D * size, 0.5D * size, 0.04D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS,
                     1.5F, 0.6F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.WATER) {
+            splash(level, at, size);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.8F, 1.2F + level.random.nextFloat() * 0.2F);
         }
+    }
+
+    /** Salpicadura de agua: gotas que caen, espuma y algo de bruma (DJT-280). */
+    private static void splash(ServerLevel level, Vec3 at, double size) {
+        level.sendParticles(ParticleTypes.SPLASH,
+                at.x, at.y, at.z, (int) (60 * size), 0.4D * size, 0.3D * size, 0.4D * size, 0.2D);
+        level.sendParticles(new DustParticleOptions(WATER_FOAM, 1.0F),
+                at.x, at.y, at.z, (int) (16 * size), 0.35D * size, 0.35D * size, 0.35D * size, 0.0D);
+        level.sendParticles(new DustParticleOptions(WATER_CYAN, 1.2F),
+                at.x, at.y, at.z, (int) (16 * size), 0.45D * size, 0.45D * size, 0.45D * size, 0.0D);
+        level.sendParticles(ParticleTypes.CLOUD,
+                at.x, at.y, at.z, (int) (6 * size), 0.2D * size, 0.2D * size, 0.2D * size, 0.05D);
     }
 
     /**
@@ -196,6 +223,10 @@ public final class ProjectileTrailFx {
                 level.sendParticles(ParticleTypes.FLAME, start.x, start.y, start.z, 0,
                         push.x, push.y, push.z, 0.1D);
             }
+        } else if (trail == ProjectileTrail.WATER) {
+            // Agudo: agua a presion, no un chapuzon.
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.PLAYERS,
+                    0.7F, 1.6F + level.random.nextFloat() * 0.2F);
         }
     }
 
@@ -225,6 +256,12 @@ public final class ProjectileTrailFx {
                     at.x, at.y, at.z, 24, 0.4D, 0.2D, 0.4D, 0.05D);
             level.playSound(null, at.x, at.y, at.z, water ? SoundEvents.GENERIC_SPLASH : SoundEvents.STONE_BREAK,
                     SoundSource.PLAYERS, water ? 0.8F : 0.4F, 0.9F + level.random.nextFloat() * 0.2F);
+            return;
+        }
+        if (trail == ProjectileTrail.WATER) { // no se apaga: se deshace en gotas, y contra el agua, con chapoteo
+            splash(level, at, water ? 1.0D : 0.5D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS,
+                    water ? 0.8F : 0.3F, 1.0F + level.random.nextFloat() * 0.2F);
             return;
         }
         if (!trail.isFire()) {
