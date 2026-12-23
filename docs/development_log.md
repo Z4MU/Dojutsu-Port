@@ -6957,3 +6957,56 @@ El usuario veía los modelos simples. Muestra del estilo nuevo, a partir de `doc
 Modelo en Blockbench (`tools/modelos/great_fireball.bbmodel`); la textura la pinta
 `tools/modelos/great_fireball_textura.py`. `tools/modelos/blockbench.py` es el cliente del MCP, que se había perdido
 con los temporales. Build verde, 1169 tests. **Falta la pasada en partida:** animación y recorte no están probados.
+
+## 2026-12-23 · DJT-248 — El dojutsu se ve en la cara
+
+Hasta ahora ningún ojo se dibujaba: encenderlo y apagarlo (DJT-230) solo cambiaba bonos. DJT-237 (el editor de
+posición) constaba como bloqueado por falta de overlay **y de arte**; lo segundo no era cierto, el resource pack
+original trae los iris de 64×64. Se portan los 26 que usa el mod.
+
+- **Aspecto** (`EyeAppearance`, pura): textura `textures/eye/<id>.png`. El Sharingan base enseña 1, 2 o 3 tomoe según
+  el uso (144001 / 216000, los umbrales de su coste) y la forma eterna añade `_eternal`.
+- **Lo ven todos** (`EyeLookPayload`): es lo primero del estado ninja que no va solo a su dueño. Viaja al cambiar, al
+  entrar y al salir. `PlayerNinjaData.setEye` levanta una marca **solo si cambia el aspecto**; el tick mira ese
+  booleano. Se manda a todo el servidor y no a quien lo tiene a la vista: son unos bytes muy de vez en cuando y evita
+  depender de los eventos de rastreo de cada loader.
+- **Render** (`EyeOverlayLayer`): dos cuadrados sobre la cara, por debajo de la capa exterior de la skin, cascos y
+  máscaras. `entityTranslucentEmissive` y no `eyes`: ese suma luz y el negro no se vería, así que el Sharingan
+  perdería los tomoe.
+- **Posición** (`EyePlacement`): un píxel sobre el iris de las skins estándar. Los modelos que colocaban el ojo en el
+  original no vienen en el RP, así que es decisión propia, comparada con 1.5 y 2 píxeles sobre cinco skins.
+
+**Fallo encontrado al arrancar el juego, que los tests no veían:** la marca de eterno sobrevive a cambiar de ojo, así
+que un Rinnegan que viene de un Mangekyō Eterno pedía `rinnegan_eternal` y salía invisible. Si la forma eterna no
+tiene textura se usa la normal.
+
+**Pendiente:** skins con los ojos en otro sitio (DJT-237, ya desbloqueado) o pintados en la capa exterior, que tapa el
+overlay.
+
+Comprobado **arrancando los dos clientes** con capturas del propio juego: Sharingan, Mangekyō, Eterno, Rinnegan de
+noche, casco y apagado. Falta con dos jugadores. `build` multiloader verde.
+
+## 2026-12-23 · DJT-249 — Modelos y partículas pegados al jugador
+
+Un buff o un golpe cargado soltaba su visual **donde se lanzó** y ahí se quedaba. Ahora acompaña al jugador: los buffs
+rodean el cuerpo y los golpes van en la mano, también en primera persona. Pedido por el chat de Fuego para Fireproof y
+base de la embestida del Chidori.
+
+- **Clave por jugador** (`AttachmentBook`, pura): repetirla renueva y conserva cuándo empezó, para que la animación no dé
+  un tirón. Fireproof dura 1 s sin enfriamiento, así que se relanza sin parar.
+- **Un paquete por lanzamiento** (`AttachedVisualPayload`, a todos): la cuenta atrás la lleva cada cliente. El servidor
+  lo recuerda solo para ponerlo al día a quien entra. Se quita al descargar el golpe, morir o desconectar.
+- **Sin entidad**: una capa del renderer del jugador, como el ojo (DJT-248). Una entidad persiguiendo al jugador iría un
+  tick por detrás.
+- **Primera persona**: `RenderHandEvent` en NeoForge; en Fabric no hay evento y va por mixin en el mismo punto.
+- Sin arte se ven las partículas de su afinidad. `breathing_underwater` y `shadowless_flight` no llevan aura: un minuto
+  de burbujas estorba, y el segundo te hace invisible.
+- `JutsuModelFrames` comparte los fotogramas entre proyectiles y visuales pegados.
+
+### Pruebas en el juego sin teclado (`tools/pruebas/`)
+
+Arranca los dos loaders en el monitor secundario, ejecuta escenas, saca fotos y se cierra. Con ella se ha comprobado
+este ticket y **la ola de DJT-247/253**: sale de los pies, sube el escalón, lo baja y choca con el muro, igual en los dos
+loaders. Falta ver si se mueve suave, que en fotos no se aprecia.
+
+`build` multiloader verde.

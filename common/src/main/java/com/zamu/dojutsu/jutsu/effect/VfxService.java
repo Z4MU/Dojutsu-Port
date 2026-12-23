@@ -10,6 +10,8 @@ import net.minecraft.nbt.FloatTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -67,11 +69,34 @@ public final class VfxService {
      *               uno propio: un jutsu de area de 10 bloques no puede verse igual que uno de 2
      */
     public static void play(ServerLevel level, JutsuEntry jutsu, Vec3 at, double radius) {
+        play(level, jutsu, at, radius, true);
+    }
+
+    /**
+     * El visual de un jutsu que se queda pegado a quien lo lanza (F11/DJT-249): el estallido de siempre al lanzar y
+     * despues el modelo o las particulas siguiendolo. Volver a lanzarlo lo renueva.
+     *
+     * @param key           identifica el visual entre los del jugador: repetirla lo renueva
+     * @param fallback      donde va si el jutsu no lo declara
+     * @param durationTicks cuanto dura si nadie lo quita antes
+     */
+    public static void playAttached(ServerLevel level, JutsuEntry jutsu, LivingEntity caster, String key,
+            VfxAttach fallback, int durationTicks) {
+        java.util.Optional<AttachedVisual> attached = caster instanceof ServerPlayer
+                ? EffectVfx.attached(jutsu, fallback, durationTicks) : java.util.Optional.empty();
+        // El modelo suelto en el sitio sobra si ya lo lleva puesto el jugador.
+        play(level, jutsu, caster.position(), 1.0D, attached.isEmpty());
+        attached.ifPresent(visual -> AttachedVisualService.start((ServerPlayer) caster, key, visual));
+    }
+
+    private static void play(ServerLevel level, JutsuEntry jutsu, Vec3 at, double radius, boolean withModel) {
         EffectVfx vfx = EffectVfx.parse(jutsu.effectParams().getAsJsonObject());
         double spread = vfx.spreadOr(radius);
         level.sendParticles(vfx.particleFor(jutsu.definition()), at.x, at.y + 0.5D, at.z,
                 vfx.count(), spread / 2.0D, 0.5D, spread / 2.0D, vfx.speed());
-        vfx.model().ifPresent(model -> spawnModel(level, vfx, model, at));
+        if (withModel) {
+            vfx.model().ifPresent(model -> spawnModel(level, vfx, model, at));
+        }
     }
 
     /** Atajo para el caso comun: el visual sale del propio caster. */

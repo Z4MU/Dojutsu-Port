@@ -17,6 +17,7 @@ Origen: `D:\Projectos claude\Dojutsu reverse\resource pack\assets\minecraft\`.
 | ☐ | `textures/item/learner/` | 24 | `textures/jutsu/learner/` | DJT-085c |
 | ☐ | `textures/item/weapon/` | 3 | `textures/weapons/` | DJT-085d |
 | ☐ | `textures/gui/clan/` | 14 | `textures/icon/clans/` | DJT-224 |
+| ☐ | `textures/eye/` | 26 | `textures/eyes/` + `textures/eyes/ms/` | DJT-248 |
 | ☐ | `textures/item/mask/` | 8 | `textures/masks/` | DJT-224 |
 | ☐ | `textures/item/ration_pills/` | 6 | `textures/food/military_rations_pills_*` | DJT-224 |
 | ☐ | `textures/item/throwable/` | 4 | `textures/weapons/` + `textures/item/weapons/` | DJT-224 |

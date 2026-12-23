@@ -41,7 +41,10 @@ public final class PrimedStrikeEffect implements JutsuEffect {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         // Ancla visual (F11/DJT-239): durante la carga no se veia NADA, asi que ni el jugador ni su rival
         // sabian que el golpe estaba armado. Radio corto: es un aura sobre uno mismo, no un area.
-        VfxService.playAt(level, jutsu, player, 1.0D);
+        // Desde DJT-249 va en la mano y dura lo que la ventana; al descargar el golpe se quita. Una sola clave para
+        // todos los golpes: armar otro sustituye al anterior, y su visual tambien.
+        VfxService.playAttached(level, jutsu, player, PrimedStrikeManager.VISUAL_KEY, VfxAttach.HAND,
+                params.primingTicks());
         PrimedStrikeManager.arm(player, jutsu.id(), params.damage(), params.primingTicks());
         params.sfx().play(level, player.getX(), player.getY(), player.getZ());
         player.displayClientMessage(Component.translatable("jutsu.dojutsu.primed"), true);

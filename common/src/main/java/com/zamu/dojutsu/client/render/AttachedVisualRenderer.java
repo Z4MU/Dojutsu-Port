@@ -1,0 +1,167 @@
+package com.zamu.dojutsu.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import com.zamu.dojutsu.client.ClientAttachedVisuals;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.jutsu.effect.AttachedVisual;
+import com.zamu.dojutsu.jutsu.effect.AttachmentBook;
+import com.zamu.dojutsu.jutsu.effect.VfxAttach;
+import dev.architectury.event.events.client.ClientTickEvent;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Lo que comparten las tres formas de ver un visual pegado (F11/DJT-249): el modelo, que dibujan la capa del jugador
+ * en tercera persona y la mano en primera, y las particulas, que suelta el tick. <b>Solo cliente.</b>
+ */
+public final class AttachedVisualRenderer {
+
+    private static final JutsuModelFrames FRAMES = new JutsuModelFrames();
+
+    /** Particulas por tick en la mano: pocas y concentradas, para que se lean como una bola. */
+    private static final int HAND_PARTICLES = 2;
+
+    private AttachedVisualRenderer() {
+    }
+
+    /** Engancha el reloj y las particulas al tick de cliente. */
+    public static void register() {
+        ClientTickEvent.CLIENT_POST.register(minecraft -> {
+            if (minecraft.level == null || minecraft.isPaused()) {
+                return;
+            }
+            ClientAttachedVisuals.tick();
+            if (!ClientAttachedVisuals.isEmpty()) {
+                minecraft.level.players().forEach(player -> emitParticles(minecraft, player));
+            }
+        });
+    }
+
+    /**
+     * Dibuja el modelo de un visual en el origen actual, con +Y hacia arriba. Con la misma animacion que un proyectil,
+     * salvo el crecimiento al salir: aqui no hay camara que esquivar, asi que se forma desde el primer tick.
+     */
+    static void drawModel(AttachmentBook.Entry<AttachedVisual> entry, AbstractClientPlayer player, float partialTick,
+            PoseStack poseStack, MultiBufferSource buffers) {
+        AttachedVisual visual = entry.value();
+        if (visual.model().isEmpty()) {
+            return;
+        }
+        ProjectileAnimationSpec anim = visual.animation();
+        int age = ClientAttachedVisuals.age(entry);
+        float time = age + partialTick;
+        float scale = visual.scale() * ProjectileAnimation.pulseScale(time, anim.pulseAmplitude(), anim.pulseRate())
+                * ProjectileAnimation.spawnScale(time + ProjectileAnimation.GROW_START_TICKS, anim.overshoot());
+        if (scale <= 0.0F) {
+            return;
+        }
+        poseStack.pushPose();
+        // En el cuerpo gira alrededor del jugador; en la mano, sobre el eje que sale de la palma.
+        Axis axis = visual.attach() == VfxAttach.BODY ? Axis.YP : Axis.ZP;
+        poseStack.mulPose(axis.rotationDegrees(ProjectileAnimation.rollDegrees(time, anim.spinDegreesPerTick())));
+        poseStack.scale(scale, scale, scale);
+        Minecraft.getInstance().getItemRenderer().renderStatic(
+                FRAMES.frame(visual.model(), ProjectileAnimation.frameIndex(age, anim.frames(), anim.frameTicks())),
+                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack, buffers,
+                player.level(), player.getId());
+        poseStack.popPose();
+    }
+
+    /**
+     * El visual de la mano en primera persona. Lo llama cada loader justo antes de dibujar esa mano, con la matriz en
+     * la camara: X a la derecha, Y arriba y Z hacia atras.
+     */
+    public static void renderFirstPerson(InteractionHand hand, float equipProgress, float partialTick,
+            PoseStack poseStack, MultiBufferSource buffers) {
+        AbstractClientPlayer player = Minecraft.getInstance().player;
+        if (hand != InteractionHand.MAIN_HAND || player == null || ClientAttachedVisuals.isEmpty()) {
+            return;
+        }
+        for (AttachmentBook.Entry<AttachedVisual> entry : ClientAttachedVisuals.of(player.getUUID())) {
+            if (entry.value().attach() == VfxAttach.HAND) {
+                poseStack.pushPose();
+                poseStack.translate(0.5D * side(player), -0.3D - equipProgress * 0.6D, -0.85D);
+                poseStack.scale(0.5F, 0.5F, 0.5F); // tan cerca de la camara, a tamano real taparia la vista
+                poseStack.mulPose(Axis.YP.rotationDegrees(180.0F)); // la nariz del modelo (+Z) hacia delante
+                drawModel(entry, player, partialTick, poseStack, buffers);
+                poseStack.popPose();
+            }
+        }
+    }
+
+    private static void emitParticles(Minecraft minecraft, AbstractClientPlayer player) {
+        if (player.isInvisible() || player.isSpectator()) {
+            return;
+        }
+        boolean ownEyes = player == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson();
+        for (AttachmentBook.Entry<AttachedVisual> entry : ClientAttachedVisuals.of(player.getUUID())) {
+            ParticleOptions particle = particle(entry.value().particle());
+            if (particle == null) {
+                continue;
+            }
+            if (entry.value().attach() == VfxAttach.HAND) {
+                emitAtHand(minecraft, player, particle, ownEyes);
+            } else {
+                emitAroundBody(minecraft.level, player, particle, ownEyes);
+            }
+        }
+    }
+
+    private static void emitAtHand(Minecraft minecraft, AbstractClientPlayer player, ParticleOptions particle,
+            boolean ownEyes) {
+        Vec3 hand;
+        if (ownEyes) {
+            Camera camera = minecraft.gameRenderer.getMainCamera();
+            Vec3 left = new Vec3(camera.getLeftVector());
+            hand = camera.getPosition().add(new Vec3(camera.getLookVector()).scale(0.9D))
+                    .add(left.scale(-0.5D * side(player))).add(new Vec3(camera.getUpVector()).scale(-0.35D));
+        } else {
+            hand = AttachmentAnchors.hand(player.position(), player.yBodyRot, player.isCrouching(), side(player));
+        }
+        RandomSource random = player.getRandom();
+        double spread = ownEyes ? 0.04D : 0.09D;
+        Vec3 motion = player.position().subtract(player.xo, player.yo, player.zo); // sigue a quien corre
+        for (int i = 0; i < HAND_PARTICLES; i++) {
+            minecraft.level.addParticle(particle, hand.x + motion.x + random.nextGaussian() * spread,
+                    hand.y + motion.y + random.nextGaussian() * spread,
+                    hand.z + motion.z + random.nextGaussian() * spread, 0.0D, 0.0D, 0.0D);
+        }
+    }
+
+    private static void emitAroundBody(ClientLevel level, AbstractClientPlayer player, ParticleOptions particle,
+            boolean ownEyes) {
+        RandomSource random = player.getRandom();
+        // En primera persona, solo por debajo de la vista: una llama junto a la camara tapa media pantalla (DJT-246).
+        double height = ownEyes ? player.getEyeHeight() * 0.5D : player.getBbHeight();
+        for (int i = 0; i < 2; i++) {
+            Vec3 at = AttachmentAnchors.around(player.position(), random.nextDouble() * Math.PI * 2.0D,
+                    random.nextDouble() * height);
+            level.addParticle(particle, at.x, at.y, at.z, 0.0D, 0.03D, 0.0D);
+        }
+    }
+
+    /** 1 si la mano principal es la derecha, -1 si es la izquierda. */
+    static int side(AbstractClientPlayer player) {
+        return player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
+    }
+
+    private static ParticleOptions particle(String id) {
+        ResourceLocation location = id.isEmpty() ? null : ResourceLocation.tryParse(id);
+        return location != null && BuiltInRegistries.PARTICLE_TYPE.get(location) instanceof ParticleOptions options
+                ? options : null;
+    }
+}

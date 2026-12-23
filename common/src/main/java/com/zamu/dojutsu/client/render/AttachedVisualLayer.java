@@ -1,0 +1,54 @@
+package com.zamu.dojutsu.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import com.zamu.dojutsu.client.ClientAttachedVisuals;
+import com.zamu.dojutsu.jutsu.effect.AttachedVisual;
+import com.zamu.dojutsu.jutsu.effect.AttachmentBook;
+import com.zamu.dojutsu.jutsu.effect.VfxAttach;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+
+/**
+ * Dibuja en tercera persona los modelos pegados a un jugador (F11/DJT-249): en la mano, siguiendo al brazo, o en el
+ * cuerpo. <b>Solo cliente.</b> La primera persona no pasa por aqui: ver
+ * {@link AttachedVisualRenderer#renderFirstPerson}.
+ */
+public final class AttachedVisualLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+
+    /** Del hombro a justo debajo de la mano, en el espacio del brazo. */
+    private static final float PALM = 12.0F / 16.0F;
+
+    /** Del cuello al centro del jugador (12 de los 24 pixeles de cuerpo y piernas), en el espacio del torso. */
+    private static final float BODY_CENTER = 8.0F / 16.0F;
+
+    public AttachedVisualLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
+        super(parent);
+    }
+
+    @Override
+    public void render(PoseStack poseStack, MultiBufferSource buffers, int packedLight, AbstractClientPlayer player,
+            float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw,
+            float headPitch) {
+        if (ClientAttachedVisuals.isEmpty() || player.isInvisible() || player.isSpectator()) {
+            return;
+        }
+        for (AttachmentBook.Entry<AttachedVisual> entry : ClientAttachedVisuals.of(player.getUUID())) {
+            poseStack.pushPose();
+            if (entry.value().attach() == VfxAttach.HAND) {
+                getParentModel().translateToHand(player.getMainArm(), poseStack);
+                poseStack.translate(0.0F, PALM, 0.0F);
+                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F)); // la nariz del modelo sale de la palma
+            } else {
+                getParentModel().body.translateAndRotate(poseStack);
+                poseStack.translate(0.0F, BODY_CENTER, 0.0F);
+                poseStack.mulPose(Axis.XP.rotationDegrees(180.0F)); // el modelo del jugador tiene la Y hacia abajo
+            }
+            AttachedVisualRenderer.drawModel(entry, player, partialTick, poseStack, buffers);
+            poseStack.popPose();
+        }
+    }
+}

@@ -1,0 +1,35 @@
+CHECKLIST DE PRUEBAS - DJT-248 (el dojutsu se ve en la cara)
+============================================================
+
+Hazlo en los DOS loaders. Rama: djt-248-ojo-en-la-cara, carpeta "Dojutsu Port-djt243".
+Mirate con F5 dos veces (de frente). Antes de cada ojo:  /dojutsuchakra full
+(si te quedas sin chakra el ojo se apaga solo y desaparece: es correcto)
+
+1. SE VE
+--------
+  [ ] 1.1  /dojutsudojutsu activate sharingan  -> los dos ojos rojos, cada uno sobre tu iris.
+  [ ] 1.2  /dojutsudojutsu use sharingan 150000  y luego  216000  -> 2 y 3 tomoe.
+  [ ] 1.3  /dojutsudojutsu activate mangekyo_itachi  y otros Mangekyo -> cada uno con su dibujo.
+  [ ] 1.4  /dojutsudojutsu eternal true  -> cambia al dibujo eterno.  Luego:  eternal false
+  [ ] 1.5  rinnegan, byakugan, tenseigan, ketsuryugan, rinne_sharingan.
+
+2. SE ENCIENDE Y SE APAGA
+-------------------------
+  [ ] 2.1  Tecla X -> el ojo desaparece de la cara; X otra vez -> vuelve.
+  [ ] 2.2  Con el ojo encendido, sal del mundo y vuelve a entrar -> sigue viendose.
+  [ ] 2.3  Muere y reaparece; ve al Nether y vuelve -> sigue viendose.
+
+3. SE MUEVE CON LA CABEZA
+-------------------------
+  [ ] 3.1  Mira arriba, abajo y a los lados, agachate, nada, duerme -> el ojo va pegado a la cara.
+  [ ] 3.2  De noche brilla.
+  [ ] 3.3  Con casco o mascara se ve por debajo, no por encima.
+  [ ] 3.4  Pocion de invisibilidad -> el ojo tampoco se ve.
+  [ ] 3.5  Alejate (o que se aleje el otro jugador) unos 20 bloques -> no parpadea de forma molesta.
+  [ ] 3.6  En primera persona no aparece nada raro.
+
+4. LO VEN LOS DEMAS (dos jugadores, LAN)  <- lo unico que no he podido probar yo
+-------------------------------------------------------------------------------
+  [ ] 4.1  El otro ve tu ojo, y ve como se apaga y se enciende.
+  [ ] 4.2  Si entra cuando tu ya lo tenias encendido, tambien lo ve.
+  [ ] 4.3  Si sales y vuelves a entrar, sigue bien.

@@ -43,6 +43,7 @@ public final class DeathHandler {
         if (!(entity instanceof ServerPlayer player)) {
             return EventResult.pass(); // ignora mobs
         }
+        com.zamu.dojutsu.jutsu.effect.AttachedVisualService.stopAll(player); // las auras mueren con el (DJT-249)
         if (!appliesPenalty(player.gameMode.getGameModeForPlayer())) {
             return EventResult.pass(); // creativo/espectador: sin penalizacion
         }

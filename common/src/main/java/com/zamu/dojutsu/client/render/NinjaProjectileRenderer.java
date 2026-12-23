@@ -4,18 +4,15 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
-import com.zamu.dojutsu.items.JutsuModelData;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomModelData;
 
 /**
  * Renderer de los proyectiles del mod (F11/DJT-240). <b>Solo cliente.</b>
@@ -50,8 +47,7 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
 
     private final ItemRenderer items;
 
-    /** Fotogramas ya creados, por su {@code CustomModelData} (DJT-243). */
-    private final java.util.Map<Integer, ItemStack> frameStacks = new java.util.HashMap<>();
+    private final JutsuModelFrames frames = new JutsuModelFrames();
 
     public NinjaProjectileRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -62,7 +58,7 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
     public void render(NinjaProjectile projectile, float entityYaw, float partialTick, PoseStack poseStack,
             MultiBufferSource buffers, int packedLight) {
         ItemStack stack = projectile.getItem();
-        if (!isWorldModel(stack)) {
+        if (!JutsuModelFrames.isWorldModel(stack)) {
             super.render(projectile, entityYaw, partialTick, poseStack, buffers, packedLight); // sprite: a camara
             return;
         }
@@ -88,32 +84,10 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
             return; // aun no ha empezado a formarse
         }
         poseStack.scale(scale, scale, scale);
-        ItemStack frame = frameStack(stack, ProjectileAnimation.frameIndex(projectile.tickCount, anim.frames(),
+        ItemStack frame = frames.frame(stack, ProjectileAnimation.frameIndex(projectile.tickCount, anim.frames(),
                 anim.frameTicks()));
         items.renderStatic(frame, ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
                 poseStack, buffers, projectile.level(), projectile.getId());
         poseStack.popPose();
-    }
-
-    /**
-     * El item con el modelo del fotograma pedido (DJT-243). El 0 es el propio item; los demas se crean una vez y
-     * se reutilizan, para no fabricar un {@code ItemStack} por proyectil y frame.
-     */
-    private ItemStack frameStack(ItemStack base, int frame) {
-        if (frame == 0) {
-            return base;
-        }
-        int model = JutsuModelData.frameModelOf(base.get(DataComponents.CUSTOM_MODEL_DATA).value(), frame);
-        return frameStacks.computeIfAbsent(model, cmd -> {
-            ItemStack copy = new ItemStack(base.getItem());
-            copy.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(cmd));
-            return copy;
-        });
-    }
-
-    /** Lleva un modelo 3D de jutsu (rango 3000+), no un sprite de vanilla. */
-    private static boolean isWorldModel(ItemStack stack) {
-        CustomModelData data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
-        return data != null && JutsuModelData.isWorldModel(data.value());
     }
 }

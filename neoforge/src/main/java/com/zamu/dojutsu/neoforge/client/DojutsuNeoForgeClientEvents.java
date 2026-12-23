@@ -1,10 +1,14 @@
 package com.zamu.dojutsu.neoforge.client;
 
 import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.client.render.AttachedVisualLayer;
+import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.registry.ModEntities;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.resources.PlayerSkin;
 import com.zamu.dojutsu.client.render.NinjaProjectileRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
@@ -36,5 +40,16 @@ public final class DojutsuNeoForgeClientEvents {
         event.registerEntityRenderer(ModEntities.SHINOBI.get(), ShinobiRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         event.registerEntityRenderer(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
+    }
+
+    /** El dojutsu sobre la cara (F11/DJT-248), en los dos modelos de jugador: brazos anchos y finos. */
+    @SubscribeEvent
+    static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        for (PlayerSkin.Model skin : event.getSkins()) {
+            if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
+                renderer.addLayer(new EyeOverlayLayer(renderer));
+                renderer.addLayer(new AttachedVisualLayer(renderer)); // auras y golpes (F11/DJT-249)
+            }
+        }
     }
 }

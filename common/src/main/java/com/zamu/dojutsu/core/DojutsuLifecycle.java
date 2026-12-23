@@ -150,6 +150,9 @@ public final class DojutsuLifecycle {
         // (no se pierde). Los numeros son data-driven, uno por ojo. F11/DJT-238.
         dispatcher.pipeline().register(new EyePassiveCostService());
 
+        // F11/DJT-248: reparte a todos el ojo que se ve en la cara, solo cuando cambia (TickPhase.UNLOCKS, la ultima).
+        dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.EyeLookService());
+
         // EP-SUSANOO: el Susanoo como ToggleableMode (TickPhase.DOJUTSU). Cobra chakra+fatiga por pulsos segun
         // el nivel y cae solo si el chakra no llega; sube de maestria con el uso. Se enciende desde el menu
         // ocular + tecla R (SusanooAbility), sin tecla nueva. DJT-120.
@@ -274,6 +277,7 @@ public final class DojutsuLifecycle {
         // de mundos distintos al cambiar de partida (DJT-079).
         LifecycleEvent.SERVER_STOPPING.register(server -> {
             LastCastRegistry.clear();
+            com.zamu.dojutsu.jutsu.effect.AttachedVisualService.clear(); // guarda ticks del mundo que se cierra (DJT-249)
             ChakraVisionService.clear(); // olvida los resaltados (los equipos viven en el scoreboard del mundo)
             DropCraftingService.reset(); // el contador del barrido tampoco cruza partidas (F9/DJT-206)
             DropUseService.reset(); // los items vigilados son del mundo que se cierra (F10/DJT-225)
@@ -291,9 +295,13 @@ public final class DojutsuLifecycle {
         WeaponAttributeService.updateInventory(player); // arma con daño acorde al nivel (armas obtenidas offline)
         UnlockService.onJoin(player); // puesta al dia de hitos que el modelo reactivo no pudo ver (F10/DJT-221)
         NinjaSync.sendFull(player); // snapshot completo al entrar (incluye la fase de onboarding)
+        com.zamu.dojutsu.dojutsu.EyeLookService.sendOthersTo(player); // los ojos de los que ya estaban (DJT-248)
+        com.zamu.dojutsu.jutsu.effect.AttachedVisualService.sendAllTo(player); // y sus auras y golpes (DJT-249)
     }
 
     private static void onQuit(ServerPlayer player) {
+        com.zamu.dojutsu.dojutsu.EyeLookService.forget(player); // los demas olvidan su ojo (F11/DJT-248)
+        com.zamu.dojutsu.jutsu.effect.AttachedVisualService.stopAll(player); // y sus auras (F11/DJT-249)
         MenuActionHandler.forget(player.getUUID()); // libera el estado anti-spam del menu
         EyeMenuHandler.forget(player.getUUID()); // libera el estado anti-spam del menu ocular (DJT-117)
         EyeAbilityService.forget(player.getUUID()); // libera el estado anti-spam del uso de habilidad (DJT-118)
@@ -351,6 +359,8 @@ public final class DojutsuLifecycle {
         EyeMenuHandler.register();           // C2S abrir/seleccionar + S2C vista del menu ocular (DJT-117)
         EyeAbilityService.register();        // habilidades oculares (Amaterasu) + C2S de uso (DJT-118)
         EyeToggleService.register();         // C2S de encender/apagar el dojutsu (F11/DJT-230)
+        com.zamu.dojutsu.jutsu.effect.AttachedVisualService.register(); // S2C a todos: auras y golpes (F11/DJT-249)
+        com.zamu.dojutsu.dojutsu.EyeLookService.register(); // S2C a todos: el ojo que se ve en la cara (F11/DJT-248)
         DialogueController.register();       // S2C abrir dialogo del Sabio + C2S eleccion de camino (F9/DJT-200)
     }
 }

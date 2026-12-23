@@ -1,0 +1,18 @@
+CHECKLIST DE PRUEBAS - DJT-249 (visuales pegados al jugador)
+===========================================================
+
+Rama: djt-249-pegado-al-jugador. Lo marcado con (foto) ya lo he comprobado yo en los dos loaders.
+
+PREPARACION (sin esto los jutsus no salen: hace falta naturaleza, afinidad y chakra)
+  /dojutsuchakra setmax 1000
+  /dojutsunatures grant fire        y lo mismo con lightning y wind
+  /dojutsunatures aff fire 500      y lo mismo con lightning y wind
+
+  [x] 1  (foto) /dojutsujutsu cast chidori -> chispas en la mano, en primera y en tercera persona.
+  [ ] 2  Corre, salta y gira con el Chidori: las chispas siguen a la mano sin quedarse atras.
+  [ ] 3  Golpea a un mob: las chispas desaparecen al descargar. Si no golpeas, a los 3 s.
+  [x] 4  (foto) /dojutsujutsu cast fireproof -> llamas alrededor durante 1 s.
+  [ ] 5  Relanzalo seguido: las llamas continuan, no se amontonan.
+  [ ] 6  /dojutsujutsu cast wind_mode (30 s): camina, y mira que no moleste a la vista en primera persona.
+  [ ] 7  Muere con un aura puesta: desaparece.
+  [ ] 8  Con dos jugadores: el otro ve tu aura y tu Chidori, tambien si entra mas tarde.
