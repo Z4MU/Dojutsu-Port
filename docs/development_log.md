@@ -7461,3 +7461,13 @@ aprobados por el usuario. No cambia a quién encierra ni que la caja se queda ha
 - **`vfxModelScale` 1.5:** a escala 1 un modelo no pasa de 3 bloques. El suelo está en la y = -12.
 - **Granito propio** en cuatro luces, las que Minecraft da a cada cara: el modelo va sin sombreado y los bloques no.
 - **Diez fotogramas** de 2 ticks: 3306 y 13061 a 13069. `closeTicks` 18 y modelo de 20: los bloques salen detrás de él.
+- **Sonido y polvo:** temblor (`jutsu.earth` grave) al lanzar; al cerrarse, el golpe pesado de la maza y 100 cascotes (DJT-316).
+
+## 2026-12-23 · DJT-316 — La prision suena y levanta polvo al cerrarse
+
+`"close": { "sound", "soundVolume", "soundPitch", "soundRange", "dust" }` en la familia prision, opcional: pasa en el instante en
+que aparece la caja (`closeTicks`). `dust` es cuantos trozos del bloque de la pared saltan a ras de suelo, por fuera. Lo pidio
+Earth Prison (DJT-274).
+
+Si el modelo lleva `vfxIntroFrames`, dura `closeTicks` mas que la caja: se deshace cuando los bloques ya no estan (Water Prison,
+DJT-283). La victima sigue encerrada los mismos `durationTicks`. Esto ultimo, sin ver en partida: falta el modelo.
