@@ -129,6 +129,7 @@
     { "predicate": { "custom_model_data": 3309 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body" },
     { "predicate": { "custom_model_data": 3314 }, "model": "dojutsu:item/jutsu_3d/fireproof" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },
+    { "predicate": { "custom_model_data": 3346 }, "model": "dojutsu:item/jutsu_3d/drilling_air_bullet" },
     { "predicate": { "custom_model_data": 3347 }, "model": "dojutsu:item/jutsu_3d/exploding_dragon_strike" },
     { "predicate": { "custom_model_data": 3348 }, "model": "dojutsu:item/jutsu_3d/rising_water_slicer" },
     { "predicate": { "custom_model_data": 3349 }, "model": "dojutsu:item/jutsu_3d/water_severing_wave" },
@@ -141,6 +142,7 @@
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
+    { "predicate": { "custom_model_data": 13461 }, "model": "dojutsu:item/jutsu_3d/drilling_air_bullet_humo" },
     { "predicate": { "custom_model_data": 14531 }, "model": "dojutsu:item/jutsu_3d/rasenshuriken_cupula" }
   ]
 }

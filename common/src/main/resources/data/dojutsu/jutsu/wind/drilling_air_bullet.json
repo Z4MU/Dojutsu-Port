@@ -1,3 +1,7 @@
-{ "id": "drilling_air_bullet", "chakraCost": 100, "cooldownTicks": 200,
+{ "id": "drilling_air_bullet", "chakraCost": 100, "cooldownTicks": 800,
   "affinity": { "nature": "wind", "amount": 100 }, "category": "wind", "effect": "projectile",
-  "effectParams": { "stopInWater": true, "speed": 1.8, "lifetimeTicks": 100, "damage": 9.0, "displayItem": "minecraft:phantom_membrane" } }
+  "effectParams": { "stopInWater": true, "speed": 0.36, "lifetimeTicks": 100, "displayItem": "minecraft:phantom_membrane",
+    "dragRadius": 3, "dragReach": 5, "launchGust": true,
+    "displayModel3d": true, "hitboxSize": 0.5, "growTo": 2.4, "growTicks": 15, "trail": "wind",
+    "animation": { "spin": 25, "pulseAmplitude": 0.0 },
+    "impactModel3d": true, "impactScale": 1.0, "impactLifetimeTicks": 15, "impactFlash": true, "impactSmoke": 16 } }

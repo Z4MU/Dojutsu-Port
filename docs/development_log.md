@@ -7513,3 +7513,20 @@ Para Drilling Air Bullet (DJT-263), que el usuario quiere como en el datapack: l
 
 Visto en los dos loaders con un modelo prestado y atrapando a 5 (`tools/pruebas/djt318.json`): arrastra, suelta contra el muro y en
 el aire. El ajuste a 3 y 5 se comprueba con el modelo de verdad.
+
+## 2026-12-23 · DJT-263 — Drilling Air Bullet, una burbuja que arrastra
+
+Burbuja de aire hueca con un remolino de arcos blancos y estelas rectas; al chocar, una bola de humo gris de 3 bloques. Aspecto
+corregido por el investigador (ficha 3.12, que describía por error la bala de agua de Gamabunta) y aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario:** como el datapack. Velocidad 0,36 (antes 1,8), sin daño (antes 9), 800 ticks de
+  enfriamiento (antes 200), y arrastra a quien atrapa hasta chocar (`dragRadius` 3, `dragReach` 5, DJT-318).
+- **Nace pequeña y crece:** de 0,5 a 1,2 bloques en 15 ticks (`growTo` 2,4). A esa velocidad, a tamaño completo tapaba la
+  pantalla. La hitbox crece igual.
+- **Solo caras exteriores:** con una capa interior translúcida se dibujaba una cuadrícula sobre la burbuja.
+- **Arcos en hélice**, a unos 27 grados: perpendiculares al vuelo parecían aros de barril.
+- **Humo:** modelo 13461, subido 1,1 bloques en `display.ground`, porque `ImpactModel` lo centra en el suelo. Tonos lisos por
+  bulto y algo translúcido: con manchas, o más oscuro y opaco, parecía piedra.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt263.json`), y decidir si la duración depende de la afinidad, como en el
+datapack; ahora son 100 ticks fijos.
