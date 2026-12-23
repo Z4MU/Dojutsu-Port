@@ -7365,3 +7365,9 @@ Lo piden Earth Dragon Blast (DJT-272) y Water Prison (DJT-283), aprobados por el
 
 Comprobado en los dos loaders con modelos prestados (`tools/pruebas/djt311.json`): el golem pasa de 100 a 89 entre los ticks
 5 y 13, y la jaula se levanta al segundo y se retira. Tickets del hub: DJT-310..319.
+
+## 2026-12-23 · DJT-313 — Un proyectil que crece ya no atraviesa a su objetivo
+
+Lo encontro el chat de Agua: la vaca de `choque_vaca` no recibia dano. Al crecer entre un tick y el siguiente, el centro del
+proyectil quedaba ya dentro de la caja del objetivo, y `AABB.clip` solo cuenta los tramos que entran. `RaycastHelper` cuenta
+ahora tambien a quien ya esta dentro. Afectaba a todos los que declaran `growTo`.
