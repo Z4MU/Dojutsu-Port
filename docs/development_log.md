@@ -7470,8 +7470,11 @@ aprobado por el usuario, que eligió el radio.
 - **`display.ground` del disco a 1,001:** Blockbench omite la escala si es 1, y `Jutsu3dFitTest` necesita el bloque.
 - El daño, la velocidad y el radio de explosión no cambian. En vuelo golpea la bola (0,45 bloques), no las aspas.
 
-**Falta en partida:** `tools/pruebas/djt262.json`: sentido del giro, cúpula por dentro y estela, que nace en las puntas de las
-aspas con `"trailRadius": 1.4` (DJT-315).
+- **Estela:** nace en las puntas de las aspas con `"trailRadius": 1.4` (DJT-315).
+
+Visto en los dos loaders y aprobado por el usuario en partida, con un cambio ya hecho: la cúpula se aclara **solo por
+dentro** (opacidad del 89 % al 44 %), porque quien quedaba dentro lo veía todo blanco.
+**Falta ver en fotos:** `cupula_dentro` con el cambio, `vuelo_arriba` (sentido del giro) y las de noche.
 
 ## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
 
