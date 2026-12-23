@@ -1,0 +1,275 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/wind/drilling_air_bullet.json": {
+   "id": "drilling_air_bullet",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "wind",
+    "amount": 0
+   },
+   "category": "wind",
+   "effect": "projectile",
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 0.36,
+    "lifetimeTicks": 100,
+    "displayItem": "minecraft:phantom_membrane",
+    "dragRadius": 3,
+    "dragReach": 5,
+    "launchGust": true,
+    "displayModel3d": true,
+    "hitboxSize": 0.5,
+    "growTo": 2.4,
+    "growTicks": 15,
+    "trail": "wind",
+    "animation": {
+     "spin": 25,
+     "pulseAmplitude": 0.0
+    },
+    "impactModel3d": true,
+    "impactScale": 1.0,
+    "impactLifetimeTicks": 15,
+    "impactFlash": true,
+    "impactSmoke": 16,
+    "trailDensity": 0.15
+   }
+  },
+  "jutsu/water/breathing_underwater.json": {
+   "id": "breathing_underwater",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 0
+   },
+   "category": "water",
+   "effect": "buff",
+   "effectParams": {
+    "effects": [
+     {
+      "id": "minecraft:water_breathing",
+      "seconds": 60,
+      "amplifier": 0
+     }
+    ],
+    "sound": "minecraft:entity.drowned.swim",
+    "soundSource": "player",
+    "soundVolume": 0.5,
+    "soundPitch": 0.0,
+    "soundRange": 8.0,
+    "vfxParticle": "minecraft:bubble_pop",
+    "vfxCount": 1,
+    "vfxModel3d": true,
+    "vfxModelScale": 1.0,
+    "vfxModelOffsetY": 2.0,
+    "vfxGrow": false,
+    "vfxLifetimeTicks": 36,
+    "vfxRepeatUnderwater": 60,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 9,
+     "frameTicks": 4
+    }
+   }
+  },
+  "jutsu/wind/rasenshuriken.json": {
+   "id": "rasenshuriken",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "wind",
+    "amount": 0
+   },
+   "category": "wind",
+   "effect": "projectile",
+   "effectParams": {
+    "speed": 1.2,
+    "lifetimeTicks": 100,
+    "radius": 6.0,
+    "damage": 18.0,
+    "displayItem": "minecraft:nether_star",
+    "sound": "dojutsu:jutsu.rasenshuriken",
+    "displayModel3d": true,
+    "hitboxSize": 0.45,
+    "trail": "wind",
+    "trailRadius": 1.4,
+    "animation": {
+     "axis": "y",
+     "tilt": 15,
+     "spin": -28,
+     "pulseAmplitude": 0.0
+    },
+    "impactModel3d": true,
+    "impactScale": 4.0,
+    "impactLifetimeTicks": 30,
+    "impactAnimation": {
+     "spin": 0,
+     "pulseAmplitude": 0.0
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -10 14 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "kill @e[type=cow]",
+    "kill @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -12 199 -6 12 199 50 grass_block",
+    "fill -12 200 -6 12 207 50 air",
+    "fill -8 200 16 8 206 16 stone_bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "vuelo",
+   "vista": "primera",
+   "fotos": [
+    10,
+    16,
+    24,
+    30,
+    36,
+    42,
+    49,
+    55
+   ],
+   "comandos": [
+    "dojutsunatures grant water",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "choque",
+   "vista": "camara:-7,203,9,-50,8",
+   "fotos": [
+    36,
+    45,
+    48,
+    50,
+    53,
+    57,
+    62
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "cupula",
+   "vista": "camara:-9,204,2,-40,14",
+   "fotos": [
+    12,
+    18,
+    24,
+    30
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "nadar_prep",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill 3 199 -4 7 202 8 glass",
+    "fill 4 200 -3 6 200 7 water",
+    "fill 4 201 1 6 201 1 water",
+    "tp @s 5.5 200 1.5 0 0"
+   ]
+  },
+  {
+   "nombre": "nadar_prep2",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill 4 201 1 6 201 1 glass"
+   ]
+  },
+  {
+   "nombre": "nadar",
+   "vista": "frente",
+   "fotos": [
+    5,
+    9,
+    13,
+    17,
+    21,
+    27
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast breathing_underwater"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set midnight",
+    "fill 3 199 -4 7 202 8 air",
+    "fill -12 199 -6 12 199 20 grass_block",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "choque_noche",
+   "vista": "camara:-7,203,9,-50,8",
+   "fotos": [
+    44,
+    48,
+    50,
+    53,
+    57
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast drilling_air_bullet"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}
