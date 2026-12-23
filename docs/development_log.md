@@ -7286,6 +7286,12 @@ vez de -90), al reves que en primera persona y que lo que dice el traspaso (§8)
   bloques de su camara, que al llegar de un salto largo aun esta en el origen. El datapack usaba `force`; ahora tambien.
 - Al llegar, quien salta ve un corro de particulas a su alrededor en vez de unas pocas a los pies.
 
+### DJT-309 y DJT-308, segunda vuelta
+
+- `"vfxArmPitch": <grados>` deja quieto el brazo que lleva el modelo mientras dura, en tercera persona (0 colgando, 90 al
+  frente, 180 en alto). Lo pide el Big Ball Rasengan: el usuario eligio el brazo en alto.
+- `"arrivalDensity"`: cuantas particulas ve quien llega de un teletransporte. El de viento baja de 6 a 1 por punto.
+
 ## 2026-12-23 · DJT-260 — El Rasengan, en la mano
 
 Primer modelo de Viento y primero con texturas **translúcidas**. Bola de 0,5 bloques posada en la palma (antes, solo nubes).
@@ -7307,8 +7313,8 @@ La pierna atravesaba un lado de la bola: se separa con `"vfxHandOffset": [0.16, 
 Bola de 1,5 bloques, celeste clara con el azul solo en el canto, centro blanco de casi media bola y rayas rectas como
 destellos. Corregido por el investigador sobre un borrador (ficha 3.15) y aprobado por el usuario.
 
-- **Postura elegida por el usuario:** brazo en alto y la bola encima de la palma. Usa `"vfxArmPitch": 163`, que lleva el chat
-  principal; sin él, la bola sale colgando del brazo y se mete en el suelo.
+- **Postura elegida por el usuario:** brazo en alto y la bola encima de la palma. Usa `"vfxArmPitch": 163` (DJT-309); sin
+  él, la bola sale colgando del brazo y se mete en el suelo.
 - **Canto azul sin contorno pintado:** una esfera celeste algo menor, solo con caras interiores, tapa el azul salvo en el
   borde. Se ve igual desde cualquier lado.
 - **Rayas:** cada una es una pieza girada (a 22,5 grados); dibujadas en un plano salían en zigzag.
