@@ -7383,3 +7383,66 @@ en el anime. Borrador aprobado por el usuario: tamaño, cuernos y dientes claros
   y se hunde él solo: `vfxGrow` false.
 - **Luz pintada** hacia -Z, para que la cara, que es lo que ve quien lanza, no quede en sombra.
 - **Partículas:** polvo (`dust_plume`) en vez de las estrellitas `crit` de la afinidad.
+- **Sonido:** el de los `evoker_fangs` del datapack, en cada víctima y al morder (DJT-315).
+
+## 2026-12-23 · DJT-280 — Water Severing Wave, un chorro de agua a presión
+
+- **Modelo:** es Suidanha, un chorro recto y fino que sale de la boca (ficha 3.39 de la investigación), no la ola ni la
+  esfera de la guía de arte. 23 piezas, 4,5 bloques de largo, con la espuma (`bola_*`) delante; hitbox 0,375.
+- **Transparencia:** solo parte del borde celeste (`VEIL_ALPHA` en `agua.py`). Es el primer modelo que la usa.
+- **Estela `water`:** `dolphin` como en el datapack, gotas y salpicadura al chocar, al tocar agua y al agotarse.
+- `agua.py`: piezas para pintar agua animada, como `llamas.py` para el fuego.
+- Sin cambiar aquí: velocidad, daño alrededor y duración, que vuelven a lo del datapack en otro ticket.
+
+Build y tests en verde. Visto en los dos loaders y forma aprobada por el usuario.
+
+**Retoque tras la primera tanda:** quien lanza apenas veía el chorro (vuela en su línea de mirada) y la salpicadura salía
+verdosa y rosada, porque `dust` varía cada canal de color por su cuenta. Ahora hay un soplo de espuma a cada lado al
+lanzar, más gotas alrededor de la estela y espuma blanca de verdad. La forma no cambia. Visto en los dos loaders y **aprobado por el usuario en partida (2026-12-23)**. Cerrado.
+
+## 2026-12-23 · DJT-281 — Rising Water Slicer, una hoja de picos de agua
+
+- **Modelo:** Mizu Kamikiri (ficha 3.38 de la investigación): cresta de picos en abanico, altos y casi rectos detrás y
+  tumbados delante. 18 piezas recortadas. El usuario eligió el color celeste; el anime es más blanco, pero se leía como hielo.
+- **Velocidad 0,36**, la del datapack (antes 1,2). Nace de 1,3 bloques de alto y llega a unos 3 (`growTo` 2,3 en 20 ticks). La
+  hitbox crece igual, de 0,6 a 1,38.
+- **Distinto del datapack:** `followGround`. Allí exigía estar en el suelo, pero iba hacia donde se miraba. Si al usuario no le
+  gusta, se quita.
+- Usa la estela `water` de DJT-280. Daño alrededor y duración por afinidad van en otro ticket.
+
+Build y tests en verde. Visto en los dos loaders: suelo, escalón, muro, agua y noche, bien. Dos cosas salieron de ahí:
+
+- **Espuma al lanzar:** quedaba flotando a la altura de los ojos, lejos de la hoja. Los jutsus de agua a ras de suelo ya no la
+  sueltan.
+- **Vaca atravesada sin daño:** al crecer entre dos ticks, el centro de la hoja podía quedar ya dentro de la caja engordada del
+  objetivo, y `AABB.clip` solo cuenta el rayo que entra desde fuera. Arreglado en `RaycastHelper` (DJT-313).
+
+Repetido en los dos loaders: sin nubes al lanzar, y la vaca pasa de 10 a 2 de vida. **Falta:** que lo pruebe el usuario.
+
+## 2026-12-23 · DJT-312 — Disco, estela de viento y modelo de impacto
+
+Codigo compartido para el Rasenshuriken (DJT-262), aprobado por el usuario.
+
+- **`animation.axis: "y"` y `animation.tilt`** (`ProjectileSpin`): el proyectil gira tumbado, con el borde de delante
+  levantado esos grados. La inclinacion va por fuera del giro. `spin` negativo = horario visto desde arriba.
+- **`trail: "wind"`**: copos blancos desde el borde del disco, con los sonidos de la carga de viento.
+- **`impactModel3d`, `impactScale`, `impactLifetimeTicks`, `impactAnimation`** (`ImpactModel`): un modelo donde choca, apoyado en
+  el suelo si lo hay a menos de 2,5 bloques. Usa el numero del segundo fotograma, asi que no admite `frames` mayor que 1. Al
+  encogerse suelta un estallido blanco. **Solo se ve: no hace dano.**
+- Los modelos puestos en el mundo se ven hasta 160 bloques; antes dejaban de dibujarse a unas decenas.
+- base-modelos incluye desde ahora arte-tierra y arte-agua: comparten el enum de estelas y chocaban en cada union.
+
+Visto en los dos loaders con modelos prestados (`tools/pruebas/djt312.json`); el cambio de polvo a copos, sin ver aun.
+
+## 2026-12-23 · DJT-314 — Un teletransporte puede llegar distinto de como se va
+
+`arrivalFrames: N`: la llegada usa N fotogramas propios, numerados detras de los de la salida y con su ritmo (Fire Transport,
+DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta verlo en partida con el modelo de fuego.
+
+## 2026-12-23 · DJT-315 — Tres ajustes que pidieron los modelos
+
+- **`trailRadius`** (proyectil, bloques): de donde nace la estela cuando el modelo es mas ancho que la caja con la que golpea
+  (las aspas del Rasenshuriken). Sin el, medio `hitboxSize`, como antes.
+- **`sound` en la familia de area:** con `vfxOn: "targets"` suena en cada victima a la vez que el dano; si no, una vez en quien
+  lanza. Earth Dragon Blast era mudo: el datapack invocaba `evoker_fangs`, que suenan solos al morder.
+- Un modelo puesto en el mundo se queda en su ultimo fotograma si vive un tick de mas; antes volvia al primero.

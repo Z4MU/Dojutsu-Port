@@ -124,6 +124,10 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private static final EntityDataAccessor<Byte> DATA_TRAIL =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BYTE);
 
+    /** Radio de la estela si no es el de la caja (DJT-315): un disco es mucho mas ancho que su bola. 0 = el de la caja. */
+    private static final EntityDataAccessor<Float> DATA_TRAIL_RADIUS =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+
     // Animacion del modelo 3D (F11/DJT-243). Sincronizada: el cliente no tiene los JSON de jutsu.
     private static final EntityDataAccessor<Float> DATA_SPIN =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
@@ -149,6 +153,12 @@ public class NinjaProjectile extends ThrowableItemProjectile {
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_GROW_DELAY =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.INT);
+
+    /** Giro de disco y su inclinacion ({@link ProjectileSpin}, F11/DJT-312). */
+    private static final EntityDataAccessor<Boolean> DATA_DISC =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> DATA_TILT =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
 
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
@@ -311,6 +321,27 @@ public class NinjaProjectile extends ThrowableItemProjectile {
                 this.entityData.get(DATA_FRAME_TICKS));
     }
 
+    /** Sobre que eje gira (F11/DJT-312); sin llamarlo, sobre el de vuelo. */
+    public NinjaProjectile withSpin(ProjectileSpin spin) {
+        this.entityData.set(DATA_DISC, spin.disc());
+        this.entityData.set(DATA_TILT, spin.tilt());
+        return this;
+    }
+
+    public ProjectileSpin spin() {
+        return new ProjectileSpin(this.entityData.get(DATA_DISC), this.entityData.get(DATA_TILT));
+    }
+
+    public NinjaProjectile withTrailRadius(float blocks) {
+        this.entityData.set(DATA_TRAIL_RADIUS, blocks);
+        return this;
+    }
+
+    private double trailRadius() {
+        float own = this.entityData.get(DATA_TRAIL_RADIUS);
+        return own > 0.0F ? own : this.getBbWidth() / 2.0D;
+    }
+
     /** La estela de este proyectil (sincronizada, la lee tambien el cliente). */
     public ProjectileTrail trail() {
         return ProjectileTrail.fromId(this.entityData.get(DATA_TRAIL));
@@ -428,7 +459,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         // quien lo lanza; ahi las particulas solo taparian la vista.
         if (this.level().isClientSide && this.tickCount >= 2) {
             ProjectileTrailFx.emitTrail(this.level(), this.trail(), centerBefore,
-                    this.getBoundingBox().getCenter(), this.getBbWidth() / 2.0D, this.random);
+                    this.getBoundingBox().getCenter(), this.trailRadius(), this.random);
         }
         if (this.level().isClientSide && ProjectileTrail.flightSoundDue(this.tickCount)) {
             ProjectileTrailFx.flightSound(this.level(), this.trail(), this, this.random);
@@ -550,7 +581,10 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_GROW_TICKS, ProjectileGrowth.NONE.ticks());
         builder.define(DATA_GROW_DELAY, ProjectileGrowth.NONE.delay());
         builder.define(DATA_TRAIL, ProjectileTrail.NONE.id());
+        builder.define(DATA_TRAIL_RADIUS, 0.0F);
         builder.define(DATA_FOLLOW_GROUND, false);
+        builder.define(DATA_DISC, false);
+        builder.define(DATA_TILT, 0.0F);
         ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;
         builder.define(DATA_SPIN, base.spinDegreesPerTick());
         builder.define(DATA_PULSE_AMPLITUDE, base.pulseAmplitude());
