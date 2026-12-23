@@ -16,7 +16,7 @@ Para lanzarlo:  /dojutsujutsu cast rasenshuriken
   [ ] 1  Al lanzarlo se forma un disco de 3 bloques con cuatro aspas y la bola en el centro. No tapa la pantalla.
   [ ] 2  Gira como un disco, no como un taladro, y va algo inclinado sin cabecear.
   [ ] 3  Visto desde arriba gira como las agujas del reloj: las puntas de las aspas quedan atras.
-  [ ] 4  Deja una estela de viento blanca, sin humo ni sonido de fuego.
+  [ ] 4  De las puntas sale una estela de viento blanca, sin humo ni sonido de fuego.
   [ ] 5  Lanzado en varias direcciones (norte, sur, arriba, abajo) se ve bien siempre.
   [ ] 6  Al chocar crece una cupula blanca de 6 bloques de radio y desaparece deprisa con un estallido blanco.
   [ ] 7  Los trazos de la cupula parecen un remolino, no un parpadeo.

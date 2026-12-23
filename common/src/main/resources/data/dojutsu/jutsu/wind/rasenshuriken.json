@@ -1,6 +1,6 @@
 { "id": "rasenshuriken", "chakraCost": 300, "cooldownTicks": 1200,
   "affinity": { "nature": "wind", "amount": 500 }, "category": "wind", "effect": "projectile",
   "effectParams": { "speed": 1.2, "lifetimeTicks": 100, "radius": 6.0, "damage": 18.0, "displayItem": "minecraft:nether_star", "sound": "dojutsu:jutsu.rasenshuriken",
-    "displayModel3d": true, "hitboxSize": 0.45, "trail": "wind",
+    "displayModel3d": true, "hitboxSize": 0.45, "trail": "wind", "trailRadius": 1.4,
     "animation": { "axis": "y", "tilt": 15, "spin": -28, "pulseAmplitude": 0.0 },
     "impactModel3d": true, "impactScale": 4.0, "impactLifetimeTicks": 30, "impactAnimation": { "spin": 0, "pulseAmplitude": 0.0 } } }
