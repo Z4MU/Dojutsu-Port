@@ -7483,3 +7483,7 @@ de la técnica de huida y la columna que se estrecha hasta un hilo. Borrador y d
 Fotos revisadas. Salida: brota, envuelve, se estrecha y acaba en hilo (el hilo, visto en Fabric; en NeoForge la foto cayó un
 poco antes). Llegada: se abre y se rompe en llamas sueltas, y en el tick 20 no queda nada. Los pies tocan el suelo y en primera
 persona no tapa la vista. Sin mirar: de frente, desde arriba y con dos jugadores. Falta que lo pruebe el usuario.
+
+### DJT-320 cerrado (2026-12-23)
+
+El usuario lo probó en el juego y lo aprueba sin cambios. Con él quedan terminados los modelos de Fuego previstos.
