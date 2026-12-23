@@ -7328,3 +7328,7 @@ Primer modelo de Rayo, sin lámina: sale de la ficha 3.22 y de lo que contestó 
   lleva las piezas que `montar.py` monta en Blockbench.
 - Sustituye a las chispas de la mano (`vfxCount` 0). La embestida, el daño y el golpe no cambian.
 - **No incluido:** la cinta de luz que en la serie deja al correr; el modelo es el mismo parado y corriendo.
+
+**Visto en los dos loaders** (fotos): las capas salen en orden, de día, de noche y en primera persona. Retoque posterior, aún sin
+ver en partida: la corona era del color del cielo claro y no se distinguía; ahora es más azul y más opaca.
+**Conocido:** con el brazo quieto, la pierna atraviesa un lado de la bola (la palma queda a 2 píxeles de ella).
