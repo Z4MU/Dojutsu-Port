@@ -7145,3 +7145,9 @@ posicion guardada. **Pendiente:** verlo desde un segundo jugador (criterio de ci
 - Mismo cráneo, hitbox (1,03), escala y números del jutsu que antes.
 
 Tests en verde. **Falta en partida:** `tools/pruebas/djt257.json`, que incluye la ola de frente ya retocada.
+
+### DJT-255: segundo retoque del frente de la ola (2026-12-23)
+
+Visto en los dos loaders el primero: ya no hay boca, pero quedaba una placa en el centro (dos llamas estaban dentro de
+`bola_base`) y la fila del pie se veía separada. Llamas sacadas por delante y pie pegado. Tests en verde; falta verlo
+en partida con `tools/pruebas/djt257.json`.
