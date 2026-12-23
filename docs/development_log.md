@@ -7481,3 +7481,12 @@ En las primeras fotos se notaba el paso del modelo a los bloques. Dos causas:
 - **La escena:** las cajas salían donde se acababa de quitar otra y la luz aún no había vuelto (en DJT-316, la vaca sale negra).
   Los bloques se veían a 0,76. No se oscurece el modelo por eso: a pleno sol saldría más oscuro que ellos. `djt274.json` usa
   ahora un sitio limpio para cada caja, a mediodía.
+
+## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
+
+`"vfxWorldLight": true`, opcional, en los modelos puestos en el mundo. Todos se dibujaban a plena luz, y de noche las losas de
+Earth Prison (DJT-274) se veian mas claras que la caja de granito que dejan. Cuando los bloques lo tapan conserva la ultima luz
+que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
+
+Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
+modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
