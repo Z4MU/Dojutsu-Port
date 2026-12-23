@@ -1,0 +1,85 @@
+package com.zamu.dojutsu.client;
+
+import dev.architectury.event.events.client.ClientTickEvent;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.world.entity.decoration.ArmorStand;
+
+/** Lo inyecta tools/pruebas/probar.py mientras dura la prueba y lo borra despues. NO COMMITEAR. */
+public final class ArnesDePruebas {
+    private record Escena(String nombre, String vista, float yaw, float pitch, List<Integer> fotos, String[] comandos) { }
+    private static List<Escena> escenas;
+    private static int espera, actual = -1, t;
+
+    public static void register() { ClientTickEvent.CLIENT_POST.register(ArnesDePruebas::tick); }
+
+    private static void tick(Minecraft mc) {
+        mc.options.pauseOnLostFocus = false;
+        if (mc.player == null || mc.getSingleplayerServer() == null) { return; }
+        if (escenas == null) { escenas = leer(mc); }
+        if (mc.screen != null) { mc.setScreen(null); }
+        if (++espera < 60) { return; }
+        if (actual < 0 || t > escenas.get(actual).fotos().get(escenas.get(actual).fotos().size() - 1)) {
+            if (++actual >= escenas.size()) { mc.stop(); return; }
+            t = 0; empezar(mc, escenas.get(actual));
+        }
+        Escena e = escenas.get(actual);
+        mirar(mc, e);
+        if (t == 12) { for (String c : e.comandos()) { ejecutar(mc, c); } } // 12 ticks para que asiente la vista
+        t++;
+        if (e.fotos().contains(t - 1)) {
+            Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), t - 1 - 12),
+                    mc.getMainRenderTarget(), m -> { });
+        }
+    }
+
+    private static void empezar(Minecraft mc, Escena e) {
+        mc.options.hideGui = !e.vista().equals("primera"); // F1 oculta tambien la propia mano
+        mc.setCameraEntity(mc.player);
+        String[] v = e.vista().split(":");
+        mc.options.setCameraType(switch (v[0]) {
+            case "frente" -> CameraType.THIRD_PERSON_FRONT;
+            case "espalda" -> CameraType.THIRD_PERSON_BACK;
+            default -> CameraType.FIRST_PERSON;
+        });
+        if (v[0].equals("camara")) { // camara:x,y,z,yaw,pitch en coordenadas del mundo
+            String[] p = v[1].split(",");
+            ArmorStand ojo = new ArmorStand(mc.level, Double.parseDouble(p[0]),
+                    Double.parseDouble(p[1]) - 1.7775, Double.parseDouble(p[2]));
+            ojo.setYRot(Float.parseFloat(p[3])); ojo.setXRot(Float.parseFloat(p[4])); ojo.setOldPosAndRot();
+            ojo.yHeadRot = ojo.yHeadRotO = ojo.getYRot();
+            mc.setCameraEntity(ojo);
+        }
+    }
+
+    private static void mirar(Minecraft mc, Escena e) {
+        mc.player.setYRot(e.yaw()); mc.player.setXRot(e.pitch());
+        mc.player.yHeadRot = e.yaw(); mc.player.yBodyRot = e.yaw();
+    }
+
+    private static List<Escena> leer(Minecraft mc) {
+        try {
+            List<Escena> out = new ArrayList<>();
+            for (String linea : Files.readAllLines(mc.gameDirectory.toPath().resolve("pruebas.txt"))) {
+                String[] c = linea.split("\\|", -1);
+                List<Integer> fotos = new ArrayList<>();
+                for (String f : c[4].split(",")) { fotos.add(Integer.parseInt(f) + 12); }
+                out.add(new Escena(c[0], c[1], Float.parseFloat(c[2]), Float.parseFloat(c[3]), fotos,
+                        c[5].isEmpty() ? new String[0] : c[5].split(";;")));
+            }
+            return out;
+        } catch (Exception ex) { throw new IllegalStateException(ex); }
+    }
+
+    private static void ejecutar(Minecraft mc, String comando) {
+        var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
+        server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
+            if (p != null) { server.getCommands().performPrefixedCommand(
+                    p.createCommandSourceStack().withPermission(4).withCallback((bien, n) -> {
+                        if (!bien || n == 0) { System.out.println("COMANDO FALLIDO: " + comando); } }), comando); } });
+    }
+}
