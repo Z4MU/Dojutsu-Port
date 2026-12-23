@@ -7878,3 +7878,6 @@ el cielo y el cubo de agua. Faltaban las caras de los escalones que miran hacia 
 `"vfxWorldLight": true`, opcional, en los modelos puestos en el mundo. Todos se dibujaban a plena luz, y de noche las losas de
 Earth Prison (DJT-274) se veian mas claras que la caja de granito que dejan. Cuando los bloques lo tapan conserva la ultima luz
 que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
+
+Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
+modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
