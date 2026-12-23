@@ -7259,3 +7259,12 @@ Primer modelo de Rayo, sin lámina: sale de la ficha 3.22 y de lo que contestó 
   lleva las piezas que `montar.py` monta en Blockbench.
 - Sustituye a las chispas de la mano (`vfxCount` 0). La embestida, el daño y el golpe no cambian.
 - **No incluido:** la cinta de luz que en la serie deja al correr; el modelo es el mismo parado y corriendo.
+
+### DJT-290: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal con `djt290.json`; fotos revisadas. Tapa la mano, la sigue al correr, brilla de noche y se apaga
+solo y al golpear (la vaca pasa de 100 a 88). En primera persona ocupa la esquina derecha y deja libre la mira.
+
+- **Con un objeto en la mano, asoma** por el centro de la masa. No es del modelo: habría que ocultar el objeto mientras dura
+  el golpe, en el sistema compartido. Pendiente de decidir.
+- Algún rayo atraviesa el torso y se le ve la punta por la espalda. Se deja: acortarlos hacia el cuerpo estropea la estrella.
