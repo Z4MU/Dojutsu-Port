@@ -7241,3 +7241,19 @@ Fotos de `djt258.json` revisadas: la Bala de fuego y la Gran bola se ven bien, y
 Golpe explosivo **seguía tapada**, por dos causas ya corregidas: el fogonazo de salida soltaba 10 llamas en la línea de
 tiro (ahora, una corona que se abre) y el tubo de la estela medía como la caja, más estrecho que la melena (mínimo 0,9
 bloques en `dragon_fire`). Falta verlo: `tools/pruebas/djt258b.json`.
+
+## 2026-12-23 · DJT-306 — Las prisiones de tierra y agua vuelven a encerrar
+
+El port las tenia como un area que ralentizaba. En el datapack encierran al ser vivo mas cercano (10 bloques).
+
+- **Familia nueva `prison`** (`PrisonEffect`): `range`, `shell`, `fill`, `radius`, `height`, `durationTicks`. Earth Prison:
+  granito 3x4x3, permanente. Water Prison: barrera 5x5x5 con 3x3x3 de agua, 500 ticks.
+- **Distinto del original, aprobado por el usuario:** la de agua devuelve el terreno y cada jaula lleva su tiempo.
+- `PrisonCages` (`SavedData` por dimension) guarda lo tapado: cerrar el mundo con una jaula en pie no deja paredes
+  irrompibles para siempre.
+- **Tambien distinto:** los bloques con contenido y los irrompibles no se tocan, y la victima se sube al suelo de la caja
+  (alli quedaba con los pies dentro de la pared).
+- `VfxService.playFor`: el modelo sale en la jaula y dura lo mismo. `vfxModelOffsetY` cuenta desde el suelo de la jaula;
+  su centro esta a 2.5 en la de agua.
+- Probado en los dos loaders (`djt306.json`, `djt306_reabrir.json`): el terreno queda identico a una copia previa, con
+  cofre lleno y antorcha, tambien tras cerrar y reabrir. Sin probar: con otro jugador dentro y dos jaulas solapadas.

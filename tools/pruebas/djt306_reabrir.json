@@ -1,0 +1,39 @@
+{
+ "libres": [
+  "water/water_prison",
+  "earth/earth_prison"
+ ],
+ "escenas": [
+  {
+   "nombre": "volver",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "tp @s 0.5 205 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "sigue",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "execute if block 0 202 7 water"
+   ]
+  },
+  {
+   "nombre": "tras_cerrar",
+   "vista": "camara:-7,204,1,-50,20",
+   "fotos": [
+    500
+   ],
+   "comandos": [
+    "@490 execute if blocks -3 199 3 3 205 11 -3 219 3 all"
+   ]
+  }
+ ]
+}
