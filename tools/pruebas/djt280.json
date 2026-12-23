@@ -193,18 +193,20 @@
   },
   {
    "nombre": "choque_agua",
-   "vista": "camara:5,203,8,50,15",
+   "vista": "camara:5,203,8,90,25",
    "fotos": [
-    9,
-    11,
-    13,
-    16
+    8,
+    10,
+    12,
+    15
    ],
    "comandos": [
-    "fill -2 199 11 2 204 15 glass hollow",
-    "fill -1 200 11 1 203 14 water",
+    "fill -2 198 5 2 198 12 stone",
+    "fill -2 199 5 2 199 12 water",
+    "tp @s 0.5 200 0.5 0 12",
     "dojutsujutsu cast water_severing_wave"
-   ]
+   ],
+   "pitch": 12
   },
   {
    "nombre": "fin",
