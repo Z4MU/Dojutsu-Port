@@ -34,7 +34,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * (pero el cast ya ocurrio, igual que spreadplayers podia dejarte cerca).
  *
  * <p>{@code arrivalDensity} (def. 6): particulas por punto del corro que ve quien llega. Las nubes del viento son
- * grandes y tapaban la vista, asi que declara 1.
+ * grandes y tapaban la vista, asi que declara 1. {@code flashCount} (def. 140): cuantas ven los demas, y quien lanza
+ * en el origen; por lo mismo, el viento declara menos (DJT-343).
  *
  * <h2>Cada Cuerpo Parpadeante suena a su naturaleza</h2>
  * {@code internal/rng_tp_particles} da a cada una su par sonido+particula, todos a 0.8 y <b>tono 2</b> en 8
@@ -53,7 +54,7 @@ public final class TeleportEffect implements JutsuEffect {
     private static final int CEILING_SEARCH = 24;
 
     /** El datapack soltaba 1200 de golpe; con estas se lee igual. */
-    private static final int PARTICLES = 140;
+    private static final int DEFAULT_FLASH = 140;
 
     /** El corro que ve en primera persona quien llega: en cuantos puntos y a que distancia de sus ojos. */
     private static final int RING = 24;
@@ -61,7 +62,7 @@ public final class TeleportEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, int ringDensity,
-            EffectSfx sfx) {
+            int flashCount, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -70,6 +71,7 @@ public final class TeleportEffect implements JutsuEffect {
                     GsonHelper.getAsInt(json, "invisibilitySeconds", 0),
                     GsonHelper.getAsString(json, "vfxBlock", ""),
                     GsonHelper.getAsInt(json, "arrivalDensity", 6),
+                    Math.max(1, GsonHelper.getAsInt(json, "flashCount", DEFAULT_FLASH)),
                     EffectSfx.parse(json));
         }
 
@@ -156,7 +158,8 @@ public final class TeleportEffect implements JutsuEffect {
             // Con "force", como el datapack: sin el, el cliente tira las que nacen a mas de 32 bloques de su camara, y al
             // llegar de un salto largo la camara aun esta en el origen (DJT-308).
             if (viewer != arriving) {
-                level.sendParticles(viewer, particle, true, at.x, at.y + 1.0D, at.z, PARTICLES, 0.45D, 0.8D, 0.45D, 0.02D);
+                level.sendParticles(viewer, particle, true, at.x, at.y + 1.0D, at.z, params.flashCount(),
+                        0.45D, 0.8D, 0.45D, 0.02D);
                 continue;
             }
             for (int i = 0; i < RING; i++) { // un corro alrededor: se ve al llegar y no tapa los ojos

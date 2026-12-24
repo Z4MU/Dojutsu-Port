@@ -21,6 +21,7 @@ public final class ArnesDePruebas {
         mc.options.pauseOnLostFocus = false;
         if (mc.player == null || mc.getSingleplayerServer() == null) { return; }
         if (escenas == null) { escenas = leer(mc); }
+        if (mc.player.isDeadOrDying()) { mc.player.respawn(); return; } // si no, la pantalla de muerte tapa todo lo que sigue
         if (mc.screen != null && (actual < 0 || !escenas.get(actual).nombre().startsWith("pantalla"))) { mc.setScreen(null); }
         for (var e : mc.level.entitiesForRendering()) { // para medir tirones: una linea por proyectil y tick
             if (e instanceof com.zamu.dojutsu.entity.NinjaProjectile p) {

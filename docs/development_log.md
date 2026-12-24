@@ -8400,3 +8400,9 @@ grados vacíos. En cada víctima, cinco rayas desiguales que suben tras ella. Mo
 - Un test comprueba que el filo acaba en el borde del área: si se cambia la escala o el radio, dejarían de coincidir.
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt267.json`), sobre todo que el giro vaya suave.
+
+## 2026-12-23 · DJT-343 — Menos nubes en el teletransporte de viento
+
+- **`"flashCount"`** (def. 140) en la familia `teleport`: las partículas que ven los demás. Las nubes de viento son grandes y tapaban
+  el remolino de Wind Instantaneous Body (DJT-268).
+- **El arnés de pruebas revive al jugador si muere:** la pantalla de muerte tapaba las escenas siguientes, y el mundo se guardaba así.
