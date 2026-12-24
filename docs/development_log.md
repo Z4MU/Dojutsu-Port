@@ -8021,3 +8021,7 @@ que vaya; un rail con energia la vuelve a mover.
 
 Probado con dos jugadores en NeoForge y en Fabric (`djt391_dos`), con y sin Tsukuyomi: tras acabar, morir, cambiar de dimension o
 desconectarse, todo vuelve a poderse, y tampoco queda la fatiga de minado.
+
+## 2026-12-24 · DJT-392 — La leche no libera de Tsukuyomi
+
+Quita los demas efectos como siempre. El totem de la inmortalidad si lo quita, como todos.

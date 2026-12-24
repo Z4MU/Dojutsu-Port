@@ -8,7 +8,8 @@
     "FireBlockMixin",
     "FoodDataMixin",
     "LivingEntityMixin",
-    "LivingEntityStillMixin"
+    "LivingEntityStillMixin",
+    "MilkBucketMixin"
   ],
   "client": [
     "client.BodyFlameMixin",
