@@ -69,6 +69,9 @@ public final class WaterWalkService implements PlayerTickSystem {
     /** Ticks acumulados hacia el proximo cobro, por jugador. Transitorio. */
     private static final Map<UUID, Integer> CHARGE_TIMER = new ConcurrentHashMap<>();
 
+    /** Ticks que le quedan a quien acaban de tirar al agua. Transitorio. */
+    private static final Map<UUID, Integer> SINKING = new ConcurrentHashMap<>();
+
     @Override
     public TickPhase phase() {
         return TickPhase.WATER_WALK;
@@ -77,6 +80,9 @@ public final class WaterWalkService implements PlayerTickSystem {
     @Override
     public void tick(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        if (SINKING.computeIfPresent(player.getUUID(), (id, left) -> left > 1 ? left - 1 : null) != null) {
             return;
         }
         PlayerNinjaData data = NinjaData.get(player);
@@ -244,15 +250,18 @@ public final class WaterWalkService implements PlayerTickSystem {
      */
     public static void onHurt(ServerPlayer player) {
         if (CHARGE_TIMER.containsKey(player.getUUID())) {
-            player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 1, WaterWalkTable.SINK_AMPLIFIER,
-                    true, false, false));
             stop(player);
+            SINKING.put(player.getUUID(), WaterWalkTable.SINK_TICKS);
+            Vec3 motion = player.getDeltaMovement();
+            player.setDeltaMovement(motion.x(), -WaterWalkTable.SINK_SPEED, motion.z());
+            player.hurtMarked = true; // que lo sepa su cliente
         }
     }
 
     /** Olvida el estado transitorio de un jugador (al desconectar). */
     public static void forget(UUID playerId) {
         CHARGE_TIMER.remove(playerId);
+        SINKING.remove(playerId);
     }
 
     /** {@code true} si ese jugador se esta sosteniendo ahora mismo (comando de QA). */

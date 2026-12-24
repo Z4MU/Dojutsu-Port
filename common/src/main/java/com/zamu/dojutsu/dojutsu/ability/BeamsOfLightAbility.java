@@ -5,6 +5,7 @@ import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.jutsu.effect.GroundedEffect;
 import com.zamu.dojutsu.network.VictimViewPayload;
 import java.util.Optional;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -40,7 +41,7 @@ public final class BeamsOfLightAbility implements EyeAbility {
     private static final double BEAM_RADIUS = 8.0; // distance 0..8 del run
     private static final int HARM_AMPLIFIER = 1;   // instant_damage amp 1
     private static final int ROOT_TICKS = 60;      // el objetivo queda clavado mientras el rayo llega
-    private static final int ROOT_AMPLIFIER = 128; // slowness/jump_boost/mining_fatigue amp 128 (beam_hit)
+    private static final int FATIGUE_AMPLIFIER = 128; // mining_fatigue amp 128 (beam_hit)
     private static final int PROJECTILE_LIFETIME = 60;
     private static final float PROJECTILE_SPEED = 1.4f;
 
@@ -108,9 +109,8 @@ public final class BeamsOfLightAbility implements EyeAbility {
 
     /** Clava al objetivo en el sitio ({@code beam_hit} del datapack). Sin volutas, que girarian delante de su cara. */
     private static void root(LivingEntity victim) {
-        victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ROOT_TICKS, ROOT_AMPLIFIER, false, false, true));
-        victim.addEffect(new MobEffectInstance(MobEffects.JUMP, ROOT_TICKS, ROOT_AMPLIFIER, false, false, true));
-        victim.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ROOT_TICKS, ROOT_AMPLIFIER, false, false, true));
+        GroundedEffect.root(victim, ROOT_TICKS); // con JUMP a 128, como el datapack, salia volando (DJT-500)
+        victim.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ROOT_TICKS, FATIGUE_AMPLIFIER, false, false, true));
     }
 
     /** Cada tick de vuelo: arrasa en radio 8 (el bucle {@code run_beams_of_light}). */

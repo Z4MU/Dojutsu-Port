@@ -52,7 +52,7 @@ class WaterWalkTableTest {
         // asi que la levitacion no puede sostener por si sola y solo se usa para apagar la gravedad
         assertTrue(WaterWalkTable.HOVER_AMPLIFIER >= 0);
         assertEquals(0, WaterWalkTable.HOVER_AMPLIFIER, "el minimo, para que su empuje residual sea el menor");
-        assertEquals(128, WaterWalkTable.SINK_AMPLIFIER);
+        assertTrue(WaterWalkTable.SINK_SPEED > 0, "el golpe hunde con velocidad, no con levitacion (DJT-500)");
     }
 
     @Test

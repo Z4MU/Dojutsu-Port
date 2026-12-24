@@ -1,7 +1,7 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
 > **Tandas 0, 1 y 2 hechas (DJT-350 a DJT-365), y tres decisiones más (DJT-366 a DJT-368).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
-> Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-399.
+> Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-399 y DJT-500 a DJT-549.
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
 > **Norma del usuario: no se reutiliza arte de ProfTechnic** (autor del datapack y de su resource pack), porque quiere acabar
@@ -140,7 +140,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** cierto, hoy puede coger a alguien detrás (unos 5 bloques). Va en la línea del datapack, que lanza un proyectil recto. No necesita código compartido.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/genjutsu`.
 - **Decisión del usuario:** mirar a la víctima (ella no tiene que mirar), exigir 3 tomoe, bordes en su pantalla y tres tomoe rojos sobre ella, también en criaturas ✅
-- **Ticket:** DJT-394 y DJT-395 ✅ (falta que vea las fotos)
+- **Ticket:** DJT-394 y DJT-395 ✅
 
 ### S2 · Copiar jutsu (`copy_jutsu`)
 
@@ -408,7 +408,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** se desvía del datapack, que ciega. Lo decide el usuario.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** nada en pantalla. **Distinto del datapack, aprobado:** no ciega a los jugadores; sigue frenando y dando la vuelta ✅
-- **Ticket:** DJT-398 ✅ (falta que vea las fotos)
+- **Ticket:** DJT-398 ✅
 
 ### M9 · Beams of Light (`beams_of_light`) — Shisui
 
@@ -438,7 +438,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 ✅; DJT-396 ✅ (falta que vea las fotos)
+- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 ✅; DJT-396 ✅; DJT-500 (saltaba más de 300 bloques) ✅
 
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
@@ -744,7 +744,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinne_sharingan/amenominaka`.
 - **Decisión del usuario:** llegada fija al End y sitio seguro en el Nether, aprobadas. El ojo en pantalla, aprobado y hecho. Lo demás, pendiente.
-- **Ticket:** DJT-350 ✅, DJT-367 ✅, DJT-397 ✅ (falta que vea las fotos)
+- **Ticket:** DJT-350 ✅, DJT-367 ✅, DJT-397 ✅
 
 ## 8. Lo que falta por portar
 
@@ -957,3 +957,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Investigador | S1, M3, M8, M9, RS1 | Respuesta para la tanda 6. Genjutsu, bordes azul verdoso y no rojos; Tsukuyomi, gris y no negativo; Kotoamatsukami, nada en pantalla; Beams of Light, luz desde arriba; Amenominaka, el ojo de la frente. Como mucho tres destellos por segundo (WCAG 2.3.1) y evitar el rojo muy vivo. Sin decisión del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «si a todo» a los seis puntos de la tanda 6: los efectos como en los bocetos; Genjutsu y Tsukuyomi exigen mirar a la víctima; Tsukuyomi paraliza del todo 5 segundos y no ciega a jugadores; Kotoamatsukami tampoco; tres tomoe sobre la víctima; el Genjutsu pide 3 tomoe. Que Tsukuyomi y Kotoamatsukami no cieguen a jugadores es **distinto del datapack** |
 | 2026-12-24 | Usuario, transmitido por el hub | M3 | «sí a todo»: aprueba Tsukuyomi por las fotos. En los 5 segundos la víctima no puede hacer nada con las manos ni con sus técnicas (DJT-391) y la leche no la libera (DJT-392) |
+| 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e43347f`: se aplicó los cinco efectos como víctima. **No consta** que lanzara el Genjutsu ni Amenominaka. Cierra DJT-388 a DJT-399. Encontró que Beams of Light le hacía saltar cientos de bloques: DJT-500 |
