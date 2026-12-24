@@ -173,6 +173,7 @@ public final class ArnesDePruebas {
                     v -> v instanceof net.minecraft.world.entity.player.Player || v.getTags().contains("v")))) {
                 var estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.tsukuyomi());
                 if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.genjutsu()); }
+                if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.grounded()); }
                 s.append(String.format(java.util.Locale.ROOT, " | %s %s %.3f %.3f %.3f vida %.1f atrapado %d", e.getType().toShortString().equals("player")
                         ? e.getScoreboardName() : e.getType().toShortString(), nivel.dimension().location().getPath(), e.getX(), e.getY(), e.getZ(),
                         e.getHealth(), estado == null ? 0 : estado.getDuration()));

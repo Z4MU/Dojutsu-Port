@@ -1,6 +1,7 @@
 """Dibuja los iconos de los estados del mod (DJT-389): py -3 tools/modelos/iconos_estado.py
 
-Dibujo propio, 18x18 como los de Minecraft: la luna roja de Tsukuyomi sobre su cielo, y tres tomoe para el Genjutsu (DJT-394).
+Dibujo propio, 18x18 como los de Minecraft: la luna roja de Tsukuyomi sobre su cielo, y tres tomoe para el Genjutsu (DJT-394);
+una bota sujeta por raices para quien no puede saltar (DJT-500).
 """
 import os
 from PIL import Image
@@ -36,6 +37,21 @@ def genjutsu():
     return im
 
 
+def clavado():
+    """Una bota pegada al suelo por dos raices (DJT-500)."""
+    dibujo = ["..................", "..................", "......BBBBB.......", "......BMMMB.......", "......BMMMB.......", "......BMMMB.......",
+              "......BMMMB.......", "......BMMMBB......", "......BMMMMMBB....", "......BMMMMMMMB...", "...R..BBBBBBBBB.R.", "...RR.SSSSSSSSSRR.",
+              "TTTTRRTTTTTTTRRTTT", "OOOOORRRRRRRRROOOO", "OOOROOORROORROOROO", "OOOOOROOOROOOROOOO", "..................", ".................."]
+    color = {"B": (52, 32, 18, 255), "M": (124, 84, 48, 255), "S": (30, 20, 12, 255), "R": (150, 176, 92, 255), "T": (92, 74, 52, 255), "O": (66, 52, 38, 255)}
+    im = Image.new("RGBA", (18, 18))
+    for y, fila in enumerate(dibujo):
+        for x, c in enumerate(fila):
+            if c != ".":
+                im.putpixel((x, y), color[c])
+    return im
+
+
 if __name__ == "__main__":
+    clavado().save(os.path.join(SALIDA, "grounded.png"))
     tsukuyomi().save(os.path.join(SALIDA, "tsukuyomi.png"))
     genjutsu().save(os.path.join(SALIDA, "genjutsu.png"))

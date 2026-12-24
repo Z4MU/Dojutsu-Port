@@ -614,6 +614,7 @@
   "screen.dojutsu.screen_effects.tooltip": "Screen effects: how strongly genjutsu used on you change your screen. You are still trapped and hurt either way.",
   "effect.dojutsu.tsukuyomi": "Tsukuyomi",
   "effect.dojutsu.genjutsu": "Genjutsu",
+  "effect.dojutsu.grounded": "Grounded",
   "screen.dojutsu.eye_align": "Eye Position",
   "screen.dojutsu.eye_align.open": "Eye Position",
   "screen.dojutsu.eye_align.hint": "Drag the eyes to match your skin · Scroll to resize",

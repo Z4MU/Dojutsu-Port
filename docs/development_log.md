@@ -8915,3 +8915,21 @@ arrastra tambien a quien la lanza. El rayo de Beams no hace dano a su propio due
 
 Pruebas de DJT-394 a DJT-399: `djt394_dos`, con dos jugadores, en NeoForge y en Fabric. Medido tick a tick: una entrada y una salida, sin
 parpadeo. Con sombreadores de otros mods (Iris) no se ha probado.
+
+## 2026-12-24 · DJT-500 — Quien esta clavado no salta
+
+El usuario se aplico Beams of Light, salto y murio de la caida. El datapack impide saltar con `jump_boost 128`, que en las versiones antiguas
+llegaba al cliente como negativo. En 1.21.1 el nivel va de 0 a 255 y el salto suma 0,1 por nivel: 12,9 de impulso, medidos 378 bloques; quien
+lanzaba Kinrin Tensei Baku (255) subia 900.
+
+- `GroundedEffect` (`dojutsu:grounded`) es la pieza comun: `ground` quita el salto, `root` clava (lentitud y sin salto), `release` suelta. El mixin
+  `LivingEntityStillMixin` deja `getJumpPower` a cero, tambien con un Salto de verdad encima y en criaturas. Se quita al acabar, morir, cambiar
+  de dimension o desconectarse. En el agua se puede nadar hacia arriba, como en el datapack. El bloqueo de Tsukuyomi no servia: quita ademas manos y tecnicas.
+- El datapack usa el truco 43 veces: 15 con 128, que si impedia saltar, y 28 con 255, que en sus versiones se quedaba en un salto normal: solo
+  la lentitud clavaba. En Kinrin se clava del todo.
+- `slowness` 128 y 255 dejan la velocidad a cero y `mining_fatigue` 128 no deja romper ni tierra: hacen lo previsto, no se tocan.
+- El golpe que tira al agua (`levitation 1 128`) no elevaba, pero tampoco hundia: al tick siguiente ya estaba otra vez de pie. Ahora empuja
+  hacia abajo y espera 10 ticks antes de volver a sostener.
+- `JumpAmplifierTest` no deja usar Salto ni levitacion con 128 o mas en codigo ni en datos; falla con el codigo de antes.
+- Pruebas: `djt500_dos`, dos jugadores, NeoForge y Fabric, con el salto pulsado: suelo, borde, agua honda, charco, con Salto IV, slime, muerte,
+  dimension y desconexion.
