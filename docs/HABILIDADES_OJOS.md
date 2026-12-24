@@ -136,7 +136,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se juega:** la espera es un añadido del mod. Los Mangekyō ya no la ofrecen, y en el datapack sí.
 - **Piezas:** Existe.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.41) las letras viajan en rojo **desde el ninja copiado** hasta los ojos de quien copia, medio segundo, con destello al llegar (P6). El copiado no recibe aviso. Dificultad baja.
-  - **Cotejo:** se puede con lo que existe, salvo P6. El registro guarda dónde se lanzó el jutsu: las letras saldrían de ahí, no de donde esté ahora el ninja.
+  - **Cotejo:** se puede con lo que existe, salvo P6. El registro guarda quién lanzó el jutsu y dónde: las letras pueden salir del ninja o, si ya no está, del sitio.
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
