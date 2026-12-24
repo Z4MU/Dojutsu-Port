@@ -7752,3 +7752,13 @@ delante ocupa casi media hoja, el filo es claro y ancho y varias van de canto, c
 alguna de cara. No tapan la vista al lanzarlas. Dano, velocidad, radio y golpe no cambian.
 
 Visto bueno del usuario **por fotos** a DJT-361, 362, 364 y 365. **Los cinco siguen abiertos** hasta que los pruebe en partida.
+
+## 2026-12-24 · Cierre de DJT-361 a DJT-368
+
+El usuario los ha probado en partida, en NeoForge, sobre `ebfec23`: «ya los probé, sí a todo». Quedan cerrados los cinco modelos de la
+tanda 2, las esperas, el salto al Nether y el apagado del Susanoo.
+
+Dos decisiones suyas que se apartan del datapack:
+
+- La espera de Tsukuyomi solo bloquea Tsukuyomi. En el datapack bloquea casi todo el Mangekyo.
+- El Susanoo se apaga tambien al pasar a un Sharingan normal. En el datapack, puesto a mano, lo mantenia.
