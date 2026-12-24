@@ -60,7 +60,10 @@ public final class VfxService {
      */
     static void playOn(ServerLevel level, JutsuEntry jutsu, LivingEntity caster, LivingEntity target) {
         burst(level, jutsu, target.position(), target.getBbWidth());
-        place(level, jutsu, target.position(), caster.getYRot(), target, 0,
+        // "vfxRandomYaw" (DJT-340): cada uno girado a su manera, para que no se fundan los de victimas juntas.
+        float yaw = GsonHelper.getAsBoolean(jutsu.effectParams().getAsJsonObject(), "vfxRandomYaw", false)
+                ? level.random.nextFloat() * 360.0F : caster.getYRot();
+        place(level, jutsu, target.position(), yaw, target, 0,
                 fitScale(target.getBbWidth(), target.getBbHeight()));
     }
 

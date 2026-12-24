@@ -7688,3 +7688,8 @@ Primer borrador, aprobado por el usuario; sale de la ficha 3.21. *Torabasami* si
   a 2 bloques, con 12 de daño. Aquí golpea al momento a todos los que haya a 4.
 
 **Falta en partida:** `tools/pruebas/djt296.json`.
+
+## 2026-12-23 · DJT-340 — Un giro distinto para cada victima
+
+`"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
+estan juntas. Lo pide Tiger Scissors (DJT-296).
