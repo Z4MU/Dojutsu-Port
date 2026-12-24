@@ -1,0 +1,112 @@
+package com.zamu.dojutsu.jutsu.effect;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import org.junit.jupiter.api.Test;
+
+/** La cupula de Ice Rock Dome (DJT-401) y las formas por celdas. */
+class CellShapeTest {
+
+    private record Spot(int x, int y, int z) {
+    }
+
+    private static final CellShape DOME = CellShape.dome();
+
+    private static final Set<Spot> WALL = DOME.cells().stream().map(c -> new Spot(c.x(), c.y(), c.z()))
+            .collect(Collectors.toSet());
+
+    /** Lo que se alcanza desde quien lanza sin cruzar la pared ni bajar del suelo. */
+    private static Set<Spot> reachable() {
+        Set<Spot> seen = new HashSet<>(Set.of(new Spot(0, 0, 0)));
+        Deque<Spot> pending = new ArrayDeque<>(seen);
+        while (!pending.isEmpty()) {
+            Spot at = pending.pop();
+            for (Spot next : List.of(new Spot(at.x + 1, at.y, at.z), new Spot(at.x - 1, at.y, at.z), new Spot(at.x, at.y + 1, at.z),
+                    new Spot(at.x, at.y - 1, at.z), new Spot(at.x, at.y, at.z + 1), new Spot(at.x, at.y, at.z - 1))) {
+                boolean near = Math.abs(next.x) <= 6 && Math.abs(next.z) <= 6 && next.y >= 0 && next.y <= 8;
+                if (near && !WALL.contains(next) && seen.add(next)) {
+                    pending.push(next);
+                }
+            }
+        }
+        return seen;
+    }
+
+    @Test
+    void mideNuevePorSeisPorNueve() {
+        assertEquals(-4, DOME.cells().stream().mapToInt(CellShape.Cell::x).min().orElseThrow());
+        assertEquals(4, DOME.cells().stream().mapToInt(CellShape.Cell::x).max().orElseThrow());
+        assertEquals(-4, DOME.cells().stream().mapToInt(CellShape.Cell::z).min().orElseThrow());
+        assertEquals(4, DOME.cells().stream().mapToInt(CellShape.Cell::z).max().orElseThrow());
+        assertEquals(0, DOME.cells().stream().mapToInt(CellShape.Cell::y).min().orElseThrow());
+        assertEquals(6, DOME.layers());
+    }
+
+    @Test
+    void esLaDelBocetoAprobado() {
+        assertEquals(50, DOME.cells().stream().filter(CellShape.Cell::plate).count());
+        assertEquals(67, DOME.cells().stream().filter(c -> !c.plate()).count());
+        assertEquals(DOME.cells().size(), WALL.size(), "dos celdas en la misma casilla");
+        assertTrue(DOME.layer(0).stream().noneMatch(CellShape.Cell::plate), "la capa de abajo es toda marco");
+    }
+
+    @Test
+    void elHuecoEsCerradoYMideSietePorCincoPorSiete() {
+        Set<Spot> inside = reachable();
+        assertTrue(inside.stream().allMatch(s -> Math.abs(s.x) <= 3 && Math.abs(s.z) <= 3 && s.y <= 4), "tiene un agujero");
+        assertTrue(inside.containsAll(Set.of(new Spot(3, 0, 0), new Spot(-3, 0, 0), new Spot(0, 0, 3), new Spot(0, 0, -3),
+                new Spot(0, 4, 0))));
+    }
+
+    @Test
+    void quienLanzaNoRecibeBloque() {
+        assertFalse(WALL.contains(new Spot(0, 0, 0)));
+        assertFalse(WALL.contains(new Spot(0, 1, 0)));
+    }
+
+    @Test
+    void subePorCapas() {
+        assertEquals(List.of(2, 4, 6, 8, 10, 12),
+                IntStream.range(0, DOME.layers()).mapToObj(y -> DOME.layerTick(y, 12)).toList());
+        assertEquals(DOME.cells().size(), IntStream.range(0, DOME.layers()).map(y -> DOME.layer(y).size()).sum());
+    }
+
+    @Test
+    void seLeeDelJson() throws IOException {
+        try (InputStream in = CellShapeTest.class.getResourceAsStream("/data/dojutsu/jutsu/ice/ice_rock_dome.json")) {
+            JsonObject params = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject()
+                    .getAsJsonObject("effectParams");
+            StructureEffect.Params read = StructureEffect.Params.parse(params);
+            assertEquals("minecraft:packed_ice", read.block());
+            assertEquals(0, read.forward());
+            CellStructure cells = read.cells().orElseThrow();
+            assertEquals(DOME, cells.shape());
+            assertEquals(Optional.of("minecraft:glass"), cells.plate());
+            assertEquals(12, cells.riseTicks());
+        }
+    }
+
+    @Test
+    void sinCellsEsElMuroDeSiempreYUnaFormaDesconocidaFalla() {
+        assertTrue(CellStructure.parse(new JsonObject()).isEmpty());
+        JsonObject wrong = JsonParser.parseString("{\"cells\": {\"shape\": \"cubo\"}}").getAsJsonObject();
+        assertThrows(IllegalArgumentException.class, () -> CellStructure.parse(wrong));
+    }
+}

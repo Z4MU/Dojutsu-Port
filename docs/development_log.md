@@ -8924,3 +8924,14 @@ parpadeo. Con sombreadores de otros mods (Iris) no se ha probado.
   Nunoboko (es un arma), Four Symbols Seal (depende de si sella), Mystical Palm (5 ticks, con otra cura),
   Multiple Falling Suns (100 escritos, 180 reales) y las tres olas cuyo vuelo pisa la espera (200 escritos, 20 a 100
   reales). Si uno pasa a coincidir, el test pide quitar su nota.
+
+## 2026-12-24 · DJT-401 — Ice Rock Dome es una cupula
+
+Era un muro que ponia hielo en la cabeza de quien lanza. Ahora sube alrededor en 12 ticks: 9 x 6 x 9, 67 de hielo compacto y 50 de cristal,
+con dibujo propio. No caduca y no pide pisar suelo, como en el datapack.
+
+`"cells"` en una `structure`: `CellShape` dice que casillas (puro) y `CellStructure` las coloca por capas. Sirve para el pincho y para las
+cupulas de madera y acero. Distinto del datapack, a peticion del usuario: no vacia el sitio. Solo ocupa aire, liquidos y plantas silvestres
+(las flores se sueltan), y deja libre la casilla de quien este en la pared, que se queda abierta. Donde el terreno cae, baja hasta 3 bloques.
+
+Escenas en `djt401`, sin pasar todavia por el juego.

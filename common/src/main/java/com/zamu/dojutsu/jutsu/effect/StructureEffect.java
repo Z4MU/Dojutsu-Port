@@ -22,13 +22,14 @@ import net.minecraft.world.level.block.Blocks;
  *
  * <p>Parametros: {@code block} (def. dirt) · {@code width} (impar, def. 3) · {@code height}
  * (def. 4) · {@code forward} (bloques por delante, def. 2) · {@code rise} (F11/DJT-332, sube columna a columna con su
- * modelo y su tamano depende de la afinidad; manda sobre {@code width} y {@code height}; ver {@link RisingStructure}).
+ * modelo y su tamano depende de la afinidad; manda sobre {@code width} y {@code height}; ver {@link RisingStructure}) ·
+ * {@code cells} (F11/DJT-401, una forma con techo que sube por capas y no rompe nada; ver {@link CellStructure}).
  */
 public final class StructureEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(String block, int width, int height, int forward, EffectSfx sfx,
-            Optional<RisingStructure> rise) {
+            Optional<RisingStructure> rise, Optional<CellStructure> cells) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -36,7 +37,7 @@ public final class StructureEffect implements JutsuEffect {
                     GsonHelper.getAsInt(json, "width", 3),
                     GsonHelper.getAsInt(json, "height", 4),
                     GsonHelper.getAsInt(json, "forward", 2),
-                    EffectSfx.parse(json), RisingStructure.parse(json));
+                    EffectSfx.parse(json), RisingStructure.parse(json), CellStructure.parse(json));
         }
     }
 
@@ -46,8 +47,7 @@ public final class StructureEffect implements JutsuEffect {
         // El crujido de la madera al levantarse. Solo tres de las nueve estructuras de madera lo tocaban
         // (four_pillar_house, four_pillar_prison, wood_dome), asi que va declarado por tecnica (F10/DJT-227).
         params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
-        ResourceLocation id = ResourceLocation.tryParse(params.block());
-        Block block = id == null ? Blocks.DIRT : BuiltInRegistries.BLOCK.getOptional(id).orElse(Blocks.DIRT);
+        Block block = blockOf(params.block(), Blocks.DIRT);
 
         Direction facing = caster.getDirection(); // mirada horizontal (el muro es vertical)
         Direction right = facing.getClockWise();
@@ -57,12 +57,23 @@ public final class StructureEffect implements JutsuEffect {
                     facing, block);
             return;
         }
+        if (params.cells().isPresent()) {
+            // +0.2: sobre tierra de cultivo o arena de almas, los pies quedan un poco por debajo del bloque.
+            BlockPos feet = BlockPos.containing(caster.getX(), caster.getY() + 0.2D, caster.getZ());
+            params.cells().get().raise(level, feet.relative(facing, params.forward()), block);
+            return;
+        }
         int half = params.width() / 2;
         for (int w = -half; w <= half; w++) {
             for (int h = 1; h <= params.height(); h++) {
                 place(level, center.relative(right, w).above(h), block);
             }
         }
+    }
+
+    static Block blockOf(String name, Block fallback) {
+        ResourceLocation id = ResourceLocation.tryParse(name);
+        return id == null ? fallback : BuiltInRegistries.BLOCK.getOptional(id).orElse(fallback);
     }
 
     /** {@code setblock ... destroy}: rompe (y dropea) lo que hubiera, como el datapack. */
