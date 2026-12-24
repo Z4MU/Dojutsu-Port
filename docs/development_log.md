@@ -7482,3 +7482,12 @@ le pasa al acabar, y las burbujas no salen fuera del agua. En Minecraft la cegue
   delante de quien la lanza y le tapaban la burbuja.
 - `impactModel3d` contra un muro se quedaba a la altura del choque: la busqueda del suelo empezaba dentro de la pared.
 - Las burbujas de Breathing Underwater bajan con la cara al nadar o agacharse.
+
+## 2026-12-23 · DJT-331 — Proyectiles que hieren al pasar y llegan segun la afinidad
+
+Como en el datapack, a peticion del usuario, para Wind Torpedo, Rising Water Slicer, Water Severing Wave y Drilling Air Bullet.
+- `"damageRadius"`: atraviesa a la gente y hace `damage` a todos los que tenga a esos bloques mientras pasa, una vez cada medio
+  segundo y sin empujar. Sin el, golpea a uno y se para.
+- `"lifetimeByAffinity": true`: dura 1/5, 2/5... de `lifetimeTicks` segun la afinidad (tramos de 400; entera desde 1600). Un shinobi
+  de la IA no tiene afinidad y usa la duracion entera.
+- `"impactGust": true`: un aro de aire al chocar.
