@@ -8185,3 +8185,9 @@ quedan los tramos 100/200 del muro y el temblor al lanzarlos. Por decidir: si el
 
 A peticion del usuario. Pasos, golpes, danos y muerte usan sonidos de piedra, mas graves; los del datapack eran los del golem de
 hierro. Falta que el usuario los oiga.
+
+## 2026-12-23 · DJT-270 — Rock Gun hiere al pasar, como en el datapack
+
+A petición del usuario. Comprobado en `rock_gun/run` y `summon`: 6 de daño (`instant_damage`) a todos los que tenga a 5 bloques
+mientras vuela, sin pararse en ellos. Antes hacía 7 a uno solo y se paraba. Su duración también sale de la afinidad
+(`earth_check`), así que lleva `lifetimeByAffinity`: con poca afinidad de tierra llega a una quinta parte de antes.
