@@ -1,0 +1,277 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode creative",
+    "time set day",
+    "weather clear",
+    "gamerule doMobSpawning false",
+    "gamerule mobGriefing false",
+    "gamerule doFireTick false",
+    "forceload add -30 -30 30 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 90000",
+    "dojutsuchakra full",
+    "execute in minecraft:the_nether run forceload add 982 982 1018 1018",
+    "@40 execute in minecraft:the_nether run fill 982 1 982 1018 23 1018 netherrack",
+    "@42 execute in minecraft:the_nether run fill 982 24 982 1018 46 1018 netherrack",
+    "@44 execute in minecraft:the_nether run fill 982 47 982 1018 69 1018 netherrack",
+    "@46 execute in minecraft:the_nether run fill 982 70 982 1018 92 1018 netherrack",
+    "@48 execute in minecraft:the_nether run fill 982 93 982 1018 115 1018 netherrack",
+    "@50 execute in minecraft:the_nether run fill 982 116 982 1018 122 1018 netherrack",
+    "execute in minecraft:the_nether run forceload add 1982 1982 2018 2018",
+    "@40 execute in minecraft:the_nether run fill 1982 1 1982 2018 23 2018 netherrack",
+    "@42 execute in minecraft:the_nether run fill 1982 24 1982 2018 46 2018 netherrack",
+    "@44 execute in minecraft:the_nether run fill 1982 47 1982 2018 69 2018 netherrack",
+    "@46 execute in minecraft:the_nether run fill 1982 70 1982 2018 92 2018 netherrack",
+    "@48 execute in minecraft:the_nether run fill 1982 93 1982 2018 115 2018 netherrack",
+    "@50 execute in minecraft:the_nether run fill 1982 116 1982 2018 122 2018 netherrack",
+    "@60 execute in minecraft:the_nether run fill 988 40 988 1012 44 1012 air",
+    "@61 execute in minecraft:the_nether run fill 988 39 988 1012 39 1012 lava",
+    "@62 execute in minecraft:the_nether run fill 1006 39 998 1010 39 1002 netherrack"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "kill @e[type=!player]",
+    "effect clear @a",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "amaterasu_espera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    24
+   ],
+   "comandos": [
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 0",
+    "@3 dojutsudojutsu cast amaterasu",
+    "@20 dojutsudojutsu cast amaterasu",
+    "@21 execute store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor]",
+    "@22 data get storage qa:q n"
+   ]
+  },
+  {
+   "nombre": "tsukuyomi_sin_nadie",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "@3 dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsukuyomi_acierta",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    30
+   ],
+   "comandos": [
+    "summon husk 0.5 200 5.5 {NoAI:1b,PersistenceRequired:1b}",
+    "@8 dojutsudojutsu cast tsukuyomi",
+    "@9 data get entity @e[type=husk,limit=1] Health",
+    "@26 dojutsudojutsu cast tsukuyomi",
+    "@28 data get entity @e[type=husk,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "susanoo_y_quitarse_el_ojo",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    15,
+    45
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "dojutsudojutsu clearcd",
+    "@5 dojutsudojutsu cast susanoo",
+    "@12 execute at @s store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@13 data get storage qa:q n",
+    "@25 dojutsudojutsu deactivate",
+    "@30 execute at @s store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@31 data get storage qa:q n",
+    "@32 execute store result storage qa:q n int 1 if data entity @s active_effects",
+    "@33 data get storage qa:q n"
+   ]
+  },
+  {
+   "nombre": "susanoo_cambia_a_rinnegan",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "dojutsudojutsu clearcd",
+    "@5 dojutsudojutsu cast susanoo",
+    "@12 execute at @s store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@13 data get storage qa:q n",
+    "@25 dojutsudojutsu activate rinnegan",
+    "@30 execute at @s store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@31 data get storage qa:q n"
+   ]
+  },
+  {
+   "nombre": "susanoo_otro_mangekyo_y_apagar",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    24,
+    45
+   ],
+   "comandos": [
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "dojutsudojutsu clearcd",
+    "@5 dojutsudojutsu cast susanoo",
+    "@12 dojutsudojutsu activate mangekyo_itachi",
+    "@20 execute at @s store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@21 data get storage qa:q n",
+    "@28 dojutsudojutsu toggle",
+    "@36 execute at @s store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@37 data get storage qa:q n",
+    "@44 dojutsudojutsu toggle"
+   ]
+  },
+  {
+   "nombre": "nether_isla_en_lava",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    90
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 1000.5 200 1000.5",
+    "@1 fill 994 199 994 1006 199 1006 stone",
+    "@2 fill 994 200 994 1006 206 1006 air",
+    "@50 dojutsudojutsu cast amenominaka_nether",
+    "@88 data get entity @s Pos[0]",
+    "@88 data get entity @s Pos[1]",
+    "@88 data get entity @s Pos[2]",
+    "@89 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "vuelta",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "dojutsudojutsu clearcd",
+    "@2 dojutsudojutsu cast amenominaka_original",
+    "@28 data get entity @s Pos[0]",
+    "@28 data get entity @s Pos[1]",
+    "@28 data get entity @s Pos[2]"
+   ]
+  },
+  {
+   "nombre": "nether_todo_roca",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    60,
+    90
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 2000.5 200 2000.5",
+    "@1 fill 1994 199 1994 2006 199 2006 stone",
+    "@2 fill 1994 200 1994 2006 206 2006 air",
+    "@55 dojutsudojutsu cast amenominaka_nether",
+    "@88 data get entity @s Pos[0]",
+    "@88 data get entity @s Pos[1]",
+    "@88 data get entity @s Pos[2]"
+   ]
+  },
+  {
+   "nombre": "nether_natural",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    100
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 600.5 200 600.5",
+    "@1 fill 594 199 594 606 199 606 stone",
+    "@2 fill 594 200 594 606 206 606 air",
+    "@50 dojutsudojutsu cast amenominaka_nether",
+    "@98 data get entity @s Pos[0]",
+    "@98 data get entity @s Pos[1]",
+    "@98 data get entity @s Pos[2]"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "dojutsudojutsu clearcd",
+    "@2 dojutsudojutsu cast amenominaka_original",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "execute in minecraft:the_nether run forceload remove all",
+    "dojutsudojutsu eternal false",
+    "gamerule doFireTick true",
+    "gamerule mobGriefing true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

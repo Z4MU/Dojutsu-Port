@@ -726,7 +726,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Se ve hoy:** partículas de portal al salir; nada al llegar.
 - **Se oye hoy:** Sonido específico de la técnica (de ProfTechnic).
 - **Desvío en cómo se ve:** el original no dibuja nada.
-- **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether usa tus coordenadas igual que el original: puedes salir dentro de roca.
+- **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether busca suelo firme a 15 bloques (DJT-367); el original usaba tus coordenadas y podías salir dentro de roca.
 - **Piezas:** Existe + C1; C4 opcional.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.59) no hay portal: cambia el mundo. Se abre el tercer ojo en la frente; un círculo de ondas rojas marca los 10 bloques 1 segundo; el ojo rojo llena la pantalla de **todos** los arrastrados (P3), con un tinte según el destino. Desde fuera, desaparecen con una onda de polvo. Media si P3 existe.
   - **Cotejo:** el ojo en pantalla es C4. El círculo, C1 o partículas.
@@ -734,8 +734,8 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
 - **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinne_sharingan`. Sonido: `rinne_sharingan/amenominaka`.
-- **Decisión del usuario:** llegada fija al End, aprobada. Lo demás, pendiente.
-- **Ticket:** DJT-350 ✅
+- **Decisión del usuario:** llegada fija al End y sitio seguro en el Nether, aprobadas. Lo demás, pendiente.
+- **Ticket:** DJT-350 ✅, DJT-367 ✅
 
 ## 8. Lo que falta por portar
 
@@ -909,7 +909,7 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 6. Qué se porta de §8.
 7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). Queda por decidir si esa espera frena también al
    resto del Mangekyō, como en el datapack: tras un Tsukuyomi no se puede lanzar casi ninguna otra en 30 segundos (Susanoo y Phase Shift van aparte).
-8. Si Amenominaka busca un sitio seguro al llegar al Nether.
+8. ~~Si Amenominaka busca un sitio seguro al llegar al Nether.~~ Sí (DJT-367). La vuelta al Overworld sigue usando tus coordenadas.
 9. Si el Susanoo se apaga al quitarse el ojo, como en el datapack: hoy sigue encendido.
 
 ## 10. Registro de propuestas y decisiones

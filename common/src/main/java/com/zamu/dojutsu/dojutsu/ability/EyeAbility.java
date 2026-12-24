@@ -54,6 +54,11 @@ public interface EyeAbility {
         return true;
     }
 
+    /** Texto que explica por que {@link #canApply} dijo que no. Casi siempre, que no hay nadie cerca. */
+    default String cannotApplyKey(EyeAbilityContext context) {
+        return "ability.dojutsu.no_target";
+    }
+
     /** Produce el efecto de la habilidad (server-side). El chakra/fatiga ya fueron cobrados por el pipeline. */
     void execute(EyeAbilityContext context);
 }

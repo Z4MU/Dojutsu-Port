@@ -7714,3 +7714,17 @@ Amaterasu, 100 ticks (`sasuke/cost`: `d.amat_cd 100`). Tsukuyomi, 600 (`tsukuyom
 Tsukuyomi sin objetivo sigue sin cobrar ni empezar la espera. Amaterasu cobra y espera siempre, porque aqui la llama se queda en el sitio.
 
 **Diferencia que queda:** en el datapack esos 600 ticks son del Mangekyo entero; aqui cada tecnica lleva la suya. Falta que lo decida el usuario.
+
+## 2026-12-24 · DJT-367 — Amenominaka llega al Nether a un sitio seguro
+
+**Se aparta del datapack por decision del usuario.** El original usa tus coordenadas tal cual y podias salir en la roca, sobre lava o encima
+del techo de bedrock. Ahora se busca suelo firme cerca (`SafeLanding`) y ahi van el lanzador y todos los arrastrados, juntos como siempre.
+
+- **Que vale:** suelo completo, dos bloques libres y nada que queme pegado. Prefiere un suelo de 3x3. Nunca por encima de la altura 120.
+- **Limite:** 15 bloques a cada lado, 9 chunks como mucho. Sin chakra no se busca, y tras un fallo se espera 2 segundos para repetir.
+- **Si no hay sitio:** nadie salta, no se cobra ni empieza la espera, y sale "No safe ground near there. Move and try again.".
+- Quien iba cayendo no recibe el dano de la caida al llegar.
+
+El End sigue en su punto fijo y la vuelta al Overworld, en tus coordenadas: ahi nadie ha pedido busqueda.
+Probado con uno y dos jugadores en NeoForge y Fabric (`tools/pruebas/djt366.json` y `djt366_dos.json`, que cubren DJT-366 a 368).
+**Sin medir:** cuanto tarda la primera busqueda en una zona del Nether sin generar.

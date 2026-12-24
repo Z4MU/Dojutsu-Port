@@ -565,6 +565,7 @@
   "crafting.dojutsu.low_medical": "You need at least %s Medical Ninjutsu to craft this item!",
   "crafting.dojutsu.not_sage_enough": "You must be a Sage, have at least %s Senjutsu, and at least 50%% Nature Energy to craft this item!",
   "ability.dojutsu.amenominaka_overworld": "Amenominaka (Overworld)",
+  "ability.dojutsu.amenominaka.no_ground": "No safe ground near there. Move and try again.",
   "ability.dojutsu.amenominaka_nether": "Amenominaka (Nether)",
   "ability.dojutsu.amenominaka_the_end": "Amenominaka (The End)",
   "ability.dojutsu.amenominaka_original": "Amenominaka (Original Position)",
