@@ -1,7 +1,7 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
 > Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389. **Ningún cambio está aprobado.**
-> El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador hablan de cómo se ve en Naruto.
+> El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
 > Todo sale de **leer** el código y los `.mcfunction`: nada de esto se ha probado en partida.
 
 ## 1. Cómo leer las fichas
@@ -156,8 +156,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el datapack usa partículas de color que **solo ve el dueño** del ojo; el contorno del mod lo ven todos (decisión ya anotada en el código).
 - **Desvío en cómo se juega:** en multijugador, tu visión delata a los demás. **Falta la visión nocturna**: el original la da con el Sharingan (desde 2 tomoe), el Mangekyō, el Rinnegan de 6 tomoe y el Rinne-Sharingan; en el código no aparece.
 - **Piezas:** Un contorno privado por jugador sería código compartido nuevo.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** no ha propuesto nada.
+- **Propuesta del investigador — cómo se juega:** no ha propuesto nada. La visión nocturna que falta es del datapack.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -489,8 +489,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** el original se ve por las propias explosiones.
 - **Desvío en cómo se juega:** dos versiones distintas se han unido en una; empuja sin romper nada. El Rinne-Sharingan debería tener la enorme.
 - **Piezas:** Existe: `WaveGrowth` da justo la onda que crece y empuja al llegar. Falta C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.53) la fuerza es invisible: se ve lo que empuja. Medio segundo de calma y destello del ojo (P6); burbuja casi transparente de 1 a 6 bloques en 0.3 segundos (P5) y anillo de polvo con partículas del bloque pisado. Al acabar, tierra removida solo visual. Media; **baja** con solo polvo.
+  - **Cotejo:** la versión de polvo se puede hacer ya, sin código compartido. La burbuja necesita C1 y dibujo translúcido.
+- **Propuesta del investigador — cómo se juega:** desviar proyectiles; 5 segundos de espera; la versión grande con cráter, solo como carga larga.
+  - **Cotejo:** el datapack espera **10** segundos en el Rinnegan y 15 en el Rinne-Sharingan. Desviar y cargar son añadidos. El medio segundo de calma retrasaría el golpe.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -512,8 +514,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** hoy solo atrae a quien ya está cerca: pierde su utilidad. Cobra aunque no haya nadie.
 - **Piezas:** Existe para el arrastre (`AbilityAnchor`); C1 y C5.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.54) líneas finas claras que convergen en la mano, estela de polvo tras la víctima y golpe de polvo al llegar. Nada morado. Baja.
+  - **Cotejo:** se puede con lo que existe.
+- **Propuesta del investigador — cómo se juega:** **apuntar** a uno y arrastrarlo hasta 2 bloques. Muy recomendable.
+  - **Cotejo:** acerca al datapack, que apunta a unos 40 bloques, pero allí arrastra a **todos** los que estén a 5 de ese punto, no solo a uno.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -536,8 +540,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** el intercambio es lo que hace en Naruto, pero no está en el datapack: conviene que el usuario lo confirme. Sin caída lenta puedes matarte.
 - **Piezas:** Existe + C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.55) más limpio: destello del ojo y, en los **dos** sitios a la vez, un parpadeo morado oscuro de 0.15 segundos con la silueta de quien estaba. La víctima ve un parpadeo (P3). Baja.
+  - **Cotejo:** el parpadeo con partículas se puede ya. La **silueta** es dibujo nuevo y compartido; la pantalla, C4.
+- **Propuesta del investigador — cómo se juega:** cambiarse también con objetos o proyectiles, en una segunda tanda.
+  - **Cotejo:** no está en el datapack, como tampoco el intercambio actual. Faltan la espera y la caída lenta.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -559,8 +565,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** **falta la bola de roca**, que es la técnica. Existe como estructura en el datapack (`chibaku_tensei.nbt`).
 - **Desvío en cómo se juega:** es otra técnica: ni se apunta ni encierra.
 - **Piezas:** C1 para una bola modelada (con ancla, sin tocar el mundo) o **C6** si debe ser de bloques.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.56) una bola negra mate con halo blanco sale de las manos y sube a unos 12 bloques sobre el objetivo; 6 a 8 trozos de roca se pegan y en 2 segundos forman una esfera de 7 bloques con la víctima dentro. Al acabar se agrieta y revienta. Alta: la más vistosa del Rinnegan.
+  - **Cotejo:** el tamaño es el del datapack, que la pone a 20 bloques. Con modelo por fotogramas basta C1; no hace falta C6.
+- **Propuesta del investigador — cómo se juega:** apuntar al objetivo en vez de centrarse en uno mismo. No poner bloques de verdad.
+  - **Cotejo:** apuntar y encerrar acercan al datapack. No usar bloques es más seguro y evita romper el mundo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -581,8 +589,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** es otra técnica: no absorbe ningún jutsu ni roba chakra.
 - **Piezas:** Barrera visible: `AttachedVisualService` ya existe + C1. Absorber exige marcar en código compartido qué jutsus se pueden absorber.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.57) burbuja muy tenue pegada al cuerpo, 10 segundos (P5). Al absorber, brilla el punto de impacto y entra un hilo del color del jutsu. Al acabar parpadea dos veces. Media.
+  - **Cotejo:** `AttachedVisualService` ya la pega al jugador; falta C1 y dibujo translúcido.
+- **Propuesta del investigador — cómo se juega:** recuperar la absorción de jutsus y quitar la resistencia a golpes. Media o alta.
+  - **Cotejo:** es lo que hace el datapack: +100 de chakra por jutsu a 5 bloques. Marcar qué jutsus se absorben es código compartido. Falta decidir si también roba chakra al golpear.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -605,8 +615,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** el misil ya tiene modelo (`weapons/missile`); el cañón echa llamas y lava; la energía, un rayo azul.
 - **Desvío en cómo se juega:** faltan dos armas de tres y las explosiones.
 - **Piezas:** Existe + C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.58) el modelo `weapons/missile`, que ya trae su llama, con estela de humo gris; fogonazo naranja en la mano y explosión pequeña. Baja.
+  - **Cotejo:** se puede con lo que existe más C1.
+- **Propuesta del investigador — cómo se juega:** 3 a 5 misiles en abanico con el mismo daño total, sin el azar entre tres armas.
+  - **Cotejo:** se desvía del datapack, que lanza un disparo y elige arma al azar. Lo decide el usuario. Un solo misil con su modelo no cambia el juego.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -627,8 +639,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether usa tus coordenadas igual que el original: puedes salir dentro de roca.
 - **Piezas:** Existe + C1; C4 opcional.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.59) no hay portal: cambia el mundo. Se abre el tercer ojo en la frente; un círculo de ondas rojas marca los 10 bloques 1 segundo; el ojo rojo llena la pantalla de **todos** los arrastrados (P3), con un tinte según el destino. Desde fuera, desaparecen con una onda de polvo. Media si P3 existe.
+  - **Cotejo:** el ojo en pantalla es C4. El círculo, C1 o partículas.
+- **Propuesta del investigador — cómo se juega:** que cada uno conserve su posición respecto a los demás; buscar suelo seguro. El segundo de aviso permite escapar.
+  - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -642,8 +656,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 1500 de chakra, espera 1200 + 50 común. **192 de daño** a todos a 6 bloques: mata a casi cualquiera. Exige que haya alguien.
 - **Qué se ve y se oye en el datapack:** el sonido del Rinnegan; ningún dibujo.
 - **Piezas:** C3 para mostrar el alma saliendo.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** una mano en la cabeza y un alma morada translúcida que sale del cuerpo. Media.
+- **Propuesta del investigador — cómo se juega:** a **uno** y tocándolo. **Cotejo:** el datapack daña a todos a 6 bloques.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -653,8 +667,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 300 de chakra, espera 600 + 40 común. Invoca un lobo domado; solo uno a la vez.
 - **Qué se ve y se oye en el datapack:** el sonido del Rinnegan; ningún dibujo.
 - **Piezas:** Existe (lobo de Minecraft). Un animal propio sería entidad nueva.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** bestias gigantes con Rinnegan y varas clavadas. Alta.
+- **Propuesta del investigador — cómo se juega:** invocar esas bestias en vez de un lobo. **Cotejo:** exige criaturas nuevas.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -664,8 +678,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 900 de chakra, espera 1200 + 60 común. Curación completa.
 - **Qué se ve y se oye en el datapack:** el sonido del Rinnegan; ningún dibujo.
 - **Piezas:** Existe + C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** el Rey del Infierno: una cabeza enorme sale del suelo con llamas moradas y restaura al que entra. Media o alta. No urgente.
+- **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -675,8 +689,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 90 de chakra, espera 90 + 20 común. Lanza una barra a 0.8 por tick, 120 ticks como mucho, 6 de daño a los que estén a 3 bloques.
 - **Qué se ve y se oye en el datapack:** modelo `weapons/black_receiver`; tridente grave que solo oye quien lanza.
 - **Piezas:** Existe: parecido a los kunais. Modelo ya hecho.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo hecho (3 cubos). Baja: **la portaría la primera**.
+- **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -686,8 +700,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 900 de chakra, espera 600 + 60 común. Sustituye al normal en ese modo sabio: bola de 13×13×13 a 40 bloques y 24 de daño.
 - **Qué se ve y se oye en el datapack:** bola de roca y 1400 partículas al romperse.
 - **Piezas:** Igual que R4. Hacerla con ella.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** no la menciona. Se haría junto a R4.
+- **Propuesta del investigador — cómo se juega:** no la menciona.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -697,8 +711,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** exige 1000 de chakra y te deja en 1 (o en la mitad, según el clan). Es el camino para revivir al Diez Colas.
 - **Qué se ve y se oye en el datapack:** estatua en 3D (`demonic_statue_*`), nubes y rugido de dragón.
 - **Piezas:** Es del sistema de bestias, cuyo arte está pendiente. Propongo dejarla fuera de este chat.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** no la menciona. Es del sistema de bestias.
+- **Propuesta del investigador — cómo se juega:** no la menciona.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -708,8 +722,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 30 de chakra, espera 600. Te lleva a tu cama, o a un sitio al azar entre 50 y 100 bloques.
 - **Qué se ve y se oye en el datapack:** 10 grullas de papel que caen (modelo `orizuru`); sonido del Rinnegan.
 - **Piezas:** C1. Exige antes la variante del ojo.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** diez grullas **rojas** brillantes que bajan flotando. Modelo hecho. Baja. Es de Urashiki.
+- **Propuesta del investigador — cómo se juega:** que salte al **recibir un golpe**. **Cotejo:** en el datapack se lanza a mano y te lleva a la cama o a un sitio al azar.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -719,8 +733,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 600 de chakra, espera 100 + 40 común. Bola lenta (1.2 por tick) con 24 de daño repetido a 5 bloques.
 - **Qué se ve y se oye en el datapack:** partículas rosas y azules; sin sonido propio.
 - **Piezas:** C1 y C2. Exige la variante del ojo.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** sin equivalente encontrado en la obra: la dejaría fuera.
+- **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -730,8 +744,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 1800 de chakra, espera 300. Atrapa a los que haya en línea dentro de una estructura de 31×13×11 durante 200 ticks; 24 de daño al acabar.
 - **Qué se ve y se oye en el datapack:** estructura de roca (4 orientaciones) y polvo; sonido del Rinnegan.
 - **Piezas:** C6. Exige la variante del ojo. **Vacía a aire** la zona al terminar: no copiar eso.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** cabezas de perro de cuello largo que salen del suelo. Es de Momoshiki. Alta.
+- **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -741,8 +755,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 100 de chakra al acertar, 14 de fatiga, espera 120. Explosión donde miras, a 10 bloques por tick.
 - **Qué se ve y se oye en el datapack:** solo la explosión; sonido del Mangekyō.
 - **Piezas:** Existe. Es un personaje propio del autor del datapack, no de Naruto.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** invención del autor del datapack: la dejaría fuera.
+- **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -752,24 +766,40 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 400 de chakra, 35 de fatiga, espera 300 y 1200 propia. Sol lento que explota a su paso, quema y daña 6 repetido a 8 bloques.
 - **Qué se ve y se oye en el datapack:** nube naranja grande; sonido del Mangekyō.
 - **Piezas:** Existe + C1. Mismo comentario que F10.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** invención del autor del datapack: la dejaría fuera.
+- **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
 También falta la **página de Mangekyō del Rinne-Sharingan** (`rinne_sharingan/ms_abilities`): permite usar las técnicas del
 Mangekyō que tú despertaste. No necesita arte propio.
 
-## 9. Orden de trabajo sugerido
+## 9. Orden de trabajo recomendado (sin aprobar)
 
-Es una sugerencia para hablarla con el usuario; las propuestas del investigador pueden cambiarla.
+Une el orden del investigador con los fallos encontrados aquí.
 
-1. **Fallos claros**, casi sin arte: el salto al End, las esperas del Rinnegan y la invulnerabilidad de Susanoo.
-2. **Las siete bolas de nieve**, empezando por Tengai Shinsei: su modelo ya existe y es la que más luce.
-3. **Llama negra**: Amaterasu, Control de llama e Hinokagutsuchi juntas, porque comparten efecto.
-4. **Gravedad del Rinnegan**: Shinra Tensei, Bansho Ten'in y Chibaku Tensei.
-5. **Genjutsus y espacio-tiempo**: Tsukuyomi, Kotoamatsukami, Kamui y Amenominaka.
-6. **Lo que falta por portar**, si el usuario lo quiere.
+| Tanda | Qué | Fichas | Código compartido |
+|---|---|---|---|
+| **0. Fallos** | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi cobra sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No |
+| **1. Arte que ya existe** | Meteorito, misil, quitar las otras cinco bolas de nieve; polvo y destellos | M6, R6, M2, M7, M9, M10, M11, R1, R2, R3 | C1; P6 para el destello |
+| **2. Susanoo** | Etapas con los modelos del resource pack y color por ojo | M12 | C1, dibujo translúcido |
+| **3. Llama negra** | P1 | M1, M7, M2 | C1, C2, C3 |
+| **4. Remolino** | P2 | M4, M5, M11 | C1 |
+| **5. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 |
+| **6. Burbuja y sueltos** | P5 | R1, R5, M10 | C1, dibujo translúcido, absorción |
+| **7. Lo más caro** | Chibaku, Susanoo completo; receptor negro | R4, M12, F4 | C1 |
+| Cuando sobre un rato | Copiar jutsu | S2 | P6 |
+
+### Decisiones que faltan
+
+1. Por qué tanda empezar.
+2. Si se recupera cómo se juega el datapack en lo que más se aleja: apuntar en R2 y R4, absorber en R5, la llama pegada en M1.
+3. Si los genjutsus (S1, M3) exigen mirar a la víctima.
+4. Nivel máximo del Susanoo: 3 como el datapack, o 6 sin llegar a ser invulnerable.
+5. Si se retoma el arte del Susanoo, que estaba pendiente, y qué forma llevan Obito, Fugaku y Shin.
+6. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
+7. Si Control de llama gana la barrera de picos (habilidad nueva).
+8. Qué se porta de §8.
 
 ## 10. Registro de propuestas y decisiones
 
@@ -778,3 +808,5 @@ Es una sugerencia para hablarla con el usuario; las propuestas del investigador 
 | 2026-12-23 | — | todas | Inventario inicial |
 | 2026-12-23 | Investigador | S1, S2, P1-P6 | Envío 1 de 4: hallazgos comunes, piezas y Sharingan. Registrado y cotejado; sin decisión del usuario |
 | 2026-12-23 | Investigador | M1-M12 | Envío 2 de 4: Mangekyō. Registrado y cotejado; sin decisión del usuario |
+| 2026-12-23 | Investigador | R1-R6, F1-F11 | Envío 3 de 4: Rinnegan y lo no portado. Registrado y cotejado |
+| 2026-12-23 | Investigador | RS1, orden | Envío 4 de 4: Rinne-Sharingan y orden. Registrado y cotejado. Todo sin decisión del usuario |
