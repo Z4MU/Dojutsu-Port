@@ -7936,7 +7936,7 @@ en los dos loaders y **aprobado por el usuario en partida**, con los dos chapote
 - Conectada con la familia `field` (DJT-319): 20 bloques y 30 segundos, aparición y final incluidos. Ocho ticks por fotograma:
   aparece en 1,6 segundos y se aclara en 2. `vfxWorldLight`, para que de noche no brille.
 
-Build y tests en verde. **Falta:** verla en partida (`tools/pruebas/djt284.json`).
+Build y tests en verde. Vista en los dos loaders (`tools/pruebas/djt284.json`) y **aprobada por el usuario en partida**. Cerrado.
 
 ## 2026-12-23 · DJT-285 — Breathing Underwater, burbujas que salen de la boca
 
@@ -7945,9 +7945,10 @@ Build y tests en verde. **Falta:** verla en partida (`tools/pruebas/djt284.json`
 - **Nueve fotogramas** de 4 ticks (3312 y 13121 a 13128).
 - Decidido por el usuario: solo las ven los demás, se repiten cada 3 segundos bajo el agua, y se puede lanzar fuera de ella.
 
-- Conectada con `vfxRepeatUnderwater` (DJT-319) y con el sonido del datapack. La altura se cuenta desde los pies, de pie.
+- Conectada con `vfxRepeatUnderwater` (DJT-319) y con el sonido del datapack. Al nadar siguen a la altura de la cara (DJT-330).
 
-Build y tests en verde. **Falta:** la altura al nadar y verlo en partida (`tools/pruebas/djt285.json`).
+Build y tests en verde. Visto en los dos loaders (`tools/pruebas/djt285.json`), también al nadar, y **aprobado por el usuario en
+partida**. Cerrado.
 
 ## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
 
