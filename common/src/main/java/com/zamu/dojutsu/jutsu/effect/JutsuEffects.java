@@ -30,7 +30,9 @@ public final class JutsuEffects {
         JutsuEffectRegistry.register("heal", new HealEffect());
         JutsuEffectRegistry.register("primed_strike", new PrimedStrikeEffect());
         JutsuEffectRegistry.register("prison", new PrisonEffect());
-        LOGGER.info("[{}] Familias de efecto registradas: projectile, area, buff, teleport, structure, heal, primed_strike, prison.",
+        JutsuEffectRegistry.register("field", new FieldEffect());
+        JutsuEffectRegistry.register("summon", new SummonEffect());
+        LOGGER.info("[{}] Familias de efecto registradas: projectile, area, buff, teleport, structure, heal, primed_strike, prison, field, summon.",
                 DojutsuMod.MOD_NAME);
     }
 }

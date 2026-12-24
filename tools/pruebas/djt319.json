@@ -1,0 +1,181 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/earth_instantaneous_body.json": {
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "id": "earth_instantaneous_body",
+   "effect": "field",
+   "effectParams": {
+    "vfxModel3d": true,
+    "vfxModelScale": 1.5,
+    "vfxModelOffsetY": 0,
+    "vfxGrow": false,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 4,
+     "frameTicks": 10
+    },
+    "radius": 20,
+    "durationTicks": 120,
+    "veil": true,
+    "effects": [
+     {
+      "id": "minecraft:blindness",
+      "seconds": 1,
+      "amplifier": 1
+     }
+    ],
+    "vfxIntroFrames": 1,
+    "vfxOutroFrames": 2,
+    "vfxWorldLight": true
+   }
+  },
+  "jutsu/earth/rock_gun.json": {
+   "id": "rock_gun",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "buff",
+   "effectParams": {
+    "effects": [
+     {
+      "id": "minecraft:water_breathing",
+      "seconds": 60,
+      "amplifier": 0
+     }
+    ],
+    "vfxModel3d": true,
+    "vfxModelScale": 0.6,
+    "vfxModelOffsetY": 2.2,
+    "vfxLifetimeTicks": 10,
+    "vfxRepeatUnderwater": 20,
+    "sound": "minecraft:entity.drowned.swim",
+    "soundSource": "player",
+    "soundVolume": 0.5,
+    "soundPitch": 0.0,
+    "soundRange": 8,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant wind",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "fill -8 199 -6 8 199 50 grass_block",
+    "fill -8 200 -6 8 206 50 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative",
+    "summon cow 0.5 200 8.5 {NoAI:1b}",
+    "summon cow 0.5 200 30.5 {NoAI:1b}"
+   ]
+  },
+  {
+   "nombre": "dentro",
+   "vista": "primera",
+   "fotos": [
+    5,
+    20,
+    60,
+    110,
+    122,
+    135,
+    170
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast earth_instantaneous_body",
+    "@40 execute as @e[type=cow,nbt={active_effects:[{id:\"minecraft:blindness\"}]}] run say CEGADA dentro",
+    "@165 execute as @e[type=cow,nbt={active_effects:[{id:\"minecraft:blindness\"}]}] run say CEGADA DESPUES_MAL",
+    "@60 execute if entity @s[nbt={active_effects:[{id:\"minecraft:blindness\"}]}] run say JUGADOR_CIEGO_MAL"
+   ]
+  },
+  {
+   "nombre": "fuera",
+   "vista": "camara:8,204,9,120,20",
+   "fotos": [
+    5,
+    15,
+    60,
+    95,
+    105,
+    115,
+    125
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast earth_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "burbujas_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    26
+   ],
+   "comandos": [
+    "fill 3 199 2 7 204 6 glass hollow",
+    "fill 4 200 3 6 203 5 water",
+    "tp @s 5.5 200 4.5 0 0",
+    "@2 dojutsujutsu cast rock_gun"
+   ]
+  },
+  {
+   "nombre": "burbujas",
+   "vista": "frente",
+   "fotos": [
+    3,
+    6,
+    10,
+    16,
+    24,
+    30,
+    44,
+    58,
+    64,
+    70
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast rock_gun",
+    "@48 tp @s 0.5 200 0.5 0 0"
+   ]
+  }
+ ]
+}
