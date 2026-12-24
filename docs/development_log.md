@@ -7928,3 +7928,13 @@ Probado en NeoForge y Fabric (`djt377_reinicio`, `djt378`, `djt379` y `djt380`):
 
 `KamuiMarkSight` manda los sitios solo a quien puede verlos, y cada cliente pone una entidad que solo existe en el. A los demas no les llega
 nada. **Desvio:** solo se ven las marcas de jugadores conectados; en el datapack seguian ahi sin su dueno.
+
+## 2026-12-24 · DJT-376 — Arreglo: la pantalla salia naranja al entrar en el fuego negro
+
+Lo grabo el usuario en NeoForge. Minecraft ensena las llamas en el cliente en cuanto se roza un fuego, pero el servidor tarda en prender al
+jugador, y el color esperaba al servidor: 9 ticks en naranja en la prueba. Ahora, mientras el cliente toca un fuego, el color es el de ese
+fuego (`BlackBurn.seen`); si no toca ninguno, el del servidor. Lo del cliente dura un tick: no se guarda ni se envia.
+
+Probado andando, en NeoForge y Fabric (`djt376_entrar`): negro desde el primer tick en primera persona y en F5; si se sale antes de prenderse
+no queda nada; del negro al normal y al reves cambia al pisarlo. Tocando los dos a la vez sigue ganando el negro. Los demas jugadores nunca
+vieron el naranja: les llegan a la vez las llamas y el color. `djt376` repetida en Fabric, sin cambios.

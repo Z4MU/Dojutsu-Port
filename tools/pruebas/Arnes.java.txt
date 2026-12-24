@@ -51,6 +51,7 @@ public final class ArnesDePruebas {
                     mc.player.getZ() - mc.player.zo, mc.player.getAttributeValue(
                             net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), mc.player.isSprinting());
         }
+        llamas(mc, mc.player, e.nombre(), t - 12);
         t++;
         contar(mc, actual + " " + (t - 1));
         if (e.fotos().contains(t - 1)) {
@@ -136,6 +137,7 @@ public final class ArnesDePruebas {
             int cual = Integer.parseInt(p[0]), tick = Integer.parseInt(p[1]);
             if (cual != actual) { actual = cual; hechas = 0; }
             Escena e = escenas.get(actual);
+            for (var otro : mc.level.players()) { if (otro != mc.player) { llamas(mc, otro, e.nombre(), tick - 12); } }
             mc.options.hideGui = !e.nombre().contains("hud");
             mc.options.keyShift.setDown(e.nombre().startsWith("agachado"));
             boolean nada = e.nombre().startsWith("nadando") && tick > 110; // dentro del agua, correr es nadar
@@ -147,6 +149,17 @@ public final class ArnesDePruebas {
                         mc.getMainRenderTarget(), m -> { });
             }
         } catch (java.io.IOException | NumberFormatException ex) { } // lo estaba escribiendo: al siguiente tick
+    }
+
+    /** En las escenas "andando_fuego", de que color ve este cliente arder a quien anda, tick a tick (solo los cambios). */
+    private static String llama = "";
+    private static void llamas(Minecraft mc, net.minecraft.world.entity.Entity quien, String escena, int tick) {
+        if (!escena.startsWith("andando_fuego")) { llama = ""; return; }
+        String ve = !quien.displayFireAnimation() ? "nada" : com.zamu.dojutsu.world.BlackBurning.isBlack(quien) ? "NEGRO" : "NARANJA";
+        if (!(escena + ve).equals(llama)) {
+            System.out.printf(java.util.Locale.ROOT, "DATO %s%s t%d z=%.1f %s%n", TESTIGO != null ? "TESTIGO " : "", escena, tick, quien.getZ(), ve);
+        }
+        llama = escena + ve;
     }
 
     /** Cuantas marcas de Kamui conoce este cliente (son entidades solo suyas, con numero negativo). */

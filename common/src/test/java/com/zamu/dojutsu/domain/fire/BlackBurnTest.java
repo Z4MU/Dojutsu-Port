@@ -91,4 +91,12 @@ class BlackBurnTest {
         burn.restore(0);
         assertFalse(burn.isBlack());
     }
+
+    @Test
+    void enElClienteMandaElFuegoQueSeToca() {
+        assertTrue(BlackBurn.seen(true, true, false), "entra en el negro y el servidor aun no lo ha prendido");
+        assertFalse(BlackBurn.seen(true, false, true), "ardia en negro y pisa fuego normal");
+        assertTrue(BlackBurn.seen(false, false, true), "ya fuera, lo que diga el servidor");
+        assertFalse(BlackBurn.seen(false, false, false));
+    }
 }

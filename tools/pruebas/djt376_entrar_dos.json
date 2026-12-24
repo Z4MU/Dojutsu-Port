@@ -1,0 +1,286 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "execute in overworld run tp @a 0.5 201 0.5",
+    "difficulty easy",
+    "gamerule keepInventory true",
+    "gamerule naturalRegeneration true",
+    "gamerule mobGriefing false",
+    "gamerule doMobSpawning false",
+    "gamerule doFireTick false",
+    "gamerule doDaylightCycle false",
+    "weather clear",
+    "time set day",
+    "forceload add -30 -30 30 60",
+    "kill @e[type=!player]",
+    "tp @s 0.5 201 0.5 0 0",
+    "tp Testigo 6.5 201 6.5 90 0",
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air"
+   ]
+  },
+  {
+   "nombre": "mojar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air",
+    "gamemode survival",
+    "gamemode creative Testigo",
+    "setblock 12 199 0 water",
+    "tp @s 12.5 199.1 0.5 0 0",
+    "tp Testigo 6.5 200 6.5 90 5",
+    "effect give @s instant_health 1 5 true",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@21 setblock 12 199 0 grass_block"
+   ]
+  },
+  {
+   "nombre": "andando_fuego_negro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    36,
+    60
+   ],
+   "comandos": [
+    "fill -1 200 3 1 200 14 dojutsu:black_fire"
+   ]
+  },
+  {
+   "nombre": "mojar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air",
+    "gamemode survival",
+    "gamemode creative Testigo",
+    "setblock 12 199 0 water",
+    "tp @s 12.5 199.1 0.5 0 0",
+    "tp Testigo 6.5 200 6.5 90 5",
+    "effect give @s instant_health 1 5 true",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@21 setblock 12 199 0 grass_block"
+   ]
+  },
+  {
+   "nombre": "andando_fuego_negro_f5",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    36,
+    60
+   ],
+   "comandos": [
+    "fill -1 200 3 1 200 14 dojutsu:black_fire"
+   ]
+  },
+  {
+   "nombre": "mojar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air",
+    "gamemode survival",
+    "gamemode creative Testigo",
+    "setblock 12 199 0 water",
+    "tp @s 12.5 199.1 0.5 0 0",
+    "tp Testigo 6.5 200 6.5 90 5",
+    "effect give @s instant_health 1 5 true",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@21 setblock 12 199 0 grass_block"
+   ]
+  },
+  {
+   "nombre": "andando_fuego_breve",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    16,
+    20,
+    26,
+    45,
+    70
+   ],
+   "comandos": [
+    "fill -1 200 3 1 200 3 dojutsu:black_fire"
+   ]
+  },
+  {
+   "nombre": "mojar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air",
+    "gamemode survival",
+    "gamemode creative Testigo",
+    "setblock 12 199 0 water",
+    "tp @s 12.5 199.1 0.5 0 0",
+    "tp Testigo 6.5 200 6.5 90 5",
+    "effect give @s instant_health 1 5 true",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@21 setblock 12 199 0 grass_block"
+   ]
+  },
+  {
+   "nombre": "andando_fuego_negro_y_normal",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10,
+    30,
+    40,
+    44,
+    48,
+    52,
+    60,
+    75
+   ],
+   "comandos": [
+    "fill -1 200 3 1 200 9 dojutsu:black_fire",
+    "fill -1 200 10 1 200 16 fire"
+   ]
+  },
+  {
+   "nombre": "mojar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air",
+    "gamemode survival",
+    "gamemode creative Testigo",
+    "setblock 12 199 0 water",
+    "tp @s 12.5 199.1 0.5 0 0",
+    "tp Testigo 6.5 200 6.5 90 5",
+    "effect give @s instant_health 1 5 true",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@21 setblock 12 199 0 grass_block"
+   ]
+  },
+  {
+   "nombre": "andando_fuego_normal_y_negro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10,
+    30,
+    40,
+    44,
+    48,
+    52,
+    60,
+    75
+   ],
+   "comandos": [
+    "fill -1 200 3 1 200 9 fire",
+    "fill -1 200 10 1 200 16 dojutsu:black_fire"
+   ]
+  },
+  {
+   "nombre": "mojar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -3 198 -3 14 198 34 stone",
+    "fill -3 199 -3 14 199 34 grass_block",
+    "fill -3 200 -3 14 206 34 air",
+    "gamemode survival",
+    "gamemode creative Testigo",
+    "setblock 12 199 0 water",
+    "tp @s 12.5 199.1 0.5 0 0",
+    "tp Testigo 6.5 200 6.5 90 5",
+    "effect give @s instant_health 1 5 true",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@21 setblock 12 199 0 grass_block"
+   ]
+  },
+  {
+   "nombre": "andando_fuego_breve_y_normal",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    16,
+    20,
+    24,
+    28,
+    34,
+    45,
+    70
+   ],
+   "comandos": [
+    "fill -1 200 3 1 200 3 dojutsu:black_fire",
+    "fill -1 200 5 1 200 14 fire"
+   ]
+  }
+ ]
+}
