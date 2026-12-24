@@ -1,0 +1,290 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "time set day",
+    "weather clear",
+    "difficulty easy",
+    "gamerule naturalRegeneration false",
+    "gamerule keepInventory true",
+    "gamerule mobGriefing false",
+    "gamerule doMobSpawning false",
+    "gamerule doFireTick false",
+    "gamerule doDaylightCycle false",
+    "forceload add -30 -30 30 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "tp Testigo 0.5 205 6.5 180 0",
+    "dojutsuchakra setmax 90000",
+    "execute as Testigo at @s run dojutsuchakra setmax 90000"
+   ]
+  },
+  {
+   "nombre": "bola_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    29,
+    31,
+    33,
+    36,
+    40
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode creative Testigo",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 7.5 200 9.5 90 0",
+    "@25 dojutsudojutsu cast hinokagutsuchi"
+   ]
+  },
+  {
+   "nombre": "bola_congelada",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    45
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode creative Testigo",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 7.5 200 9.5 90 0",
+    "@25 dojutsudojutsu cast hinokagutsuchi",
+    "@36 tick freeze"
+   ]
+  },
+  {
+   "nombre": "bola_lado",
+   "vista": "camara:7,201.6,9,90,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bola_tres_cuartos",
+   "vista": "camara:-4.5,204,13.5,-140,22",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bola_por_detras",
+   "vista": "camara:0.5,202.5,3,0,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "bola_arriba",
+   "vista": "camara:0.5,209,8.9,0,89",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "soltar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "tick unfreeze"
+   ]
+  },
+  {
+   "nombre": "bola_nieve",
+   "vista": "camara:7,202.5,4,60,10",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    33,
+    36,
+    39,
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 snow_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode creative Testigo",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 7.5 200 9.5 90 0",
+    "@25 dojutsudojutsu cast hinokagutsuchi"
+   ]
+  },
+  {
+   "nombre": "bola_noche",
+   "vista": "camara:7,202.5,4,60,10",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    33,
+    36,
+    39,
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 deepslate",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode creative Testigo",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 7.5 200 9.5 90 0",
+    "time set midnight",
+    "@25 dojutsudojutsu cast hinokagutsuchi"
+   ]
+  },
+  {
+   "nombre": "choque",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 5,
+   "fotos": [
+    40,
+    43,
+    50,
+    90
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode creative Testigo",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 7.5 200 9.5 90 0",
+    "fill -3 200 14 3 205 14 stone",
+    "@25 dojutsudojutsu cast hinokagutsuchi"
+   ]
+  },
+  {
+   "nombre": "bola_mira_arriba",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -40,
+   "fotos": [
+    30,
+    34
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode creative Testigo",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 7.5 200 9.5 90 0",
+    "tp @s 0.5 200 0.5 0 -40",
+    "@25 dojutsudojutsu cast hinokagutsuchi"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "APAGAR",
+    "time set day",
+    "gamemode creative Testigo",
+    "gamerule naturalRegeneration true",
+    "gamerule doFireTick true",
+    "gamerule mobGriefing true",
+    "gamerule doDaylightCycle true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

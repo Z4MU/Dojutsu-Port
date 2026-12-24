@@ -7798,3 +7798,30 @@ negro y borde ceniza a trozos; cuatro fotogramas de 3 ticks. La cabeza queda lib
 - **Cobra solo si apaga algo**, una vez por lanzamiento. Sigue apagando el fuego normal, que tambien cuenta. Si no apaga nada, espera 10 ticks.
 - **Fallo antiguo, arreglado:** la onda se paraba en la primera criatura; el original las atraviesa.
 - Al apagarse, la llama mengua en su sitio en 18 ticks y suelta un poco de vapor blanco. El siseo suena solo si apaga algo.
+
+## 2026-12-24 · DJT-372 — La bola de Hinokagutsuchi (borrador)
+
+Solo dibujo: dano, radio, fuego y explosion no cambian.
+
+- Modelo propio, desde cero, con la ficha 3.46: esfera cerrada de 3.5 bloques, trazos negros cortos con huecos gris azulado y pelillos
+  que cuelgan hacia atras. Cuatro fotogramas de 2 ticks: los trazos corren hacia la cola. Con la misma lengua se confundiria con Amaterasu.
+- **Rastro:** cada 3 ticks deja en el suelo la lengua de DJT-370, aplastada, que dura 2.5 segundos. No quema; el fuego de verdad es el de antes.
+- El dano llega a 8 bloques y la bola mide 3.5: quema bastante mas alla de lo que se ve, como en el datapack.
+- `hornear.py` recarga la textura en Blockbench antes de exportar: se quedaba con la de la pasada anterior.
+
+### Medidas de DJT-369 a DJT-372, con dos jugadores
+
+Un jugador con 20 de vida que arde los 15 segundos enteros (`djt369_armadura_dos.json`, NeoForge):
+
+| Caso | Acaba con |
+|---|---|
+| Sin armadura, sin regeneracion | 5 |
+| Diamante completo, sin regeneracion | 5 |
+| Diamante con Proteccion IV completa, sin regeneracion | 14.6 |
+| Sin armadura, **con regeneracion natural y la barriga y la saturacion llenas** | **19** |
+
+La regeneracion de vanilla cura mas deprisa de lo que quema 1 por segundo mientras quede saturacion. **Pendiente del usuario:** dejarlo asi
+o que quien arde no se cure solo. El datapack no la frena, pero alli quemaba 6 por segundo.
+
+NeoForge y Fabric dan lo mismo en `djt369_dos.json`: 15 de dano, otro Sasuke la apaga, sigue en el agua y en el End, y ni al morir ni al
+desconectarse deja restos.

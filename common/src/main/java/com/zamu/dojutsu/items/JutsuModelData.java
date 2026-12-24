@@ -182,7 +182,8 @@ public final class JutsuModelData {
             Map.entry("asura_path", 902),
             Map.entry("chakra_blades", 903),
             Map.entry("beams_of_light", 904),
-            Map.entry("black_flame", 905));
+            Map.entry("black_flame", 905),
+            Map.entry("hinokagutsuchi", 906));
 
     private JutsuModelData() {
     }

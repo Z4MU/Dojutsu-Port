@@ -193,6 +193,16 @@ public class JutsuVisual extends Entity {
         }
     }
 
+    /** Mengua sola en sus ultimos ticks (F11/DJT-372). */
+    public void witherAtEnd(int ticks) {
+        put(tag -> tag.putInt("last", ticks));
+    }
+
+    /** Si se dibuja apoyado en el suelo y estirado. */
+    public boolean stands() {
+        return entityData.get(DATA_ANIMATION).contains("up");
+    }
+
     /** Que parte de su altura tiene, entre brotar y menguar; 1 si no hace nada de eso. */
     public float standing(float partialTick) {
         CompoundTag tag = entityData.get(DATA_ANIMATION);
@@ -201,6 +211,9 @@ public class JutsuVisual extends Entity {
         if (tag.getInt("sprout") > 0) {
             float left = 1.0F - Math.min(1.0F, age / tag.getInt("sprout"));
             size = 1.0F - left * left;
+        }
+        if (tag.getInt("last") > 0) {
+            size *= Math.clamp((lifetime() - age) / tag.getInt("last"), 0.0F, 1.0F);
         }
         if (tag.getInt("wither") > 0) {
             size *= Math.clamp(1.0F - (age - Math.max(0, witherStart)) / tag.getInt("wither"), 0.0F, 1.0F);

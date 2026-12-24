@@ -45,6 +45,13 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             renderOnHost(visual, partialTick, poseStack, buffers);
             return;
         }
+        if (visual.stands()) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(-visual.getYRot()));
+            drawStanding(visual, visual.fit(null), 1.0F, partialTick, poseStack, buffers);
+            poseStack.popPose();
+            return;
+        }
         ProjectileAnimationSpec anim = visual.animation();
         float age = visual.tickCount + partialTick;
         float scale = visual.scale() * visual.waveSize(age) * ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())

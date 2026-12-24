@@ -365,9 +365,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Final | explosión 3 con fuego | 3 vagonetas de TNT |
 | Protección propia | 40 ticks | 20 |
 
-- **Se ve hoy:** **bola de nieve** con humo gris y llamas **azules** de alma.
+- **Se ve hoy:** esfera negra de 3.5 bloques, de trazos cortos que corren hacia atrás y con pelillos en el borde; en el suelo deja la lengua del Amaterasu, baja (DJT-372, borrador).
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
-- **Desvío en cómo se ve:** debería ser **negra**: 120 partículas negras por tick. El azul no es suyo.
+- **Desvío en cómo se ve:** modelo 3D en vez de 120 partículas negras por tick.
 - **Desvío en cómo se juega:** si no choca, se apaga sin explotar. Faltan destruir flechas cercanas y las flechas de fuego sobre jugadores.
 - **Piezas:** Existe + C1 + C2 (llama negra, la misma de Amaterasu).
 - **Propuesta del investigador — cómo se ve:** (ficha 3.46) bola de llama negra (P1) de 3 a 4 bloques, girando lento, con lenguas hacia atrás y rastro negro. Al acabar se aplasta y se abre en un anillo negro, sin explosión blanca. Media.
@@ -375,8 +375,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** que el daño (8 bloques) y el tamaño se parezcan: agrandar el modelo o bajar el radio.
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (bola negra) ✅
+- **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo)
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -934,3 +934,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M6, M9, M10, M11, R6 | «sí a todo, retoca las hojas de Shin». Visto bueno **por fotos** al meteorito, al misil, a las columnas y a Phase Shift. Falta probarlos en partida: siguen sin cerrar |
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 2, M1, M3, M12, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `ebfec23`. Cierra DJT-361 a DJT-368 |
 | 2026-12-24 | Investigador | M1, M2, M7 | Respuesta para la tanda 3. Amaterasu, pegada y en manchas; al apagarse mengua en su sitio con vapor blanco; Hinokagutsuchi, esfera de trazos cortos. Corrige dos cosas suyas: que las llamas vuelvan al ojo era idea propia, y la bola del anime recubre la esfera de Asura. Comparten lengua Amaterasu, el apagado y el rastro; la bola lleva textura propia. Sin decisión del usuario |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | «sí a todo, con 1 de daño por segundo». Aprueba la propuesta de la tanda 3: DJT-369 a DJT-372. Los modelos son borradores hasta que los vea |

@@ -98,7 +98,7 @@ public final class ArnesDePruebas {
                     otro.destroyForcibly();
                 }));
             }
-            if (!otro.isAlive() || espera > 2400) { System.out.println("DATO el testigo no ha llegado a entrar: mira registro_testigo.txt"); mc.stop(); return false; }
+            if (!otro.isAlive() || espera > 2400 && actual < 0) { System.out.println("DATO el testigo no ha llegado a entrar: mira registro_testigo.txt"); mc.stop(); return false; }
             return Files.exists(mc.gameDirectory.toPath().resolve("testigo_listo.txt"));
         } catch (Exception ex) { throw new IllegalStateException(ex); }
     }
