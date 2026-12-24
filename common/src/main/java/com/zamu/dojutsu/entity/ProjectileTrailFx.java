@@ -74,6 +74,9 @@ public final class ProjectileTrailFx {
     /** Copos por tick de {@link ProjectileTrail#WIND}. */
     private static final int WIND_FLAKES = 8;
 
+    /** Menos que {@link #TRAIL_EYE_CLEARANCE}: la ventisca es lenta, y con aquella tardaria siete ticks en verse. */
+    private static final double SNOW_EYE_CLEARANCE = 1.5D;
+
     private ProjectileTrailFx() {
     }
 
@@ -151,6 +154,12 @@ public final class ProjectileTrailFx {
                 level.addParticle(i % 3 == 0 ? ParticleTypes.ITEM_SNOWBALL : ParticleTypes.SNOWFLAKE,
                         at.x, at.y, at.z, 0.0D, 0.0D, 0.0D);
             }
+        } else if (trail == ProjectileTrail.SNOW) {
+            if (nearAnyEye(level, from, SNOW_EYE_CLEARANCE)) {
+                return;
+            }
+            scatter(level, ParticleTypes.SNOWFLAKE, from, to, 5, radius, random);
+            scatter(level, ParticleTypes.ITEM_SNOWBALL, from, to, 12, radius, random);
         }
     }
 
@@ -209,7 +218,21 @@ public final class ProjectileTrailFx {
                     at.x, at.y, at.z, (int) (30 * size), 0.6D * size, 0.4D * size, 0.6D * size, 0.12D);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS,
                     1.5F, 0.6F + level.random.nextFloat() * 0.2F);
+        } else if (trail == ProjectileTrail.SNOW) {
+            snowfall(level, at, size);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.SNOW_BREAK, SoundSource.PLAYERS,
+                    1.5F, 0.7F + level.random.nextFloat() * 0.2F);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS,
+                    0.5F, 1.4F + level.random.nextFloat() * 0.2F);
         }
+    }
+
+    /** La rafaga se abre y cae como nieve (DJT-403). */
+    private static void snowfall(ServerLevel level, Vec3 at, double size) {
+        level.sendParticles(ParticleTypes.SNOWFLAKE,
+                at.x, at.y + 0.5D, at.z, (int) (50 * size), 1.4D * size, 0.6D * size, 1.4D * size, 0.03D);
+        level.sendParticles(ParticleTypes.ITEM_SNOWBALL,
+                at.x, at.y + 0.5D, at.z, (int) (60 * size), 1.2D * size, 0.5D * size, 1.2D * size, 0.05D);
     }
 
     /** Salpicadura de agua: gotas que caen, espuma y algo de bruma (DJT-280). */
@@ -302,6 +325,9 @@ public final class ProjectileTrailFx {
         } else if (trail == ProjectileTrail.WIND) {
             level.playSound(null, at.x, at.y, at.z, SoundEvents.WIND_CHARGE_THROW, SoundSource.PLAYERS,
                     1.0F, 0.6F + level.random.nextFloat() * 0.1F);
+        } else if (trail == ProjectileTrail.SNOW) {
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.POWDER_SNOW_BREAK, SoundSource.PLAYERS,
+                    1.5F, 0.5F + level.random.nextFloat() * 0.1F);
         }
     }
 
@@ -348,6 +374,12 @@ public final class ProjectileTrailFx {
         }
         if (trail == ProjectileTrail.WIND) { // amaina
             level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 12, 0.5D, 0.2D, 0.5D, 0.04D);
+            return;
+        }
+        if (trail == ProjectileTrail.SNOW) { // cae sin mas
+            snowfall(level, at, 0.6D);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.SNOW_BREAK, SoundSource.PLAYERS,
+                    0.6F, 0.9F + level.random.nextFloat() * 0.2F);
             return;
         }
         if (!trail.isFire()) {

@@ -8949,3 +8949,16 @@ montura de quien lanza. Falta el modelo del abanico (DJT-407).
 La cupula y el pincho paran en el techo que haya sobre su centro; antes seguian en el piso de encima.
 
 Escenas en `djt402` y, con dos jugadores, `djt402_dos` (picar desde dentro), sin pasar todavia por el juego.
+
+## 2026-12-24 · DJT-403 — Blizzard es una rafaga que avanza
+
+Era un area alrededor sin dano. Ahora vuela a 0,36 durante 30 ticks y, en cuanto alguien queda a 5 bloques, hiere a todos los que haya a esa
+distancia (12, una vez) y se deshace, como el `hit` del datapack. Los 19 seres de `ice_instakill` mueren en el acto. Hiela el agua justo
+debajo de su paso, solo la suelta y quieta, y nunca encima de nadie. No la gasta la montura de quien lanza.
+
+Parametros nuevos de `projectile`: `damageOnce`, `victimEffects`, `instakill` y `freezeWater`; estela `snow`. Los demas proyectiles, igual.
+
+La victima lleva 1 s de lentitud VII y fatiga minera IV; quien lanza, lentitud VII hasta 1 s o hasta que la rafaga acaba. Pendiente: que ninguno
+de los dos pueda saltar, como en el datapack, espera al arreglo compartido para clavar en el sitio. El modelo es DJT-408.
+
+Escenas en `djt403`, sin pasar todavia por el juego.

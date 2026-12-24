@@ -45,6 +45,35 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void laVentiscaGolpeaUnaVezYSeAcaba() {
+        // DJT-403: blizzard/hit.mcfunction marca d.hit en la propia rafaga
+        ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("ice/blizzard"));
+        assertEquals(0.36D, p.speed());
+        assertEquals(30, p.lifetimeTicks());
+        assertEquals(12.0F, p.damage());
+        assertEquals(5.0D, p.damageRadius());
+        assertTrue(p.damageOnce());
+        assertTrue(p.stopInWater());
+        assertTrue(p.freezeWater());
+        assertEquals("dojutsu:ice_instakill", p.instakill().orElseThrow().toString());
+        // Nada de 128 o mas ni jump_boost: en 1.21.1 matan de un salto.
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6), new MobEffectSpec("minecraft:mining_fatigue", 1, 3)),
+                p.victimEffects());
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
+    }
+
+    @Test
+    void losDemasProyectilesNoCambian() {
+        for (String id : List.of("wind/wind_torpedo", "wind/drilling_air_bullet", "water/water_severing_wave",
+                "water/rising_water_slicer", "earth/rock_gun")) {
+            ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams(id));
+            assertFalse(p.damageOnce(), id);
+            assertFalse(p.freezeWater(), id);
+            assertTrue(p.victimEffects().isEmpty() && p.instakill().isEmpty(), id);
+        }
+    }
+
+    @Test
     void proyectilDelGranFireballCoincideConElDatapack() {
         ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("fire/great_fireball"));
         assertEquals(1.0, p.speed());

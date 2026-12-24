@@ -10,11 +10,13 @@ import com.zamu.dojutsu.entity.ProjectileTrailFx;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import com.zamu.dojutsu.registry.ModItems;
 import com.zamu.dojutsu.items.JutsuModelData;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +29,9 @@ import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -54,7 +58,11 @@ import net.minecraft.world.phys.Vec3;
  * ({@link ProjectileDrag}) · {@code launchGust} (F11/DJT-318, un soplo de aire al salir; def. false) ·
  * {@code damageRadius} (F11/DJT-331, atraviesa a la gente y hace {@code damage} a todos los que tenga a esos bloques mientras
  * pasa, cada medio segundo; def. 0 = golpea a uno y se para) · {@code lifetimeByAffinity} (DJT-331, dura mas cuanta mas
- * afinidad, hasta {@code lifetimeTicks}; def. false) · {@code impactGust} (DJT-331, un aro de aire al chocar; def. false).
+ * afinidad, hasta {@code lifetimeTicks}; def. false) · {@code impactGust} (DJT-331, un aro de aire al chocar; def. false) ·
+ * {@code damageOnce} (DJT-403, con {@code damageRadius}: en cuanto alcanza a alguien hiere a la vez a todos los que tenga cerca y
+ * se acaba, y al acabar suelta a quien lanza de sus {@code casterEffects}; def. false) · {@code victimEffects} (pociones para los
+ * de {@code damageRadius}) · {@code instakill} (etiqueta de criaturas que mueren en el acto; def. ninguna) · {@code freezeWater}
+ * (hiela el agua justo debajo de su paso; def. false).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
  * un "fsss" al chocar con agua o al agotarse en el aire (ver {@link ProjectileTrailFx}).
@@ -83,12 +91,14 @@ public final class ProjectileEffect implements JutsuEffect {
     /** Parametros de la familia, parseados de {@code effectParams} (puro y testeable). */
     public record Params(double speed, double gravity, int lifetimeTicks, double radius,
             int fireTicks, boolean igniteGround, float damage, String displayItem, boolean displayModel3d,
-            float hitboxSize, ProjectileTrail trail, java.util.List<MobEffectSpec> casterEffects,
+            float hitboxSize, ProjectileTrail trail, List<MobEffectSpec> casterEffects,
             boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround,
             ProjectileGrowth growth, EffectSfx sfx,
             ProjectileSpin spin, Optional<ImpactModel> impactModel, float trailRadius, float trailDensity,
             Optional<ProjectileDrag> drag, boolean launchGust,
-            double damageRadius, boolean lifetimeByAffinity, boolean impactGust) {
+            double damageRadius, boolean lifetimeByAffinity, boolean impactGust,
+            boolean damageOnce, List<MobEffectSpec> victimEffects, Optional<ResourceLocation> instakill,
+            boolean freezeWater) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -116,7 +126,10 @@ public final class ProjectileEffect implements JutsuEffect {
                     ProjectileDrag.parse(json), GsonHelper.getAsBoolean(json, "launchGust", false),
                     GsonHelper.getAsDouble(json, "damageRadius", 0.0D),
                     GsonHelper.getAsBoolean(json, "lifetimeByAffinity", false),
-                    GsonHelper.getAsBoolean(json, "impactGust", false));
+                    GsonHelper.getAsBoolean(json, "impactGust", false),
+                    GsonHelper.getAsBoolean(json, "damageOnce", false), MobEffectSpec.parseList(json, "victimEffects"),
+                    Optional.ofNullable(GsonHelper.getAsString(json, "instakill", null)).map(ResourceLocation::parse),
+                    GsonHelper.getAsBoolean(json, "freezeWater", false));
         }
     }
 
@@ -157,9 +170,19 @@ public final class ProjectileEffect implements JutsuEffect {
                 .withFlightTick(p -> {
                     flightAura(level, caster, p, params);
                     params.drag().ifPresent(drag -> drag.tick(level, caster, p));
-                    hurtAround(level, caster, p, params);
+                    if (params.freezeWater()) {
+                        freezeBelow(level, BlockPos.containing(p.getBoundingBox().getCenter()).below());
+                    }
+                    if (hurtAround(level, caster, p, params) && params.damageOnce()) {
+                        release(caster, params);
+                        ProjectileTrailFx.burst(level, params.trail(), p.getBoundingBox().getCenter(), 1.0D);
+                        p.discard();
+                    }
                 })
                 .withImpactCallback((p, hit) -> {
+                    if (params.damageOnce()) {
+                        release(caster, params);
+                    }
                     if (params.damage() > 0
                             && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
                         entityHit.getEntity().hurt(level.damageSources().indirectMagic(p, caster), params.damage());
@@ -207,20 +230,45 @@ public final class ProjectileEffect implements JutsuEffect {
     /**
      * El {@code instant_damage} que el datapack daba en cada tick a cinco bloques (DJT-331). Quien acaba de recibir un golpe es
      * inmune medio segundo, asi que se queda en uno cada diez ticks. Tampoco empujaba: se conserva el movimiento.
+     *
+     * @return si ha alcanzado a alguien
      */
-    private static void hurtAround(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params) {
+    private static boolean hurtAround(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params) {
         double radius = params.damageRadius();
         if (radius <= 0 || params.damage() <= 0) {
-            return;
+            return false;
         }
         Vec3 center = projectile.getBoundingBox().getCenter();
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
                 AABB.ofSize(center, radius * 2.0D, radius * 2.0D, radius * 2.0D),
-                e -> e != caster && e.isAlive() && e.isAffectedByPotions()
-                        && e.getBoundingBox().getCenter().distanceToSqr(center) <= radius * radius)) {
+                e -> e != caster && e.isAlive() && e.isAffectedByPotions() && !e.isSpectator()
+                        && !(params.damageOnce() && e.isPassengerOfSameVehicle(caster)) // la gastaria su propio caballo
+                        && e.getBoundingBox().getCenter().distanceToSqr(center) <= radius * radius);
+        for (LivingEntity target : targets) {
             Vec3 motion = target.getDeltaMovement();
             target.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage());
             target.setDeltaMovement(motion);
+            params.victimEffects().forEach(effect -> effect.applyTo(target));
+            if (target.isAlive() && params.instakill()
+                    .filter(tag -> target.getType().is(TagKey.create(Registries.ENTITY_TYPE, tag))).isPresent()) {
+                target.kill();
+            }
+        }
+        return !targets.isEmpty();
+    }
+
+    private static void release(LivingEntity caster, Params params) {
+        params.casterEffects().forEach(effect -> effect.removeFrom(caster));
+    }
+
+    /** El bloque y sus cuatro vecinos, como el datapack. Solo agua suelta y quieta, y nunca encima de nadie. */
+    private static void freezeBelow(ServerLevel level, BlockPos below) {
+        for (BlockPos pos : List.of(below, below.north(), below.south(), below.east(), below.west())) {
+            BlockState state = level.getBlockState(pos);
+            if (state.getFluidState().isSourceOfType(Fluids.WATER) && state.canBeReplaced()
+                    && level.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty()) {
+                level.setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
+            }
         }
     }
 

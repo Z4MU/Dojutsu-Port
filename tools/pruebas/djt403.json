@@ -1,0 +1,340 @@
+{
+ "libres": [
+  "ice/blizzard",
+  "wind/wind_torpedo"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "sin_nadie_fuera",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    5,
+    10,
+    18,
+    26,
+    33,
+    34,
+    36,
+    42
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast blizzard",
+    "@8 MANOS frenado",
+    "@26 MANOS ya suelto"
+   ]
+  },
+  {
+   "nombre": "sin_nadie_primera",
+   "vista": "primera",
+   "fotos": [
+    5,
+    10,
+    18,
+    26,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast blizzard"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    10,
+    26,
+    34
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast blizzard"
+   ]
+  },
+  {
+   "nombre": "noche_primera",
+   "vista": "primera",
+   "fotos": [
+    10,
+    26,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast blizzard"
+   ]
+  },
+  {
+   "nombre": "dos_y_una_fuera",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    8,
+    12,
+    14,
+    16,
+    18,
+    22,
+    30
+   ],
+   "comandos": [
+    "time set day",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon cow -2.5 200 9.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 3.5 200 9.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"b\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 9.5 200 16.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lejos\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast blizzard",
+    "@45 data get entity @e[tag=a,limit=1] Health",
+    "@46 data get entity @e[tag=b,limit=1] Health",
+    "@47 data get entity @e[tag=lejos,limit=1] Health",
+    "@48 ESTADO 88 88 100, y quien lanza entero"
+   ]
+  },
+  {
+   "nombre": "pegado",
+   "vista": "primera",
+   "fotos": [
+    3,
+    4,
+    6,
+    10
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon cow 0.5 200 3.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast blizzard",
+    "@5 MANOS suelto en cuanto golpea",
+    "@20 data get entity @e[tag=a,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "frena_a_la_victima",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    8,
+    20,
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon husk 0.5 200 8.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast blizzard",
+    "@10 execute as @e[tag=a] run data get entity @s active_effects",
+    "@12 SITIO frenado",
+    "@24 SITIO frenado",
+    "@44 SITIO suelto"
+   ]
+  },
+  {
+   "nombre": "muerte_instantanea",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    8,
+    12,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon blaze -1.5 200 9.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon wither_skeleton 2.5 200 9.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"b\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon skeleton 0.5 200 9.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"c\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast blizzard",
+    "@20 execute unless entity @e[tag=a] unless entity @e[tag=b] if entity @e[tag=c] run say MUEREN LOS SUYOS"
+   ]
+  },
+  {
+   "nombre": "muro",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    8,
+    14,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -4 200 6 4 204 6 stone_bricks",
+    "summon cow 0.5 200 14.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast blizzard",
+    "@24 execute if block 0 201 6 stone_bricks run say MURO ENTERO",
+    "@25 ESTADO vaca entera"
+   ]
+  },
+  {
+   "nombre": "agua_hiela",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    8,
+    14,
+    18,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -6 199 2 6 199 14 water",
+    "fill -6 198 2 6 198 14 stone",
+    "tp @s 0.5 200 0.5 0 14",
+    "@2 dojutsujutsu cast blizzard",
+    "@30 execute if block 0 199 4 ice if block 1 199 4 ice if block 5 199 4 water run say HIELA SU PASO"
+   ],
+   "pitch": 14
+  },
+  {
+   "nombre": "agua_para",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    8,
+    14,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -4 200 5 4 205 5 glass",
+    "fill -4 200 12 4 205 12 glass",
+    "fill -4 200 6 -4 205 11 glass",
+    "fill 4 200 6 4 205 11 glass",
+    "fill -3 200 6 3 205 11 water",
+    "fill -2 201 5 2 204 5 water",
+    "@2 dojutsujutsu cast blizzard"
+   ]
+  },
+  {
+   "nombre": "a_caballo",
+   "vista": "espalda",
+   "fotos": [
+    6,
+    16,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon horse 0.5 200 0.5 {Silent:1b,NoAI:1b,Tame:1b,Tags:[\"mio\"]}",
+    "@2 ride @s mount @e[tag=mio,limit=1]",
+    "@5 dojutsujutsu cast blizzard",
+    "@20 ESTADO caballo entero",
+    "@36 ride @s dismount"
+   ]
+  },
+  {
+   "nombre": "torpedo_igual",
+   "vista": "camara:-9,204,4,-70,18",
+   "fotos": [
+    10,
+    18,
+    26,
+    33
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon cow 3.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow -3.5 200 8.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"b\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast wind_torpedo",
+    "@60 ESTADO varios golpes como antes"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "forceload remove all"
+   ]
+  }
+ ]
+}
