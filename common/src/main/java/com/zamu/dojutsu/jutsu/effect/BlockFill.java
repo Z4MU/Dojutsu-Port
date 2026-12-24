@@ -28,13 +28,13 @@ final class BlockFill {
     }
 
     /**
-     * Donde {@link #hasRoom}. Si hay alguien, no lo pone.
+     * Donde {@link #hasRoom}. Si hay alguien vivo, no lo pone.
      *
      * @param buried a quien si se le ponen encima, o null: a nadie
      */
     static boolean place(ServerLevel level, BlockPos pos, BlockState state, LivingEntity buried) {
         if (!level.getEntitiesOfClass(LivingEntity.class, new AABB(pos),
-                entity -> entity != buried && !entity.isSpectator()).isEmpty()) {
+                entity -> entity != buried && entity.isAlive() && !entity.isSpectator()).isEmpty()) {
             return false;
         }
         BlockState old = level.getBlockState(pos);
