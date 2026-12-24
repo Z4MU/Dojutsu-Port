@@ -16,6 +16,7 @@ import com.zamu.dojutsu.dojutsu.EyePassiveCostService;
 import com.zamu.dojutsu.dojutsu.EyeStrainService;
 import com.zamu.dojutsu.dojutsu.EyeToggleService;
 import com.zamu.dojutsu.dojutsu.ability.EyeAbilityService;
+import com.zamu.dojutsu.dojutsu.ability.NetherArrival;
 import com.zamu.dojutsu.dojutsu.susanoo.SusanooService;
 import com.zamu.dojutsu.dojutsu.tenseigan.TenseiganChakraModeService;
 import com.zamu.dojutsu.dojutsu.vision.ChakraVisionService;
@@ -160,6 +161,9 @@ public final class DojutsuLifecycle {
         // el nivel y cae solo si el chakra no llega; sube de maestria con el uso. Se enciende desde el menu
         // ocular + tecla R (SusanooAbility), sin tecla nueva. DJT-120.
         dispatcher.pipeline().register(new SusanooService());
+
+        // EP-EYE-ABILITIES: Amenominaka espera al terreno del Nether sin parar el servidor (DJT-367).
+        dispatcher.pipeline().register(new NetherArrival());
 
         // EP-VISION: chakra vision (TickPhase.DOJUTSU). Resalta las entidades cercanas con el glow nativo,
         // coloreado por relacion (equipos de scoreboard), reescaneando por intervalo (no cada tick, RB-3).

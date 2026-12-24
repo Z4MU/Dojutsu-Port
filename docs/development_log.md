@@ -7721,13 +7721,18 @@ Tsukuyomi sin objetivo sigue sin cobrar ni empezar la espera. Amaterasu cobra y 
 del techo de bedrock. Ahora se busca suelo firme cerca (`SafeLanding`) y ahi van el lanzador y todos los arrastrados, juntos como siempre.
 
 - **Que vale:** suelo completo, dos bloques libres y nada que queme pegado. Prefiere un suelo de 3x3. Nunca por encima de la altura 120.
-- **Limite:** 15 bloques a cada lado, 9 chunks como mucho. Sin chakra no se busca, y tras un fallo se espera 2 segundos para repetir.
+- **Limite:** 15 bloques a cada lado, 9 chunks. Sin chakra no se busca.
+- **Sin parar el servidor:** buscar en terreno sin generar lo congelaba de 0.3 a 1 segundo (medido). Ahora se pide por detras, sale
+  "Opening the way to the Nether..." y el salto se lanza solo al estar listo (`NetherArrival`). Se cobra entonces. La busqueda en si: 26 ms la peor vez.
+- **Espera medida** en Nether nunca visitado, con dos juegos en el mismo ordenador: 24, 26 y 132 ticks; una vez paso de los 200 que hay
+  de tope. Entonces sale "The Nether is still forming. Try again." y no se cobra. Cambiar de habilidad cancela el salto.
 - **Si no hay sitio:** nadie salta, no se cobra ni empieza la espera, y sale "No safe ground near there. Move and try again.".
 - Quien iba cayendo no recibe el dano de la caida al llegar.
+- **Fallo anterior, arreglado:** saltando nada mas llegar a una zona nueva, los companeros se quedaban atras. El juego no los encontraba por
+  zona con los chunks a medio cargar; ahora se miran en la lista de jugadores. Vale para los cuatro destinos.
 
 El End sigue en su punto fijo y la vuelta al Overworld, en tus coordenadas: ahi nadie ha pedido busqueda.
 Probado con uno y dos jugadores en NeoForge y Fabric (`tools/pruebas/djt366.json` y `djt366_dos.json`, que cubren DJT-366 a 368).
-**Sin medir:** cuanto tarda la primera busqueda en una zona del Nether sin generar.
 
 ## 2026-12-24 · DJT-368 — El Susanoo se apaga sin su ojo
 
