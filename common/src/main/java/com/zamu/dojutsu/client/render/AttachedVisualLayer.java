@@ -23,7 +23,10 @@ public final class AttachedVisualLayer extends RenderLayer<AbstractClientPlayer,
     /** Del hombro a justo debajo de la mano, en el espacio del brazo. */
     private static final float PALM = 12.0F / 16.0F;
 
-    /** Del cuello al centro del jugador (12 de los 24 pixeles de cuerpo y piernas), en el espacio del torso. */
+    /**
+     * Del cuello al centro del jugador (la mitad de sus 32 pixeles, cabeza incluida), en el espacio del torso. En un
+     * modelo de Blockbench pegado al cuerpo: pies en Y -8, cadera en 4, cuello en 16 y coronilla en 24.
+     */
     private static final float BODY_CENTER = 8.0F / 16.0F;
 
     public AttachedVisualLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
