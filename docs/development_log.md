@@ -8962,3 +8962,16 @@ La victima lleva 1 s de lentitud VII y fatiga minera IV; quien lanza, lentitud V
 de los dos pueda saltar, como en el datapack, espera al arreglo compartido para clavar en el sitio. El modelo es DJT-408.
 
 Escenas en `djt403`, sin pasar todavia por el juego.
+
+## 2026-12-24 · DJT-404 — Frozen Waste corre por el suelo y deja hielo
+
+Era un area alrededor sin dano. Ahora avanza 4,3 bloques por el suelo en 12 ticks, a 0,36, y deja una fila de hielo compacto de 1 x 1, que no
+caduca. Hiere (12) a quien tenga a 5 bloques, dos veces como mucho. Se para en los muros y en el agua, como en el datapack.
+
+Distinto del datapack, a peticion del usuario: no sigue la mirada ni deja la fila en el aire, y no hiere a quien lanza al chocar.
+
+`"trailBlock"` en `projectile` es la fila (`BlockTrail`), que usaran The God's Crossing e Intense Flow. No sale en el aire, sobre el agua,
+encima de un cofre ni donde haya alguien. `BlockFill` es lo que ya usaba la cupula para no romper nada. `"releaseCaster"` suelta a quien
+lanza cuando acaba. Que no pueda saltar espera al arreglo compartido, y los picos son DJT-409.
+
+Escenas en `djt404`, sin pasar todavia por el juego.

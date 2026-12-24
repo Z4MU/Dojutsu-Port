@@ -53,6 +53,7 @@ class JutsuEffectParamsTest {
         assertEquals(12.0F, p.damage());
         assertEquals(5.0D, p.damageRadius());
         assertTrue(p.damageOnce());
+        assertTrue(p.releaseCaster());
         assertTrue(p.stopInWater());
         assertTrue(p.freezeWater());
         assertEquals("dojutsu:ice_instakill", p.instakill().orElseThrow().toString());
@@ -63,12 +64,30 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void frozenWasteAvanzaCuatroBloquesPorElSueloYDejaHielo() {
+        // DJT-404: doce pasos, porque en el datapack el tiempo se resta dos veces y los tres primeros ticks no se mueve
+        ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("ice/frozen_waste"));
+        assertTrue(p.followGround());
+        assertEquals(4.32D, p.speed() * (p.lifetimeTicks() - 1), 1.0E-6D);
+        assertEquals(12.0F, p.damage());
+        assertEquals(5.0D, p.damageRadius());
+        assertFalse(p.damageOnce());
+        assertTrue(p.stopInWater());
+        assertEquals("minecraft:packed_ice", p.trailBlock().orElseThrow());
+        assertTrue(p.victimEffects().isEmpty());
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
+        assertTrue(p.releaseCaster());
+    }
+
+    @Test
     void losDemasProyectilesNoCambian() {
         for (String id : List.of("wind/wind_torpedo", "wind/drilling_air_bullet", "water/water_severing_wave",
                 "water/rising_water_slicer", "earth/rock_gun")) {
             ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams(id));
             assertFalse(p.damageOnce(), id);
             assertFalse(p.freezeWater(), id);
+            assertFalse(p.releaseCaster(), id);
+            assertTrue(p.trailBlock().isEmpty(), id);
             assertTrue(p.victimEffects().isEmpty() && p.instakill().isEmpty(), id);
         }
     }
