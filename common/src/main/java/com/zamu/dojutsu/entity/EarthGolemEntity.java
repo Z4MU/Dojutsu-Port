@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
@@ -135,6 +136,26 @@ public class EarthGolemEntity extends IronGolem {
             server.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.4D, getZ(), 20, 0.8D, 0.3D, 0.8D, 0.04D);
             server.playSound(null, getX(), middle, getZ(), SoundEvents.STONE_BREAK, SoundSource.NEUTRAL, 1.2F, 0.6F);
             remove(RemovalReason.KILLED);
+        }
+    }
+
+    /**
+     * Suena a piedra y no a hierro (DJT-336). Todos los sonidos del golem de hierro pasan por aqui: pasos, golpes, danos y
+     * muerte. El volumen es el que pide el golem; el tono, mas grave que el de un bloque, porque pesa mucho.
+     */
+    @Override
+    public void playSound(SoundEvent sound, float volume, float pitch) {
+        if (sound == SoundEvents.IRON_GOLEM_STEP) {
+            super.playSound(SoundEvents.STONE_STEP, volume * 0.6F, pitch * 0.6F);
+        } else if (sound == SoundEvents.IRON_GOLEM_ATTACK) {
+            super.playSound(SoundEvents.DEEPSLATE_BREAK, volume, pitch * 0.6F);
+        } else if (sound == SoundEvents.IRON_GOLEM_HURT || sound == SoundEvents.IRON_GOLEM_DAMAGE
+                || sound == SoundEvents.IRON_GOLEM_DEATH) {
+            super.playSound(SoundEvents.STONE_BREAK, volume, pitch * 0.7F);
+        } else if (sound == SoundEvents.IRON_GOLEM_REPAIR) {
+            super.playSound(SoundEvents.STONE_PLACE, volume, pitch * 0.8F);
+        } else {
+            super.playSound(sound, volume, pitch);
         }
     }
 

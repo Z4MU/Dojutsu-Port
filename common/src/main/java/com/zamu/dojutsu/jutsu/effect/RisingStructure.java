@@ -141,11 +141,12 @@ public record RisingStructure(float modelScale, int frameTicks, List<Integer> de
         model.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(number));
         int frames = column.lastFrame() + 1;
         // Todos menos el primero son de salida: suben una vez y se queda en el ultimo.
-        JutsuVisual visual = JutsuVisual.spawn(level, model, modelScale,
+        JutsuVisual visual = JutsuVisual.create(level, model, modelScale,
                 new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, frames, frameTicks), frames * frameTicks, false, 0, 0,
                 Vec3.atBottomCenterOf(base), yaw, null);
         visual.endWith(column.lastFrame());
         visual.useWorldLight();
+        visual.show();
     }
 
     /** Tierra y polvo al pie de la columna mientras sube (DJT-334). */

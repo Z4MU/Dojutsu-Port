@@ -7621,3 +7621,40 @@ JSON y las escenas son de DJT-337.
 - **Se aparta del datapack a propósito:** empieza a ras de los pies (allí deja un escalón), respeta lo irrompible y cualquier bloque
   con contenido, y mide 2 de fondo desde 180 de afinidad y 3 desde 200 (allí 400 y 800, con un tope de 500).
 - Pies en el suelo, como en el datapack. `CHECKLIST_PRUEBAS_DJT276.txt`. Falta verlo en el juego.
+
+## 2026-12-23 · DJT-336 — El golem de tierra suena a piedra
+
+A peticion del usuario. Pasos, golpes, danos y muerte usan sonidos de piedra, mas graves; los del datapack eran los del golem de
+hierro. Falta que el usuario los oiga.
+
+## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
+
+En el porte teletransportaba. Familia nueva `tunnel`: hueco de 3x3 hacia donde se mira, 2 bloques de fondo y 3 desde 200 de
+afinidad (los 400 y 800 del datapack, entre cuatro). Sin modelo: grietas de Minecraft, trozos de cada bloque y polvo en la boca.
+Se aparta del datapack, por decision del usuario, en tres cosas: empieza a ras de los pies, no rompe lo irrompible y respeta los
+bloques que guardan cosas. Tambien respeta la zona protegida del punto de aparicion.
+
+## 2026-12-23 · DJT-338 — Particulas de quien lleva un modelo en el cuerpo
+
+`firstPersonDensity` (particulas por tick, admite decimales) y `firstPersonMoving` (solo al moverse), para los visuales pegados al
+cuerpo. Quien lo lleva no ve su modelo en primera persona, asi que salen unas pocas delante de las piernas. Al declararlo, en
+tercera persona no sale ninguna: ahi ya se ve el modelo. Lo pide Wind Mode (DJT-265).
+
+## 2026-12-23 · DJT-339 — Lo que necesita el Kirin
+
+Para las tecnicas de area: `"vfxOn": "nearest"` (un solo modelo, en la victima mas cercana), `vfxFaceViewer` (cada jugador lo ve de
+frente), `vfxDescend` {`height`, `waitTicks`, `ticks`} (aparece arriba, espera y cae acelerando) y `boltStagger` (ticks entre una
+victima y la siguiente, de cerca a lejos y nunca mas de 20 en total). Los `skyBolts` caen ahora a la vez que el dano, tambien con
+`damageDelayTicks`.
+
+**Arreglo (lo vio el usuario en su video):** al lanzar el Kirin, el dragon salia un tick en el suelo y de espaldas antes de aparecer
+arriba. El modelo se ponia en el mundo y despues se le decia la altura y hacia donde mirar, que llegaban al cliente un tick tarde.
+Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
+
+**Rayo oculto:** con `"vfxOn": "nearest"`, la victima que lleva el modelo no muestra ademas el rayo de Minecraft, que se veia como una
+barra gris dentro de la columna. Se conservan su trueno y su destello.
+
+## 2026-12-23 · DJT-270 y DJT-276 — Aprobados por el usuario en partida
+
+Rock Gun hiriendo al pasar y Tunnelling cavando (DJT-337). Cerrados. Se quedan los 3 bloques de fondo. El gólem de tierra suena a
+piedra (DJT-336). Tierra no tiene más modelos pendientes.
