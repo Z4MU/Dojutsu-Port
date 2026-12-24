@@ -7961,6 +7961,8 @@ modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidade
 
 ## 2026-12-23 · DJT-294 — El Cuerpo instantáneo de rayo tiene modelo
 
+### DJT-274: cerrado (2026-12-23)
+
 Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el investigador vio en Storm 4.
 
 - **Al irse** (8 ticks): cuatro rayos cruzados, se juntan, haz, chispa a la altura del pecho. **Al llegar** (6 ticks,
@@ -7972,6 +7974,22 @@ Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el 
 
 **Falta en partida:** `tools/pruebas/djt294.json`.
 
+
+
+- **El modelo es UNA columna** de un bloque de ancho: con diez fotogramas por jutsu no caben tres muros. Cada fotograma es una
+  altura; el sexto (5) mide 5 bloques y el décimo (9), 8. Ahí se queda y salen los bloques.
+- **Sin girar:** luz pintada por cara, como Earth Prison. `vfxModelScale` 2.75 y `vfxWorldLight`.
+- 3337 y 13371 a 13379. Falta el código que coloca las columnas.
+
+## 2026-12-23 · DJT-273 — Earth Golem, un gólem de rocas (modelo)
+
+Vuelve la criatura del datapack (el port ponía un cuadrado de piedra). Borrador aprobado por el usuario, corregido con el
+investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, manos de dedos gordos y ojos de piedra.
+
+- **Es una entidad, no un modelo de item:** geometría en `tools/modelos/earth_golem_capa.java.txt`, con las piezas y los puntos de
+  giro de `IronGolemModel` para usar sus animaciones. Textura de 256 x 256 en `textures/entity/earth_golem.png`.
+- La textura va sin luz pintada: a las entidades las ilumina el juego.
+- Falta el código: la entidad, su renderer y la salida del suelo.
 ## 2026-12-23 · DJT-318 — Un proyectil puede atrapar y arrastrar
 
 Para Drilling Air Bullet (DJT-263), que el usuario quiere como en el datapack: lenta, sin dano y llevandose a quien alcanza.
@@ -8085,3 +8103,10 @@ investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, mano
   solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
   proposito.**
 - Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
+
+## 2026-12-23 · DJT-273 y DJT-275 — Earth Golem y Earth Wall, conectados
+
+- **Earth Wall:** `rise` con los tres tamaños del datapack y `needsGround`.
+- **Earth Golem:** pasa de `structure` a `summon`.
+- Los dos con el temblor de Earth Prison; en el datapack no sonaban.
+- Escenas `djt273.json` y `djt275.json`, y sus checklists. Falta verlos en el juego.

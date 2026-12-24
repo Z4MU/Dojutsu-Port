@@ -4,6 +4,7 @@
   "cooldownTicks": 600,
   "affinity": { "nature": "earth", "amount": 100 },
   "category": "earth",
-  "effect": "structure",
-  "effectParams": { "block": "minecraft:stone", "width": 3, "height": 3, "forward": 2 }
+  "effect": "summon",
+  "effectParams": { "entity": "dojutsu:earth_golem", "forward": 2, "needsGround": true,
+    "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.6, "soundRange": 16.0 }
 }

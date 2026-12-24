@@ -1,0 +1,214 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/earth_golem.json": {
+   "id": "earth_golem",
+   "chakraCost": 100,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "summon",
+   "effectParams": {
+    "entity": "dojutsu:earth_golem",
+    "forward": 2,
+    "needsGround": true,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 1.0,
+    "soundPitch": 0.6,
+    "soundRange": 16.0
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -12 -10 12 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "golem_primera",
+   "vista": "primera",
+   "fotos": [
+    5,
+    8,
+    12,
+    16,
+    20,
+    24,
+    30
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "@3 dojutsujutsu cast earth_golem"
+   ]
+  },
+  {
+   "nombre": "golem_sale",
+   "vista": "camara:3.5,202,7,150,10",
+   "fotos": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    18,
+    21,
+    24,
+    30
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "@3 dojutsujutsu cast earth_golem"
+   ]
+  },
+  {
+   "nombre": "golem_pelea",
+   "vista": "camara:5.5,202.5,5.5,75,12",
+   "fotos": [
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "@3 dojutsujutsu cast earth_golem",
+    "@30 summon husk 0.5 200 8.5 {Tags:[\"v\"],NoAI:1b,Health:20f}"
+   ]
+  },
+  {
+   "nombre": "golem_detras",
+   "vista": "camara:-3.5,202.5,-1.5,-45,10",
+   "fotos": [
+    24,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "@3 dojutsujutsu cast earth_golem"
+   ]
+  },
+  {
+   "nombre": "golem_muere",
+   "vista": "camara:3.5,202,7,150,10",
+   "fotos": [
+    29,
+    31,
+    32,
+    33,
+    35,
+    38,
+    42,
+    50
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "@3 dojutsujutsu cast earth_golem",
+    "@30 kill @e[type=dojutsu:earth_golem]"
+   ]
+  },
+  {
+   "nombre": "golem_noche",
+   "vista": "camara:3.5,202,7,150,10",
+   "fotos": [
+    12,
+    24,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "time set midnight",
+    "@3 dojutsujutsu cast earth_golem"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 0",
+    "time set day",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}
