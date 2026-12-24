@@ -10,7 +10,7 @@ Comparado leyendo el datapack y el código del mod. **Nada de esto está probado
 - **Arte:** 63 necesitan modelo, a 12 les bastan partículas, 6 se hacen con bloques, 2 reutilizan el fuego negro y 6 son de pantalla.
 - **Por qué:** estos jutsus se añadieron de golpe (DJT-092 a 111) con versiones aproximadas. Nadie las había revisado.
 - **Consecuencia:** en casi todos hay que arreglar primero lo que hacen. Un modelo de ola no sirve en un jutsu que hoy no avanza.
-- **Revisión por grupos:** 19 de 24 hechas.
+- **Revisión por grupos:** 22 de 24 hechas.
 
 ## 2. Orden propuesto
 
@@ -59,10 +59,10 @@ Cada grupo tiene su agente: primero revisa el estudio y, tras la aprobación, ha
 | oscuridad | `dark` | 2 | hecha |
 | insectos | `aburame` | 2 | hecha |
 | taijutsu | `taijutsu` | 4 | hecha |
-| kenjutsu | `kenjutsu` | 5 | pendiente |
-| yin-yang | `yin_yang` | 4 | pendiente |
+| kenjutsu | `kenjutsu` | 5 | hecha |
+| yin-yang | `yin_yang` | 4 | hecha |
 | polvo | `dust` | 1 | pendiente |
-| sellos | `fuinjutsu` | 3 | pendiente |
+| sellos | `fuinjutsu` | 3 | hecha |
 | genjutsu | `genjutsu` | 6 | pendiente |
 
 ## 3. Primera tanda: hielo
@@ -111,6 +111,11 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 - **`four_symbols_seal` y `reverse_four_symbols_sealing` atacan.** El primero debe servir para sellar una bestia; el segundo, activarse al morir.
 - **Los cinco de kenjutsu no piden arma** ni esperan a que se acierte el golpe.
 - **Los muros rompen lo que haya**, también cofres y bloques irrompibles (`StructureEffect.place`).
+- **Kenjutsu no sube jugando.** En el mod solo le da experiencia un comando de pruebas; en el datapack la da golpear con espada. Propongo un ticket propio antes de la tanda 13.
+- **Un golpe armado se gasta con otro jutsu:** cualquier daño propio lo descarga (`PrimedStrikeManager.java:109`).
+- **No se puede sellar una bestia jugando.** Al morir no suelta su chakra, el objeto no existe y el sellado solo lo llama un comando de pruebas.
+- **Nadie comprueba los Seis Caminos** en los jutsus que los piden. También le pasa a `drilling_hand_of_sage_lightning`, que es de otro grupo.
+- **Falta un jutsu entero:** `creation_of_all_things_split`, que parte al Diez Colas en los chakras de las nueve bestias. Propongo un ticket aparte.
 - **Los jutsus médicos no dan experiencia de Medicina.** En el datapack la dan cuatro de los cinco.
 - **`great_steaming_explosive_blast` y `lava_snake_bullet` no prenden nada.**
 - **`substitution` echa humo también al llegar**, y delata dónde estás.
@@ -119,7 +124,7 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 **Fallos que se repiten:**
 
-- **Salen alrededor en vez de avanzar o caer:** `blizzard`, `frozen_waste`, `steel_spike`, `iron_sand_drizzle`, `sand_wave`, `the_gods_crossing`, `intense_flow`, `raining_debris`, `landslide`, `extremely_steaming_murder`, `multiple_falling_suns`, `kagutsuchi`, `great_consecutive_bursting_extreme_winds`, `meltdown`, `insect_tornado`, `unknown_fire`.
+- **Salen alrededor en vez de avanzar o caer:** `blizzard`, `frozen_waste`, `steel_spike`, `iron_sand_drizzle`, `sand_wave`, `the_gods_crossing`, `intense_flow`, `raining_debris`, `landslide`, `extremely_steaming_murder`, `multiple_falling_suns`, `kagutsuchi`, `great_consecutive_bursting_extreme_winds`, `meltdown`, `insect_tornado`, `six_paths_cross_lantern`, `unknown_fire`.
 - **No se lanzan sin nadie cerca**, aunque el datapack no lo pide (37): `blizzard`, `frozen_waste`, `creation_rebirth`, `regenerative_healing`, `steel_spike`, `iron_sand_drizzle`, `sand_wave`, `the_gods_crossing`, `intense_flow`, `raining_debris`, `landslide`, `extremely_steaming_murder`, `multiple_falling_suns`, `kagutsuchi`, `c0`, `c3`, `exploding_palm`, `explosive_landmine`, `thunder_cloud_inner_wave`, `weather_manipulation`, `great_consecutive_bursting_extreme_winds`, `meltdown`, `skilled_mist`, `inhaling_maw`, `insect_tornado`, `cherry_blossom_impact`, `crimson_drizzle`, `assassination_technique`, `chakra_shock_slash`, `chakra_shockwave_slash`, `dancing_blade_risk`, `secret_sword_snowstorm_beheading`, `creation_of_all_things`, `six_paths_cross_lantern`, `detachment_of_the_primitive_world`, `four_symbols_seal`, `reverse_four_symbols_sealing`.
 - **Se lanzan sin enemigo**, aunque el datapack lo exige: `four_pillar_prison`, `great_spear_tree`, `ice_spear`, `jade_crystal_prison`.
 - **Falta pedir que se pise suelo** (13): `crystal_wall`, `jade_crystal_prison`, `the_gods_crossing`, `steel_shield`, `clay_doll`, `explosive_landmine`, `landslide`, `mud_doll`, `muddy_water_wall`, `kagutsuchi`, `nativity_of_a_world_of_trees`, `wood_dome`, `ice_golem`.
@@ -137,6 +142,7 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 - Quien ya usó una técnica puede cortar la misma técnica de otro.
 - El coste de arena llama a un archivo que no existe y nunca se cobra.
 - `insect_sphere` llama a su final con el nombre mal escrito y no termina.
+- El orbe de `truth_seeking_scorched_earth` y el viaje de `instantaneous_movement` no tienen fin: su límite está mal escrito.
 - `sand_waterfall_funeral` cura a los no-muertos.
 - Si matan al muñeco de barro antes de tiempo, deja un resto que estorba al siguiente.
 
@@ -357,16 +363,18 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 | `cherry_blossom_impact` | Tres explosiones de TNT bajo los pies, con quien lanza protegido y clavado en el sitio. Rompe terreno. | Área de 6 alrededor: daño 14, lentitud 4 s. | 24 letras de encantamiento | grande | Partículas | Los trozos de suelo de Shinra Tensei |
 | `crimson_drizzle` | Una explosión de TNT a los pies, igual de protegido. | Área de 4 alrededor: daño 8, lentitud 3 s. | 24 letras de encantamiento | grande | Partículas | La anterior, en pequeño |
 | `heavenly_foot_of_pain` | Sube 8 bloques, baja en picado y, al caer, hace 6 a todos a 4 bloques y los pone 3 bloques más arriba. No hay que golpear. | 60 ticks para golpear; 11 de daño. | Letras de encantamiento alrededor | grande | Partículas | `Lift` y las grietas de Tunnelling; falta el golpe al caer |
-| `assassination_technique` | Con un arma en la mano, el siguiente golpe da 6 más a tres enemigos cercanos. | Área de 3 alrededor: daño 8. | 24 letras de encantamiento | media | Partículas | `sweep_attack`; `primed_strike` |
-| `chakra_shock_slash` | Con arma: el siguiente golpe suma 6 a su víctima, con destello celeste. | Área de 4 alrededor: daño 8. | 24 letras de encantamiento | media | Modelo breve | Un tajo celeste para tres técnicas |
-| `chakra_shockwave_slash` | Con arma: el golpe empuja a todos a 5 bloques, hasta 20 atrás. | Área de 6 alrededor: daño 10. | 24 letras de encantamiento | media | Modelo breve | El mismo tajo, mayor |
-| `dancing_blade_risk` | Con arma: embiste hacia delante hasta 10 ticks y hace 6 a quien alcance. | Área de 4 alrededor: daño 6. | 24 letras de encantamiento | grande | Partículas | La embestida del Rasengan |
-| `secret_sword_snowstorm_beheading` | Con arma: el golpe abre un tornado quieto 10 s que hace 6 cada medio segundo y empuja. Pide 100 de chakra y gasta 1.000. | Área de 6 alrededor: daño 14. | 24 letras de encantamiento | grande | Modelo | El tornado de Great Consecutive |
-
-*Pendiente de la revisión de su agente:* `assassination_technique`, `chakra_shock_slash`, `chakra_shockwave_slash`, `dancing_blade_risk`, `secret_sword_snowstorm_beheading`.
+| `assassination_technique` | Espada en mano, 60 ticks para golpear. El golpe da 6 a hasta tres enemigos a 3 bloques. Se cobra al acertar; fallar cuesta 60 ticks de espera. | Área de 3 alrededor: daño 8. | 24 letras de encantamiento | media | Partículas | `sweep_attack`; `primed_strike` |
+| `chakra_shock_slash` | Espada en mano, 60 ticks para golpear. Un tajo de chakra celeste da 6 más a la víctima. Se cobra al acertar. | Área de 4 alrededor: daño 8. | 24 letras de encantamiento | media | Modelo | Un tajo celeste para tres técnicas |
+| `chakra_shockwave_slash` | Espada en mano y acertar el golpe. Empuja 20 bloques a los que estén cerca, hacia la espalda de cada uno. Sin daño propio. | Área de 6 alrededor: daño 10. | 24 letras de encantamiento | media | Modelo | El tajo anterior, más grande, y el empuje de la tanda 10 |
+| `dancing_blade_risk` | Con espada, embiste solo: 1 bloque por tick, unos 10. Da 6 al primero que encuentra y para. | Área de 4 alrededor: daño 6. | 24 letras de encantamiento | grande | Partículas | La embestida del Rasengan |
+| `secret_sword_snowstorm_beheading` | Espada en mano y acertar el golpe. Deja a los pies de quien lanza un tornado de nieve quieto de 10 s, que hiere y empuja a 5 bloques. Con 100 de chakra basta, pero gasta hasta 1.000. | Área de 6 alrededor: daño 14. | 24 letras de encantamiento | grande | Modelo | El tornado y el empuje de la tanda 10 |
 
 **Decidirá el usuario** (con mi recomendación):
 
+- Que el daño del jutsu se sume de verdad al golpe. Hoy parece que solo cuenta el mayor de los dos. Sí.
+- Exigir espada y cobrar al acertar, como el datapack. Sí.
+- La Ventisca pide 100 de chakra, pero gasta hasta 1.000. Mantenerlo y avisarlo en la descripción.
+- Dancing Blade Risk solo en horizontal, para que no sirva para volar. Sí.
 - Que Cherry Blossom Impact y Crimson Drizzle rompan terreno, respetando la regla del mundo. Sí.
 - Heavenly Foot of Pain: empujón hacia arriba en vez de teletransporte, que puede meter a alguien en un bloque. Sí.
 
@@ -374,16 +382,26 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 | Jutsu | En el datapack | Hoy en el mod | Hoy se ve | Diferencia | Arte | Se reutiliza |
 |---|---|---|---|---|---|---|
-| `creation_of_all_things` | Cura a todos a 8 bloques y también a quien lanza; quita efectos malos, hambre y fatiga ocular. | Solo al más cercano, a 8: regeneración 3 s, absorción 30 s. | 24 motas de portal sobre el curado | media | Modelo breve | La curación de grupo de la tanda 2 |
-| `six_paths_cross_lantern` | Ocho cubos negros aparecen alrededor y estallan a la vez en 1 s. Quien lanza queda protegido 2 s. | Área de 6 alrededor: daño 18, lentitud 4 s. | 24 motas de portal | grande | Modelo | `JutsuVisual` y un temporizador |
+| `creation_of_all_things` | Cura del todo a cualquier ser vivo a 8 bloques, también a quien lanza y a enemigos: vida, hambre, efectos y fatiga. Exige chakra de los Seis Caminos. | Solo al más cercano, a 8: regeneración 3 s, absorción 30 s. | 24 motas de portal sobre el curado | media | Modelo breve | La curación de grupo de la tanda 2 |
+| `six_paths_cross_lantern` | Ocho cubos negros en X caen y estallan al segundo como TNT, y rompen terreno. Quien lanza queda protegido 2 s y clavado 1 s. Exige chakra de los Seis Caminos. | Área de 6 alrededor: daño 18, lentitud 4 s. | 24 motas de portal | grande | Modelo | `JutsuVisual` y un temporizador |
 | `sword_of_nunoboko` | No se lanza: con ella en la mano, cada golpe gasta 200 y suma 12 e inmoviliza 1 s. Sin espera. | 60 ticks para golpear; 14 de daño. | Motas de portal en la mano | media | Modelo en la mano | Un arma del mod, como las de kenjutsu |
-| `truth_seeking_scorched_earth` | Orbe negro y morado a 1,2 por tick durante 15 ticks (se resta dos veces). A 5 bloques, 24 cada medio segundo. | Proyectil a 1,4 por tick; 16 al primero que toca. | Un objeto volando: carbón | media | Modelo | Proyectil; cubos de Cross Lantern |
+| `truth_seeking_scorched_earth` | Un orbe a 1,2 por tick. A 5 bloques, un golpe de 24. Atraviesa a la gente y no caduca: vuela hasta un muro o agua. | Proyectil a 1,4 por tick; 16 al primero que toca. | Un objeto volando: carbón | media | Modelo | Solo datos y modelo: `projectile` |
 | `detachment_of_the_primitive_world` | Primer lanzamiento: dibuja un cubo de luz delante, que sigue la mirada. Segundo: borra 5 × 6 × 5 bloques y hace 24. Agacharse lo cancela. | Área de 10 alrededor: daño 22, lentitud 6 s, debilidad 6 s. | 24 llamas | grande | Modelo | Cubo propio; falta la técnica en dos pasos |
-| `four_red_yang_formation` | Barrera invisible de 21 × 21 × 21 alrededor durante 60 s; después desaparece. | Muro plano de 5 × 4, sobre quien lanza. | Bloques de cristal rojo | grande | Modelo | `PrisonCages`, que devuelve el terreno |
-| `four_symbols_seal` | No ataca: abre 6 s para sellar una bestia con su chakra en la mano. | Área de 6 alrededor: daño 6, lentitud 5 s, debilidad 5 s. | 24 destellos blancos | grande | Modelo breve en el suelo | Enlazar con `SealingService` |
-| `reverse_four_symbols_sealing` | No ataca: queda activo y, al morir, tres explosiones. | Área de 8 alrededor: daño 16, debilidad 6 s. | 24 destellos blancos | grande | Modelo breve al lanzar y al morir | El dibujo del sello anterior |
+| `four_red_yang_formation` | Un cubo de barreras de 21 × 21 × 21 durante 60 s. Al ponerse y al quitarse borra todo lo que haya dentro. | Muro plano de 5 × 4, sobre quien lanza. | Bloques de cristal rojo | grande | Modelo | `PrisonCages`, que devuelve el terreno |
+| `four_symbols_seal` | Abre 6 s para sellar una bestia usando su chakra. Si no se sella nada, la espera vuelve a cero. | Área de 6 alrededor: daño 6, lentitud 5 s, debilidad 5 s. | 24 destellos blancos | grande | Modelo breve en el suelo | Enlazar con `SealingService` |
+| `reverse_four_symbols_sealing` | Deja un sello que no caduca. Al morir, tres explosiones de TNT, y se gasta. Pide también Yin 400. | Área de 8 alrededor: daño 16, debilidad 6 s. | 24 destellos blancos | grande | Modelo breve al lanzar y al morir | El dibujo del sello anterior |
 
-*Pendiente de la revisión de su agente:* `creation_of_all_things`, `six_paths_cross_lantern`, `sword_of_nunoboko`, `truth_seeking_scorched_earth`, `detachment_of_the_primitive_world`, `four_red_yang_formation`, `four_symbols_seal`, `reverse_four_symbols_sealing`.
+*Pendiente de la revisión de su agente:* `detachment_of_the_primitive_world`.
+
+**Decidirá el usuario** (con mi recomendación):
+
+- Exigir chakra de los Seis Caminos en Creation of All Things y Six Paths Cross Lantern. Sí.
+- Que los cubos de Cross Lantern rompan terreno, respetando la regla del mundo. Sí.
+- Sword of Nunoboko: que sea un arma de verdad. Sí.
+- Truth-Seeking Scorched Earth: límite de 120 bloques; el datapack no pone ninguno. Sí.
+- Four Red Yang Formation: no borrar lo que haya dentro ni el suelo. Sí.
+- Hacer antes, en ticket aparte, que las bestias suelten su chakra. Sin eso Four Symbols Seal no sirve de nada. Sí.
+- Que las explosiones al morir rompan terreno, como el datapack. Sí.
 
 ### Tanda 15. Genjutsu (6)
 
