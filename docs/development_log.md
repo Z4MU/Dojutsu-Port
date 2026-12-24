@@ -7628,3 +7628,12 @@ Si no hay nadie al alcance, avisan y no gastan chakra ni fatiga, ni empieza la e
 
 La mirada solo chocaba con bloques: atravesaba al enemigo y la llama salía detrás. Ahora prende a los pies de la primera criatura que mires,
 hasta 20 bloques. Que se le pegue como en el datapack es de la tanda 3.
+
+## 2026-12-24 · DJT-356 — El Susanoo lleva el color de su personaje
+
+Los anillos y las llamas toman el color del Mangekyo (`SusanooPalette`): antes dependía del nivel y las llamas eran siempre azules. El de
+Itachi es rojo, y naranja en las etapas 4 y 6. Con el Rinne Sharingan manda el Mangekyo que despertó el jugador, como en el datapack; si no
+consta, el de Sasuke.
+
+`EyeFx` manda las partículas jugador a jugador y se calla las que caerían pegadas a sus ojos; lo usan DJT-356 a DJT-360.
+Escenas: `tools/pruebas/djt356.json` y, con dos jugadores, `djt356_dos.json`.

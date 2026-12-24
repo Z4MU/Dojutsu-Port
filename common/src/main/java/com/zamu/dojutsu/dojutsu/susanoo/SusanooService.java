@@ -24,15 +24,12 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 /**
@@ -280,10 +277,6 @@ public final class SusanooService implements PlayerTickSystem {
             if (tier.slowness()) {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 2,
                         SusanooCostTable.SLOWNESS_AMPLIFIER, true, false));
-            }
-            if (player.level() instanceof ServerLevel level) {
-                Vec3 pos = player.position();
-                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y + 1.5, pos.z, 6, 0.5, 1.2, 0.5, 0);
             }
         }
 
