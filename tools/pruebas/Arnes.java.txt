@@ -54,6 +54,7 @@ public final class ArnesDePruebas {
         t++;
         contar(mc, actual + " " + (t - 1));
         if (e.fotos().contains(t - 1)) {
+            marcas(mc, e.nombre(), t - 1 - 12);
             Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), t - 1 - 12),
                     mc.getMainRenderTarget(), m -> { });
         }
@@ -141,10 +142,18 @@ public final class ArnesDePruebas {
             mc.options.keySprint.setDown(nada); mc.options.keyUp.setDown(nada);
             mc.options.setCameraType(e.nombre().contains("victima_espalda") ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
             if (hechas < e.fotos().size() && tick >= e.fotos().get(hechas)) {
+                marcas(mc, e.nombre(), e.fotos().get(hechas) - 12);
                 Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), e.fotos().get(hechas++) - 12),
                         mc.getMainRenderTarget(), m -> { });
             }
         } catch (java.io.IOException | NumberFormatException ex) { } // lo estaba escribiendo: al siguiente tick
+    }
+
+    /** Cuantas marcas de Kamui conoce este cliente (son entidades solo suyas, con numero negativo). */
+    private static void marcas(Minecraft mc, String escena, int tick) {
+        int n = 0;
+        for (var e : mc.level.entitiesForRendering()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual && e.getId() < 0) { n++; } }
+        if (escena.startsWith("marca")) { System.out.println("DATO " + (TESTIGO != null ? "TESTIGO " : "") + escena + " t" + tick + " marcas=" + n); }
     }
 
     private static void empezar(Minecraft mc, Escena e) {

@@ -291,4 +291,17 @@ class EyeAbilityServiceTest {
         assertTrue(EyeAbilityRegistry.get("amaterasu").isPresent());
         assertFalse(EyeAbilityRegistry.get("no_existe").isPresent());
     }
+
+    @Test
+    void lasMarcasDeKamuiLasVenLosOjosDelDatapack() {
+        var none = com.zamu.dojutsu.data.state.EyeState.DEFAULT;
+        var mangekyo = com.zamu.dojutsu.domain.eye.EyeFamily.MANGEKYO;
+        assertTrue(KamuiMarkSight.sees(none.withActiveEye("mangekyo_obito")));
+        assertTrue(KamuiMarkSight.sees(none.withActiveEye("mangekyo_obito").withEternal(true)));
+        assertTrue(KamuiMarkSight.sees(none.withAwakenedEye(mangekyo, "mangekyo_obito").withActiveEye("rinne_sharingan")));
+        assertFalse(KamuiMarkSight.sees(none));
+        assertFalse(KamuiMarkSight.sees(none.withActiveEye("mangekyo_obito").withEnabled(false)), "apagado no ve nada");
+        assertFalse(KamuiMarkSight.sees(none.withActiveEye("mangekyo_itachi")));
+        assertFalse(KamuiMarkSight.sees(none.withAwakenedEye(mangekyo, "mangekyo_itachi").withActiveEye("rinne_sharingan")));
+    }
 }

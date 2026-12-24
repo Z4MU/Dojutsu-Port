@@ -7899,7 +7899,7 @@ Los dos Kamui pasan al pipeline comun (coste, espera y avisos); `EyeAbility.shar
 ## 2026-12-24 · DJT-378 — Kamui: la llegada, y a otra dimension (borrador)
 
 - **Terreno sin cargar:** el datapack dejaba el chunk de la marca cargado para siempre. Aqui se pide sin parar el servidor y el lanzamiento
-  se repite solo al llegar (`KamuiArrival`, mismo sistema que el salto al Nether; lo comun esta en `ArrivalTerrain`). Peor tick: 14 ms.
+  se repite solo al llegar (`KamuiArrival`, mismo sistema que el salto al Nether; lo comun esta en `ArrivalTerrain`). Peor tick al pedirlo: 14 ms en NeoForge, 27 en Fabric.
 - **Quien vuelve:** a la marca si se cabe, hay suelo y no quema; si no, al sitio firme mas cercano, hasta 15 bloques; si no hay, no viaja ni
   paga. El datapack no miraba nada. **Pendiente de que lo confirme el usuario.**
 - **Kamui a otros:** al punto exacto aunque haya piedra o lava, y tambien a otra dimension, como el datapack. A los montados se los baja.
@@ -7918,3 +7918,13 @@ Piezas nuevas de `JutsuVisual`: `wheel` (plano, siempre de cara a quien mira), `
 encoge) y `snap`: Minecraft lleva a los demas de un sitio a otro en tres ticks y se veia a quien viaja cruzar el aire; ahora aparece de golpe.
 
 **Limite:** si varios llegan a la vez, caen en el mismo punto, como en el datapack, y sus dibujos se superponen.
+
+## 2026-12-24 · DJT-380 — La marca de Kamui se ve, pero solo con ciertos ojos (borrador)
+
+El mismo agujero en pequeno, con tres hilos cortos, a 1.5 bloques del suelo. Lo ven a 8 bloques quienes llevan encendido el Mangekyo de Obito
+(normal o eterno) o el Rinne-Sharingan de quien desperto ese Mangekyo. En el datapack tambien el Jogan, que el mod no tiene.
+
+Probado en NeoForge y Fabric (`djt377_reinicio`, `djt378`, `djt379` y `djt380`): las marcas siguen tras cerrar el juego.
+
+`KamuiMarkSight` manda los sitios solo a quien puede verlos, y cada cliente pone una entidad que solo existe en el. A los demas no les llega
+nada. **Desvio:** solo se ven las marcas de jugadores conectados; en el datapack seguian ahi sin su dueno.

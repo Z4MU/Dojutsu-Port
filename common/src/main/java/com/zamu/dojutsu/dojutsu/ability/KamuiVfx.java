@@ -6,14 +6,16 @@ import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /**
  * Como se ve Kamui (DJT-379): un agujero negro pequeno con hilos sueltos, y el cuerpo deshecho en cintas que entran
  * en el. La llegada es lo mismo del reves. Solo dibujo: el viaje es instantaneo, como en el datapack, y las cintas se quedan
  * donde estaba el cuerpo.
  */
-final class KamuiVfx {
+public final class KamuiVfx {
 
     static final String HOLE = "kamui_hole";
     static final String RIBBONS = "kamui_ribbons";
@@ -26,6 +28,10 @@ final class KamuiVfx {
     private static final float RIBBON_SCALE = 1.1F;
     /** El agujero de una victima es algo mayor que el propio: 2.5 bloques en vez de 2. */
     private static final float VICTIM_HOLE = 1.25F;
+
+    /** El agujero de la marca: 0.3 bloques. */
+    private static final float MARK_SCALE = 0.75F;
+    private static final float MARK_WHEEL = 1.2F;
 
     private KamuiVfx() {
     }
@@ -49,6 +55,15 @@ final class KamuiVfx {
     static void arriveByChest(LivingEntity victim) {
         float size = size(victim);
         show(victim, chest(victim), VICTIM_HOLE * size, size * 0.8F, true, victim);
+    }
+
+    /** La marca: el mismo agujero en pequeno, con tres hilos cortos que casi no se mueven. La pone cada cliente por su cuenta. */
+    public static JutsuVisual mark(Level level, Vector3f at) {
+        JutsuVisual mark = JutsuVisual.create(level, EyeModels.of(HOLE), MARK_SCALE, new ProjectileAnimationSpec(0.0F, 0.06F, 0.12F, 0.0F, 1, 1),
+                Integer.MAX_VALUE, true, 0, 1, new Vec3(at), 0.0F, null);
+        mark.wheel(MARK_WHEEL);
+        mark.clearNearCamera();
+        return mark;
     }
 
     private static void show(LivingEntity who, Vec3 at, float hole, float ribbons, boolean arriving, Entity hiddenFrom) {

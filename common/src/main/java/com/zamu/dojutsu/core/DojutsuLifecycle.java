@@ -165,6 +165,7 @@ public final class DojutsuLifecycle {
         // EP-EYE-ABILITIES: Amenominaka espera al terreno del Nether sin parar el servidor (DJT-367).
         dispatcher.pipeline().register(new NetherArrival());
         dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.ability.KamuiArrival()); // DJT-378
+        dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.ability.KamuiMarkSight()); // DJT-380
 
         // EP-VISION: chakra vision (TickPhase.DOJUTSU). Resalta las entidades cercanas con el glow nativo,
         // coloreado por relacion (equipos de scoreboard), reescaneando por intervalo (no cada tick, RB-3).
@@ -368,6 +369,7 @@ public final class DojutsuLifecycle {
         EyeMenuHandler.register();           // C2S abrir/seleccionar + S2C vista del menu ocular (DJT-117)
         EyeAbilityService.register();        // habilidades oculares (Amaterasu) + C2S de uso (DJT-118)
         EyeToggleService.register();         // C2S de encender/apagar el dojutsu (F11/DJT-230)
+        com.zamu.dojutsu.dojutsu.ability.KamuiMarkSight.register(); // S2C, solo a quien ve las marcas (DJT-380)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.register(); // S2C a todos: auras y golpes (F11/DJT-249)
         com.zamu.dojutsu.dojutsu.EyeLookService.register(); // S2C a todos: el ojo que se ve en la cara (F11/DJT-248)
         DialogueController.register();       // S2C abrir dialogo del Sabio + C2S eleccion de camino (F9/DJT-200)
