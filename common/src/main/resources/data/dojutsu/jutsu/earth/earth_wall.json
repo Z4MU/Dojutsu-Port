@@ -1,7 +1,7 @@
 {
   "id": "earth_wall",
   "chakraCost": 60,
-  "cooldownTicks": 0,
+  "cooldownTicks": 600,
   "affinity": { "nature": "earth", "amount": 50 },
   "category": "earth",
   "effect": "structure",
