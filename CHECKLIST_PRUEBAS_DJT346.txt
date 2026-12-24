@@ -1,7 +1,7 @@
 CHECKLIST DE PRUEBAS - DJT-346 (aspas propias del Rasenshuriken)
 ================================================================
 
-ESTADO: BORRADOR, sin aprobar.
+ESTADO: CERRADO. Probado y aprobado por el usuario en partida; fotos en los dos loaders.
 
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
 

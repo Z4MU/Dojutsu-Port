@@ -8472,4 +8472,4 @@ sonidos se quedan por ahora. Las nuevas salen de la descripción del investigado
 - **No cambian** la bola, el disco de aire, la cúpula, el tamaño (3 bloques), el giro, la estela, el daño ni la velocidad.
 - **Revisados los demás modelos de viento (DJT-260 a 269):** ninguno lee imágenes de fuera; todas sus texturas las pintan sus scripts.
 
-**Pendiente:** es un borrador; falta que el usuario lo vea y lo apruebe (`tools/pruebas/djt346.json`).
+Visto en los dos loaders (`tools/pruebas/djt346.json`), probado y aprobado por el usuario en partida. **Cerrado.**
