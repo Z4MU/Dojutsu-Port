@@ -221,7 +221,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_sasuke`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** que se juegue como en el datapack, con menos daño; «sí a todo, con 1 de daño por segundo» (24 de diciembre): 15 en total en vez de 90.
 - **Añadido nuestro:** quien arde no se cura con la comida mientras dure la llama. El datapack no lo hace; lo pidió el usuario (24 de diciembre).
-- **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega) ✅; DJT-370 (cómo se ve) ✅; DJT-373 (sin curación por comida)
+- **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega) ✅; DJT-370 (cómo se ve) ✅; DJT-373 (sin curación por comida) ✅; DJT-375 (vista tumbado y dragón) ✅
 - **Decisión del usuario:** el Susanoo frena el Amaterasu (unos 3 de daño en vez de 15); se queda así (24 de diciembre).
 
 ### M2 · Control de llama (`flame_control`) — Sasuke
@@ -286,7 +286,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 |---|---|---|
 | Chakra / fatiga | 0 al marcar; 20 / 2 al volver | igual |
 | Espera | 300 ticks al volver | 300 |
-| Marca | **se gasta** al volver y se pierde al salir | **se queda** hasta poner otra |
+| Marca | **se gasta** al volver y se pierde al salir | **se queda** hasta poner otra, también al salir o morir |
 
 - **Se ve hoy:** partículas de portal al salir y al llegar.
 - **Se oye hoy:** Enderman muy grave, como el datapack.
@@ -298,6 +298,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** esperar a que se cierre el remolino para viajar. Idea aparte: volverse intangible.
   - **Cotejo:** el datapack viaja al instante. La intangibilidad es una habilidad nueva. No menciona que la marca se gaste, que es otro desvío por decidir.
 - **Ajuste del investigador (envío 5):** que la marca no se gaste. La espiral tenue, para los portadores a 8 bloques, como la mancha del datapack.
+- **Respuesta del investigador (tanda 4), que cambia lo anterior:** no es un disco, es un **agujero negro pequeño** a la altura del ojo derecho (0.4 bloques), con unos 6 hilos oscuros de rayitas sueltas alrededor (2 bloques en total) y mucho aire. No encoger al jugador: 4 a 6 **cintas** oscuras que entran en el agujero en 8 a 10 ticks, donde estaba. La llegada, al revés. La marca, el mismo agujero en pequeño (0.3) y casi quieto; es cosa del datapack, en la obra no existe.
+- **Propuesta para la tanda 4 (sin aprobar):** dos modelos, agujero y cintas, que sirven también para M5 y la marca. El viaje sigue siendo instantáneo. «Marcar» y «volver» por separado, y que la marca no se gaste ni se pierda al salir o morir, como el datapack.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -316,11 +318,12 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Se ve hoy:** partículas de portal **en ti**, no en los que se van.
 - **Se oye hoy:** Enderman grave.
 - **Desvío en cómo se ve:** quien desaparece no muestra nada. El original tampoco.
-- **Desvío en cómo se juega:** el mod no deja mandar a otra dimensión; el original no lo comprueba. El mod avisa y no cobra si no hay nadie.
+- **Desvío en cómo se juega:** el mod no deja mandar a otra dimensión; el original sí manda. El mod avisa y no cobra si no hay nadie.
 - **Piezas:** Existe + C1: un remolino en cada víctima.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.44) un remolino sobre **cada** víctima. En primera persona, la vista gira y se cierra a negro un instante (P3).
   - **Cotejo:** remolinos con C1; la pantalla, C4.
 - **Propuesta del investigador — cómo se juega:** igual que M4: el traslado espera al remolino.
+- **Propuesta para la tanda 4 (sin aprobar):** los mismos modelos de M4, un agujero en cada víctima, a la altura del pecho y algo mayor (2.5 bloques). El traslado, instantáneo. Mandar también a otra dimensión, como el datapack.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -369,7 +372,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 
 - **Se ve hoy:** esfera negra de 3.5 bloques, de trazos cortos que corren hacia atrás y con pelillos en el borde; en el suelo deja la lengua del Amaterasu, baja (DJT-372, borrador).
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
-- **Desvío en cómo se ve:** modelo 3D en vez de 120 partículas negras por tick. El fuego de verdad que deja es negro, no naranja (DJT-374, borrador).
+- **Desvío en cómo se ve:** modelo 3D en vez de 120 partículas negras por tick. El fuego de verdad que deja es negro, no naranja (DJT-374).
 - **Añadido del mod, que se queda:** el choque deja fuego; las vagonetas de TNT del datapack, no.
 - **Desvío en cómo se juega:** si no choca, se apaga sin explotar. Faltan destruir flechas cercanas y las flechas de fuego sobre jugadores.
 - **Piezas:** Existe + C1 + C2 (llama negra, la misma de Amaterasu).
@@ -379,7 +382,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
-- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro); DJT-376 (llamas negras sobre quien se quema)
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro) ✅; DJT-376 (llamas negras sobre quien se quema)
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -469,19 +472,20 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 |---|---|---|
 | Chakra / fatiga | 100 / 8 | 100 / 8 |
 | Espera | 200 ticks | 200, **aparte** de la común |
-| Distancia | unos 20 bloques | muy corta según el código (1 bloque por tick, pocos ticks); por probar |
+| Distancia | unos 20 bloques | hasta la primera pared, con un máximo de unos 250 (42 por tick, unos 6 ticks). Leído en `teleport/move`, sin probar en juego |
 | Caída lenta | 100 ticks | 20 |
 
 - **Se ve hoy:** **bola de nieve** con partículas de portal.
 - **Se oye hoy:** El sonido del Mangekyō al lanzar y Enderman al llegar.
 - **Desvío en cómo se ve:** el original no dibuja nada.
-- **Desvío en cómo se juega:** el original toca el sonido del Mangekyō **al llegar**; el Enderman es del mod. La distancia de 20 bloques es una interpretación.
+- **Desvío en cómo se juega:** el original toca el sonido del Mangekyō **al llegar**; el Enderman es del mod. La distancia de 20 bloques es una interpretación: esta ficha decía «muy corta» por contar un solo avance por tick, y son 42.
 - **Piezas:** Existe + C1.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.51) disco de espiral gris y plano (P2): uno al salir, uno pequeño viajando y otro al llegar. Baja si P2 existe.
   - **Cotejo:** se puede con lo que existe más C1.
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
+- **Propuesta para la tanda 4 (sin aprobar):** ningún modelo ni cambio de aspecto; lo confirma el investigador. Se distinguen porque Kamui es un agujero y Phase Shift una rueda. Falta decidir la distancia.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** _pendiente_
+- **Decisión del usuario:** aspecto aprobado (DJT-365). Distancia, _pendiente_
 - **Ticket:** DJT-359 (espiral) ✅; DJT-365 ✅
 
 ### M12 · Susanoo (`susanoo`) — todos los Mangekyō
@@ -881,7 +885,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 | **1. Mejoras sin modelos** ✅ | Polvo, líneas y parpadeos con partículas; cambiar las bolas de nieve por partículas de Minecraft hasta que haya modelo; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 y las 7 bolas de nieve | P6 solo para el destello | Baja |
 | **2. Modelos propios pequeños** ✅ | Misil, hojas de metal, meteorito y columna de luz. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
 | **3. Llama negra** | P1 | M1, M2, M7 | C1, C2, C3 | Media-alta |
-| **4. Remolino** | P2 | M4, M5, M11 | C1 | Media |
+| **4. Remolino** | P2: agujero y cintas | M4, M5 (M11 ya está) | C1 | Media |
 | **5. Ojos propios** | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
 | **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
@@ -941,3 +945,5 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | «sí a todo, y ábreme el minecraft para probarlo»: quien arde no se cura con la comida (DJT-373) |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | Probado en partida, en NeoForge, sobre `aa2a4d6`: «se podria que el fuego que deje sea negro? […] fuera de eso todo me gusto». Cierra DJT-369 a DJT-372 y abre DJT-374 |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | Vistas las fotos del fuego negro: «sí a las dos». Llamas negras sobre quien se queme con él (DJT-376) y el Susanoo sigue frenando el Amaterasu. El ghast se queda como está |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | «ya lo probé, me gusta el fuego negro». Probado en partida, en NeoForge, sobre `6946b7b`. Cierra DJT-374. DJT-373 y DJT-375 se cierran por las pruebas automáticas: **no consta** que el usuario los probara en persona. DJT-376 sigue abierto |
+| 2026-12-24 | Investigador | M4, M5, M11 | Respuesta para la tanda 4: Kamui es un agujero negro pequeño con pocos hilos y cintas, no un disco; Phase Shift se queda como está. Sin decisión del usuario |
