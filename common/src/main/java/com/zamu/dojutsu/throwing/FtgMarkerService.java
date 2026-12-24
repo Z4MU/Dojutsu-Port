@@ -9,6 +9,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.Skill;
 import com.zamu.dojutsu.data.state.ThrowingState;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.throwing.FtgTable;
 import com.zamu.dojutsu.network.NinjaSync;
 import com.zamu.dojutsu.progression.XpApi;
@@ -164,7 +165,7 @@ public final class FtgMarkerService implements PlayerTickSystem {
                 com.zamu.dojutsu.network.FtgTeleportPayload.TYPE,
                 com.zamu.dojutsu.network.FtgTeleportPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         teleport(player);
                     }
                 }));

@@ -9,6 +9,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EmpowermentState;
 import com.zamu.dojutsu.data.state.Skill;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.cursedseal.CursedSealMode;
 import com.zamu.dojutsu.domain.cursedseal.CursedSealModeContext;
 import com.zamu.dojutsu.domain.cursedseal.CursedSealTable;
@@ -180,7 +181,7 @@ public final class CursedSealService implements PlayerTickSystem {
                 com.zamu.dojutsu.network.ToggleCursedSealPayload.TYPE,
                 com.zamu.dojutsu.network.ToggleCursedSealPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         toggle(player);
                     }
                 }));

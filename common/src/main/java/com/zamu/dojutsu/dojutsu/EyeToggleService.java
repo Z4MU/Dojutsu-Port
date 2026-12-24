@@ -3,6 +3,7 @@ package com.zamu.dojutsu.dojutsu;
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.network.ToggleEyePayload;
 import com.zamu.dojutsu.platform.NetworkService;
 import com.zamu.dojutsu.platform.PlatformServices;
@@ -111,7 +112,7 @@ public final class EyeToggleService {
                 ToggleEyePayload.TYPE,
                 ToggleEyePayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         toggle(player);
                     }
                 }));

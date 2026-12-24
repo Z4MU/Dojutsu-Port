@@ -10,6 +10,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
 import com.zamu.dojutsu.data.state.SusanooState;
+import com.zamu.dojutsu.dojutsu.ability.VictimTrial;
 import com.zamu.dojutsu.domain.eye.EyeFamily;
 import com.zamu.dojutsu.domain.susanoo.SusanooCostTable;
 import com.zamu.dojutsu.domain.susanoo.SusanooTier;
@@ -42,6 +43,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code susanoo level <1-6>} — fija el nivel del Susanoo (DJT-120): recorre la tabla entera sin esperar
  *       los 32000 ticks de uso por nivel.</li>
  *   <li>{@code cast <ability>} — elige esa habilidad y la lanza por el camino real (coste, espera y objetivo).</li>
+ *   <li>{@code victim <tsukuyomi|genjutsu|kotoamatsukami|beams_of_light|amenominaka>} — sufre tu mismo esa tecnica, por el
+ *       mismo camino que cuando te la lanzan (DJT-399): para verla jugando solo.</li>
  *   <li>{@code clearcd} — olvida las esperas de las habilidades oculares.</li>
  *   <li>{@code susanoo use <n>} — fija el uso acumulado (ponlo cerca del umbral para ver la subida de nivel).</li>
  * </ul>
@@ -76,6 +79,10 @@ public final class EyeDebugCommand {
                         .then(Commands.literal("cast")
                                 .then(Commands.argument("ability", StringArgumentType.word())
                                         .executes(EyeDebugCommand::castAbility)))
+                        .then(Commands.literal("victim")
+                                .then(Commands.argument("effect", StringArgumentType.word())
+                                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(VictimTrial.names(), builder))
+                                        .executes(EyeDebugCommand::victim)))
                         .then(Commands.literal("clearcd").executes(EyeDebugCommand::clearCooldowns))
                         .then(Commands.literal("deactivate").executes(EyeDebugCommand::deactivate))
                         .then(Commands.literal("toggle").executes(EyeDebugCommand::toggle))
@@ -204,6 +211,15 @@ public final class EyeDebugCommand {
         data.setEye(data.eye().withSelectedAbility(ability));
         EyeAbilityService.cast(player);
         return 1;
+    }
+
+    private static int victim(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        String effect = StringArgumentType.getString(ctx, "effect").toLowerCase(Locale.ROOT);
+        if (VictimTrial.suffer(ctx.getSource().getPlayerOrException(), effect)) {
+            return 1;
+        }
+        ctx.getSource().sendFailure(Component.literal("efecto desconocido: " + effect + ". Hay: " + String.join(", ", VictimTrial.names())));
+        return 0;
     }
 
     private static int clearCooldowns(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

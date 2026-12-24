@@ -1,0 +1,18 @@
+{
+    "targets": [ "swap" ],
+    "passes": [
+        {
+            "name": "dojutsu_victim",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "auxtargets": [
+                { "name": "EyesSampler", "id": "dojutsu_victim_eyes", "width": 64, "height": 32, "bilinear": false }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

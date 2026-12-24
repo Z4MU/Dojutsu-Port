@@ -1,0 +1,628 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "prep",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamerule keepInventory true",
+    "gamerule doDaylightCycle false",
+    "gamerule doMobSpawning false",
+    "gamerule doImmediateRespawn true",
+    "gamerule fallDamage false",
+    "weather clear",
+    "kill @e[type=!player]",
+    "difficulty normal",
+    "tp @a 0.5 201 0.5",
+    "gamemode survival @a",
+    "clear @a",
+    "fill -14 199 -14 14 199 24 grass_block",
+    "fill -14 200 -14 14 215 0 air",
+    "fill -14 200 1 14 215 24 air",
+    "fill 7 196 4 12 199 9 stone",
+    "fill 8 197 5 11 199 8 water",
+    "fill -12 200 4 -6 204 12 oak_planks hollow",
+    "fill -11 203 5 -7 203 11 oak_planks",
+    "setblock -9 202 11 glowstone",
+    "fill -2 200 18 2 203 18 stone",
+    "spawnpoint @s 0 200 -5",
+    "execute as Testigo at @s run dojutsuchakra setmax 90000",
+    "dojutsuchakra setmax 90000",
+    "execute in the_nether run forceload add 0 0",
+    "@40 execute in the_nether run fill -6 99 -6 6 99 12 netherrack",
+    "@41 execute in the_nether run fill -6 100 -6 6 108 12 air"
+   ]
+  },
+  {
+   "nombre": "tsuku_dia",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_reducido",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA reduced",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "andando_tsuku_apagado",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    5,
+    55,
+    125
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA off",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_noche",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set midnight",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_techo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "execute in overworld run tp @s -8.5 200 6.5 0 0",
+    "execute in overworld run tp Testigo -8.5 200 10.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_nether",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    25,
+    55
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@1 execute in the_nether run tp @s 0.5 100 0.5 0 0",
+    "@1 execute in the_nether run tp Testigo 0.5 100 6.5 180 0",
+    "@30 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_chat",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "CHAT FULL",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi",
+    "@20 tellraw @a \"Hola, esto es el chat\"",
+    "@21 say Se lee bien?",
+    "give @s bread 5"
+   ]
+  },
+  {
+   "nombre": "andando_salta_tsuku_suelo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55,
+    130
+   ],
+   "comandos": [
+    "CHAT HIDDEN",
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "andando_salta_tsuku_aire",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20,
+    130
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 214 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 214 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "setblock 0 213 6 glass",
+    "setblock 0 213 0 glass",
+    "@8 setblock 0 213 0 air",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "andando_salta_tsuku_agua",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55,
+    130
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 9.5 198 6.0 0 0",
+    "execute in overworld run tp Testigo 9.5 200 10.5 180 40",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "andando_salta_tsuku_caballo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55,
+    130
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "summon horse 0.5 200 0.5 {Tame:1b,Tags:[\"v\"],SaddleItem:{id:\"minecraft:saddle\",count:1}}",
+    "@2 ride @s mount @e[type=horse,limit=1,sort=nearest]",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "andando_tsuku_barca",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55,
+    130
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 9.5 200 6.0 0 0",
+    "execute in overworld run tp Testigo 9.5 200 10.5 180 20",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "summon boat 9.5 200 6.0 {Tags:[\"v\"]}",
+    "@2 ride @s mount @e[type=boat,limit=1,sort=nearest]",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "andando_tsuku_muerte",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    38,
+    60,
+    110
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi",
+    "@40 kill @s"
+   ]
+  },
+  {
+   "nombre": "andando_tsuku_dimension",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    38,
+    60,
+    110
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi",
+    "@40 execute in the_nether run tp @s 0.5 100 -4.5 0 0"
+   ]
+  },
+  {
+   "nombre": "tsuku_detras",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 0 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi",
+    "@25 tp Testigo 0.5 200 6.5 180 0",
+    "@30 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_pared",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 16.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 21.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_criatura",
+   "vista": "camara:5,203,3,90,15",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    55,
+    120
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 8.5 200 -8.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 10",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "summon husk 0.5 200 0.5 {Tags:[\"v\"]}",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast tsukuyomi"
+   ]
+  },
+  {
+   "nombre": "tsuku_desconexion",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    150
+   ],
+   "comandos": [
+    "execute in overworld run tp @s 0.5 200 0.5 0 0",
+    "execute in overworld run tp Testigo 0.5 200 6.5 180 0",
+    "time set day",
+    "PANTALLA full",
+    "kill @e[tag=v]",
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "execute as Testigo at @s run dojutsudojutsu strain 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "@5 dojutsudojutsu cast tsukuyomi",
+    "@30 ECHAR"
+   ]
+  },
+  {
+   "nombre": "pantalla_menu",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "PANTALLA reduced",
+    "@3 MENU 0"
+   ]
+  }
+ ]
+}

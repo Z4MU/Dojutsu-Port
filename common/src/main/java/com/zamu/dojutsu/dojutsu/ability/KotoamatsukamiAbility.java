@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
  * el primero que <b>manipula la orientación</b> de la víctima: fiel a {@code run_afterglow}, cada
  * {@value #TURN_INTERVAL_TICKS} ticks le da media vuelta ({@code tp @s ~ ~ ~ ~180 ~}) — el "control mental" del
  * datapack, que hace perder el norte a quien lo sufre. Mientras dura: {@code slowness} amp 2, {@code blindness}
- * amp 1 y {@code mining_fatigue} amp 1, con partículas de tinta.
+ * amp 1 (solo a criaturas: a un jugador no se le ciega, por decision del usuario, DJT-398) y {@code mining_fatigue} amp 1, con partículas de tinta.
  *
  * <p>Coste <b>50 chakra / +15 eye_strain</b> (verificado: {@code afterglow}; exento con ojo eterno) y
  * <b>cooldown 500 ticks</b> ({@code mangekyo_time 500}) — el más largo del roster, acorde a su poder. El datapack
@@ -63,13 +64,13 @@ public final class KotoamatsukamiAbility implements EyeAbility {
 
     @Override
     public void execute(EyeAbilityContext context) {
-        ServerPlayer caster = context.caster();
-        ServerLevel level = context.level();
-        target(context).ifPresent(victim -> {
-            AbilityAnchor anchor = AbilityAnchor.create(level, caster, GENJUTSU_TICKS)
-                    .withTickCallback(a -> dominate(a, victim));
-            level.addFreshEntity(anchor);
-        });
+        target(context).ifPresent(victim -> begin(context.level(), context.caster(), victim));
+    }
+
+    /** Empieza el dominio sobre la victima. */
+    static void begin(ServerLevel level, ServerPlayer caster, LivingEntity victim) {
+        level.addFreshEntity(AbilityAnchor.create(level, caster, GENJUTSU_TICKS)
+                .withTickCallback(anchor -> dominate(anchor, victim)));
     }
 
     /** Entidad mas cercana en rango (misma busqueda para {@link #canApply} y {@link #execute}). */
@@ -93,9 +94,11 @@ public final class KotoamatsukamiAbility implements EyeAbility {
         Vec3 pos = victim.position();
         anchor.setPos(pos.x, pos.y, pos.z); // el ancla acompana a la victima
         victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 2, SLOWNESS_AMPLIFIER, true, false));
-        victim.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 3, BLINDNESS_AMPLIFIER, true, false));
+        if (!(victim instanceof Player)) { // un jugador no debe notar que esta dentro (DJT-398)
+            victim.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 3, BLINDNESS_AMPLIFIER, true, false));
+        }
         victim.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 2, FATIGUE_AMPLIFIER, true, false));
-        level.sendParticles(ParticleTypes.SQUID_INK, pos.x, pos.y + 1.5, pos.z, 10, 0.5, 0.5, 0.5, 0);
+        EyeAbilityEffects.showToOthers(level, victim, ParticleTypes.SQUID_INK, pos.add(0.0D, 1.5D, 0.0D), 10, 0.5D, 0.0D);
         if (anchor.tickCount % TURN_INTERVAL_TICKS == 0) {
             spin(victim); // pierde el rumbo (tp ~ ~ ~ ~180 ~)
         }

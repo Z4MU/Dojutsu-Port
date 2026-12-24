@@ -16,8 +16,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.phys.Vec3;
 
 /** Dibuja los modelos de jutsu colocados en el mundo (F11/DJT-303). <b>Solo cliente.</b> */
 public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
@@ -28,6 +30,15 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
     /** A menos de estos bloques de la camara no se ve lo que se aparta de ella, y tarda estos otros en llegar a su tamano. */
     private static final float NEAR_GONE = 0.7F;
     private static final float NEAR_FADE = 0.8F;
+
+    /** Lo que va encima de una cabeza: ancho segun el del cuerpo, y cuanto sube sin nombre y con el. */
+    private static final float ABOVE_WIDTH = 1.5F;
+    private static final float ABOVE_MIN = 0.8F;
+    private static final float ABOVE_MAX = 3.0F;
+    private static final float ABOVE_HEAD = 0.25F;
+    private static final float ABOVE_NAME = 0.6F;
+    /** Los grados con los que se le ve la cara de abajo. */
+    private static final float ABOVE_SEEN = 35.0F;
 
     private final ItemRenderer items;
     private final JutsuModelFrames frames = new JutsuModelFrames();
@@ -102,13 +113,42 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         if (ownEyes && (host.isVisuallySwimming() || host.isFallFlying())) {
             return; // tumbado, los ojos quedan dentro de la llama: solo la ven los demas (DJT-375)
         }
+        if (visual.hoversAbove() && (ownEyes || host.isInvisible())) {
+            return;
+        }
         poseStack.pushPose();
         poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
                 Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),
                 Mth.lerp(partialTick, host.zOld, host.getZ()) - Mth.lerp(partialTick, visual.zOld, visual.getZ()));
-        poseStack.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partialTick, host.yBodyRotO, host.yBodyRot)));
-        drawStanding(visual, visual.fit(host), ownEyes ? OWN_EYES_HEIGHT : 1.0F, partialTick, poseStack, buffers);
+        if (visual.hoversAbove()) {
+            drawAbove(visual, host, partialTick, poseStack, buffers);
+        } else {
+            poseStack.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partialTick, host.yBodyRotO, host.yBodyRot)));
+            drawStanding(visual, visual.fit(host), ownEyes ? OWN_EYES_HEIGHT : 1.0F, partialTick, poseStack, buffers);
+        }
         poseStack.popPose();
+    }
+
+    /**
+     * Un dibujo tumbado encima de la cabeza (DJT-395), por encima del nombre si lo lleva. Se inclina un poco hacia quien lo
+     * mira, porque de canto seria una raya.
+     */
+    private void drawAbove(JutsuVisual visual, LivingEntity host, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
+        float size = Mth.clamp(host.getBbWidth() * ABOVE_WIDTH, ABOVE_MIN, ABOVE_MAX);
+        float height = host.getBbHeight() + (host instanceof Player || host.hasCustomName() ? ABOVE_NAME : ABOVE_HEAD) + size * 0.2F;
+        Vec3 camera = entityRenderDispatcher.camera.getPosition();
+        double dx = camera.x - host.getX();
+        double dz = camera.z - host.getZ();
+        float up = (float) Math.toDegrees(Math.atan2(camera.y - host.getY() - height, Math.sqrt(dx * dx + dz * dz)));
+        ProjectileAnimationSpec anim = visual.animation();
+        poseStack.translate(0.0F, height, 0.0F);
+        poseStack.mulPose(Axis.YP.rotation((float) Math.atan2(dx, dz)));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-Mth.clamp(ABOVE_SEEN + up, 10.0F, 45.0F)));
+        poseStack.mulPose(Axis.YP.rotationDegrees(ProjectileAnimation.rollDegrees(visual.tickCount + partialTick, anim.spinDegreesPerTick())));
+        float scale = size * visual.standing(partialTick);
+        poseStack.scale(scale, scale, scale);
+        items.renderStatic(visual.model(), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                new UnshadedBuffers(buffers), visual.level(), visual.getId());
     }
 
     /** El modelo apoyado en el suelo, estirado y con la altura que le toque. */

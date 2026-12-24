@@ -6,6 +6,7 @@ import com.zamu.dojutsu.core.TickPhase;
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.vision.ChakraVisionRelations;
 import com.zamu.dojutsu.domain.vision.EntityRelationship;
 import com.zamu.dojutsu.dojutsu.EyeDefinition;
@@ -213,7 +214,7 @@ public final class ChakraVisionService implements PlayerTickSystem {
 
     private static void onToggle(ToggleVisionPayload payload, NetworkService.Context context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer player) {
+            if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                 toggle(player);
             }
         });

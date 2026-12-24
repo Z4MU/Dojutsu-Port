@@ -185,7 +185,8 @@ public final class JutsuModelData {
             Map.entry("black_flame", 905),
             Map.entry("hinokagutsuchi", 906),
             Map.entry("kamui_hole", 907),
-            Map.entry("kamui_ribbons", 908));
+            Map.entry("kamui_ribbons", 908),
+            Map.entry("genjutsu_tomoe", 909));
 
     private JutsuModelData() {
     }

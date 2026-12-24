@@ -8830,3 +8830,88 @@ a 8 (NeoForge); en Fabric, 0 y 2 %. Tambien medidos el Sharingan de 3 tomoe e In
 
 El usuario dio por buenos los 24 dibujos ("si a todo, no es necesario probarlos") y pidio agrandarlas, porque casi no se distinguian del ojo
 normal. Itachi, Obito, Shisui, Fugaku, Indra y Shin. Cierra DJT-381 a DJT-387 por decision suya, sin prueba suya en partida.
+
+## 2026-12-24 · DJT-388 — Opcion para los efectos de pantalla
+
+Boton "Effects" en la pestana Ninja del menu: completo, reducido (35 %) o apagado. Se guarda en `config/dojutsu-screen.properties`. Solo
+cambia lo que se pinta en la pantalla de uno: la paralisis y el dano los lleva el servidor.
+
+## 2026-12-24 · DJT-389 — Tsukuyomi paraliza del todo y exige mirar
+
+Coge a quien se mira, hasta 12 bloques, con medio bloque de margen y sin pared en medio. Sin objetivo no cobra ni gasta la espera, como antes.
+
+La paralisis es un estado nuevo, `dojutsu:tsukuyomi`, de 5 segundos: caduca solo, se va al morir y se quita al cambiar de dimension o
+desconectarse. La victima no anda, salta, nada, vuela ni conduce; si gira la cabeza, pega y usa objetos. En el aire cae en vertical, en el
+agua se hunde, y si monta un animal se paraliza tambien el animal. Como cualquier estado, la leche lo cura.
+
+Distinto del datapack, aprobado por el usuario: no ciega a los jugadores y dura la mitad. El dano sigue en un golpe de 6.
+
+## 2026-12-24 · DJT-390 — La pantalla de Tsukuyomi
+
+La victima ve el mundo gris con el cielo y una luna rojos; nadie mas lo ve. Entra en medio segundo y sale en uno, una sola vez aunque la
+vuelvan a golpear. Se pinta despues del mundo y antes de la interfaz, con un sombreador propio (`TsukuyomiView`).
+
+Medido tick a tick en la prueba `djt390_dos`: una bajada y una subida de brillo, sin parpadeo. Con sombreadores de otros mods (Iris) no se
+ha probado: cambian como se dibuja el mundo, y el cielo o la mano podrian salir mal.
+
+## 2026-12-24 · DJT-391 — En Tsukuyomi no se puede hacer nada
+
+Lo pidio el usuario tras aprobar las fotos. `TsukuyomiLock`, en el servidor: durante los 5 segundos la victima no pega, no usa objetos, no
+rompe ni pone bloques y no lanza jutsus ni habilidades del ojo, tampoco los enciende ni los apaga. Las criaturas atrapadas no pegan. El
+cliente tampoco mueve la mano (`HandsMixin`). Si puede girar la cabeza.
+
+Lo que tenia a medias se pierde: el arco se destensa sin disparar, el Chidori armado se apaga y el creeper deja de hincharse. Lo que ya
+estaba encendido (Susanoo, ojo, modos) sigue y sigue cobrando; lo ya lanzado sigue su camino. Se frena tambien la barca o la vagoneta en la
+que vaya; un rail con energia la vuelve a mover.
+
+Probado con dos jugadores en NeoForge y en Fabric (`djt391_dos`), con y sin Tsukuyomi: tras acabar, morir, cambiar de dimension o
+desconectarse, todo vuelve a poderse, y tampoco queda la fatiga de minado.
+
+## 2026-12-24 · DJT-392 — La leche no libera de Tsukuyomi
+
+Quita los demas efectos como siempre. El totem de la inmortalidad si lo quita, como todos.
+
+## 2026-12-24 · DJT-393 — Los botones del menu Ninja ya no se montan
+
+Con ventana pequena o interfaz grande, los tres botones de abajo se pisaban y tapaban la lista. Ahora se reparten el ancho que haya
+(`MenuLayout`), y las habilidades y las tecnicas del ojo que no caben se recorren con la rueda, con una barra al lado. Fotos de las tres
+pestanas con siete tamanos, en los dos loaders.
+
+## 2026-12-24 · DJT-394 — El Genjutsu exige mirar y se ve en la pantalla
+
+Coge a quien se mira, a 10 bloques y sin pared en medio, y exige tres tomoe, como el datapack. Si falla no gasta la espera. La victima ve los
+bordes azul verdoso los 5 segundos y, el primero, un Sharingan transparente en el centro. Es un estado nuevo, `dojutsu:genjutsu`, que no
+anade nada a la paralisis de antes: puede pegar, usar objetos y lanzar. Se quita al morir, cambiar de dimension o desconectarse.
+
+`VictimView` pinta lo que ve la victima de todo menos Tsukuyomi. Si coinciden dos, manda uno (viaje, Tsukuyomi, Genjutsu, luz) y el otro
+asoma cuando ese se va; el mismo otra vez lo alarga sin repetir la entrada.
+
+## 2026-12-24 · DJT-395 — Tres tomoe sobre la victima
+
+Rojos, tumbados y girando sobre la cabeza de quien esta en Genjutsu o Tsukuyomi, jugador o criatura, por encima del nombre. En Tsukuyomi giran
+a la mitad. Los lleva el servidor (`GenjutsuMark`) y se van con el estado. La victima no los ve en primera persona, y quien es invisible no
+los lleva, para no delatarlo. Dibujo propio: `tools/modelos/genjutsu_dibujos.py`.
+
+## 2026-12-24 · DJT-396 — Beams of Light: la luz cae sobre la victima
+
+Segundo y medio de luz dorada desde arriba en la pantalla de la victima. El servidor se lo dice solo a ella (`VictimViewPayload`). Los estados que la clavan ya no
+sueltan volutas, que le tapaban la cara.
+
+## 2026-12-24 · DJT-397 — Amenominaka: el ojo de la frente al viajar
+
+Llena un segundo la pantalla de todos los arrastrados, tambien la de quien lanza. Empieza ya puesto, porque el paisaje ha cambiado de golpe, y
+no cuenta el tiempo de la pantalla de carga.
+
+## 2026-12-24 · DJT-398 — Kotoamatsukami ya no ciega a los jugadores
+
+Decidido por el usuario, distinto del datapack: la victima no debe notar que esta dentro. Tampoco ve la tinta. Sigue frenandola y dandole la
+vuelta cada 2,5 segundos. A las criaturas las ciega como antes.
+
+## 2026-12-24 · DJT-399 — Verse a uno mismo de victima
+
+`/dojutsudojutsu victim <tsukuyomi|genjutsu|kotoamatsukami|beams_of_light|amenominaka>`: aplica la tecnica a quien lo escribe con el mismo
+codigo que al acertar en una partida; solo se salta apuntar, el chakra y la espera. Amenominaka viaja al mismo sitio; lanzada de verdad ya
+arrastra tambien a quien la lanza. El rayo de Beams no hace dano a su propio dueno.
+
+Pruebas de DJT-394 a DJT-399: `djt394_dos`, con dos jugadores, en NeoForge y en Fabric. Medido tick a tick: una entrada y una salida, sin
+parpadeo. Con sombreadores de otros mods (Iris) no se ha probado.

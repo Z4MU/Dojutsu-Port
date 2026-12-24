@@ -5,6 +5,7 @@ import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.network.VictimViewPayload;
 import java.util.Optional;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -78,19 +79,25 @@ public final class BeamsOfLightAbility implements EyeAbility {
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
-        target(context).ifPresent(victim -> {
-            root(victim); // beam_hit: lo clava en el sitio
-            drawColumns(level, caster, victim.position());
-            NinjaProjectile beam = NinjaProjectile.create(level, caster)
+        target(context).ifPresent(victim -> strike(level, caster, victim));
+    }
+
+    /** Todo lo que le pasa a la victima. */
+    static void strike(ServerLevel level, ServerPlayer caster, LivingEntity victim) {
+        root(victim); // beam_hit: lo clava en el sitio
+        if (victim instanceof ServerPlayer player) {
+            VictimViewPayload.send(player, VictimViewPayload.Kind.LIGHT); // la luz le cae encima (DJT-396)
+        }
+        drawColumns(level, caster, victim.position());
+        NinjaProjectile beam = NinjaProjectile.create(level, caster)
                 .withoutItem()
-                    .withGravity(0.0)
-                    .withLifetime(PROJECTILE_LIFETIME)
-                    .withFlightTick(projectile -> sear(caster, projectile));
-            // dirigido: sale hacia el objetivo, no a donde mira
-            beam.launch(victim.position().add(0, victim.getBbHeight() / 2, 0)
-                    .subtract(caster.getEyePosition()).normalize(), PROJECTILE_SPEED);
-            level.addFreshEntity(beam);
-        });
+                .withGravity(0.0)
+                .withLifetime(PROJECTILE_LIFETIME)
+                .withFlightTick(projectile -> sear(caster, projectile));
+        // dirigido: sale hacia el objetivo, no a donde mira
+        beam.launch(victim.position().add(0, victim.getBbHeight() / 2, 0)
+                .subtract(caster.getEyePosition()).normalize(), PROJECTILE_SPEED);
+        level.addFreshEntity(beam);
     }
 
     /** Entidad mas cercana en rango (misma busqueda para {@link #canApply} y {@link #execute}). */
@@ -99,11 +106,11 @@ public final class BeamsOfLightAbility implements EyeAbility {
         return EyeAbilityEffects.nearestLiving(context.level(), caster, caster.position(), RANGE);
     }
 
-    /** Clava al objetivo en el sitio ({@code beam_hit} del datapack). */
+    /** Clava al objetivo en el sitio ({@code beam_hit} del datapack). Sin volutas, que girarian delante de su cara. */
     private static void root(LivingEntity victim) {
-        victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ROOT_TICKS, ROOT_AMPLIFIER));
-        victim.addEffect(new MobEffectInstance(MobEffects.JUMP, ROOT_TICKS, ROOT_AMPLIFIER));
-        victim.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ROOT_TICKS, ROOT_AMPLIFIER));
+        victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ROOT_TICKS, ROOT_AMPLIFIER, false, false, true));
+        victim.addEffect(new MobEffectInstance(MobEffects.JUMP, ROOT_TICKS, ROOT_AMPLIFIER, false, false, true));
+        victim.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ROOT_TICKS, ROOT_AMPLIFIER, false, false, true));
     }
 
     /** Cada tick de vuelo: arrasa en radio 8 (el bucle {@code run_beams_of_light}). */

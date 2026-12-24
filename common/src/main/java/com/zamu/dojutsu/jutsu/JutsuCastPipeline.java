@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.jutsu;
 
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import net.minecraft.util.GsonHelper;
 import java.util.Collection;
 import java.util.List;
@@ -74,7 +75,9 @@ public final class JutsuCastPipeline {
         MISSING_KEKKEI_GENKAI,
         MISSING_NATURE,
         INSUFFICIENT_AFFINITY,
-        INSUFFICIENT_SKILL;
+        INSUFFICIENT_SKILL,
+        /** Esta atrapado en Tsukuyomi: no puede lanzar nada (DJT-391). */
+        TRAPPED;
 
         public boolean isSuccess() {
             return this == SUCCESS;
@@ -189,6 +192,9 @@ public final class JutsuCastPipeline {
      * (actionbar "Casted: X!", {@code failed_cast} con sonido de yunque, {@code check_affinity}).
      */
     public static CastOutcome cast(ServerPlayer player, String jutsuId) {
+        if (!TsukuyomiLock.canUseTechniques(player)) {
+            return CastOutcome.TRAPPED;
+        }
         JutsuEntry entry = JutsuRegistry.get(jutsuId).orElse(null);
         if (entry == null) {
             player.sendSystemMessage(Component.translatable("jutsu.dojutsu.unknown", jutsuId)
@@ -264,7 +270,7 @@ public final class JutsuCastPipeline {
                     Component.translatable(GroundRule.isBroken(player, entry) ? "jutsu.dojutsu.needs_ground"
                             : AreaEffect.lacksThunder(player.serverLevel(), entry) ? "jutsu.dojutsu.needs_thunder"
                             : "jutsu.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
-            case UNKNOWN_JUTSU -> {
+            case UNKNOWN_JUTSU, TRAPPED -> {
                 // Ya avisado en cast(player, jutsuId).
             }
         }

@@ -244,6 +244,7 @@ public final class DojutsuLifecycle {
         WeaponAttributeService.register(); // subir kenjutsu -> recalcula el daño reversible de las armas (DJT-082)
         SamehadaService.register(); // golpear con la Samehada -> absorbe chakra (DJT-084)
         WaterWalkService.register(); // un golpe te tira al agua mientras caminas sobre ella (F9/DJT-205)
+        com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock.register(); // las manos de quien esta atrapado (DJT-391)
         PrimedStrikeManager.register(); // golpe cargado del rayo: arma al castear, descarga al golpear (DJT-085d)
         ClanService.registerRegenFactors(); // el regenFactor declarado por el clan (DJT-057, deuda de F2)
         JutsuEffects.register(); // familias de efecto del pipeline de cast (DJT-074; reales en DJT-076)
@@ -282,12 +283,14 @@ public final class DojutsuLifecycle {
         TickEvent.SERVER_POST.register(DropCraftingService::tick);
 
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.BlackFlameService::tick); // DJT-369
+        TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.GenjutsuMark::tick); // DJT-395
 
         // Cada mundo tiene su propio getGameTime: limpiar el registro de casts evita comparar ticks
         // de mundos distintos al cambiar de partida (DJT-079).
         LifecycleEvent.SERVER_STOPPING.register(server -> {
             LastCastRegistry.clear();
             com.zamu.dojutsu.jutsu.effect.AttachedVisualService.clear(); // guarda ticks del mundo que se cierra (DJT-249)
+            com.zamu.dojutsu.dojutsu.ability.GenjutsuMark.clear();
             com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); // quien ardia, ardia en ese mundo (DJT-369)
             ChakraVisionService.clear(); // olvida los resaltados (los equipos viven en el scoreboard del mundo)
             DropCraftingService.reset(); // el contador del barrido tampoco cruza partidas (F9/DJT-206)
@@ -311,6 +314,8 @@ public final class DojutsuLifecycle {
     }
 
     private static void onQuit(ServerPlayer player) {
+        com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // nadie vuelve paralizado (DJT-389)
+        com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         com.zamu.dojutsu.dojutsu.EyeLookService.forget(player); // los demas olvidan su ojo (F11/DJT-248)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.stopAll(player); // y sus auras (F11/DJT-249)
         MenuActionHandler.forget(player.getUUID()); // libera el estado anti-spam del menu
@@ -340,6 +345,8 @@ public final class DojutsuLifecycle {
     }
 
     private static void onChangeDimension(ServerPlayer player, ResourceKey<Level> from, ResourceKey<Level> to) {
+        com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // otra dimension corta el genjutsu (DJT-389)
+        com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         NinjaSync.sendFull(player); // re-sync completo tras cambiar de dimension
     }
 
@@ -369,6 +376,7 @@ public final class DojutsuLifecycle {
         EyeMenuHandler.register();           // C2S abrir/seleccionar + S2C vista del menu ocular (DJT-117)
         EyeAbilityService.register();        // habilidades oculares (Amaterasu) + C2S de uso (DJT-118)
         EyeToggleService.register();         // C2S de encender/apagar el dojutsu (F11/DJT-230)
+        com.zamu.dojutsu.network.VictimViewPayload.register(); // S2C, solo a la victima (DJT-396)
         com.zamu.dojutsu.dojutsu.ability.KamuiMarkSight.register(); // S2C, solo a quien ve las marcas (DJT-380)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.register(); // S2C a todos: auras y golpes (F11/DJT-249)
         com.zamu.dojutsu.dojutsu.EyeLookService.register(); // S2C a todos: el ojo que se ve en la cara (F11/DJT-248)
