@@ -7743,3 +7743,9 @@ grados vacíos. En cada víctima, cinco rayas desiguales que suben tras ella. Mo
 - **`"flashCount"`** (def. 140) en la familia `teleport`: las partículas que ven los demás. Las nubes de viento son grandes y tapaban
   el remolino de Wind Instantaneous Body (DJT-268).
 - **El arnés de pruebas revive al jugador si muere:** la pantalla de muerte tapaba las escenas siguientes, y el mundo se guardaba así.
+
+## 2026-12-23 · DJT-344 — Caída lenta hasta tocar el suelo
+
+- **`"effectsUntilLanding": true`** en la familia `buff`: los efectos se renuevan en el aire y se quitan al tocar suelo, agua, montura o
+  élitros. **Desvío del datapack por decisión del usuario:** Propelling Winds (DJT-269) daba 3 s, y con cuatro impulsos seguidos morías.
+- No basta con `onGround()`: lo dice el cliente y recién subido aún vale `true`; se comprueba además que haya algo debajo.
