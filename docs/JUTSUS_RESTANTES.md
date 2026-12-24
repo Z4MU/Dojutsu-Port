@@ -10,7 +10,7 @@ Comparado leyendo el datapack y el código del mod. **Nada de esto está probado
 - **Arte:** 63 necesitan modelo, a 12 les bastan partículas, 6 se hacen con bloques, 2 reutilizan el fuego negro y 6 son de pantalla.
 - **Por qué:** estos jutsus se añadieron de golpe (DJT-092 a 111) con versiones aproximadas. Nadie las había revisado.
 - **Consecuencia:** en casi todos hay que arreglar primero lo que hacen. Un modelo de ola no sirve en un jutsu que hoy no avanza.
-- **Revisión por grupos:** 22 de 24 hechas.
+- **Revisión por grupos:** 24 de 24 hechas.
 
 ## 2. Orden propuesto
 
@@ -61,9 +61,9 @@ Cada grupo tiene su agente: primero revisa el estudio y, tras la aprobación, ha
 | taijutsu | `taijutsu` | 4 | hecha |
 | kenjutsu | `kenjutsu` | 5 | hecha |
 | yin-yang | `yin_yang` | 4 | hecha |
-| polvo | `dust` | 1 | pendiente |
+| polvo | `dust` | 1 | hecha |
 | sellos | `fuinjutsu` | 3 | hecha |
-| genjutsu | `genjutsu` | 6 | pendiente |
+| genjutsu | `genjutsu` | 6 | hecha |
 
 ## 3. Primera tanda: hielo
 
@@ -128,7 +128,7 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 - **No se lanzan sin nadie cerca**, aunque el datapack no lo pide (37): `blizzard`, `frozen_waste`, `creation_rebirth`, `regenerative_healing`, `steel_spike`, `iron_sand_drizzle`, `sand_wave`, `the_gods_crossing`, `intense_flow`, `raining_debris`, `landslide`, `extremely_steaming_murder`, `multiple_falling_suns`, `kagutsuchi`, `c0`, `c3`, `exploding_palm`, `explosive_landmine`, `thunder_cloud_inner_wave`, `weather_manipulation`, `great_consecutive_bursting_extreme_winds`, `meltdown`, `skilled_mist`, `inhaling_maw`, `insect_tornado`, `cherry_blossom_impact`, `crimson_drizzle`, `assassination_technique`, `chakra_shock_slash`, `chakra_shockwave_slash`, `dancing_blade_risk`, `secret_sword_snowstorm_beheading`, `creation_of_all_things`, `six_paths_cross_lantern`, `detachment_of_the_primitive_world`, `four_symbols_seal`, `reverse_four_symbols_sealing`.
 - **Se lanzan sin enemigo**, aunque el datapack lo exige: `four_pillar_prison`, `great_spear_tree`, `ice_spear`, `jade_crystal_prison`.
 - **Falta pedir que se pise suelo** (13): `crystal_wall`, `jade_crystal_prison`, `the_gods_crossing`, `steel_shield`, `clay_doll`, `explosive_landmine`, `landslide`, `mud_doll`, `muddy_water_wall`, `kagutsuchi`, `nativity_of_a_world_of_trees`, `wood_dome`, `ice_golem`.
-- **Genjutsu:** falta la resistencia de la víctima según sus ojos y su nivel.
+- **Genjutsu:** falta la resistencia de la víctima según sus ojos y su nivel. Tampoco hay tope de víctimas: el mod afecta a todos y el datapack a uno, tres o cinco.
 
 **Esperas distintas** (69), en ticks, datapack / mod (20 ticks son 1 s):
 
@@ -143,6 +143,8 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 - El coste de arena llama a un archivo que no existe y nunca se cobra.
 - `insect_sphere` llama a su final con el nombre mal escrito y no termina.
 - El orbe de `truth_seeking_scorched_earth` y el viaje de `instantaneous_movement` no tienen fin: su límite está mal escrito.
+- Genjutsu: tras topar con alguien inmune, ese lanzador falla siempre, porque la marca no se quita.
+- `inhaling_maw` cobra 160 por tick y los muros la hacen perder chakra sin parar.
 - `sand_waterfall_funeral` cura a los no-muertos.
 - Si matan al muñeco de barro antes de tiempo, deja un resto que estorba al siguiente.
 
@@ -386,15 +388,15 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 | `six_paths_cross_lantern` | Ocho cubos negros en X caen y estallan al segundo como TNT, y rompen terreno. Quien lanza queda protegido 2 s y clavado 1 s. Exige chakra de los Seis Caminos. | Área de 6 alrededor: daño 18, lentitud 4 s. | 24 motas de portal | grande | Modelo | `JutsuVisual` y un temporizador |
 | `sword_of_nunoboko` | No se lanza: con ella en la mano, cada golpe gasta 200 y suma 12 e inmoviliza 1 s. Sin espera. | 60 ticks para golpear; 14 de daño. | Motas de portal en la mano | media | Modelo en la mano | Un arma del mod, como las de kenjutsu |
 | `truth_seeking_scorched_earth` | Un orbe a 1,2 por tick. A 5 bloques, un golpe de 24. Atraviesa a la gente y no caduca: vuela hasta un muro o agua. | Proyectil a 1,4 por tick; 16 al primero que toca. | Un objeto volando: carbón | media | Modelo | Solo datos y modelo: `projectile` |
-| `detachment_of_the_primitive_world` | Primer lanzamiento: dibuja un cubo de luz delante, que sigue la mirada. Segundo: borra 5 × 6 × 5 bloques y hace 24. Agacharse lo cancela. | Área de 10 alrededor: daño 22, lentitud 6 s, debilidad 6 s. | 24 llamas | grande | Modelo | Cubo propio; falta la técnica en dos pasos |
+| `detachment_of_the_primitive_world` | Primer lanzamiento: dibuja un cubo de luz delante, que sigue la mirada y no caduca. Segundo: borra una caja de unos 5 × 6 × 5, que se deforma según hacia dónde se mire, y hace 24 a 5 bloques. Agacharse lo cancela gratis. | Área de 10 alrededor: daño 22, lentitud 6 s, debilidad 6 s. | 24 llamas | grande | Modelo | Cubo propio; falta la técnica en dos pasos |
 | `four_red_yang_formation` | Un cubo de barreras de 21 × 21 × 21 durante 60 s. Al ponerse y al quitarse borra todo lo que haya dentro. | Muro plano de 5 × 4, sobre quien lanza. | Bloques de cristal rojo | grande | Modelo | `PrisonCages`, que devuelve el terreno |
 | `four_symbols_seal` | Abre 6 s para sellar una bestia usando su chakra. Si no se sella nada, la espera vuelve a cero. | Área de 6 alrededor: daño 6, lentitud 5 s, debilidad 5 s. | 24 destellos blancos | grande | Modelo breve en el suelo | Enlazar con `SealingService` |
 | `reverse_four_symbols_sealing` | Deja un sello que no caduca. Al morir, tres explosiones de TNT, y se gasta. Pide también Yin 400. | Área de 8 alrededor: daño 16, debilidad 6 s. | 24 destellos blancos | grande | Modelo breve al lanzar y al morir | El dibujo del sello anterior |
 
-*Pendiente de la revisión de su agente:* `detachment_of_the_primitive_world`.
-
 **Decidirá el usuario** (con mi recomendación):
 
+- Cubo de polvo fijo de 5 × 5 × 5 que hiera solo dentro. En el datapack el hueco no coincide con el dibujo. Sí.
+- Que el cubo respete cofres y bloques irrompibles, y que lo borrado no suelte nada. Sí.
 - Exigir chakra de los Seis Caminos en Creation of All Things y Six Paths Cross Lantern. Sí.
 - Que los cubos de Cross Lantern rompan terreno, respetando la regla del mundo. Sí.
 - Sword of Nunoboko: que sea un arma de verdad. Sí.
@@ -407,11 +409,18 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 | Jutsu | En el datapack | Hoy en el mod | Hoy se ve | Diferencia | Arte | Se reutiliza |
 |---|---|---|---|---|---|---|
-| `bringer_of_darkness` | Un enemigo a 10 bloques: 10 s ciego, con tinta en los ojos. | Área de 6 alrededor: sin daño, ceguera 8 s, lentitud 6 s. | 24 humo | media | Pantalla | Efectos del chat de ojos |
-| `flower_hill` | Un enemigo atrapado bajo unas lilas; a los 1,5 s recibe 12. No ciega. | Área de 6 alrededor: sin daño, ceguera 6 s, lentitud 6 s. | 24 humo | grande | Pantalla y modelo | Efectos del chat de ojos |
-| `hundred_blooming_flowers` | Hasta cinco enemigos: 9 s ciegos entre pétalos rosas. | Área de 7 alrededor: sin daño, ceguera 8 s, debilidad 6 s. | 24 humo | media | Pantalla y partículas | Efectos del chat de ojos |
-| `paralysis` | Hasta tres enemigos clavados en su sitio 10 s. | Área de 5 alrededor: sin daño, lentitud 6 s, debilidad 6 s. | 24 humo | menor | Pantalla | Efectos del chat de ojos |
-| `phantom_sound_chains` | Un enemigo a 20 bloques: 10 s ciego e inmóvil, con una melodía de flauta. | Área de 5 alrededor: sin daño, lentitud 5 s, debilidad 5 s. | 24 letras de encantamiento | media | Pantalla | Efectos del chat de ojos |
-| `unknown_fire` | Una llama falsa avanza 1,2 por tick durante 20 ticks. A quien toca, 2 s inmóvil y 6 de daño repetido. Solo cobra si acierta. | Área de 7 alrededor: daño 6, ceguera 6 s, debilidad 6 s. | 24 humo | grande | Pantalla y modelo | Efectos del chat de ojos; la llama azul de Judgment |
+| `bringer_of_darkness` | Un enemigo a 10 bloques: unos 12 s ciego, con tinta en los ojos. Debían ser 10; un nombre equivocado lo alarga. | Área de 6 alrededor: sin daño, ceguera 8 s, lentitud 6 s. | 24 humo | media | Pantalla | Efectos del chat de ojos |
+| `flower_hill` | Un enemigo a 10 bloques queda clavado bajo unas lilas; a los 1,5 s recibe 12. No ciega. | Área de 6 alrededor: sin daño, ceguera 6 s, lentitud 6 s. | 24 humo | grande | Pantalla y modelo | Efectos del chat de ojos |
+| `hundred_blooming_flowers` | Hasta cinco enemigos a 10 bloques: 9 s ciegos entre pétalos rosas. Pueden moverse. | Área de 7 alrededor: sin daño, ceguera 8 s, debilidad 6 s. | 24 humo | media | Pantalla y partículas | Efectos del chat de ojos |
+| `paralysis` | Hasta tres enemigos a 10 bloques clavados 10 s, sin poder girar. Sí pueden atacar. | Área de 5 alrededor: sin daño, lentitud 6 s, debilidad 6 s. | 24 humo | menor | Pantalla | Efectos del chat de ojos |
+| `phantom_sound_chains` | Pide la flauta en la mano y no gasta chakra. Un enemigo a 20 bloques: 10 s ciego e inmóvil, con una melodía. | Área de 5 alrededor: sin daño, lentitud 5 s, debilidad 5 s. | 24 letras de encantamiento | media | Pantalla | Efectos del chat de ojos |
+| `unknown_fire` | Una llama falsa avanza 1,2 por tick, unos 20 bloques, y atraviesa. A quien toca a 3 bloques, 2 s inmóvil y tres golpes de 6. Solo cobra si acierta. | Área de 7 alrededor: daño 6, ceguera 6 s, debilidad 6 s. | 24 humo | grande | Pantalla y modelo | Efectos del chat de ojos; la llama azul de Judgment |
 
-*Pendiente de la revisión de su agente:* `bringer_of_darkness`, `flower_hill`, `hundred_blooming_flowers`, `paralysis`, `phantom_sound_chains`, `unknown_fire`.
+**Decidirá el usuario** (con mi recomendación):
+
+- Resistencia de cada víctima por separado. En el datapack, un solo resistente cerca protege a todos. Sí.
+- Los que resisten a medias (Sharingan, jinchūriki, genjutsu igual o mayor) caen 1 de cada 3 veces. En el datapack la tirada está rota y nunca caen. Sí.
+- Elegir a la víctima más cercana; en el datapack es una cualquiera. Sí.
+- Parálisis: dejar girar la cabeza. Sí.
+- Unknown Fire: cobrar 120 una sola vez, no por cada víctima. Sí.
+- Phantom Sound Chains: exigir la flauta, como el datapack. Sí.
