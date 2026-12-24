@@ -8046,3 +8046,8 @@ asoma cuando ese se va; el mismo otra vez lo alarga sin repetir la entrada.
 Rojos, tumbados y girando sobre la cabeza de quien esta en Genjutsu o Tsukuyomi, jugador o criatura, por encima del nombre. En Tsukuyomi giran
 a la mitad. Los lleva el servidor (`GenjutsuMark`) y se van con el estado. La victima no los ve en primera persona, y quien es invisible no
 los lleva, para no delatarlo. Dibujo propio: `tools/modelos/genjutsu_dibujos.py`.
+
+## 2026-12-24 · DJT-396 — Beams of Light: la luz cae sobre la victima
+
+Segundo y medio de luz dorada desde arriba en la pantalla de la victima. El servidor se lo dice solo a ella (`VictimViewPayload`). Los estados que la clavan ya no
+sueltan volutas, que le tapaban la cara.
