@@ -3,6 +3,8 @@ package com.zamu.dojutsu.jutsu.effect;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.GsonHelper;
@@ -16,17 +18,34 @@ import net.minecraft.world.entity.LivingEntity;
  * <p>Parametros: {@code radius} (def. 5) · {@code launchY} (teleport vertical, def. 0) ·
  * {@code damage} (dano directo, def. 0) · {@code effects} (lista de {@link MobEffectSpec}) ·
  * {@code skyBolts} (rayos del cielo sobre cada objetivo, def. 0) · {@code vfxOn} ({@code "caster"}, def., o
- * {@code "targets"}: un visual en cada victima, DJT-311) · {@code damageDelayTicks} (def. 0: cuando llega el dano, para
- * que caiga con la mordida del modelo) · {@code sound} y compania ({@link EffectSfx}, DJT-315): con {@code vfxOn: targets}
+ * {@code "targets"}: un visual en cada victima, DJT-311; {@code "nearest"}: uno solo, en la mas cercana, DJT-339) · {@code damageDelayTicks} (def. 0: cuando llega el dano, para
+ * que caiga con la mordida del modelo; los rayos caen a la vez) · {@code boltStagger} (def. 0: ticks entre una victima y
+ * la siguiente, empezando por la mas cercana, DJT-339) · {@code sound} y compania ({@link EffectSfx}, DJT-315): con {@code vfxOn: targets}
  * suena en cada victima a la vez que el dano; si no, una vez en quien lanza.
  * El caster nunca se incluye. Requiere al menos un objetivo ({@code canApply} — el
  * "Nothing nearby" del datapack se valida antes de cobrar).
  */
 public final class AreaEffect implements JutsuEffect {
 
+    /** Por muchas victimas que haya, la ultima no espera mas de esto. */
+    private static final int MAX_STAGGER = 20;
+
+    /** Donde sale el visual. */
+    enum VfxOn {
+        CASTER, TARGETS, NEAREST;
+
+        static VfxOn byName(String name) {
+            return switch (name) {
+                case "targets" -> TARGETS;
+                case "nearest" -> NEAREST;
+                default -> CASTER;
+            };
+        }
+    }
+
     /** Parametros de la familia (puro y testeable). */
     public record Params(double radius, double launchY, float damage, List<MobEffectSpec> effects,
-            int skyBolts, boolean onTargets, int damageDelayTicks, EffectSfx sfx) {
+            int skyBolts, VfxOn vfxOn, int damageDelayTicks, int boltStagger, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -35,9 +54,15 @@ public final class AreaEffect implements JutsuEffect {
                     GsonHelper.getAsFloat(json, "damage", 0.0F),
                     MobEffectSpec.parseList(json, "effects"),
                     SkyBolts.count(json),
-                    "targets".equals(GsonHelper.getAsString(json, "vfxOn", "caster")),
+                    VfxOn.byName(GsonHelper.getAsString(json, "vfxOn", "caster")),
                     Math.max(0, GsonHelper.getAsInt(json, "damageDelayTicks", 0)),
+                    Math.max(0, GsonHelper.getAsInt(json, "boltStagger", 0)),
                     EffectSfx.parse(json));
+        }
+
+        /** Cuando le toca a la victima numero {@code order}, contando desde la mas cercana. */
+        int delayFor(int order) {
+            return damageDelayTicks + Math.min(order * boltStagger, MAX_STAGGER);
         }
     }
 
@@ -62,41 +87,46 @@ public final class AreaEffect implements JutsuEffect {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         // Ancla visual (F11/DJT-239). Hasta este ticket, las 54 tecnicas de area no dibujaban NADA: hacian
         // dano y no se veia. Se dibuja alrededor del caster y del tamano del radio real del efecto.
-        if (!params.onTargets()) {
+        if (params.vfxOn() == VfxOn.CASTER) {
             VfxService.playAt(level, jutsu, caster, params.radius());
             params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
         }
-        for (LivingEntity target : targets(level, caster, params)) {
-            if (params.onTargets()) {
+        List<LivingEntity> targets = new ArrayList<>(targets(level, caster, params));
+        targets.sort(Comparator.comparingDouble(caster::distanceToSqr));
+        for (int order = 0; order < targets.size(); order++) {
+            LivingEntity target = targets.get(order);
+            if (params.vfxOn() == VfxOn.TARGETS) {
                 VfxService.playOn(level, jutsu, caster, target);
+            } else if (params.vfxOn() == VfxOn.NEAREST && order == 0) {
+                VfxService.playOnce(level, jutsu, caster, target);
             }
-            SkyBolts.strike(level, target, params.skyBolts(), caster);
             if (params.launchY() > 0) {
                 target.teleportTo(target.getX(), target.getY() + params.launchY(), target.getZ());
             }
-            bite(level, caster, target, params);
+            bite(level, caster, target, params, order);
             for (MobEffectSpec spec : params.effects()) {
                 spec.applyTo(target);
             }
         }
     }
 
-    private static void bite(ServerLevel level, LivingEntity caster, LivingEntity target, Params params) {
+    private static void bite(ServerLevel level, LivingEntity caster, LivingEntity target, Params params, int order) {
         Runnable bite = () -> {
             if (!target.isAlive() || target.level() != level) {
                 return;
             }
-            if (params.onTargets()) {
+            SkyBolts.strike(level, target, params.skyBolts(), caster);
+            if (params.vfxOn() == VfxOn.TARGETS || params.vfxOn() == VfxOn.NEAREST && order == 0) {
                 params.sfx().play(level, target.getX(), target.getY(), target.getZ());
             }
             if (params.damage() > 0) {
                 target.hurt(level.damageSources().indirectMagic(caster, caster), params.damage());
             }
         };
-        if (params.damageDelayTicks() == 0) {
+        if (params.delayFor(order) == 0) {
             bite.run();
         } else {
-            ServerTickDispatcher.get().scheduler().schedule(params.damageDelayTicks(), bite);
+            ServerTickDispatcher.get().scheduler().schedule(params.delayFor(order), bite);
         }
     }
 

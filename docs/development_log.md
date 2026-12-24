@@ -7537,3 +7537,10 @@ bloques que guardan cosas. Tambien respeta la zona protegida del punto de aparic
 `firstPersonDensity` (particulas por tick, admite decimales) y `firstPersonMoving` (solo al moverse), para los visuales pegados al
 cuerpo. Quien lo lleva no ve su modelo en primera persona, asi que salen unas pocas delante de las piernas. Al declararlo, en
 tercera persona no sale ninguna: ahi ya se ve el modelo. Lo pide Wind Mode (DJT-265).
+
+## 2026-12-23 · DJT-339 — Lo que necesita el Kirin
+
+Para las tecnicas de area: `"vfxOn": "nearest"` (un solo modelo, en la victima mas cercana), `vfxFaceViewer` (cada jugador lo ve de
+frente), `vfxDescend` {`height`, `waitTicks`, `ticks`} (aparece arriba, espera y cae acelerando) y `boltStagger` (ticks entre una
+victima y la siguiente, de cerca a lejos y nunca mas de 20 en total). Los `skyBolts` caen ahora a la vez que el dano, tambien con
+`damageDelayTicks`.
