@@ -8252,7 +8252,7 @@ opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensa
 
 Visto en los dos loaders (`tools/pruebas/djt265.json`), probado y aprobado por el usuario con la velocidad del datapack. **Cerrado.**
 Después, a petición del usuario, más visible en la nieve y de lejos sin ensanchar las cintas: núcleo al 92 % de opacidad y el borde
-de abajo gris azulado, al 85 %. Solo textura; falta verlo en partida.
+de abajo gris azulado, al 85 %. Solo textura; visto en partida y aprobado por el usuario.
 
 ## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
 
@@ -8319,7 +8319,8 @@ el usuario.
   las previsualizaciones de Wind Mode también lo colocaban mal: en partida sus arcos van 4 píxeles más arriba que en el borrador, y
   así los aprobó el usuario.
 
-**Pendiente:** volver a verlo en partida con la altura corregida (`tools/pruebas/djt266.json`), sobre todo agachado.
+Visto en los dos loaders (`tools/pruebas/djt266.json`), probado y aprobado por el usuario, también agachado: el arnés no sabe
+agacharse, ni con media losa sobre la cabeza. **Cerrado.**
 
 ## 2026-12-23 · DJT-297 — Lightning Net se queda sin modelo
 
