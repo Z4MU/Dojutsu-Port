@@ -58,8 +58,8 @@ class JutsuEffectParamsTest {
         assertTrue(p.freezeWater());
         assertEquals("dojutsu:ice_instakill", p.instakill().orElseThrow().toString());
         // Nada de 128 o mas ni jump_boost: en 1.21.1 matan de un salto.
-        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6), new MobEffectSpec("minecraft:mining_fatigue", 1, 3)),
-                p.victimEffects());
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6), new MobEffectSpec("minecraft:mining_fatigue", 1, 3),
+                new MobEffectSpec("dojutsu:grounded", 1, 0)), p.victimEffects());
         assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
     }
 

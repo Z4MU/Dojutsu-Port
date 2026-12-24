@@ -8958,8 +8958,8 @@ debajo de su paso, solo la suelta y quieta, y nunca encima de nadie. No la gasta
 
 Parametros nuevos de `projectile`: `damageOnce`, `victimEffects`, `instakill` y `freezeWater`; estela `snow`. Los demas proyectiles, igual.
 
-La victima lleva 1 s de lentitud VII y fatiga minera IV; quien lanza, lentitud VII hasta 1 s o hasta que la rafaga acaba. Pendiente: que ninguno
-de los dos pueda saltar, como en el datapack, espera al arreglo compartido para clavar en el sitio. El modelo es DJT-408.
+La victima lleva 1 s de lentitud VII y fatiga minera IV y no puede saltar (`dojutsu:grounded`, DJT-500). Quien lanza lleva lentitud VII hasta
+1 s o hasta que la rafaga acaba, y si puede: alli su salto es 255, que en las versiones viejas era un salto normal. El modelo es DJT-408.
 
 Escenas en `djt403`, sin pasar todavia por el juego.
 
@@ -8972,7 +8972,7 @@ Distinto del datapack, a peticion del usuario: no sigue la mirada ni deja la fil
 
 `"trailBlock"` en `projectile` es la fila (`BlockTrail`), que usaran The God's Crossing e Intense Flow. No sale en el aire, sobre el agua,
 encima de un cofre ni donde haya alguien. `BlockFill` es lo que ya usaba la cupula para no romper nada. `"releaseCaster"` suelta a quien
-lanza cuando acaba. Que no pueda saltar espera al arreglo compartido, y los picos son DJT-409.
+lanza cuando acaba. Los picos son DJT-409.
 
 Escenas en `djt404`, sin pasar todavia por el juego.
 
