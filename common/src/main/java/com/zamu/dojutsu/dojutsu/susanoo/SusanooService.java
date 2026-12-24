@@ -9,20 +9,25 @@ import com.zamu.dojutsu.core.PlayerTickSystem;
 import com.zamu.dojutsu.core.TickPhase;
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
+import com.zamu.dojutsu.data.state.EyeState;
 import com.zamu.dojutsu.data.state.SusanooState;
 import com.zamu.dojutsu.domain.event.ModeToggledEvent;
 import com.zamu.dojutsu.domain.susanoo.SusanooContext;
 import com.zamu.dojutsu.domain.susanoo.SusanooCostTable;
 import com.zamu.dojutsu.domain.susanoo.SusanooMode;
 import com.zamu.dojutsu.domain.susanoo.SusanooTier;
+import com.zamu.dojutsu.dojutsu.EyeDefinition;
+import com.zamu.dojutsu.dojutsu.EyeRegistry;
 import com.zamu.dojutsu.dojutsu.EyeStrainService;
 import com.zamu.dojutsu.empowerment.ToggleableModeService;
 import com.zamu.dojutsu.entity.AbilityAnchor;
 import com.zamu.dojutsu.progression.LevelingService;
 import com.zamu.dojutsu.registry.ModSounds;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -84,6 +89,10 @@ public final class SusanooService implements PlayerTickSystem {
 
     @Override
     public void tick(ServerPlayer player) {
+        if (isActive(player.getUUID()) && !sustains(NinjaData.get(player).eye(), EyeRegistry::get)) {
+            deactivate(player); // antes del cobro: sin el ojo no se paga ni un pulso mas
+            return;
+        }
         if (MODES.tick(player)) {
             accumulateUse(player); // solo se progresa mientras el Susanoo esta manifestado
         }
@@ -163,6 +172,17 @@ public final class SusanooService implements PlayerTickSystem {
     }
 
     /** Apaga el modo y retira el avatar (nada de anclas colgadas). */
+    /**
+     * Si ese ojo puede sostener el Susanoo ({@code check_deactivate}, DJT-368): encendido y con el Susanoo entre sus
+     * habilidades. Quitarselo, apagarlo o cambiar a uno que no lo tiene lo apaga; pasar de un Mangekyo a otro, no.
+     *
+     * <p>El datapack mira solo la etiqueta {@code Sharingan}, asi que alli tambien lo aguanta un Sharingan normal puesto
+     * a mano. Pero apagar el Mangekyo -que es como se vuelve al normal- si llama a {@code susanoo/deactivate}.
+     */
+    static boolean sustains(EyeState eye, Function<String, Optional<EyeDefinition>> eyes) {
+        return eye.poweredEye().flatMap(eyes).filter(def -> def.abilities().contains(MODE_ID)).isPresent();
+    }
+
     private static void deactivate(ServerPlayer player) {
         MODES.deactivate(player); // limpieza del modo + evento, en el arnes
         despawnAvatar(player.getUUID());

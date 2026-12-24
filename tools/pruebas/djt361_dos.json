@@ -1,0 +1,183 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "time set day",
+    "weather clear",
+    "gamerule mobGriefing false",
+    "gamerule doMobSpawning false",
+    "forceload add -30 -30 30 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "tp Testigo 0.5 205 6.5 180 0",
+    "dojutsuchakra setmax 90000",
+    "execute as Testigo at @s run dojutsuchakra setmax 90000",
+    "@5 dojutsuchakra full",
+    "@5 execute as Testigo at @s run dojutsuchakra full",
+    "@5 execute as Testigo at @s run dojutsunatures grant fire",
+    "@6 execute as Testigo at @s run dojutsunatures aff fire 500",
+    "@6 execute as Testigo at @s run dojutsujutsu learn fire_bullet"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "clear @s",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full"
+   ]
+  },
+  {
+   "nombre": "meteoro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 6,
+   "fotos": [
+    34,
+    41
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 -10.5 0 6",
+    "tp Testigo 13.5 200 5.5 90 -20",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "@24 dojutsudojutsu cast tengai_shinsei"
+   ]
+  },
+  {
+   "nombre": "misil",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    28
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 9.5 200 7.5 90 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate rinnegan",
+    "@24 dojutsudojutsu cast asura_path"
+   ]
+  },
+  {
+   "nombre": "hojas",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    28,
+    30
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 9.5 200 7.5 90 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast chakra_blades"
+   ]
+  },
+  {
+   "nombre": "luz",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    50
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 9.5 200 7.5 90 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "@20 summon husk 0.5 200 8.5 {NoAI:1b,Silent:1b}",
+    "@24 dojutsudojutsu cast beams_of_light"
+   ]
+  },
+  {
+   "nombre": "fase",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    35,
+    39
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 10.5 200 10.5 90 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast phase_shift"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 210 34 air replace fire",
+    "gamerule mobGriefing true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

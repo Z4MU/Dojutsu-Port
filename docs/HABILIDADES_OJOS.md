@@ -1,6 +1,6 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
-> **Tandas 0 y 1 hechas (DJT-350 a DJT-360).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
+> **Tandas 0 y 1 hechas (DJT-350 a DJT-360); tanda 2 en borrador (DJT-361 a DJT-365).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
 > Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389.
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
@@ -200,7 +200,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 40 / 10 | 40 / 10, **solo si acierta** |
-| Espera | **ninguna** | 100 propia + 20 común |
+| Espera | 100 propia (DJT-366) | 100 propia + 20 común |
 | Alcance | 20 bloques | llama que avanza 1.2 bloques por tick; prende a quien pase a 3 bloques |
 | Duración | 200 ticks, en el suelo | 300 ticks, **pegada a la víctima** |
 | Daño | 2 por golpe, unos 20 golpes si no sales | 6 cada 20 ticks: hasta unos 90 |
@@ -255,7 +255,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 100 / 30 | 100 / 30, **solo si acierta** |
-| Espera | **ninguna** | 600 ticks |
+| Espera | 600, solo para Tsukuyomi (DJT-366) | 600, para **todo el Mangekyō** |
 | Duración | 60 ticks | 200 |
 | Daño | 6, una vez | 6 cada 40 ticks: unos 30 |
 | Parálisis | lentitud V: aún se mueve | total |
@@ -264,7 +264,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Se ve hoy:** 40 partículas moradas de bruja, una vez.
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** el original echa tinta negra los 10 segundos.
-- **Desvío en cómo se juega:** mucho más débil, pero sin espera ni puntería. Faltan los golpes metálicos que oye la víctima. Cobra aunque no haya nadie.
+- **Desvío en cómo se juega:** mucho más débil, pero sin puntería. Faltan los golpes metálicos que oye la víctima. Cobra aunque no haya nadie.
 - **Piezas:** C3 y **C4** (el mundo rojo y la luna, solo en la pantalla de la víctima); C5.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.43) desde fuera casi nada: la víctima quieta. Ella ve la pantalla gris con cielo y luna rojos (P3). La cruz y las copias, solo si gusta la primera versión. Al acabar, corte seco y un segundo borroso. Alta.
   - **Cotejo:** necesita C4. Contra criaturas no se vería nada: conviene dejar una señal pequeña fuera.
@@ -349,7 +349,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** modelo desde cero: bola de 7 capas con la cima rota, unas 22 cajas. La cara de abajo es la que se ve: cuencos casi negros separados por aristas claras. Media.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (cascotes) ✅
+- **Ticket:** DJT-359 (cascotes) ✅; DJT-361 (visto bueno por fotos; falta probarlo en partida)
 
 ### M7 · Hinokagutsuchi (`hinokagutsuchi`) — Indra
 
@@ -430,7 +430,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (haz dorado) ✅
+- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 (visto bueno por fotos; falta probarlo en partida)
 
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
@@ -455,7 +455,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (metal) ✅
+- **Ticket:** DJT-359 (metal) ✅; DJT-363 (retocado a petición del usuario; falta que lo vea y lo pruebe)
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
@@ -479,7 +479,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (espiral) ✅
+- **Ticket:** DJT-359 (espiral) ✅; DJT-365 (visto bueno por fotos; falta probarlo en partida)
 
 ### M12 · Susanoo (`susanoo`) — todos los Mangekyō
 
@@ -494,7 +494,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Resistencia nivel 1 / 2 / 3 | 20 / 40 / 60 % | igual |
 | Nivel máximo | **6**: 80 % al 4 y **100 % al 5 y 6** | **3**; más arriba lo devuelve a 3 (`temp_cap`) |
 | Subir de nivel | 32000 ticks de uso | igual |
-| Apagar | otra pulsación al llegar al tope | opción propia |
+| Apagar | otra pulsación al llegar al tope, o quedarse sin el ojo (DJT-368) | opción propia, o quedarse sin el ojo |
 
 - **Se ve hoy:** dos anillos de partículas y llamas azules; el color depende del **nivel**.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
@@ -709,7 +709,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 (visto bueno por fotos; falta probarlo en partida)
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -726,7 +726,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Se ve hoy:** partículas de portal al salir; nada al llegar.
 - **Se oye hoy:** Sonido específico de la técnica (de ProfTechnic).
 - **Desvío en cómo se ve:** el original no dibuja nada.
-- **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether usa tus coordenadas igual que el original: puedes salir dentro de roca.
+- **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether busca suelo firme a 15 bloques (DJT-367); el original usaba tus coordenadas y podías salir dentro de roca.
 - **Piezas:** Existe + C1; C4 opcional.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.59) no hay portal: cambia el mundo. Se abre el tercer ojo en la frente; un círculo de ondas rojas marca los 10 bloques 1 segundo; el ojo rojo llena la pantalla de **todos** los arrastrados (P3), con un tinte según el destino. Desde fuera, desaparecen con una onda de polvo. Media si P3 existe.
   - **Cotejo:** el ojo en pantalla es C4. El círculo, C1 o partículas.
@@ -734,8 +734,8 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
 - **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinne_sharingan`. Sonido: `rinne_sharingan/amenominaka`.
-- **Decisión del usuario:** llegada fija al End, aprobada. Lo demás, pendiente.
-- **Ticket:** DJT-350 ✅
+- **Decisión del usuario:** llegada fija al End y sitio seguro en el Nether, aprobadas. Lo demás, pendiente.
+- **Ticket:** DJT-350 ✅, DJT-367 ✅
 
 ## 8. Lo que falta por portar
 
@@ -907,9 +907,10 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 4. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
 6. Qué se porta de §8.
-7. Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).
-8. Si Amenominaka busca un sitio seguro al llegar al Nether.
-9. Si el Susanoo se apaga al quitarse el ojo, como en el datapack: hoy sigue encendido.
+7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). Queda por decidir si esa espera frena también al
+   resto del Mangekyō, como en el datapack: tras un Tsukuyomi no se puede lanzar casi ninguna otra en 30 segundos (Susanoo y Phase Shift van aparte).
+8. ~~Si Amenominaka busca un sitio seguro al llegar al Nether.~~ Sí (DJT-367). La vuelta al Overworld sigue usando tus coordenadas.
+9. ~~Si el Susanoo se apaga al quitarse el ojo, como en el datapack.~~ Sí (DJT-368).
 
 ## 10. Registro de propuestas y decisiones
 
@@ -927,3 +928,7 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-23 | Usuario, transmitido por el hub | todas | «sí a todo, solo quita el arte, los sonidos dejalos por el momento esos seran para otra etapa». Ver §9 |
 | 2026-12-24 | Investigador | M12, orden | Los sonidos se quedan por ahora y el Susanoo en 3D pasa al final. No copiar las estructuras de bloques es criterio suyo, no norma del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 0 | Probada en el juego: «ya lo probe me gusta». Paso a la tanda 1 |
+| 2026-12-24 | Usuario, transmitido por el hub | tanda 1 | «vi las priebas asi que pasa al siguiente punto». Ha visto las fotos, no la ha probado en partida. Paso a los borradores de la tanda 2 |
+| 2026-12-24 | Investigador | M6, M9, M10, M11, R6 | Corrige las hojas de Shin (sin mango, dos puntas y agujeros) y propone las columnas fijas sobre la víctima. Aplicado en los borradores |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M3, M12, RS1 | «sí, haz las tres»: esperas de Amaterasu y Tsukuyomi (DJT-366), sitio seguro en el Nether (DJT-367) y Susanoo que se apaga sin su ojo (DJT-368) |
+| 2026-12-24 | Usuario, transmitido por el hub | M6, M9, M10, M11, R6 | «sí a todo, retoca las hojas de Shin». Visto bueno **por fotos** al meteorito, al misil, a las columnas y a Phase Shift. Falta probarlos en partida: siguen sin cerrar |

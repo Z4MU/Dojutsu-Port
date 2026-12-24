@@ -112,7 +112,6 @@ class EyeAbilityServiceTest {
     void porDefectoUnaHabilidadNoTieneCooldown() {
         // el grueso del catalogo se autolimita por su coste de chakra
         assertEquals(0, DUMMY.cooldownTicks());
-        assertEquals(0, new AmaterasuAbility().cooldownTicks());
     }
 
     @Test
@@ -205,6 +204,13 @@ class EyeAbilityServiceTest {
         assertEsperas(new ChibakuTenseiAbility(), "rinnegan", 600, 60);
         assertEsperas(new PretaPathAbility(), "rinnegan", 200, 60);
         assertEsperas(new AsuraPathAbility(), "rinnegan", 200, 40);
+    }
+
+    @Test
+    void amaterasuYTsukuyomiEsperanLoQueDiceElDatapack() {
+        // sasuke/cost: d.amat_cd 100; tsukuyomi/cost: d.mangekyo_time 600 (DJT-366)
+        assertEsperas(new AmaterasuAbility(), "mangekyo_itachi", 100, 0);
+        assertEsperas(new TsukuyomiAbility(), "mangekyo_itachi", 600, 0);
     }
 
     private static void assertEsperas(EyeAbility ability, String eye, int own, int shared) {

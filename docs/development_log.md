@@ -8508,3 +8508,92 @@ Velocidad, daño y alcance no cambian.
 
 Van de él a los ojos de quien copia, en algo más de medio segundo. Las ven todos menos el copiado: nadie le avisa. Partícula propia
 (`copied_sign`) con las letras de Minecraft, registrada en los dos loaders.
+
+## 2026-12-24 · DJT-361 — El meteorito de Tengai Shinsei es una roca (borrador)
+
+Modelo propio de 7 bloques: roca casi redonda, cuencos oscuros con aristas claras y la cima rota. Baja sin girar y suelta polvo por los
+lados. Sustituye a la nube de cascotes de DJT-359.
+
+- Los modelos de los ojos se numeran desde el 901 (`JutsuModelData.eyeModelIds`), porque no tienen pergamino; `EyeModels` da su item.
+- `NinjaProjectileRenderer` sigue dibujando un modelo grande aunque su centro salga de la pantalla.
+- `tools/modelos/hornear.py` pinta la textura punto a punto y lo monta en Blockbench.
+- `EyeModelFitTest` comprueba limites, fotogramas y centrado.
+
+Caida, explosion y caja no cambian. Escenas de la tanda: `tools/pruebas/djt361.json` y `djt361_dos.json`. **Borrador:** falta el visto bueno del usuario.
+
+De la tanda 1, el usuario ha visto las fotos y da paso a esta; **no la ha probado en partida**.
+
+## 2026-12-24 · DJT-362 — El Camino Asura dispara un misil de verdad (borrador)
+
+Modelo propio de 1.3 bloques: gordo, de punta redonda, sin aletas, mitad clara y mitad oscura. La llama en estrella tiene tres fotogramas.
+El investigador proponia un bloque; en las fotos no se distinguia. Dano, velocidad y alcance no cambian. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-363 — Chakra Blades son seis hojas de metal (borrador)
+
+Modelo propio: hojas planas de 1.2 bloques, sin mango, con punta en los dos extremos y agujeros. Vuelan en bandada, de punta y sin girar.
+No usa el `chakra_blade` del mod, que es de ProfTechnic. Dano, velocidad y radio no cambian. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-364 — Beams of Light cae del cielo en columnas (borrador)
+
+Un hilo de luz cae sobre la victima; luego, una columna ancha y hasta cinco finas alrededor, durante los 3 segundos que queda clavada.
+Blancas, con borde dorado y de 15 bloques. Son solo dibujo (`JutsuVisual`): el golpe sigue viajando como antes, y de el queda un destello.
+Ninguna fina cae a menos de 2.5 bloques de quien lanza. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-365 — Phase Shift se ve mas de lejos (borrador)
+
+Espirales de 3 bloques al salir y al llegar y de 1.2 la que viaja, con el polvo casi el doble de grueso. Los dos primeros ticks no se
+dibuja, que tapaba la vista. Alcance y tiempos no cambian. **Limite:** de noche apenas se ve. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-361 a DJT-365 — Retoque de los borradores con las notas del investigador
+
+- Meteorito: toca el suelo con la base, no con el centro. Misil: ya no gira sobre si mismo.
+- Columnas finas de Beams of Light: entre 3 y 6.5 bloques de la victima, para que se entienda la zona del golpe.
+- Phase Shift: disco de 20 trazos finos, claro en el centro y oscuro en el borde. El de salida se cierra y el de llegada se abre, y cada
+  jugador los ve de frente. Con eso tambien se distingue de noche.
+
+Solo dibujo. **Siguen en borrador.**
+
+## 2026-12-24 · DJT-366 — Amaterasu y Tsukuyomi recuperan su espera
+
+Amaterasu, 100 ticks (`sasuke/cost`: `d.amat_cd 100`). Tsukuyomi, 600 (`tsukuyomi/cost`: `d.mangekyo_time 600`). Decision del usuario.
+Tsukuyomi sin objetivo sigue sin cobrar ni empezar la espera. Amaterasu cobra y espera siempre, porque aqui la llama se queda en el sitio.
+
+**Diferencia que queda:** en el datapack esos 600 ticks son del Mangekyo entero; aqui cada tecnica lleva la suya. Falta que lo decida el usuario.
+
+## 2026-12-24 · DJT-367 — Amenominaka llega al Nether a un sitio seguro
+
+**Se aparta del datapack por decision del usuario.** El original usa tus coordenadas tal cual y podias salir en la roca, sobre lava o encima
+del techo de bedrock. Ahora se busca suelo firme cerca (`SafeLanding`) y ahi van el lanzador y todos los arrastrados, juntos como siempre.
+
+- **Que vale:** suelo completo, dos bloques libres y nada que queme pegado. Prefiere un suelo de 3x3. Nunca por encima de la altura 120.
+- **Limite:** 15 bloques a cada lado, 9 chunks. Sin chakra no se busca.
+- **Sin parar el servidor:** buscar en terreno sin generar lo congelaba de 0.3 a 1 segundo (medido). Ahora se pide por detras, sale
+  "Opening the way to the Nether..." y el salto se lanza solo al estar listo (`NetherArrival`). Se cobra entonces. La busqueda en si: 26 ms la peor vez.
+- **Espera medida** en Nether nunca visitado, con dos juegos en el mismo ordenador: 24, 26 y 132 ticks; una vez paso de los 200 que hay
+  de tope. Entonces sale "The Nether is still forming. Try again." y no se cobra. Cambiar de habilidad cancela el salto.
+- **Si no hay sitio:** nadie salta, no se cobra ni empieza la espera, y sale "No safe ground near there. Move and try again.".
+- Quien iba cayendo no recibe el dano de la caida al llegar.
+- **Fallo anterior, arreglado:** saltando nada mas llegar a una zona nueva, los companeros se quedaban atras. El juego no los encontraba por
+  zona con los chunks a medio cargar; ahora se miran en la lista de jugadores. Vale para los cuatro destinos.
+
+El End sigue en su punto fijo y la vuelta al Overworld, en tus coordenadas: ahi nadie ha pedido busqueda.
+Probado con uno y dos jugadores en NeoForge y Fabric (`tools/pruebas/djt366.json` y `djt366_dos.json`, que cubren DJT-366 a 368).
+
+## 2026-12-24 · DJT-368 — El Susanoo se apaga sin su ojo
+
+Como `susanoo/check_deactivate`: cada tick, antes de cobrar, se mira si el ojo encendido tiene el Susanoo. Si no, se apaga. Decision del usuario.
+
+- **Se apaga** al quitarse el ojo, al apagarlo y al cambiar a uno sin Susanoo (Sharingan normal, Rinnegan, Byakugan...).
+- **Sigue** al pasar de un Mangekyo a otro o al Rinne-Sharingan, igual que en el datapack; toma el color del nuevo.
+- **Diferencia:** el datapack solo mira la etiqueta `Sharingan`, asi que un Sharingan normal puesto a mano lo mantenia. Es un hueco suyo:
+  apagar el Mangekyo, que es como se vuelve al normal, si apaga el Susanoo.
+
+Probado con uno y dos jugadores en NeoForge y Fabric.
+
+## 2026-12-24 · DJT-363 — Retoque de las hojas de Shin
+
+El usuario vio las fotos: de lado parecian barras y en primera persona casi no se veian. Ahora miden 1.5 bloques (antes 1.2), la punta de
+delante ocupa casi media hoja, el filo es claro y ancho y varias van de canto, cerradas hacia el objetivo: desde cualquier lado se ve
+alguna de cara. No tapan la vista al lanzarlas. Dano, velocidad, radio y golpe no cambian.
+
+Visto bueno del usuario **por fotos** a DJT-361, 362, 364 y 365. **Los cinco siguen abiertos** hasta que los pruebe en partida.

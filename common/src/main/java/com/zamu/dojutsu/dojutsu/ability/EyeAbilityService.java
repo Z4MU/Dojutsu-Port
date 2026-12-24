@@ -187,7 +187,7 @@ public final class EyeAbilityService {
         if (!ability.canApply(context)) {
             // "Nothing nearby": sin objetivo valido, se aborta ANTES de cobrar (fiel a no_cast_nby del datapack)
             player.displayClientMessage(
-                    Component.translatable("ability.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
+                    Component.translatable(ability.cannotApplyKey(context)).withStyle(ChatFormatting.RED), true);
             return;
         }
         if (!ChakraService.consume(data, ability.chakraCost())) {

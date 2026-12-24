@@ -1,7 +1,10 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
+import com.zamu.dojutsu.dojutsu.EyeModels;
+import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import java.util.Optional;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -41,6 +45,15 @@ public final class BeamsOfLightAbility implements EyeAbility {
 
     private static final DustParticleOptions GOLD = EyeFx.dust(0xFFD84A, 1.0F);
 
+    // Columnas de luz (DJT-364): solo dibujo, fijas sobre la victima mientras esta clavada
+    private static final double COLUMN_HEIGHT = 15.0D; // lo que mide el modelo
+    private static final int COLUMN_FALL = 4;
+    private static final int WIDE_AT = 6;              // antes cae un hilo; despues, la ancha y las finas
+    private static final int THIN_COLUMNS = 5;
+    private static final int THIN_EVERY = 3;
+    private static final double GROUND_SEARCH = 8.0D;
+    private static final double VIEW_CLEARANCE = 2.5D; // ninguna fina cae mas cerca de quien lanza
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -67,6 +80,7 @@ public final class BeamsOfLightAbility implements EyeAbility {
         ServerLevel level = context.level();
         target(context).ifPresent(victim -> {
             root(victim); // beam_hit: lo clava en el sitio
+            drawColumns(level, caster, victim.position());
             NinjaProjectile beam = NinjaProjectile.create(level, caster)
                 .withoutItem()
                     .withGravity(0.0)
@@ -101,12 +115,43 @@ public final class BeamsOfLightAbility implements EyeAbility {
         for (LivingEntity victim : EyeAbilityEffects.livingAround(level, caster, pos, BEAM_RADIUS)) {
             victim.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
-        // haz de luz blanca y dorada (el datapack usa trozos de cristal amarillo)
-        for (int i = 0; i < 24; i++) {
-            EyeFx.show(level, GOLD, EyeFx.near(level, EyeFx.ahead(level, beam), 0.3D, 0.3D));
+        // del haz solo queda un destello dorado: lo que se ve son las columnas
+        for (int i = 0; i < 6; i++) {
+            EyeFx.show(level, i % 2 == 0 ? GOLD : ParticleTypes.END_ROD, EyeFx.near(level, EyeFx.ahead(level, beam), 0.3D, 0.3D));
         }
-        for (int i = 0; i < 8; i++) {
-            EyeFx.show(level, ParticleTypes.END_ROD, EyeFx.ahead(level, beam));
-        }
+    }
+
+    /** Un hilo de luz cae sobre la victima; luego, una columna ancha y varias finas alrededor. */
+    private static void drawColumns(ServerLevel level, ServerPlayer caster, Vec3 center) {
+        double turn = level.random.nextDouble() * Math.PI * 2.0D;
+        EyeFx.overTicks(level, caster, WIDE_AT + THIN_COLUMNS * THIN_EVERY, step -> {
+            if (step == 1) {
+                dropColumn(level, caster, center, false, WIDE_AT + COLUMN_FALL);
+            } else if (step == WIDE_AT) {
+                dropColumn(level, caster, center, true, ROOT_TICKS - step);
+            } else if (step > WIDE_AT && (step - WIDE_AT) % THIN_EVERY == 0) {
+                int i = (step - WIDE_AT) / THIN_EVERY;
+                double angle = turn + Math.PI * 2.0D * i * 2.0D / THIN_COLUMNS; // salteadas, no en corro
+                double radius = 3.0D + level.random.nextDouble() * 3.5D;
+                Vec3 at = center.add(Math.cos(angle) * radius, 0.0D, Math.sin(angle) * radius);
+                if (at.distanceTo(caster.position()) > VIEW_CLEARANCE) {
+                    dropColumn(level, caster, at, false, ROOT_TICKS - step);
+                }
+            }
+        });
+    }
+
+    /** Una columna que cae del cielo hasta el suelo que haya debajo de ese punto. No golpea: eso lo hace el haz. */
+    private static void dropColumn(ServerLevel level, ServerPlayer caster, Vec3 at, boolean wide, int ticks) {
+        Vec3 from = at.add(0.0D, 0.5D, 0.0D);
+        Vec3 ground = level.clip(new ClipContext(from, from.add(0.0D, -GROUND_SEARCH, 0.0D), ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, caster)).getLocation();
+        // al doble: la escala de un modelo no pasa de 4 y el suyo va a la mitad. Las finas empiezan en el segundo fotograma
+        JutsuVisual column = JutsuVisual.create(level, EyeModels.of("beams_of_light"), 2.0F,
+                new ProjectileAnimationSpec(3.0F, 0.0F, 0.0F, 0.0F, wide ? 3 : 2, 2), ticks, false, 0, wide ? 0 : 1,
+                ground.add(0.0D, COLUMN_HEIGHT / 2.0D, 0.0D), level.random.nextFloat() * 360.0F, null);
+        column.descendFrom((float) COLUMN_HEIGHT, 0, COLUMN_FALL);
+        column.endWith(wide ? 2 : 1);
+        column.show();
     }
 }

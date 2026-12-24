@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.chakra.ChakraService;
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
@@ -42,6 +43,11 @@ import net.minecraft.world.phys.Vec3;
  * un {@code marker} y hace {@code forceload add} de su chunk, o sea que <b>mantiene un trozo de mundo cargado</b>
  * mientras tengas un regreso pendiente. Aquí el origen es un {@link GlobalPos} en {@link EyeState}: cuesta cero
  * y sobrevive a los reinicios, que el marker no hacía si alguien limpiaba entidades.
+ *
+ * <h2>Al Nether se llega a un sitio seguro (DJT-367)</h2>
+ * El datapack usa tus coordenadas tal cual: podías salir dentro de la roca, sobre la lava o encima del techo de
+ * bedrock. El mod busca suelo cerca ({@link NetherArrival}) y ahí van todos los arrastrados. Si no lo hay, no se salta
+ * ni se cobra. <b>Desvío del datapack decidido por el usuario.</b>
  *
  * <h2>Cuatro entradas en el menú, una clase</h2>
  * El datapack abre una <b>subpágina</b> con cuatro destinos. El mod tiene un menú de verdad desde DJT-117, así
@@ -92,7 +98,7 @@ public final class AmenominakaAbility implements EyeAbility {
             return "amenominaka_" + id;
         }
 
-        /** Donde se aparece: el End tiene un punto fijo; el resto, las coordenadas de quien lanza. */
+        /** Donde se aparece: el End tiene un punto fijo; el resto, las coordenadas de quien lanza (Nether: cerca). */
         Vec3 arrival(Vec3 from) {
             return this == THE_END ? END_ARRIVAL : from;
         }
@@ -135,7 +141,18 @@ public final class AmenominakaAbility implements EyeAbility {
         if (destination == Destination.ORIGINAL) {
             return origin(caster).isPresent();
         }
-        return caster.level().dimension() != destination.dimension;
+        if (caster.level().dimension() == destination.dimension) {
+            return false;
+        }
+        // sin chakra no se busca: el pipeline lo corta justo despues
+        return destination != Destination.NETHER || !ChakraService.has(NinjaData.get(caster), CHAKRA_COST)
+                || NetherArrival.find(caster).isPresent();
+    }
+
+    @Override
+    public String cannotApplyKey(EyeAbilityContext context) {
+        return destination == Destination.NETHER && context.level().dimension() != Level.NETHER
+                ? NetherArrival.reason(context.caster()) : EyeAbility.super.cannotApplyKey(context);
     }
 
     @Override
@@ -158,13 +175,21 @@ public final class AmenominakaAbility implements EyeAbility {
         if (target == null) {
             return; // dimension deshabilitada en este servidor
         }
+        Vec3 arrival = destination.arrival(caster.position());
+        if (destination == Destination.NETHER) {
+            Optional<Vec3> ground = NetherArrival.find(caster); // canApply acaba de encontrarlo; mismo tick, mismo sitio
+            if (ground.isEmpty()) {
+                return;
+            }
+            arrival = ground.get();
+        }
         // set_original_pos: solo al SALIR del Overworld; volver a el borra el regreso (remove_pos)
         if (from.dimension() == Level.OVERWORLD) {
             rememberOrigin(caster, from, caster.blockPosition());
         } else if (destination == Destination.OVERWORLD) {
             forgetOrigin(caster);
         }
-        shift(from, caster, target, destination.arrival(caster.position()));
+        shift(from, caster, target, arrival);
     }
 
     /**
@@ -172,16 +197,17 @@ public final class AmenominakaAbility implements EyeAbility {
      * dimensión destino.
      */
     private static void shift(ServerLevel from, ServerPlayer caster, ServerLevel target, Vec3 to) {
-        List<ServerPlayer> pulled = from.getEntitiesOfClass(ServerPlayer.class,
-                new AABB(caster.position(), caster.position()).inflate(PULL_RADIUS));
-        if (!pulled.contains(caster)) {
-            pulled = new java.util.ArrayList<>(pulled);
-            pulled.add(caster);
-        }
+        // de la lista de jugadores, como @a: la busqueda por zona no ve a nadie en chunks a medio cargar (DJT-367)
+        AABB area = new AABB(caster.position(), caster.position()).inflate(PULL_RADIUS);
+        List<ServerPlayer> pulled = from.getPlayers(player -> player == caster
+                || (!player.isSpectator() && player.getBoundingBox().intersects(area)));
         for (ServerPlayer player : pulled) {
             from.sendParticles(ParticleTypes.REVERSE_PORTAL,
                     player.getX(), player.getY() + 1, player.getZ(), 60, 0.5D, 1.0D, 0.5D, 0.2D);
             player.teleportTo(target, to.x, to.y, to.z, player.getYRot(), player.getXRot());
+            if (target.dimension() == Level.NETHER) {
+                player.resetFallDistance(); // si no, quien iba cayendo se mata al pisar el suelo seguro
+            }
             // playsound dojutsu.rinne_sharingan.amenominaka player @s ~ ~ ~ 0.5 1 — el sonido propio ya estaba
             // registrado desde DJT-224 y era uno de los que nadie tocaba
             player.level().playSound(null, player.blockPosition(), ModSounds.AMENOMINAKA.get(),

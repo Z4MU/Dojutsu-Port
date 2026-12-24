@@ -1,17 +1,15 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
+import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -39,7 +37,6 @@ public final class ChakraBladesAbility implements EyeAbility {
     private static final double CUT_RADIUS = 5.0; // distance 0..5 del run
     private static final int HARM_AMPLIFIER = 0;  // instant_damage amp 0
 
-    private static final int BLADES = 6;
     private static final DustParticleOptions EDGE = EyeFx.dust(0xC4CAD4, 0.5F);
 
     @Override
@@ -62,7 +59,8 @@ public final class ChakraBladesAbility implements EyeAbility {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
         NinjaProjectile blades = NinjaProjectile.create(level, caster)
-                .withoutItem()
+                .withDisplayItem(EyeModels.of("chakra_blades"))
+                .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1))
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(projectile -> cut(caster, projectile));
@@ -79,21 +77,16 @@ public final class ChakraBladesAbility implements EyeAbility {
         for (LivingEntity target : EyeAbilityEffects.livingAround(level, caster, pos, CUT_RADIUS)) {
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
-        drawBlades(level, blades);
+        drawGlints(level, blades);
     }
 
-    /** Un abanico de esquirlas de metal oscuro con el filo claro, girando (DJT-359). El datapack usa netherita. */
-    private static void drawBlades(ServerLevel level, NinjaProjectile blades) {
-        ItemParticleOption metal = new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.NETHERITE_INGOT));
-        Vec3 center = blades.getBoundingBox().getCenter();
-        Vec3 flight = blades.getDeltaMovement();
-        for (int i = 0; i < BLADES; i++) {
-            double angle = Math.PI * 2.0D * i / BLADES + blades.tickCount * 0.5D;
-            for (double radius = 0.4D; radius <= 1.0D; radius += 0.3D) {
-                EyeFx.show(level, metal, EyeFx.around(center, flight, angle, radius));
-            }
-            EyeFx.show(level, EDGE, EyeFx.around(center, flight, angle, 1.2D));
-            EyeFx.show(level, EDGE, EyeFx.around(center.add(flight.scale(0.5D)), flight, angle + 0.25D, 1.2D));
+    /** Destellos de filo que quedan atras; las seis hojas son un modelo (DJT-363). */
+    private static void drawGlints(ServerLevel level, NinjaProjectile blades) {
+        if (blades.tickCount < 3) {
+            return;
+        }
+        for (int i = 0; i < 5; i++) {
+            EyeFx.show(level, EDGE, EyeFx.near(level, EyeFx.ahead(level, blades), 1.0D, 0.5D));
         }
     }
 }

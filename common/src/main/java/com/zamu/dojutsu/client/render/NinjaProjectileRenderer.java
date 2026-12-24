@@ -7,6 +7,7 @@ import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.entity.ProjectileSpin;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -46,6 +47,9 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProjectile> {
 
+    /** Lo que puede sobresalir un modelo de su caja, en bloques. */
+    private static final double MODEL_REACH = 8.0D;
+
     private final ItemRenderer items;
 
     private final JutsuModelFrames frames = new JutsuModelFrames();
@@ -53,6 +57,17 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
     public NinjaProjectileRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.items = context.getItemRenderer();
+    }
+
+    /**
+     * Un modelo 3D puede ser mucho mayor que su caja (el meteorito, 7 bloques contra 0.25): con la cuenta de vanilla
+     * desapareceria en cuanto su centro saliera de la pantalla (DJT-361).
+     */
+    @Override
+    public boolean shouldRender(NinjaProjectile projectile, Frustum frustum, double x, double y, double z) {
+        return super.shouldRender(projectile, frustum, x, y, z) || JutsuModelFrames.isWorldModel(projectile.getItem())
+                && projectile.shouldRender(x, y, z)
+                && frustum.isVisible(projectile.getBoundingBox().inflate(MODEL_REACH));
     }
 
     @Override

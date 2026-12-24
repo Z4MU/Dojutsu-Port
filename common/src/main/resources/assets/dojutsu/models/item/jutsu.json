@@ -160,6 +160,10 @@
     { "predicate": { "custom_model_data": 3460 }, "model": "dojutsu:item/jutsu_3d/lightning_cutter" },
     { "predicate": { "custom_model_data": 3465 }, "model": "dojutsu:item/jutsu_3d/drilling_hand_of_sage_lightning" },
     { "predicate": { "custom_model_data": 3483 }, "model": "dojutsu:item/jutsu_3d/hidden_mist" },
+    { "predicate": { "custom_model_data": 3901 }, "model": "dojutsu:item/jutsu_3d/tengai_shinsei" },
+    { "predicate": { "custom_model_data": 3902 }, "model": "dojutsu:item/jutsu_3d/asura_path" },
+    { "predicate": { "custom_model_data": 3903 }, "model": "dojutsu:item/jutsu_3d/chakra_blades" },
+    { "predicate": { "custom_model_data": 3904 }, "model": "dojutsu:item/jutsu_3d/beams_of_light" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -277,6 +281,10 @@
     { "predicate": { "custom_model_data": 14836 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_6" },
     { "predicate": { "custom_model_data": 14837 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_7" },
     { "predicate": { "custom_model_data": 14838 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_8" },
-    { "predicate": { "custom_model_data": 14839 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_9" }
+    { "predicate": { "custom_model_data": 14839 }, "model": "dojutsu:item/jutsu_3d/hidden_mist_9" },
+    { "predicate": { "custom_model_data": 19021 }, "model": "dojutsu:item/jutsu_3d/asura_path_1" },
+    { "predicate": { "custom_model_data": 19022 }, "model": "dojutsu:item/jutsu_3d/asura_path_2" },
+    { "predicate": { "custom_model_data": 19041 }, "model": "dojutsu:item/jutsu_3d/beams_of_light_1" },
+    { "predicate": { "custom_model_data": 19042 }, "model": "dojutsu:item/jutsu_3d/beams_of_light_2" }
   ]
 }

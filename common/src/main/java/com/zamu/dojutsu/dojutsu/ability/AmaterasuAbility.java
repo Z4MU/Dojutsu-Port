@@ -27,6 +27,7 @@ public final class AmaterasuAbility implements EyeAbility {
 
     private static final int CHAKRA_COST = 40;
     private static final int STRAIN_COST = 10;
+    private static final int COOLDOWN_TICKS = 100;   // sasuke/cost: d.amat_cd 100 (DJT-366)
     private static final int LIFETIME_TICKS = 200;   // 10 s de fuego negro anclado
     private static final double AIM_RANGE = 20.0;    // alcance del apuntado (anchored eyes del datapack)
     private static final float AIM_MARGIN = 0.3f;    // holgura al apuntar a una criatura, la de los proyectiles de vanilla
@@ -53,6 +54,11 @@ public final class AmaterasuAbility implements EyeAbility {
     @Override
     public int strainCost() {
         return STRAIN_COST;
+    }
+
+    @Override
+    public int cooldownTicks() {
+        return COOLDOWN_TICKS;
     }
 
     @Override

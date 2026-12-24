@@ -1,0 +1,219 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    80
+   ],
+   "comandos": [
+    "gamemode creative",
+    "time set day",
+    "weather clear",
+    "gamerule doMobSpawning false",
+    "gamerule mobGriefing false",
+    "gamerule doFireTick false",
+    "forceload add -30 -30 30 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 90000",
+    "dojutsuchakra full",
+    "execute in minecraft:the_nether run forceload add 982 982 1018 1018",
+    "@40 execute in minecraft:the_nether run fill 982 1 982 1018 23 1018 netherrack",
+    "@42 execute in minecraft:the_nether run fill 982 24 982 1018 46 1018 netherrack",
+    "@44 execute in minecraft:the_nether run fill 982 47 982 1018 69 1018 netherrack",
+    "@46 execute in minecraft:the_nether run fill 982 70 982 1018 92 1018 netherrack",
+    "@48 execute in minecraft:the_nether run fill 982 93 982 1018 115 1018 netherrack",
+    "@50 execute in minecraft:the_nether run fill 982 116 982 1018 122 1018 netherrack",
+    "execute in minecraft:the_nether run forceload add 1982 1982 2018 2018",
+    "@40 execute in minecraft:the_nether run fill 1982 1 1982 2018 23 2018 netherrack",
+    "@42 execute in minecraft:the_nether run fill 1982 24 1982 2018 46 2018 netherrack",
+    "@44 execute in minecraft:the_nether run fill 1982 47 1982 2018 69 2018 netherrack",
+    "@46 execute in minecraft:the_nether run fill 1982 70 1982 2018 92 2018 netherrack",
+    "@48 execute in minecraft:the_nether run fill 1982 93 1982 2018 115 2018 netherrack",
+    "@50 execute in minecraft:the_nether run fill 1982 116 1982 2018 122 2018 netherrack",
+    "@60 execute in minecraft:the_nether run fill 988 40 988 1012 44 1012 air",
+    "@61 execute in minecraft:the_nether run fill 988 39 988 1012 39 1012 lava",
+    "@62 execute in minecraft:the_nether run fill 1006 39 998 1010 39 1002 netherrack",
+    "gamemode creative Testigo",
+    "tp Testigo 0.5 205 6.5 180 0"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "kill @e[type=!player]",
+    "effect clear @a",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0"
+   ]
+  },
+  {
+   "nombre": "susanoo_del_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20,
+    50
+   ],
+   "comandos": [
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast susanoo",
+    "@15 execute at Testigo store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@16 data get storage qa:q n",
+    "@28 execute as Testigo at @s run dojutsudojutsu deactivate",
+    "@36 execute at Testigo store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@37 data get storage qa:q n"
+   ]
+  },
+  {
+   "nombre": "susanoo_testigo_a_sharingan",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast susanoo",
+    "@15 execute at Testigo store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@16 data get storage qa:q n",
+    "@28 execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "@36 execute at Testigo store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor,distance=..4]",
+    "@37 data get storage qa:q n"
+   ]
+  },
+  {
+   "nombre": "nether_isla_en_lava",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    90
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 1000.5 200 1000.5",
+    "tp Testigo 1000.5 200 1003.5",
+    "@1 fill 994 199 994 1006 199 1006 stone",
+    "@2 fill 994 200 994 1006 206 1006 air",
+    "@50 dojutsudojutsu cast amenominaka_nether",
+    "@88 data get entity @s Pos[0]",
+    "@88 data get entity @s Pos[1]",
+    "@88 data get entity @s Pos[2]",
+    "@88 data get entity Testigo Pos[0]",
+    "@88 data get entity Testigo Pos[1]",
+    "@88 data get entity Testigo Pos[2]",
+    "@89 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "vuelta",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "dojutsudojutsu clearcd",
+    "@2 dojutsudojutsu cast amenominaka_original",
+    "@28 data get entity @s Pos[0]",
+    "@28 data get entity @s Pos[1]",
+    "@28 data get entity @s Pos[2]",
+    "@28 data get entity Testigo Pos[0]",
+    "@28 data get entity Testigo Pos[1]",
+    "@28 data get entity Testigo Pos[2]"
+   ]
+  },
+  {
+   "nombre": "nether_todo_roca",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    60,
+    90
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 2000.5 200 2000.5",
+    "tp Testigo 2000.5 200 2003.5",
+    "@1 fill 1994 199 1994 2006 199 2006 stone",
+    "@2 fill 1994 200 1994 2006 206 2006 air",
+    "@55 dojutsudojutsu cast amenominaka_nether",
+    "@88 data get entity @s Pos[0]",
+    "@88 data get entity @s Pos[1]",
+    "@88 data get entity @s Pos[2]",
+    "@88 data get entity Testigo Pos[0]",
+    "@88 data get entity Testigo Pos[1]",
+    "@88 data get entity Testigo Pos[2]"
+   ]
+  },
+  {
+   "nombre": "nether_natural",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    100
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 600.5 200 600.5",
+    "tp Testigo 600.5 200 603.5",
+    "@1 fill 594 199 594 606 199 606 stone",
+    "@2 fill 594 200 594 606 206 606 air",
+    "@50 dojutsudojutsu cast amenominaka_nether",
+    "@98 data get entity @s Pos[0]",
+    "@98 data get entity @s Pos[1]",
+    "@98 data get entity @s Pos[2]",
+    "@98 data get entity Testigo Pos[0]",
+    "@98 data get entity Testigo Pos[1]",
+    "@98 data get entity Testigo Pos[2]"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "dojutsudojutsu clearcd",
+    "@2 dojutsudojutsu cast amenominaka_original",
+    "@20 tp @s 0.5 200 0.5 0 0",
+    "@20 execute in minecraft:overworld run tp Testigo 0.5 200 4.5",
+    "gamemode creative Testigo",
+    "execute in minecraft:the_nether run forceload remove all",
+    "dojutsudojutsu eternal false",
+    "gamerule doFireTick true",
+    "gamerule mobGriefing true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}
