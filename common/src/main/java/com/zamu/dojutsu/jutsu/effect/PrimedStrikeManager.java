@@ -75,6 +75,13 @@ public final class PrimedStrikeManager {
         PRIMED.remove(playerId);
     }
 
+    /** Lo pierde sin descargarlo: se apaga tambien en la mano (Tsukuyomi, DJT-391). */
+    public static void disarm(ServerPlayer player) {
+        if (PRIMED.remove(player.getUUID()) != null) {
+            AttachedVisualService.stop(player, VISUAL_KEY);
+        }
+    }
+
     /**
      * Arma un golpe cargado para el caster durante {@code windowTicks} desde ahora. Armar otro sustituye al anterior.
      */

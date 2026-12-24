@@ -10,6 +10,7 @@ import com.zamu.dojutsu.core.TickPhase;
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.JinchurikiState;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.bijuu.BeastAiPlan;
 import com.zamu.dojutsu.domain.bijuu.BondTable;
 import com.zamu.dojutsu.domain.bijuu.JinchurikiForm;
@@ -228,7 +229,7 @@ public final class FormService implements PlayerTickSystem {
                 com.zamu.dojutsu.network.JinchurikiFormPayload.TYPE,
                 com.zamu.dojutsu.network.JinchurikiFormPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         switch (payload.action()) {
                             case TOGGLE_FORM -> toggle(player);
                             case CAST_MOVE -> castBeastMove(player);

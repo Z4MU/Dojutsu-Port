@@ -2,6 +2,7 @@ package com.zamu.dojutsu.items;
 
 import com.mojang.logging.LogUtils;
 import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect;
 import com.zamu.dojutsu.domain.items.SmokeBombTable;
 import com.zamu.dojutsu.entity.AbilityAnchor;
 import com.zamu.dojutsu.entity.ExplosiveTagEntity;
@@ -74,7 +75,8 @@ public final class DropUseService {
     }
 
     private static EventResult onDrop(Player player, ItemEntity item) {
-        if (item.getItem().getItem() instanceof DropUseItem dropUse && !player.level().isClientSide) {
+        if (item.getItem().getItem() instanceof DropUseItem dropUse && !player.level().isClientSide
+                && !TsukuyomiEffect.isTrapped(player)) { // en Tsukuyomi cae sin activarse (DJT-391)
             WATCHED.add(new Watched(item, dropUse.kind(), player.getUUID(), player.level().getGameTime()));
         }
         return EventResult.pass(); // nunca se cancela el soltar: el item cae como cualquier otro

@@ -9,6 +9,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EmpowermentState;
 import com.zamu.dojutsu.data.state.Skill;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.eightgates.EightGatesMode;
 import com.zamu.dojutsu.domain.eightgates.EightGatesModeContext;
 import com.zamu.dojutsu.domain.eightgates.EightGatesTable;
@@ -170,7 +171,7 @@ public final class EightGatesService implements PlayerTickSystem {
                 com.zamu.dojutsu.network.EightGatesPayload.TYPE,
                 com.zamu.dojutsu.network.EightGatesPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         if (payload.close()) {
                             close(player);
                         } else {

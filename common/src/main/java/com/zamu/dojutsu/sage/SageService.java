@@ -9,6 +9,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.SageState;
 import com.zamu.dojutsu.data.state.Skill;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.sage.SageMode;
 import com.zamu.dojutsu.domain.sage.SageModeContext;
 import com.zamu.dojutsu.domain.sage.SageModeTable;
@@ -95,7 +96,7 @@ public final class SageService implements PlayerTickSystem {
                 com.zamu.dojutsu.network.ToggleSagePayload.TYPE,
                 com.zamu.dojutsu.network.ToggleSagePayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         toggle(player);
                     }
                 }));

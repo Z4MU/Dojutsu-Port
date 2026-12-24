@@ -1,7 +1,7 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
 > **Tandas 0, 1 y 2 hechas (DJT-350 a DJT-365), y tres decisiones más (DJT-366 a DJT-368).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
-> Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389.
+> Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-399.
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
 > **Norma del usuario: no se reutiliza arte de ProfTechnic** (autor del datapack y de su resource pack), porque quiere acabar
@@ -256,7 +256,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Espera | 600, solo para Tsukuyomi (DJT-366) | 600, para **todo el Mangekyō** |
 | Duración | 100 ticks (DJT-389) | 200 |
 | Daño | 6, una vez | 6 cada 40 ticks: unos 30 |
-| Parálisis | total (DJT-389) | total |
+| Parálisis | total: ni andar, ni pegar, ni usar objetos, ni bloques, ni lanzar nada; solo gira la cabeza. La leche no la quita (DJT-389, 391 y 392) | total |
 | Ceguera | solo a criaturas (DJT-389) | a todos |
 | Apuntado | hay que mirar a la víctima, sin pared en medio, 12 bloques (DJT-389) | sale recto, 1.2 bloques por tick, radio 3 |
 
@@ -273,7 +273,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** no cobrar sin objetivo; mirar a la víctima; parálisis total de 5 segundos; tres tomoe rojos sobre ella, también en criaturas.
   **Distinto del datapack, aprobado:** no ciega a los jugadores y dura la mitad. El daño se queda en 6: se le avisó y no pidió subirlo.
-- **Ticket:** DJT-354 ✅, DJT-389 y DJT-390 (falta que vea las fotos). Los tomoe, sin hacer
+- **Ticket:** DJT-354 ✅, DJT-389 a DJT-392 ✅
 
 ### M4 · Kamui (`kamui`) — Obito
 
@@ -953,3 +953,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario | ojos | «sí a todo, no es necesario probarlos». Da por buenos los 24 dibujos, el arreglo del parpadeo (DJT-386) y las muescas más grandes (DJT-387). Cierra la tanda 5 sin prueba suya en partida |
 | 2026-12-24 | Investigador | S1, M3, M8, M9, RS1 | Respuesta para la tanda 6. Genjutsu, bordes azul verdoso y no rojos; Tsukuyomi, gris y no negativo; Kotoamatsukami, nada en pantalla; Beams of Light, luz desde arriba; Amenominaka, el ojo de la frente. Como mucho tres destellos por segundo (WCAG 2.3.1) y evitar el rojo muy vivo. Sin decisión del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «si a todo» a los seis puntos de la tanda 6: los efectos como en los bocetos; Genjutsu y Tsukuyomi exigen mirar a la víctima; Tsukuyomi paraliza del todo 5 segundos y no ciega a jugadores; Kotoamatsukami tampoco; tres tomoe sobre la víctima; el Genjutsu pide 3 tomoe. Que Tsukuyomi y Kotoamatsukami no cieguen a jugadores es **distinto del datapack** |
+| 2026-12-24 | Usuario, transmitido por el hub | M3 | «sí a todo»: aprueba Tsukuyomi por las fotos. En los 5 segundos la víctima no puede hacer nada con las manos ni con sus técnicas (DJT-391) y la leche no la libera (DJT-392) |

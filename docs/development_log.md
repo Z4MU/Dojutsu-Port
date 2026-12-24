@@ -7991,7 +7991,7 @@ normal. Itachi, Obito, Shisui, Fugaku, Indra y Shin. Cierra DJT-381 a DJT-387 po
 Boton "Effects" en la pestana Ninja del menu: completo, reducido (35 %) o apagado. Se guarda en `config/dojutsu-screen.properties`. Solo
 cambia lo que se pinta en la pantalla de uno: la paralisis y el dano los lleva el servidor.
 
-## 2026-12-24 · DJT-389 — Tsukuyomi paraliza del todo y exige mirar (falta que el usuario vea las fotos)
+## 2026-12-24 · DJT-389 — Tsukuyomi paraliza del todo y exige mirar
 
 Coge a quien se mira, hasta 12 bloques, con medio bloque de margen y sin pared en medio. Sin objetivo no cobra ni gasta la espera, como antes.
 
@@ -8001,10 +8001,23 @@ agua se hunde, y si monta un animal se paraliza tambien el animal. Como cualquie
 
 Distinto del datapack, aprobado por el usuario: no ciega a los jugadores y dura la mitad. El dano sigue en un golpe de 6.
 
-## 2026-12-24 · DJT-390 — La pantalla de Tsukuyomi (falta que el usuario vea las fotos)
+## 2026-12-24 · DJT-390 — La pantalla de Tsukuyomi
 
 La victima ve el mundo gris con el cielo y una luna rojos; nadie mas lo ve. Entra en medio segundo y sale en uno, una sola vez aunque la
 vuelvan a golpear. Se pinta despues del mundo y antes de la interfaz, con un sombreador propio (`TsukuyomiView`).
 
 Medido tick a tick en la prueba `djt390_dos`: una bajada y una subida de brillo, sin parpadeo. Con sombreadores de otros mods (Iris) no se
 ha probado: cambian como se dibuja el mundo, y el cielo o la mano podrian salir mal.
+
+## 2026-12-24 · DJT-391 — En Tsukuyomi no se puede hacer nada
+
+Lo pidio el usuario tras aprobar las fotos. `TsukuyomiLock`, en el servidor: durante los 5 segundos la victima no pega, no usa objetos, no
+rompe ni pone bloques y no lanza jutsus ni habilidades del ojo, tampoco los enciende ni los apaga. Las criaturas atrapadas no pegan. El
+cliente tampoco mueve la mano (`HandsMixin`). Si puede girar la cabeza.
+
+Lo que tenia a medias se pierde: el arco se destensa sin disparar, el Chidori armado se apaga y el creeper deja de hincharse. Lo que ya
+estaba encendido (Susanoo, ojo, modos) sigue y sigue cobrando; lo ya lanzado sigue su camino. Se frena tambien la barca o la vagoneta en la
+que vaya; un rail con energia la vuelve a mover.
+
+Probado con dos jugadores en NeoForge y en Fabric (`djt391_dos`), con y sin Tsukuyomi: tras acabar, morir, cambiar de dimension o
+desconectarse, todo vuelve a poderse, y tampoco queda la fatiga de minado.

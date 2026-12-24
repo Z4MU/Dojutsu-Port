@@ -23,6 +23,9 @@ Con --dos, "ECHAR" desconecta al testigo; en una escena que empiece por "agachad
 En una escena con "tsuku" en el nombre, registro.txt lleva una linea TRAZA por tick: posicion, vida, chakra y ticks atrapado.
 Con "salta" en el nombre se mantiene pulsado saltar. "PANTALLA full|reduced|off" cambia los efectos de pantalla del
 anfitrion y "CHAT FULL|HIDDEN" ensena su chat.
+"HAZ GOLPEA|USA|SUELTA|HUECO n|PON x y z|EMPIEZA x y z|ACABA x y z|OJO|INTERRUPTOR" manda esa accion al servidor sin pasar por
+el cliente, y "HAZ CLIC left|right", "HAZ MANTEN" y "HAZ DEJA" (clic derecho sin soltar) pasan por el. "MANOS nota" escribe que ha conseguido. "LECHE" es beberse una.
+"VENTANA ancho alto escala" cambia el tamano de la ventana y de la interfaz.
 Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 
 Con --dos se abre ademas un segundo Minecraft ("Testigo") que entra en la partida del primero, y se guardan las fotos de

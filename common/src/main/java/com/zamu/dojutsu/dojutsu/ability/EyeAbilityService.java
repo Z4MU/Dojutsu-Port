@@ -154,6 +154,9 @@ public final class EyeAbilityService {
 
     /** Casta la habilidad seleccionada del jugador: valida y consume chakra, aplica fatiga, ejecuta y sincroniza. */
     public static void cast(ServerPlayer player) {
+        if (!TsukuyomiLock.canUseTechniques(player)) {
+            return;
+        }
         if (com.zamu.dojutsu.bijuu.jinchuriki.FormService.suppressesEyes(player.getUUID())) {
             // dojutsu/main ejecuta cada ojo "unless is_in_jinchuriki_form": el ojo sigue equipado pero no
             // responde mientras dure la forma. SUPRIMIDO, no apagado — la forma del Diez Colas exige el
