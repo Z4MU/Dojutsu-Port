@@ -424,3 +424,15 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 - Parálisis: dejar girar la cabeza. Sí.
 - Unknown Fire: cobrar 120 una sola vez, no por cada víctima. Sí.
 - Phantom Sound Chains: exigir la flauta, como el datapack. Sí.
+
+## Cómo se hacen los modelos (todas las tandas)
+
+Lo pidió el usuario el 2026-12-24: quiere inspeccionarlos mientras se hacen, con el mismo flujo que los elementales básicos
+(`handoff_modelos_por_elemento.md` apartado 3 y `tools/modelos/README.md`, «Modelar en Blockbench»).
+
+1. Al empezar, se crea la pestaña con el nombre del jutsu y se deja delante. Se avisa al hub con ese nombre, y otra vez al terminar.
+2. Se monta ahí por grupos con nombre (base, pinchos, trozos…), no de golpe. Un script puede calcular medidas; las piezas se crean en Blockbench.
+3. La textura se aplica en la pestaña, y las correcciones tras una foto se hacen en esa misma pestaña.
+4. El JSON del juego y el `.bbmodel` salen de Blockbench. `a_bbmodel.py` es solo para fotogramas derivados de un modelo ya hecho ahí.
+5. Antes de cada cambio se mira si el usuario ha tocado la pestaña; si la ha tocado, se parte de lo suyo. No se cierra ninguna.
+6. Cada commit de un modelo lleva sus `.bbmodel`, uno por fotograma y con la textura final dentro.
