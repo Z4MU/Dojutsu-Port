@@ -1,10 +1,12 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import java.util.Optional;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -34,11 +36,21 @@ public final class TsukuyomiAbility implements EyeAbility {
         return STRAIN_COST;
     }
 
+    /** Sin nadie a quien atrapar no se cobra: en el datapack el coste sale al acertar (DJT-354). */
+    @Override
+    public boolean canApply(EyeAbilityContext context) {
+        return target(context).isPresent();
+    }
+
+    private static Optional<LivingEntity> target(EyeAbilityContext context) {
+        ServerPlayer caster = context.caster();
+        return EyeAbilityEffects.nearestLiving(context.level(), caster, caster.position(), RANGE);
+    }
+
     @Override
     public void execute(EyeAbilityContext context) {
-        ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
-        EyeAbilityEffects.nearestLiving(level, caster, caster.position(), RANGE).ifPresent(target -> {
+        target(context).ifPresent(target -> {
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, DURATION_TICKS, 4)); // inmoviliza
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DURATION_TICKS, 0));
             target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, DURATION_TICKS, 1)); // mining_fatigue

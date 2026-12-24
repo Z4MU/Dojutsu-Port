@@ -7619,3 +7619,7 @@ nivel 3 (60 %); aquí se conservan los seis.
 
 Borraba cualquier ancla propia a 3 bloques: también el avatar del Susanoo y el Kotoamatsukami. Ahora el ancla de Amaterasu lleva una marca y
 solo se retira esa.
+
+## 2026-12-24 · DJT-354 — Tsukuyomi y Bansho Ten'in no cobran sin objetivo
+
+Si no hay nadie al alcance, avisan y no gastan chakra ni fatiga, ni empieza la espera.

@@ -42,6 +42,13 @@ public final class BanshoTeninAbility implements EyeAbility {
         return 40; // d.rin_timer
     }
 
+    /** Sin nadie a quien atraer no se cobra: en el datapack el coste sale al acertar (DJT-354). */
+    @Override
+    public boolean canApply(EyeAbilityContext context) {
+        ServerPlayer caster = context.caster();
+        return !EyeAbilityEffects.livingAround(context.level(), caster, caster.position(), RADIUS).isEmpty();
+    }
+
     @Override
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
