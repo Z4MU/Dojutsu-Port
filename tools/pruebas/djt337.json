@@ -1,0 +1,211 @@
+{
+ "datapack": {
+  "jutsu/earth/tunnelling.json": {
+   "id": "tunnelling",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "tunnel",
+   "effectParams": {
+    "needsGround": true,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 1.0,
+    "soundPitch": 0.6,
+    "soundRange": 16.0,
+    "tiers": [
+     {
+      "affinity": 0,
+      "depth": 2
+     },
+     {
+      "affinity": 200,
+      "depth": 3
+     }
+    ]
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "dojutsunatures aff earth 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 194 -8 8 199 12 dirt",
+    "fill -8 199 -8 8 199 12 grass_block",
+    "fill -8 200 -8 8 210 12 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival",
+    "effect give @s night_vision 60 0 true"
+   ]
+  },
+  {
+   "nombre": "fondo3",
+   "vista": "camara:3.5,202.5,-4.5,35,8",
+   "fotos": [
+    3,
+    8,
+    11,
+    13,
+    15,
+    18,
+    21,
+    24,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -7 200 1 7 206 10 stone",
+    "fill -7 207 1 7 207 10 grass_block",
+    "setblock 0 201 1 coal_ore",
+    "setblock -1 200 2 iron_ore",
+    "@2 dojutsujutsu cast tunnelling",
+    "@30 execute if block -1 200 1 air if block 1 202 3 air if block 0 201 3 air unless block 0 201 4 air unless block 2 201 1 air unless block 0 203 1 air unless block 0 199 1 air run say FONDO 3 BIEN",
+    "@30 execute if entity @e[type=item,nbt={Item:{id:\"minecraft:cobblestone\"}}] run say SUELTA PIEDRA"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    8,
+    12,
+    16,
+    21,
+    26
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -7 200 1 7 206 10 stone",
+    "fill -7 207 1 7 207 10 grass_block",
+    "setblock 0 201 1 coal_ore",
+    "setblock -1 200 2 iron_ore",
+    "@2 dojutsujutsu cast tunnelling"
+   ]
+  },
+  {
+   "nombre": "respeta",
+   "vista": "camara:3.5,202.5,-4.5,35,8",
+   "fotos": [
+    16,
+    22,
+    32,
+    38
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsunatures aff earth 180",
+    "fill -7 200 1 7 206 10 stone",
+    "fill -7 207 1 7 207 10 grass_block",
+    "setblock 0 201 1 coal_ore",
+    "setblock -1 200 2 iron_ore",
+    "setblock 1 200 1 chest[facing=north]{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
+    "setblock -1 202 1 bedrock",
+    "setblock 0 202 1 oak_log",
+    "@10 dojutsujutsu cast tunnelling",
+    "@36 execute if block 1 200 1 chest{Items:[{id:\"minecraft:diamond\"}]} if block -1 202 1 bedrock run say COFRE Y ROCA MADRE INTACTOS",
+    "@36 execute if block 0 201 2 air unless block 0 201 3 air if block 0 202 1 air run say FONDO 2 BIEN"
+   ]
+  },
+  {
+   "nombre": "pozo",
+   "vista": "camara:4,205,-3,30,42",
+   "fotos": [
+    16,
+    22,
+    32,
+    38
+   ],
+   "comandos": [
+    "dojutsunatures aff earth 500",
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "fill -8 194 -8 8 199 12 dirt",
+    "fill -8 199 -8 8 199 12 grass_block",
+    "tp @s 0.5 200 0.5 0 80",
+    "@10 dojutsujutsu cast tunnelling",
+    "@36 execute if block 0 199 1 air if block 1 197 3 air unless block 0 199 0 air unless block 0 196 2 air run say POZO BIEN"
+   ]
+  },
+  {
+   "nombre": "techo",
+   "vista": "camara:0.5,200.5,-6,0,-12",
+   "fotos": [
+    16,
+    22,
+    32,
+    38
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "fill -8 199 -8 8 199 12 grass_block",
+    "fill -4 202 -4 4 206 4 stone",
+    "tp @s 0.5 200 0.5 90 -80",
+    "@10 dojutsujutsu cast tunnelling",
+    "@36 execute if block 0 202 0 air if block 1 204 1 air unless block 0 205 0 air run say TECHO BIEN"
+   ]
+  },
+  {
+   "nombre": "aire",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "tp @s 0.5 204 0.5 0 0",
+    "@2 dojutsujutsu cast tunnelling"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 -8 8 210 12 air",
+    "fill -8 194 -8 8 199 12 dirt",
+    "fill -8 199 -8 8 199 12 grass_block",
+    "effect clear @s",
+    "gamemode creative"
+   ]
+  }
+ ]
+}
