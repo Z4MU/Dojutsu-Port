@@ -37,7 +37,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         }
         ProjectileAnimationSpec anim = visual.animation();
         float age = visual.tickCount + partialTick;
-        float scale = visual.scale() * ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
+        float scale = visual.scale() * visual.waveSize(age) * ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
                 * (visual.grows() ? ProjectileAnimation.placedScale(age, visual.lifetime(), anim.overshoot()) : 1.0F);
         if (scale <= 0.0F) {
             return;

@@ -14,16 +14,19 @@ import net.minecraft.world.entity.LivingEntity;
  *
  * <p>Parametros: {@code effects} — lista de {@link MobEffectSpec} · {@code sound} y compania ({@link EffectSfx}) ·
  * {@code vfxRepeatUnderwater} (F11/DJT-319): en vez de llevar el modelo puesto, lo suelta al lanzar y cada tantos ticks
- * mientras dure el efecto y tenga la cabeza bajo el agua. Quien lo lanza no lo ve en primera persona.
+ * mientras dure el efecto y tenga la cabeza bajo el agua. Quien lo lanza no lo ve en primera persona ·
+ * {@code riseBlocks} (def. 0, DJT-341): sube de golpe tantos bloques, parando bajo el primer techo. Con
+ * {@code "vfxAttach": "none"} el modelo se queda en el punto de salida.
  */
 public final class BuffEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
-    public record Params(List<MobEffectSpec> effects, int repeatUnderwater, EffectSfx sfx) {
+    public record Params(List<MobEffectSpec> effects, int repeatUnderwater, double riseBlocks, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(MobEffectSpec.parseList(json, "effects"),
-                    Math.max(0, GsonHelper.getAsInt(json, "vfxRepeatUnderwater", 0)), EffectSfx.parse(json));
+                    Math.max(0, GsonHelper.getAsInt(json, "vfxRepeatUnderwater", 0)),
+                    Math.max(0.0D, GsonHelper.getAsDouble(json, "riseBlocks", 0.0D)), EffectSfx.parse(json));
         }
 
         /** Lo que dura el efecto mas largo, en ticks. */
@@ -38,7 +41,6 @@ public final class BuffEffect implements JutsuEffect {
         // acabas de lanzar una tecnica. Radio corto: es un buff sobre uno mismo.
         // Desde DJT-249 acompana al jugador lo que dure el efecto mas largo, y relanzarlo lo renueva.
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
-        params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
         if (params.repeatUnderwater() > 0) {
             VfxService.playOver(level, jutsu, caster);
             // Un ancla y no el planificador: relanzarlo quita la anterior y no se juntan dos tandas de burbujas.
@@ -51,6 +53,10 @@ public final class BuffEffect implements JutsuEffect {
         } else {
             VfxService.playAttached(level, jutsu, caster, jutsu.id(), VfxAttach.BODY, params.durationTicks());
         }
+        if (params.riseBlocks() > 0) {
+            Lift.raise(caster, params.riseBlocks()); // despues del visual, que se queda abajo
+        }
+        params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
         for (MobEffectSpec spec : params.effects()) {
             spec.applyTo(caster);
         }
