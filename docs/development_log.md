@@ -7615,3 +7615,18 @@ Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas 
 
 A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
 (se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
+
+## 2026-12-23 · DJT-295 — El Kirin es un dragón que baja del cielo
+
+Tercer borrador, aprobado por el usuario; sale de la ficha 3.24 y de lo que contestó el investigador. Necesita DJT-339.
+
+- **1,8 segundos:** el dragón asoma quieto (12 ticks), baja en picado con la boca abierta (8) y se vuelve una columna que se
+  estrecha y se apaga (16). Uno solo, sobre la víctima más cercana, y un rayo sobre cada una.
+- **Láminas de frente, una delante de otra**, y el modelo gira hacia quien mira. Se probó con cajas (parecía un robot) y de
+  perfil (en diagonal se enredaba). El relleno es translúcido: es el primer modelo de Rayo que lo usa.
+- Cinco modelos y nueve fotogramas: varios números de `jutsu.json` apuntan al mismo, para que el dragón dure más que el resto.
+- **Valores del datapack:** radio 20 y daño 24 (antes 8 y 16), al tocar el suelo. La afinidad se queda en 500, el tope del mod
+  (el datapack pide 600). Los rayos no queman, a diferencia del datapack, y es uno por víctima en vez de cinco. Las víctimas
+  ya no brillan: el datapack no lo hacía.
+
+**Falta en partida:** `tools/pruebas/djt295.json`.
