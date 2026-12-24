@@ -18,7 +18,11 @@ Para moverse o chocar usa espalda, frente o primera: con "camara:" Minecraft no 
 "data get ..." escribe el numero en la salida (DATO).
 Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 
-Lo que esto NO prueba: si un movimiento es suave, los sonidos, el teclado y dos jugadores.
+Con --dos se abre ademas un segundo Minecraft ("Testigo") que entra en la partida del primero, y se guardan las fotos de
+los dos. Al testigo se le mueve y se le hace lanzar desde los comandos: "tp Testigo ...", "execute as Testigo at @s run ...".
+La conexion es solo por dentro del ordenador. Un loader cada vez: son dos juegos abiertos.
+
+Lo que esto NO prueba: si un movimiento es suave, los sonidos y el teclado.
 """
 import argparse, ctypes, glob, json, os, re, shutil, subprocess, sys, threading, time
 from ctypes import wintypes as w
@@ -84,7 +88,10 @@ def colocar(area, previas, fin):
 def main():
     a = argparse.ArgumentParser(); a.add_argument("escenas"); a.add_argument("--loader")
     a.add_argument("--monitor", default="secundario", choices=["secundario", "principal"])
+    a.add_argument("--dos", action="store_true")
     a = a.parse_args()
+    if a.dos and not a.loader:
+        sys.exit("--dos necesita --loader: son dos juegos a la vez")
     plan = json.load(open(a.escenas, encoding="utf-8"))
     loaders = [a.loader] if a.loader else ["neoforge", "fabric"]
     origen = open(MOD, encoding="utf-8", newline="").read()
@@ -136,10 +143,13 @@ def main():
         cmd = [os.path.join(RAIZ, "gradlew.bat"), "--parallel", "--console=plain"]
         for l in loaders:
             cmd += [":%s:runClient" % l, "--args=--quickPlaySingleplayer " + MUNDO]
+        entorno = dict(os.environ)
+        if a.dos:
+            entorno["JAVA_TOOL_OPTIONS"] = preparar_testigo(loaders[0])
         os.makedirs(SALIDA, exist_ok=True)
         registro = os.path.join(SALIDA, "registro.txt")
         with open(registro, "w", encoding="utf-8") as log:
-            p = subprocess.Popen(cmd, cwd=RAIZ, stdout=log, stderr=subprocess.STDOUT)
+            p = subprocess.Popen(cmd, cwd=RAIZ, stdout=log, stderr=subprocess.STDOUT, env=entorno)
             try:
                 p.wait(LIMITE)
             except subprocess.TimeoutExpired:
@@ -156,7 +166,13 @@ def main():
             for f in fotos:
                 shutil.move(f, os.path.join(SALIDA, l + "_" + os.path.basename(f)))
             print(l, len(fotos), "fotos")
-        hoja(loaders)
+            if a.dos:
+                otras = sorted(glob.glob(os.path.join(testigo(l), "screenshots/prueba_*.png")))
+                for f in otras:
+                    shutil.move(f, os.path.join(SALIDA, l + "-testigo_" + os.path.basename(f)))
+                print("testigo", len(otras), "fotos")
+                shutil.copyfile(os.path.join(testigo(l), "registro.txt"), os.path.join(SALIDA, "registro_testigo.txt"))
+        hoja(loaders + [l + "-testigo" for l in loaders if a.dos])
     finally:
         fin.set()
         with open(MOD, "w", encoding="utf-8", newline="") as f:
@@ -167,6 +183,24 @@ def main():
             open(ruta, "w", encoding="utf-8").write(texto)
         for pack in packs:
             shutil.rmtree(pack, ignore_errors=True)
+
+
+def testigo(loader):
+    """Carpeta de juego del segundo jugador."""
+    return os.path.join(RAIZ, "build", "testigo_" + loader)
+
+
+def preparar_testigo(loader):
+    """Deja lista la carpeta del segundo jugador y devuelve las propiedades que lee el arnes."""
+    run, carpeta = os.path.join(RAIZ, loader, "run"), testigo(loader)
+    os.makedirs(os.path.join(carpeta, "config"), exist_ok=True)
+    for v in glob.glob(os.path.join(carpeta, "screenshots", "prueba_*.png")):
+        os.remove(v)
+    for v in ("testigo_listo.txt", "estado.txt"):
+        if os.path.exists(os.path.join(run, v)):
+            os.remove(os.path.join(run, v))
+    shutil.copyfile(os.path.join(run, "options.txt"), os.path.join(carpeta, "options.txt"))
+    return '-Ddojutsu.dos=true "-Ddojutsu.dos.carpeta=%s"' % carpeta
 
 
 def hoja(loaders):
