@@ -14,6 +14,8 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +47,8 @@ public record RisingStructure(float modelScale, int frameTicks, List<Integer> de
 
     /** Lo que se atrasan las columnas impares de cada fila de detras, para que no suban a la par que las de delante. */
     private static final int BACK_ROW_DELAY = 2;
+
+    private static final int DUST_EVERY = 2;
 
     static Optional<RisingStructure> parse(JsonObject params) {
         if (!params.has("rise")) {
@@ -113,6 +117,7 @@ public record RisingStructure(float modelScale, int frameTicks, List<Integer> de
             Runnable rise = () -> {
                 // Nunca girado con quien lanza: la luz va pintada por cara y a 90 grados no casaria con los bloques.
                 showColumn(level, jutsuId, column, base, Math.floorMod(column.across() + column.row(), 2) * 180.0F);
+                dust(level, base, block, riseTicks(column));
                 later(riseTicks(column), () -> {
                     for (int h = 0; h < column.height(); h++) {
                         StructureEffect.place(level, base.above(h), block);
@@ -141,6 +146,18 @@ public record RisingStructure(float modelScale, int frameTicks, List<Integer> de
                 Vec3.atBottomCenterOf(base), yaw, null);
         visual.endWith(column.lastFrame());
         visual.useWorldLight();
+    }
+
+    /** Tierra y polvo al pie de la columna mientras sube (DJT-334). */
+    private static void dust(ServerLevel level, BlockPos base, Block block, int ticks) {
+        Vec3 foot = Vec3.atBottomCenterOf(base);
+        for (int tick = 0; tick < ticks; tick += DUST_EVERY) {
+            later(tick, () -> {
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block.defaultBlockState()),
+                        foot.x, foot.y + 0.1D, foot.z, 6, 0.4D, 0.05D, 0.4D, 0.05D);
+                level.sendParticles(ParticleTypes.DUST_PLUME, foot.x, foot.y + 0.1D, foot.z, 1, 0.4D, 0.0D, 0.4D, 0.0D);
+            });
+        }
     }
 
     private static void later(int ticks, Runnable action) {

@@ -8078,3 +8078,10 @@ investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, mano
 - Falta el código: la entidad, su renderer y la salida del suelo.
 
 **Cerrado (2026-12-23):** el usuario lo probó en partida y lo aprueba. Escenas en `tools/pruebas/djt294.json`.
+
+## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
+
+- `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
+  solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
+  proposito.**
+- Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
