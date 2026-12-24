@@ -13,13 +13,13 @@ class VfxPlacementTest {
 
     @Test
     void sinDeclararloVaEnLaPalma() {
-        assertEquals(new VfxPlacement(1.5F, 0.0F, 0.0F, Optional.empty()), parse("{}"));
+        assertEquals(new VfxPlacement(1.5F, 0.0F, 0.0F, Optional.empty(), Optional.empty()), parse("{}"));
     }
 
     @Test
     void leeFueraYDelante() {
-        assertEquals(new VfxPlacement(1.5F, 0.16F, 0.3F, Optional.empty()), parse("{\"vfxHandOffset\": [0.16, 0.3]}"));
-        assertEquals(new VfxPlacement(1.5F, 0.16F, 0.0F, Optional.empty()), parse("{\"vfxHandOffset\": [0.16]}"));
+        assertEquals(new VfxPlacement(1.5F, 0.16F, 0.3F, Optional.empty(), Optional.empty()), parse("{\"vfxHandOffset\": [0.16, 0.3]}"));
+        assertEquals(new VfxPlacement(1.5F, 0.16F, 0.0F, Optional.empty(), Optional.empty()), parse("{\"vfxHandOffset\": [0.16]}"));
     }
 
     @Test
@@ -29,9 +29,17 @@ class VfxPlacementTest {
     }
 
     @Test
+    void lasParticulasPropiasSoloCambianSiLoDeclara() {
+        assertEquals(Optional.empty(), parse("{\"firstPersonMoving\": true}").ownView());
+        assertEquals(Optional.of(new VfxPlacement.OwnView(0.15F, true)),
+                parse("{\"firstPersonDensity\": 0.15, \"firstPersonMoving\": true}").ownView());
+    }
+
+    @Test
     void llegaIgualPorLaRed() {
         ByteBuf buffer = Unpooled.buffer();
-        VfxPlacement sent = new VfxPlacement(2.0F, 0.16F, -0.1F, Optional.of(163.0F));
+        VfxPlacement sent = new VfxPlacement(2.0F, 0.16F, -0.1F, Optional.of(163.0F),
+                Optional.of(new VfxPlacement.OwnView(0.15F, true)));
         VfxPlacement.CODEC.encode(buffer, sent);
         assertEquals(sent, VfxPlacement.CODEC.decode(buffer));
     }

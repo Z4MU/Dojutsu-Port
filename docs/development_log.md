@@ -7531,3 +7531,9 @@ En el porte teletransportaba. Familia nueva `tunnel`: hueco de 3x3 hacia donde s
 afinidad (los 400 y 800 del datapack, entre cuatro). Sin modelo: grietas de Minecraft, trozos de cada bloque y polvo en la boca.
 Se aparta del datapack, por decision del usuario, en tres cosas: empieza a ras de los pies, no rompe lo irrompible y respeta los
 bloques que guardan cosas. Tambien respeta la zona protegida del punto de aparicion.
+
+## 2026-12-23 · DJT-338 — Particulas de quien lleva un modelo en el cuerpo
+
+`firstPersonDensity` (particulas por tick, admite decimales) y `firstPersonMoving` (solo al moverse), para los visuales pegados al
+cuerpo. Quien lo lleva no ve su modelo en primera persona, asi que salen unas pocas delante de las piernas. Al declararlo, en
+tercera persona no sale ninguna: ahi ya se ve el modelo. Lo pide Wind Mode (DJT-265).
