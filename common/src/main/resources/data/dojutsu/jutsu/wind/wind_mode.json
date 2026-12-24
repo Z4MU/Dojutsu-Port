@@ -2,6 +2,6 @@
   "affinity": { "nature": "wind", "amount": 120 }, "category": "wind", "effect": "buff",
   "effectParams": {
     "effects": [ { "id": "minecraft:speed", "seconds": 7, "amplifier": 10 }, { "id": "minecraft:jump_boost", "seconds": 7, "amplifier": 5 } ],
-    "vfxModel3d": true, "vfxModelScale": 1.0, "vfxCount": 0, "vfxParticle": "minecraft:small_gust",
+    "vfxModel3d": true, "vfxModelScale": 1.0, "vfxParticle": "minecraft:small_gust",
     "firstPersonDensity": 0.15, "firstPersonMoving": true,
     "animation": { "spin": 11, "pulseAmplitude": 0.0 } } }

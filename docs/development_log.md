@@ -7626,7 +7626,7 @@ del modo de rayo del Raikage sale la idea de las cintas y de Mitsuki el trazo (f
 - **Velo, núcleo fino y rendijas que corren a lo largo:** macizas, las cintas parecían una bufanda.
 - **Primera persona:** el modelo no se dibuja; `firstPersonDensity` y `firstPersonMoving` (DJT-338) sueltan unas pocas partículas.
 
-**Pendiente:** DJT-338 y verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
+**Pendiente:** verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
 opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensancharlo.
 
 ## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
