@@ -8971,3 +8971,10 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - Se ve: burbuja quieta de 1,4 bloques que parpadea dos veces al acabar; el jutsu encoge y entra por un cuello de luz.
 - Aprobado por el usuario y distinto del datapack: cobra los 150 (alli solo se pedian), descansa 10 segundos despues de acabar (alli se encadenaba), no absorbe los
   propios, y todo lo que se absorbe desaparece (alli, cinco seguian golpeando y pagaban en cada tick).
+
+## 2026-12-24 · DJT-505 — Preta roba chakra a golpes
+
+- Con Preta puesto, cada golpe de la mano o de un arma roba hasta 100 de chakra al jugador golpeado, o lo que le quede; una criatura da 100. Un robo por tick, y no
+  con golpes que no hacen dano (recien golpeado, creativo, sin PvP, soporte de armadura).
+- Se ve: cuatro hilos violeta con el centro blanco, de la victima al ninja, 15 ticks.
+- Aprobado por el usuario y distinto del datapack: roba a quien se golpea (alli, al jugador mas cercano) y nunca da mas de lo que la victima tenia.

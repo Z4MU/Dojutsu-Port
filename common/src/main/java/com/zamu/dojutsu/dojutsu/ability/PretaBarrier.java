@@ -10,6 +10,8 @@ import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ShellLook;
 import com.zamu.dojutsu.network.NinjaSync;
+import dev.architectury.event.EventResult;
+import dev.architectury.event.events.common.EntityEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +22,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -36,6 +41,8 @@ public final class PretaBarrier {
     static final double REACH = 5.0D;
     /** Lo que da cada jutsu tragado. */
     static final int CHAKRA_PER_JUTSU = 100;
+    /** Lo que roba cada golpe, como mucho. */
+    static final int CHAKRA_PER_HIT = 100;
 
     private static final float SHELL_RADIUS = 1.4F;
     private static final int OPEN_TICKS = 6;
@@ -46,6 +53,7 @@ public final class PretaBarrier {
         private final ServerLevel level;
         private final long until;
         private final JutsuVisual shell;
+        private long lastSteal = Long.MIN_VALUE;
 
         private Barrier(ServerPlayer player, JutsuVisual shell) {
             this.player = player;
@@ -64,6 +72,52 @@ public final class PretaBarrier {
     private static final Map<UUID, Barrier> ACTIVE = new HashMap<>();
 
     private PretaBarrier() {
+    }
+
+    /** Suscribe el robo de chakra. Llamar una vez al arrancar. */
+    public static void register() {
+        EntityEvent.LIVING_HURT.register((target, source, amount) -> {
+            if (source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() instanceof ServerPlayer attacker) {
+                steal(attacker, target);
+            }
+            return EventResult.pass(); // el golpe duele igual
+        });
+    }
+
+    /**
+     * Al golpear con la mano o un arma roba chakra (DJT-505): a un jugador, hasta 100 de lo que tenga; una criatura no tiene, pero da
+     * 100. A quien se golpea, y no al mas cercano como en el datapack. Una vez por tick, tambien con un golpe que barre.
+     */
+    private static void steal(ServerPlayer attacker, LivingEntity target) {
+        Barrier barrier = ACTIVE.get(attacker.getUUID());
+        if (barrier == null || !isActive(attacker) || !lands(attacker, target)) {
+            return;
+        }
+        long now = barrier.level.getGameTime();
+        if (now == barrier.lastSteal) {
+            return;
+        }
+        int stolen = CHAKRA_PER_HIT;
+        if (target instanceof ServerPlayer victim) {
+            PlayerNinjaData data = NinjaData.get(victim);
+            stolen = Math.min(CHAKRA_PER_HIT, data.chakra().chakra());
+            if (stolen <= 0) {
+                return;
+            }
+            ChakraService.consume(data, stolen);
+            NinjaSync.sendDelta(victim);
+        }
+        barrier.lastSteal = now;
+        gain(attacker, stolen);
+        PretaFx.steal(attacker, target);
+    }
+
+    /** Si el golpe va a doler: el aviso llega tambien con los que no hacen nada, y a base de clics se robaria sin limite. */
+    private static boolean lands(ServerPlayer attacker, LivingEntity target) {
+        if (target == attacker || target instanceof ArmorStand || !target.isAlive() || target.invulnerableTime > 10) {
+            return false;
+        }
+        return !(target instanceof Player player) || !player.getAbilities().invulnerable && attacker.canHarmPlayer(player);
     }
 
     static void raise(ServerPlayer player) {

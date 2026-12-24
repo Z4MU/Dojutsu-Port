@@ -244,6 +244,7 @@ public final class DojutsuLifecycle {
         WeaponAttributeService.register(); // subir kenjutsu -> recalcula el daño reversible de las armas (DJT-082)
         SamehadaService.register(); // golpear con la Samehada -> absorbe chakra (DJT-084)
         WaterWalkService.register(); // un golpe te tira al agua mientras caminas sobre ella (F9/DJT-205)
+        com.zamu.dojutsu.dojutsu.ability.PretaBarrier.register(); // robar chakra a golpes con Preta (DJT-505)
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock.register(); // las manos de quien esta atrapado (DJT-391)
         PrimedStrikeManager.register(); // golpe cargado del rayo: arma al castear, descarga al golpear (DJT-085d)
         ClanService.registerRegenFactors(); // el regenFactor declarado por el clan (DJT-057, deuda de F2)
