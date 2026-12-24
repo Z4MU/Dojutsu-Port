@@ -143,6 +143,7 @@ public final class DojutsuMod {
             com.zamu.dojutsu.client.ClientKamuiMarks.clear();
         });
 
+        com.zamu.dojutsu.client.ScreenEffects.load(); // cuanto se ven los genjutsus en pantalla (DJT-388)
         EyeAlignment.load(); // donde lleva el ojo en la cara (F11/DJT-237)
 
         // Keybinds del mod (abrir menu ninja; input real remapeable).

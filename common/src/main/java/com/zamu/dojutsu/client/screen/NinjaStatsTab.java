@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.client.screen;
 
 import com.zamu.dojutsu.client.ClientNinjaData;
+import com.zamu.dojutsu.client.ScreenEffects;
 import com.zamu.dojutsu.data.state.Skill;
 import com.zamu.dojutsu.network.MenuActionPayload;
 import com.zamu.dojutsu.network.ProgressionSnapshot;
@@ -58,6 +59,19 @@ final class NinjaStatsTab implements MenuTab {
                         button -> Minecraft.getInstance().setScreen(new HudEditorScreen(screen)))
                 .bounds(screen.width / 2 - 130, screen.height - 28, 100, 20)
                 .build());
+        // Cuanto se ven en pantalla los genjutsus que uno sufre (DJT-388): tampoco manda nada al servidor.
+        screen.addTabWidget(Button.builder(screenEffectsLabel(), button -> {
+                    ScreenEffects.cycle();
+                    button.setMessage(screenEffectsLabel());
+                })
+                .bounds(screen.width / 2 + 54, screen.height - 28, 100, 20)
+                .tooltip(Tooltip.create(Component.translatable("screen.dojutsu.screen_effects.tooltip")))
+                .build());
+    }
+
+    private static Component screenEffectsLabel() {
+        return Component.translatable("screen.dojutsu.screen_effects",
+                Component.translatable(ScreenEffects.current().translationKey()));
     }
 
     @Override

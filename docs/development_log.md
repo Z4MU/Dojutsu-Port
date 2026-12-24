@@ -7985,3 +7985,8 @@ a 8 (NeoForge); en Fabric, 0 y 2 %. Tambien medidos el Sharingan de 3 tomoe e In
 
 El usuario dio por buenos los 24 dibujos ("si a todo, no es necesario probarlos") y pidio agrandarlas, porque casi no se distinguian del ojo
 normal. Itachi, Obito, Shisui, Fugaku, Indra y Shin. Cierra DJT-381 a DJT-387 por decision suya, sin prueba suya en partida.
+
+## 2026-12-24 · DJT-388 — Opcion para los efectos de pantalla
+
+Boton "Effects" en la pestana Ninja del menu: completo, reducido (35 %) o apagado. Se guarda en `config/dojutsu-screen.properties`. Solo
+cambia lo que se pinta en la pantalla de uno: la paralisis y el dano los lleva el servidor.
