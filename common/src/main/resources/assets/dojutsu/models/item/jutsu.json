@@ -136,8 +136,11 @@
     { "predicate": { "custom_model_data": 3356 }, "model": "dojutsu:item/jutsu_3d/fire_bullet" },
     { "predicate": { "custom_model_data": 3401 }, "model": "dojutsu:item/jutsu_3d/great_fire_annihilation" },
     { "predicate": { "custom_model_data": 3901 }, "model": "dojutsu:item/jutsu_3d/tengai_shinsei" },
+    { "predicate": { "custom_model_data": 3902 }, "model": "dojutsu:item/jutsu_3d/asura_path" },
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
-    { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" }
+    { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
+    { "predicate": { "custom_model_data": 19021 }, "model": "dojutsu:item/jutsu_3d/asura_path_1" },
+    { "predicate": { "custom_model_data": 19022 }, "model": "dojutsu:item/jutsu_3d/asura_path_2" }
   ]
 }

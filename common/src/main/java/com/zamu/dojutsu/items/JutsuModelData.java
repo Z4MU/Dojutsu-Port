@@ -178,7 +178,8 @@ public final class JutsuModelData {
      * empiezan en 901, lejos de los autenticos, y solo valen para el modelo en el mundo.
      */
     private static final Map<String, Integer> EYE_MODEL_DATA = Map.ofEntries(
-            Map.entry("tengai_shinsei", 901));
+            Map.entry("tengai_shinsei", 901),
+            Map.entry("asura_path", 902));
 
     private JutsuModelData() {
     }

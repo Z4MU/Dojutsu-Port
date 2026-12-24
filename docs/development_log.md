@@ -7677,3 +7677,8 @@ lados. Sustituye a la nube de cascotes de DJT-359.
 Caida, explosion y caja no cambian. Escenas de la tanda: `tools/pruebas/djt361.json` y `djt361_dos.json`. **Borrador:** falta el visto bueno del usuario.
 
 De la tanda 1, el usuario ha visto las fotos y da paso a esta; **no la ha probado en partida**.
+
+## 2026-12-24 · DJT-362 — El Camino Asura dispara un misil de verdad (borrador)
+
+Modelo propio de 1.3 bloques: gordo, de punta redonda, sin aletas, mitad clara y mitad oscura. La llama en estrella tiene tres fotogramas.
+El investigador proponia un bloque; en las fotos no se distinguia. Dano, velocidad y alcance no cambian. **Borrador:** falta el visto bueno del usuario.

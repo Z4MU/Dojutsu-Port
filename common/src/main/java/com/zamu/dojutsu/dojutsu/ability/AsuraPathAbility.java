@@ -1,8 +1,9 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
+import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.entity.NinjaProjectile;
-import net.minecraft.core.particles.DustParticleOptions;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,8 +32,6 @@ public final class AsuraPathAbility implements EyeAbility {
     private static final float IMPACT_DAMAGE = 8.0f;
     private static final int RESISTANCE_TICKS = 40;
 
-    private static final DustParticleOptions STEEL = EyeFx.dust(0x8C8A98, 0.8F);
-
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -59,10 +58,11 @@ public final class AsuraPathAbility implements EyeAbility {
         ServerLevel level = context.level();
         caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, RESISTANCE_TICKS, 0)); // como el datapack
         NinjaProjectile missile = NinjaProjectile.create(level, caster)
-                .withoutItem()
+                .withDisplayItem(EyeModels.of("asura_path"))
+                .withAnimation(new ProjectileAnimationSpec(6.0F, 0.0F, 0.0F, 0.0F, 3, 1))
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(AsuraPathAbility::drawMissile)
+                .withFlightTick(AsuraPathAbility::drawSmoke)
                 .withImpactCallback((projectile, hit) -> onImpact(caster, projectile, hit));
         missile.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(missile);
@@ -84,19 +84,15 @@ public final class AsuraPathAbility implements EyeAbility {
         }
     }
 
-    /** Punta de metal, llama en la cola y humo gris detras (DJT-359), hasta que tenga modelo. */
-    private static void drawMissile(NinjaProjectile missile) {
-        if (!(missile.level() instanceof ServerLevel level)) {
-            return;
+    /** Chispas y humo gris detras; el misil es un modelo (DJT-362). */
+    private static void drawSmoke(NinjaProjectile missile) {
+        if (!(missile.level() instanceof ServerLevel level) || missile.tickCount < 3) {
+            return; // recien salido, el humo taparia la vista de quien dispara
         }
-        Vec3 tail = missile.getBoundingBox().getCenter();
-        Vec3 flight = missile.getDeltaMovement();
-        for (int i = 0; i < 8; i++) {
-            EyeFx.show(level, STEEL, EyeFx.near(level, tail.add(flight.scale(0.6D + i * 0.05D)), 0.08D, 0.08D));
-        }
+        Vec3 back = missile.getDeltaMovement().scale(-0.5D);
         for (int i = 0; i < 4; i++) {
-            EyeFx.show(level, ParticleTypes.FLAME, EyeFx.near(level, tail.add(flight.scale(0.45D)), 0.1D, 0.1D));
-            EyeFx.show(level, ParticleTypes.SMOKE, EyeFx.ahead(level, missile));
+            EyeFx.show(level, ParticleTypes.SMOKE, EyeFx.ahead(level, missile).add(back));
         }
+        EyeFx.show(level, ParticleTypes.FLAME, EyeFx.near(level, missile.getBoundingBox().getCenter().add(back), 0.1D, 0.1D));
     }
 }

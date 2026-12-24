@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 class EyeModelFitTest {
 
     /** Fotogramas que pide cada habilidad en su codigo. */
-    private static final Map<String, Integer> FRAMES = Map.of();
+    private static final Map<String, Integer> FRAMES = Map.of("asura_path", 3);
 
     @Test
     void ningunNumeroPisaUnPergamino() {
@@ -52,7 +52,7 @@ class EyeModelFitTest {
 
     @Test
     void losQueVuelanVanCentradosEnSuEntidad() throws IOException {
-        for (String id : List.of("tengai_shinsei")) {
+        for (String id : List.of("tengai_shinsei", "asura_path")) {
             for (int frame = 0; frame < FRAMES.getOrDefault(id, 1); frame++) {
                 JsonObject model = model(id, frame);
                 double min = 99.0D;
