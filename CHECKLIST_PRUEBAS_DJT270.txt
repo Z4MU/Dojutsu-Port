@@ -25,6 +25,3 @@ PREPARACION
   [ ] 11 Al lanzarla se nota el disparo (golpe grave y cascotes) y la roca se ve alejarse, no parada (DJT-310).
   [ ] 12 Hiere al pasar a todos los que tenga a 5 bloques (6 de dano) y no se para en ellos. A ti no te hiere.
   [ ] 13 Llega mas lejos con mas afinidad: unos 24 bloques con /dojutsunatures aff earth 50 y unos 120 con 400.
-
-NO ES DE ESTE TICKET: la roca solo dana al chocar. La duracion segun la afinidad y el dano a 5 bloques del datapack los
-hara el chat principal.
