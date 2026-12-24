@@ -136,6 +136,7 @@
     { "predicate": { "custom_model_data": 3312 }, "model": "dojutsu:item/jutsu_3d/breathing_underwater" },
     { "predicate": { "custom_model_data": 3314 }, "model": "dojutsu:item/jutsu_3d/fireproof" },
     { "predicate": { "custom_model_data": 3315 }, "model": "dojutsu:item/jutsu_3d/fire_transport" },
+    { "predicate": { "custom_model_data": 3317 }, "model": "dojutsu:item/jutsu_3d/wind_torpedo" },
     { "predicate": { "custom_model_data": 3337 }, "model": "dojutsu:item/jutsu_3d/earth_wall" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },
     { "predicate": { "custom_model_data": 3346 }, "model": "dojutsu:item/jutsu_3d/drilling_air_bullet" },

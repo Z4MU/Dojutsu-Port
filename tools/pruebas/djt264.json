@@ -1,0 +1,189 @@
+{
+ "libres": [
+  "wind/wind_torpedo"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -10 14 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures aff wind 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -12 199 -6 12 199 50 grass_block",
+    "fill -12 200 -6 12 207 50 air",
+    "fill -8 200 12 8 206 12 stone_bricks",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "primera_vuelo",
+   "vista": "primera",
+   "fotos": [
+    4,
+    7,
+    10,
+    16,
+    24,
+    30,
+    34,
+    38
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_torpedo"
+   ]
+  },
+  {
+   "nombre": "lado",
+   "vista": "camara:-6,202.2,6,-90,0",
+   "fotos": [
+    8,
+    14,
+    20,
+    26
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_torpedo"
+   ]
+  },
+  {
+   "nombre": "choque",
+   "vista": "camara:-6,203,6,-50,8",
+   "fotos": [
+    28,
+    31,
+    33,
+    35,
+    38,
+    44
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_torpedo"
+   ]
+  },
+  {
+   "nombre": "hiere_3_5_7",
+   "vista": "camara:10,206,-2,45,28",
+   "fotos": [
+    1,
+    12,
+    20,
+    28,
+    36,
+    46
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon cow 3.5 200 6.5 {NoAI:1b,Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow -3.5 200 8.5 {NoAI:1b,Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 7.5 200 6.5 {NoAI:1b,Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon iron_golem 0.5 200 6.5 {NoAI:1b,Rotation:[180f,0f]}",
+    "@2 dojutsujutsu cast wind_torpedo",
+    "@20 execute as @e[type=cow] run data get entity @s Health",
+    "@20 execute as @e[type=iron_golem] run data get entity @s Health",
+    "@45 execute as @e[type=cow] run data get entity @s Health",
+    "@45 execute as @e[type=iron_golem] run data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "noche_espera",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "noche_lado",
+   "vista": "camara:-5,202.2,4,-60,0",
+   "fotos": [
+    12,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_torpedo"
+   ]
+  },
+  {
+   "nombre": "noche_choque",
+   "vista": "camara:-6,203,6,-50,8",
+   "fotos": [
+    16,
+    20
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "poca_afinidad",
+   "vista": "camara:-6,202.2,6,-90,0",
+   "fotos": [
+    14,
+    19,
+    22,
+    26
+   ],
+   "comandos": [
+    "time set day",
+    "dojutsunatures aff wind 0",
+    "kill @e[type=cow]",
+    "kill @e[type=iron_golem]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_torpedo"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "dojutsunatures aff wind 500"
+   ]
+  }
+ ]
+}
