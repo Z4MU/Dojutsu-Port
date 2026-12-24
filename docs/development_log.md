@@ -7948,3 +7948,7 @@ solo se ve con su dueno conectado, y al dragon no se le saca del End.
 
 El usuario aprobo la tanda 5: "si a todo, con el estilo B el estilo del rinnegan me gusta asi". Los ojos eran de ProfTechnic; ahora los dibuja
 `tools/modelos/ojos.py` con formulas propias, a 32x32, sin leer ni calcar nada. Mismos nombres de fichero: no cambia el codigo.
+
+## 2026-12-24 · DJT-382 — Ojos propios: los ocho Mangekyo (borrador)
+
+Itachi, Sasuke, Obito, Madara, Shisui, Fugaku, Indra (con la espiral del manga) y Shin.
