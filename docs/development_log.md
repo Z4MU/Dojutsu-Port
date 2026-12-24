@@ -8014,8 +8014,8 @@ corregido por el investigador (ficha 3.12, que describía por error la bala de a
 - **Estela ligera:** `"trailDensity": 0.15` (DJT-330), un copo por tick. Tan lenta, la estela normal se amontonaba detrás y le
   tapaba la burbuja a quien la lanza.
 
-Visto en los dos loaders: vuelo, arrastre a 2 y 4 bloques y choque. **Pendiente:** que lo pruebe el usuario, y decidir si la duración depende de la afinidad, como en el
-datapack; ahora son 100 ticks fijos.
+Visto en los dos loaders (vuelo, arrastre a 2 y 4 bloques y choque), probado y aprobado por el usuario. **Cerrado.** Queda aparte,
+en código compartido, que la duración dependa de la afinidad de viento como en el datapack (aprobado); ahora son 100 ticks fijos.
 
 
 ## 2026-12-23 · DJT-319 — Efectos que se quedan en un sitio, y modelos que se repiten bajo el agua
