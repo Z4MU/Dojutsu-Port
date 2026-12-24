@@ -1,0 +1,91 @@
+# Espera de cada jutsu en el datapack (DJT-406). id;ticks;origen;nota
+# origen = archivo:linea en functions/jutsu/ del datapack. Con nota: el mod no la sigue todavia, y por que.
+assassination_technique;200;kenjutsu/assassination_technique/hit_effect:1;60 al fallar y 200 al acertar; espera a la tanda 13
+blizzard;200;blizzard/cast:17;
+boiling_mist_dragon;400;boiling_mist_dragon/cast:17;
+bringer_of_darkness;600;bringer_of_darkness/cast:22;
+c0;1200;c0/cast:19;
+c1;300;c1/cost:2;
+c3;600;c3/cast:19;
+chakra_enhanced_strength;200;chakra_enhanced_strength/ready:3;
+chakra_shock_slash;200;kenjutsu/chakra_shock_slash/hit_effect:2;60 al fallar y 200 al acertar; espera a la tanda 13
+chakra_shockwave_slash;200;kenjutsu/chakra_shockwave_slash/hit_effect:2;60 al fallar y 200 al acertar; espera a la tanda 13
+cherry_blossom_impact;600;cherry_blossom_impact/summon:2;
+clay_doll;800;clay_doll/cast:25;
+consecutive_bursting_strong_winds;200;consecutive_bursting_strong_winds/cast:23;
+creation_of_all_things;1200;creation_of_all_things/cast:15;
+creation_rebirth;1200;creation_rebirth/cast:18;
+crimson_drizzle;400;crimson_drizzle/summon:2;
+crystal_needles;200;crystal_needles/cast:20;
+crystal_wall;600;crystal_wall/cast:24;
+dancing_blade_risk;200;kenjutsu/dancing_blade_risk/activate:3;60 al preparar y 200 al embestir; espera a la tanda 13
+detachment_of_the_primitive_world;2400;detachment_of_the_primitive_world/destroy:2;
+erupting_propulsion_fist;100;erupting_propulsion_fist/cast:17;
+exploding_palm;180;exploding_palm/cast:23;
+explosive_landmine;200;explosive_landmine/cast:26;
+extremely_steaming_murder;600;extremely_steaming_murder/cast:17;
+flower_hill;800;flower_hill/cast:21;
+four_pillar_house;6000;four_pillar_house/cast:18;
+four_pillar_prison;2400;four_pillar_prison/cast:22;
+four_red_yang_formation;12000;four_red_yang_formation/cast:14;
+four_symbols_seal;1200;four_symbols_seal/cast:15;1200 si sella y 0 si caduca; espera a la tanda 14
+frozen_waste;200;frozen_waste/cast:17;
+great_consecutive_bursting_extreme_winds;600;great_consecutive_bursting_extreme_winds/cast:17;
+great_forest;100;great_forest/cast:17;
+great_spear_tree;600;great_spear_tree/cast:22;
+great_steaming_explosive_blast;100;great_steaming_explosive_blast/cast:17;
+healing;1200;healing/cast:12;
+heavenly_foot_of_pain;400;heavenly_foot_of_pain/ready:2;
+honoikazuchi;600;honoikazuchi/cast:8;
+hundred_blooming_flowers;1200;hundred_blooming_flowers/cast:22;
+ice_golem;600;ice_golem/cast:21;
+ice_rock_dome;600;ice_rock_dome/cast:18;
+ice_spear;600;ice_spear/cast:22;
+impervious_armor;200;impervious_armor/cast:20;
+inhaling_maw;400;inhaling_maw/sfx:6;
+insect_sphere;200;insect_sphere/cast:10;
+insect_tornado;400;insect_tornado/cast:5;
+instantaneous_movement;200;instantaneous_movement/cost:2;
+intense_flow;1200;intense_flow/cast:17;
+iron_sand_drizzle;200;iron_sand_drizzle/cast:19;
+iron_sand_wall;200;iron_sand_wall/cast:19;
+iron_sand_wave;200;iron_sand_wave/cast:19;escribe 200 y el vuelo lo pisa (20 a 100)
+jade_crystal_prison;600;jade_crystal_prison/cast:28;
+judgment;400;judgment/cast:17;
+kagutsuchi;600;kagutsuchi/cast:11;
+landmine_fist;200;landmine_fist/hit_effect:2;
+landslide;600;landslide/cast:21;
+laser_circus;200;laser_circus/cast:17;
+lava_snake_bullet;200;lava_snake_bullet/cast:17;escribe 200 y el vuelo lo pisa (20 a 100)
+meltdown;600;meltdown/cast:17;
+mud_doll;800;mud_doll/cast:25;
+muddy_water_wall;200;muddy_water_wall/cast:21;
+multiple_falling_suns;100;multiple_falling_suns/cast:18;escribe 100 y su propia caida lo alarga a 180
+mystical_palm;5;mystical_palm/cast:12;5 ticks, pero va con una cura distinta; espera a la tanda 2
+nativity_of_a_world_of_trees;1200;nativity_of_a_world_of_trees/cast:21;
+paralysis;600;paralysis/cast:21;
+phantom_sound_chains;400;phantom_sound_chains/find:1;
+raining_debris;400;raining_debris/cast:18;
+regenerative_healing;600;regenerative_healing/cast:9;
+reverse_four_symbols_sealing;24000;reverse_four_symbols_sealing/cast:20;
+sand_binding_coffin;600;sand_binding_coffin/cast:25;
+sand_waterfall_funeral;600;sand_waterfall_funeral/cast:26;
+sand_wave;200;sand_wave/cast:19;escribe 200 y el vuelo lo pisa (20 a 100)
+secret_sword_snowstorm_beheading;1200;kenjutsu/secret_sword_snowstorm_beheading/hit_effect:2;60 al fallar y 1200 al acertar; espera a la tanda 13
+shadowless_flight;100;shadowless_flight/cast:17;
+six_paths_cross_lantern;800;six_paths_cross_lantern/cast:14;
+skilled_mist;1200;skilled_mist/cast:17;
+spontaneous_tree_summoning;1200;spontaneous_tree_summoning/cast:18;
+steel_projectile;100;steel_projectile/cast:21;
+steel_shield;600;steel_shield/cast:24;
+steel_spike;400;steel_spike/cast:21;
+substitution;600;substitution/cast:5;
+sword_of_nunoboko;0;-;en el datapack no se lanza; es un arma sin espera
+the_gods_crossing;600;the_gods_crossing/cast:23;
+thunder_cloud_inner_wave;200;thunder_cloud_inner_wave/cast:17;
+tree_bind_flourishing_burial;600;tree_bind_flourishing_burial/cast:23;
+truth_seeking_scorched_earth;800;truth_seeking_scorched_earth/cast:11;
+unknown_fire;1200;unknown_fire/cost:2;
+weather_manipulation;1200;weather_manipulation/cast:21;
+wide_healing;1200;wide_healing/cast:13;
+wood_dome;600;wood_dome/cast:21;

@@ -8915,3 +8915,12 @@ arrastra tambien a quien la lanza. El rayo de Beams no hace dano a su propio due
 
 Pruebas de DJT-394 a DJT-399: `djt394_dos`, con dos jugadores, en NeoForge y en Fabric. Medido tick a tick: una entrada y una salida, sin
 parpadeo. Con sombreadores de otros mods (Iris) no se ha probado.
+
+## 2026-12-24 · DJT-406 — Las esperas de los jutsus restantes, como en el datapack
+
+- **Qué:** 60 de los 89 jutsus de `JUTSUS_RESTANTES.md` cambian su espera por la del datapack. Lo aprobó el usuario.
+- **Test:** `DatapackCooldownTest` compara los 89 con `esperas_datapack.csv`, que dice de qué línea sale cada número.
+- **Doce no se tocan**, con el motivo en la tabla: los cinco de kenjutsu (dos esperas, según se acierte), Sword of
+  Nunoboko (es un arma), Four Symbols Seal (depende de si sella), Mystical Palm (5 ticks, con otra cura),
+  Multiple Falling Suns (100 escritos, 180 reales) y las tres olas cuyo vuelo pisa la espera (200 escritos, 20 a 100
+  reales). Si uno pasa a coincidir, el test pide quitar su nota.
