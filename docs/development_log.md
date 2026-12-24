@@ -8061,3 +8061,12 @@ no cuenta el tiempo de la pantalla de carga.
 
 Decidido por el usuario, distinto del datapack: la victima no debe notar que esta dentro. Tampoco ve la tinta. Sigue frenandola y dandole la
 vuelta cada 2,5 segundos. A las criaturas las ciega como antes.
+
+## 2026-12-24 · DJT-399 — Verse a uno mismo de victima
+
+`/dojutsudojutsu victim <tsukuyomi|genjutsu|kotoamatsukami|beams_of_light|amenominaka>`: aplica la tecnica a quien lo escribe con el mismo
+codigo que al acertar en una partida; solo se salta apuntar, el chakra y la espera. Amenominaka viaja al mismo sitio; lanzada de verdad ya
+arrastra tambien a quien la lanza. El rayo de Beams no hace dano a su propio dueno.
+
+Pruebas de DJT-394 a DJT-399: `djt394_dos`, con dos jugadores, en NeoForge y en Fabric. Medido tick a tick: una entrada y una salida, sin
+parpadeo. Con sombreadores de otros mods (Iris) no se ha probado.

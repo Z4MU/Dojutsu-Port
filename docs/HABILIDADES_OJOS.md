@@ -56,7 +56,7 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | **C1** | Números de modelo 3D para habilidades oculares | `JutsuModelData` y `VfxService` solo conocen jutsus; las oculares no tienen JSON propio |
 | **C2** | Estelas nuevas (llama negra, luz, gravedad…) | Solo hay fuego, dragón, tierra, agua y viento. Se añaden al final del enum |
 | **C3** | Efecto pegado a **cualquier criatura** | Hoy solo se pega a jugadores. Hace falta para la llama negra sobre la víctima y los genjutsus |
-| **C4** | Efecto en **toda la pantalla** de un jugador | Existe para Tsukuyomi: `TsukuyomiView` (DJT-390), con la opción `ScreenEffects` (DJT-388) |
+| **C4** | Efecto en **toda la pantalla** de un jugador | Existe: `TsukuyomiView` (DJT-390) y `VictimView` para los demás (DJT-394), con la opción `ScreenEffects` (DJT-388). Si coinciden dos se ve uno: viaje, Tsukuyomi, Genjutsu y luz, por ese orden. Para verlos jugando solo: `/dojutsudojutsu victim <técnica>` (DJT-399) |
 | **C5** | Espera común por ojo y cobro al acertar | `EyeAbilityService` cobra siempre antes de lanzar y guarda la espera por técnica |
 | **C6** | Estructura de bloques temporal que se retira sola | Para Chibaku Tensei e Inukai. Comprobar antes con el hub qué hay hecho en los jutsus de tierra |
 
@@ -113,20 +113,21 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### S1 · Genjutsu (`genjutsu_stun`)
 
 - **Ficheros:** `GenjutsuStunAbility` · `sharingan/stun/`
-- **Qué hace hoy:** paraliza al más cercano al punto que miras.
+- **Qué hace hoy:** paraliza 5 segundos a quien miras. La víctima conserva las manos: puede pegar, usar objetos y lanzar técnicas.
 
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 0 / 0 | 0 / 0 |
 | Espera | 200 ticks | 200 (10 si falla) |
-| Alcance | 10 bloques alrededor de un punto 5 bloques delante | sale recto, 1 bloque por tick, y afecta a quien esté a 3 bloques; exige alguien a 10 |
+| Tomoe | exige tres (DJT-394) | exige tres |
+| Alcance | a quien se mira, 10 bloques, sin pared en medio (DJT-394) | sale recto, 1 bloque por tick, y afecta a quien esté a 3 bloques; exige alguien a 10 |
 | Duración | 100 ticks | 100 |
 | Daño | 0 | 0 |
 
-- **Se ve hoy:** 10 partículas de tinta sobre la víctima, **una sola vez**.
+- **Se ve hoy:** tinta al empezar, que no ve la víctima, y tres tomoe rojos girando sobre su cabeza mientras dura (DJT-395). La víctima, si es jugador, ve los bordes azul verdoso y, el primer segundo, un Sharingan transparente en el centro (DJT-394); se reduce o se apaga en el menú.
 - **Se oye hoy:** Sonido de genjutsu (de ProfTechnic), fuerte y cercano, como el datapack.
 - **Desvío en cómo se ve:** el datapack repite tinta y polvo negro cada tick durante los 5 segundos.
-- **Desvío en cómo se juega:** afecta a uno solo y no a todos los que estén a 3 bloques; no exige 3 tomoe; no hay que apuntar bien.
+- **Desvío en cómo se juega:** afecta a uno solo y no a todos los que estén a 3 bloques; exige mirar (decisión del usuario).
 - **Piezas:** Existe para partículas; C3 para algo pegado a la víctima; C4 si ella debe ver algo en pantalla.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.40)
   - Lanza: destello rojo en los ojos (P6), sin proyectil.
@@ -138,8 +139,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** exigir que el lanzador **mire** a la víctima. No recomienda exigir que ella también mire.
   - **Cotejo:** cierto, hoy puede coger a alguien detrás (unos 5 bloques). Va en la línea del datapack, que lanza un proyectil recto. No necesita código compartido.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/genjutsu`.
-- **Decisión del usuario:** mirar a la víctima (ella no tiene que mirar), exigir 3 tomoe, bordes en su pantalla y tres tomoe rojos sobre ella, también en criaturas. Sin hacer
-- **Ticket:** _sin asignar_
+- **Decisión del usuario:** mirar a la víctima (ella no tiene que mirar), exigir 3 tomoe, bordes en su pantalla y tres tomoe rojos sobre ella, también en criaturas ✅
+- **Ticket:** DJT-394 y DJT-395 ✅ (falta que vea las fotos)
 
 ### S2 · Copiar jutsu (`copy_jutsu`)
 
@@ -260,7 +261,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Ceguera | solo a criaturas (DJT-389) | a todos |
 | Apuntado | hay que mirar a la víctima, sin pared en medio, 12 bloques (DJT-389) | sale recto, 1.2 bloques por tick, radio 3 |
 
-- **Se ve hoy:** desde fuera, 40 partículas moradas de bruja, una vez. La víctima, si es jugador, ve el mundo gris con cielo y luna rojos (DJT-390); se reduce o se apaga en el menú (DJT-388).
+- **Se ve hoy:** desde fuera, 40 partículas moradas de bruja, una vez, y tres tomoe rojos girando despacio sobre la víctima, también si es una criatura (DJT-395). La víctima, si es jugador, ve el mundo gris con cielo y luna rojos (DJT-390); se reduce o se apaga en el menú (DJT-388).
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** el original echa tinta negra los 10 segundos.
 - **Desvío en cómo se juega:** un golpe de 6 en vez de unos 30, y la mitad de duración. Faltan los golpes metálicos que oye la víctima.
@@ -386,7 +387,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
 - **Ficheros:** `KotoamatsukamiAbility` · `shisui/afterglow`, `run_afterglow`
-- **Qué hace hoy:** domina al más cercano: ciego, lento y con media vuelta cada 2.5 segundos.
+- **Qué hace hoy:** domina al más cercano: lento y con media vuelta cada 2.5 segundos.
 
 | | Mod | Datapack |
 |---|---|---|
@@ -394,8 +395,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Espera | 500 ticks | 500 |
 | Radio | 10 | 10 |
 | Duración | 500 ticks | 500 |
+| Ceguera | solo a criaturas (DJT-398) | a todos |
 
-- **Se ve hoy:** partículas de tinta sobre la víctima.
+- **Se ve hoy:** partículas de tinta sobre la víctima, que ella no ve. En su pantalla, nada a propósito.
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** casi ninguno: es la más fiel al datapack.
 - **Desvío en cómo se juega:** ninguno apreciable.
@@ -405,8 +407,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** cambiar la ceguera por una confusión suave, porque en la obra la víctima no se entera.
   - **Cotejo:** se desvía del datapack, que ciega. Lo decide el usuario.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** nada en pantalla. **Distinto del datapack, aprobado:** no ciega a los jugadores; sigue frenando y dando la vuelta. Sin hacer
-- **Ticket:** _sin asignar_
+- **Decisión del usuario:** nada en pantalla. **Distinto del datapack, aprobado:** no ciega a los jugadores; sigue frenando y dando la vuelta ✅
+- **Ticket:** DJT-398 ✅ (falta que vea las fotos)
 
 ### M9 · Beams of Light (`beams_of_light`) — Shisui
 
@@ -424,6 +426,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Daño | 12 repetido, radio 8 | igual |
 
 - **Se ve hoy:** **bola de nieve** con destellos blancos.
+  La víctima, si es jugador, ve segundo y medio de luz dorada desde arriba (DJT-396).
 - **Se oye hoy:** El sonido del Mangekyō. **Falta** el trueno de tridente en cada víctima.
 - **Desvío en cómo se ve:** debería ser una columna de luz amarilla que baja del cielo.
 - **Desvío en cómo se juega:** la dirección y el número de objetivos son otros. En el original, las criaturas no jugadoras se quedan clavadas para siempre: es un fallo suyo que no conviene copiar.
@@ -435,7 +438,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 ✅
+- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 ✅; DJT-396 ✅ (falta que vea las fotos)
 
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
@@ -729,7 +732,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 | Radio | 10 | 10 |
 | Llegada al End | **tus coordenadas** | **siempre (0, 68, 0)** |
 
-- **Se ve hoy:** partículas de portal al salir; nada al llegar.
+- **Se ve hoy:** partículas de portal al salir. Al llegar, el ojo de la frente llena un segundo la pantalla de todos los arrastrados, también la de quien lanza (DJT-397).
 - **Se oye hoy:** Sonido específico de la técnica (de ProfTechnic).
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether busca suelo firme a 15 bloques (DJT-367); el original usaba tus coordenadas y podías salir dentro de roca.
@@ -740,8 +743,8 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
 - **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinne_sharingan/amenominaka`.
-- **Decisión del usuario:** llegada fija al End y sitio seguro en el Nether, aprobadas. Lo demás, pendiente.
-- **Ticket:** DJT-350 ✅, DJT-367 ✅
+- **Decisión del usuario:** llegada fija al End y sitio seguro en el Nether, aprobadas. El ojo en pantalla, aprobado y hecho. Lo demás, pendiente.
+- **Ticket:** DJT-350 ✅, DJT-367 ✅, DJT-397 ✅ (falta que vea las fotos)
 
 ## 8. Lo que falta por portar
 

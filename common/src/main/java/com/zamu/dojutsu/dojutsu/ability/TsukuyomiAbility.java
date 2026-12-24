@@ -8,7 +8,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * Tsukuyomi (Mangekyo Sharingan): genjutsu de <b>ilusión</b> sobre un objetivo — lo inmoviliza y daña.
@@ -60,20 +59,17 @@ public final class TsukuyomiAbility implements EyeAbility {
 
     @Override
     public void execute(EyeAbilityContext context) {
-        ServerLevel level = context.level();
-        target(context).ifPresent(target -> {
-            TsukuyomiEffect.trap(target, context.caster(), DURATION_TICKS);
-            if (!(target instanceof Player)) {
-                target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DURATION_TICKS, 0));
-            }
-            target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, DURATION_TICKS, 1, false, false, true)); // mining_fatigue
-            target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 0)); // vanilla cura a los no-muertos
-            Vec3 pos = target.position();
-            for (ServerPlayer viewer : level.players()) {
-                if (viewer != target) { // a la victima le taparian la cara
-                    level.sendParticles(viewer, ParticleTypes.WITCH, false, pos.x, pos.y + 1, pos.z, 40, 0.5, 0.8, 0.5, 0.05);
-                }
-            }
-        });
+        target(context).ifPresent(target -> trap(context.level(), context.caster(), target));
+    }
+
+    /** Lo que sufre la victima. */
+    static void trap(ServerLevel level, ServerPlayer caster, LivingEntity target) {
+        TsukuyomiEffect.trap(target, caster, DURATION_TICKS);
+        if (!(target instanceof Player)) {
+            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DURATION_TICKS, 0));
+        }
+        target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, DURATION_TICKS, 1, false, false, true)); // mining_fatigue
+        target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 0)); // vanilla cura a los no-muertos
+        EyeAbilityEffects.showToOthers(level, target, ParticleTypes.WITCH, target.position().add(0.0D, 1.0D, 0.0D), 40, 0.6D, 0.05D);
     }
 }
