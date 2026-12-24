@@ -122,6 +122,21 @@ public class JutsuVisual extends Entity {
         entityData.set(DATA_ANIMATION, tag);
     }
 
+    /** Crece como una onda en vez de aparecer de golpe (F11/DJT-342). */
+    public void growAs(WaveGrowth wave) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
+        tag.putFloat("waveFrom", wave.from());
+        tag.putInt("waveTicks", wave.ticks());
+        entityData.set(DATA_ANIMATION, tag);
+    }
+
+    /** Que parte de su tamano tiene por la onda; 1 si no lo es. */
+    public float waveSize(float age) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        int ticks = tag.getInt("waveTicks");
+        return ticks == 0 ? 1.0F : new WaveGrowth(tag.getFloat("waveFrom"), ticks).sizeAt(age);
+    }
+
     /** Cuanto le falta para llegar abajo, en bloques. */
     public float heightLeft(float age) {
         CompoundTag tag = entityData.get(DATA_ANIMATION);

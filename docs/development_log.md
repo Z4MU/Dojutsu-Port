@@ -8345,3 +8345,18 @@ prueba con dos jugadores cómo lo ve la víctima en primera persona.
 
 `"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
 estan juntas. Lo pide Tiger Scissors (DJT-296).
+
+## 2026-12-23 · DJT-341 — Un buff que sube de golpe
+
+`"riseBlocks": N` en la familia `buff`: sube N bloques al lanzar, como el `tp ~ ~10 ~` de Propelling Winds (DJT-269). Se aparta del
+datapack en una cosa, aprobada por el usuario: para bajo el primer techo en vez de meterse en los bloques (`Lift`).
+
+## 2026-12-23 · DJT-342 — Una onda que crece y golpea al llegar
+
+Para Vacuum Wave (DJT-267), en la familia `area`:
+
+- **`"vfxWave": {"from", "ticks"}`:** el modelo crece en línea recta hasta su tamaño y a cada víctima le pasa todo (subir, sonido,
+  efectos) cuando el radio llega a ella. Dibujo y golpe salen de la misma cuenta, `WaveGrowth`.
+- **`"vfxTarget": {"frames", "frameTicks", "scale"}`:** otro modelo a los pies de cada víctima, con los fotogramas que siguen a los del
+  primero.
+- **`launchY` también para bajo los techos** (`Lift`, DJT-341): metida en los bloques, la víctima se asfixiaba en una técnica sin daño.

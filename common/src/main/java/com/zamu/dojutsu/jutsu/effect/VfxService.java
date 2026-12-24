@@ -3,6 +3,7 @@ package com.zamu.dojutsu.jutsu.effect;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.WaveGrowth;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
@@ -147,6 +148,29 @@ public final class VfxService {
         visual.show();
     }
 
+    /**
+     * Un segundo modelo a los pies de cada victima, ademas del de quien lanza (F11/DJT-342): {@code "vfxTarget": {"frames",
+     * "frameTicks", "scale"}}. Sus fotogramas van numerados justo detras de los del primero, como los de la llegada.
+     */
+    static void placeOnTarget(ServerLevel level, JutsuEntry jutsu, LivingEntity target) {
+        JsonObject json = jutsu.effectParams().getAsJsonObject();
+        ItemStack model = EffectVfx.modelFor(jutsu);
+        if (!json.has("vfxTarget") || model.isEmpty()) {
+            return;
+        }
+        JsonObject own = GsonHelper.getAsJsonObject(json, "vfxTarget");
+        int first = ProjectileAnimationSpec.parse(json).frames();
+        int frames = Math.min(GsonHelper.getAsInt(own, "frames", 1), ProjectileAnimationSpec.MAX_FRAMES - first);
+        if (frames <= 0) {
+            return;
+        }
+        int frameTicks = GsonHelper.getAsInt(own, "frameTicks", 2);
+        JutsuVisual.create(level, model, GsonHelper.getAsFloat(own, "scale", 1.0F)
+                        * fitScale(target.getBbWidth(), target.getBbHeight()),
+                new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, frames, frameTicks), frames * frameTicks,
+                false, 0, first, target.position(), level.random.nextFloat() * 360.0F, null).show();
+    }
+
     private static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom,
             int durationTicks, float scale) {
         ItemStack model = EffectVfx.modelFor(jutsu);
@@ -166,6 +190,7 @@ public final class VfxService {
         if (GsonHelper.getAsBoolean(json, "vfxFaceViewer", false)) {
             visual.faceViewer();
         }
+        WaveGrowth.parse(json).ifPresent(visual::growAs);
         if (json.has("vfxDescend")) {
             JsonObject descend = GsonHelper.getAsJsonObject(json, "vfxDescend");
             visual.descendFrom(GsonHelper.getAsFloat(descend, "height"), GsonHelper.getAsInt(descend, "waitTicks", 0),
