@@ -7614,3 +7614,8 @@ Escenas en `tools/pruebas/djt350.json` y, con dos jugadores, `djt350_dos.json`; 
 
 Los niveles 5 y 6 quitaban el 100 % del daño. Ahora el tope es el 80 %, el del nivel 4. **Decisión del usuario:** el datapack no pasa del
 nivel 3 (60 %); aquí se conservan los seis.
+
+## 2026-12-24 · DJT-353 — Control de llama solo apaga la llama
+
+Borraba cualquier ancla propia a 3 bloques: también el avatar del Susanoo y el Kotoamatsukami. Ahora el ancla de Amaterasu lleva una marca y
+solo se retira esa.

@@ -86,7 +86,7 @@ public final class FlameControlAbility implements EyeAbility {
         }
         // 2) las anclas de Amaterasu del lanzador (la llama negra persistente que el propio Sasuke domina)
         for (AbilityAnchor anchor : level.getEntitiesOfClass(AbilityAnchor.class, area,
-                a -> a.ownerUuid().filter(caster.getUUID()::equals).isPresent())) {
+                a -> AmaterasuAbility.isFlame(a) && a.ownerUuid().filter(caster.getUUID()::equals).isPresent())) {
             anchor.discard();
         }
         // 3) el fuego del terreno

@@ -29,6 +29,9 @@ public final class AmaterasuAbility implements EyeAbility {
     private static final int FIRE_TICKS = 100;       // fuego renovado cada tick mientras esta cerca (5 s)
     private static final float DAMAGE = 2.0f;
 
+    /** Marca del ancla, para que Control de llama sepa cual es la llama y cual no (DJT-353). */
+    private static final String FLAME_TAG = "dojutsu.amaterasu";
+
     /** Nucleo de la llama: {@code dust 0.05 0.05 0.05 0.9} del datapack. */
     private static final DustParticleOptions CORE =
             new DustParticleOptions(new Vector3f(0.05F, 0.05F, 0.05F), 0.9F);
@@ -55,7 +58,13 @@ public final class AmaterasuAbility implements EyeAbility {
         AbilityAnchor anchor = AbilityAnchor.create(level, caster, LIFETIME_TICKS)
                 .at(target)
                 .withTickCallback(a -> burnNearby(a, caster));
+        anchor.addTag(FLAME_TAG);
         level.addFreshEntity(anchor);
+    }
+
+    /** Si esa ancla es una llama negra y no el avatar de un Susanoo, un genjutsu u otra tecnica del mismo dueno. */
+    static boolean isFlame(AbilityAnchor anchor) {
+        return anchor.getTags().contains(FLAME_TAG);
     }
 
     /** Incendia y dana a las entidades cercanas al ancla cada tick (el dueno queda exento). */
