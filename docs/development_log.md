@@ -8140,3 +8140,8 @@ DJT-331 nunca se pasa de 40 de los 100 ticks; está avisado para corregirlo en `
 
 El datapack pide 400 y 800, pero la afinidad normal tiene un tope de 500: el muro de 7 no saldría nunca. Se divide entre 4, igual
 que en los proyectiles. El usuario había aprobado 400 y 800; se lo explica el chat principal y puede pedir otra cosa.
+
+## 2026-12-23 · DJT-335 — El golem de tierra no ataca a quien lo crea
+
+A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
+(se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
