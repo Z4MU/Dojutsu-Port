@@ -579,8 +579,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** el datapack espera **10** segundos en el Rinnegan y 15 en el Rinne-Sharingan. Desviar y cargar son añadidos. El medio segundo de calma retrasaría el golpe.
 - **Ajuste del investigador (envío 5):** dos versiones, como el datapack: onda de polvo en el Rinnegan; la grande, con destello blanco y cráter, en el Rinne-Sharingan. No romper terreno por defecto. Recuperar la espera.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
-- **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅
+- **Decisión del usuario:** espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
+- **Hoy, tras la tanda 7:** dos versiones. Rinnegan: 750 de chakra, 10 bloques, 10 de daño hasta 4 bloques y 6 hasta el borde, sin romper nada. Rinne-Sharingan: 600, 12 bloques, de 30 a 8, con cráter. Las dos lanzan hacia fuera los proyectiles, que pasan a ser de quien los desvía.
+- **Distinto del datapack, aprobado:** daño menor de cerca (allí hasta unos 35 y 46); desvía proyectiles; la normal no rompe terreno; la grande abre un cráter propio que no suelta bloques, no toca cofres ni agua y respeta `mobGriefing`, en vez de 54 vagonetas de TNT.
+- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅; DJT-501, DJT-502 y DJT-503, a falta de que el usuario lo pruebe
 
 ### R2 · Bansho Ten'in (`bansho_tenin`)
 
@@ -688,8 +690,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** es lo que hace el datapack: +100 de chakra por jutsu a 5 bloques. Marcar qué jutsus se absorben es código compartido. Falta decidir si también roba chakra al golpear.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
-- **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
+- **Hoy, tras la tanda 7:** diez segundos absorbiendo a 5 bloques los jutsus marcados `"absorbable": true` (+100 de chakra cada uno, sin pasar del máximo) y robando hasta 100 de chakra por golpe. Sin Absorción ni Resistencia. No para golpes, flechas ni explosiones.
+- **Distinto del datapack, aprobado:** cobra los 150; descansa 10 segundos después de acabar; roba a quien se golpea, y no más de lo que tiene; lo absorbido desaparece siempre; no absorbe los jutsus propios. Como en el datapack, no absorbe el Rasenshuriken, Laser Circus, la ola de arena de hierro, Honoikazuchi, C1 ni Truth Seeking Scorched Earth.
+- **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505, a falta de que el usuario lo pruebe
 
 ### R6 · Camino Asura (`asura_path`)
 
@@ -958,3 +962,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «si a todo» a los seis puntos de la tanda 6: los efectos como en los bocetos; Genjutsu y Tsukuyomi exigen mirar a la víctima; Tsukuyomi paraliza del todo 5 segundos y no ciega a jugadores; Kotoamatsukami tampoco; tres tomoe sobre la víctima; el Genjutsu pide 3 tomoe. Que Tsukuyomi y Kotoamatsukami no cieguen a jugadores es **distinto del datapack** |
 | 2026-12-24 | Usuario, transmitido por el hub | M3 | «sí a todo»: aprueba Tsukuyomi por las fotos. En los 5 segundos la víctima no puede hacer nada con las manos ni con sus técnicas (DJT-391) y la leche no la libera (DJT-392) |
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e43347f`: se aplicó los cinco efectos como víctima. **No consta** que lanzara el Genjutsu ni Amenominaka. Cierra DJT-388 a DJT-399. Encontró que Beams of Light le hacía saltar cientos de bloques: DJT-500 |
+| 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «si apruebo todo» a los nueve puntos de la tanda 7, con la recomendación en cada uno. Abre DJT-501 a DJT-505. Los desvíos del datapack están en las fichas R1 y R5 |
