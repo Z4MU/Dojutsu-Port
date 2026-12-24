@@ -7593,3 +7593,11 @@ Para Vacuum Wave (DJT-267), en la familia `area`:
   alejarse 400 bloques y volver. Rock Gun quita 6 de vida a otro jugador; Vacuum Wave lo sube 8 bloques sin daño;
   tres Propelling Winds encadenados acaban con la vida entera. Las dos prisiones lo atrapan.
 - **Sin probar:** sonidos, servidor dedicado con dos jugadores, y entrar en la partida cuando el otro ya lleva un efecto puesto.
+
+## 2026-12-24 · DJT-350 — Amenominaka te deja en la isla del End
+
+Saltar al End usaba las coordenadas del lanzador: lejos del centro, se caía al vacío. Ahora la llegada es siempre (0, 68, 0), como el
+datapack, para todos los arrastrados. Nether y Overworld no cambian.
+
+**Para probar:** `/dojutsudojutsu cast <habilidad>` la elige y la lanza por el camino real, y `clearcd` olvida sus esperas.
+Escenas en `tools/pruebas/djt350.json` y, con dos jugadores, `djt350_dos.json`; cubren DJT-350 a DJT-355.

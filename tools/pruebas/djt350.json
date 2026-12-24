@@ -1,0 +1,273 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "time set day",
+    "weather clear",
+    "difficulty normal",
+    "gamerule naturalRegeneration false",
+    "gamerule doMobSpawning false",
+    "forceload add -30 -30 30 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 90000",
+    "dojutsuchakra full"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "kill @e[type=!player]",
+    "effect clear @a",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "espera_shinra",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    13,
+    17,
+    214
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "@2 dojutsuchakra get",
+    "@3 dojutsudojutsu cast shinra_tensei",
+    "@5 dojutsuchakra get",
+    "@10 dojutsudojutsu cast shinra_tensei",
+    "@12 dojutsuchakra get",
+    "@14 dojutsudojutsu cast asura_path",
+    "@16 dojutsuchakra get",
+    "@50 dojutsudojutsu cast asura_path",
+    "@52 dojutsuchakra get",
+    "@210 dojutsudojutsu cast shinra_tensei",
+    "@212 dojutsuchakra get"
+   ]
+  },
+  {
+   "nombre": "espera_rinne",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    62,
+    314
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "@2 dojutsuchakra get",
+    "@3 dojutsudojutsu cast shinra_tensei",
+    "@5 dojutsuchakra get",
+    "@60 dojutsudojutsu cast asura_path",
+    "@62 dojutsuchakra get",
+    "@64 dojutsudojutsu cast copy_jutsu",
+    "@310 dojutsudojutsu cast asura_path",
+    "@312 dojutsuchakra get"
+   ]
+  },
+  {
+   "nombre": "sin_objetivo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    7,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "@2 dojutsuchakra get",
+    "@3 dojutsudojutsu cast tsukuyomi",
+    "@5 dojutsuchakra get",
+    "@6 dojutsudojutsu activate rinnegan",
+    "@8 dojutsudojutsu cast bansho_tenin",
+    "@10 dojutsuchakra get",
+    "@11 summon husk 0.5 200 4.5 {NoAI:1b}",
+    "@13 dojutsudojutsu cast bansho_tenin",
+    "@15 dojutsuchakra get",
+    "@16 dojutsudojutsu activate mangekyo_itachi",
+    "@18 dojutsudojutsu cast tsukuyomi",
+    "@20 dojutsuchakra get"
+   ]
+  },
+  {
+   "nombre": "susanoo6",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    90
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "gamemode survival",
+    "effect give @s instant_health 1 10",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "dojutsudojutsu susanoo level 6",
+    "dojutsudojutsu clearcd",
+    "@5 data get entity @s Health",
+    "@6 dojutsudojutsu cast susanoo",
+    "@10 damage @s 10 minecraft:mob_attack",
+    "@12 data get entity @s Health",
+    "@40 dojutsudojutsu susanoo level 4",
+    "@45 damage @s 10 minecraft:mob_attack",
+    "@47 data get entity @s Health",
+    "@80 dojutsudojutsu susanoo level 1",
+    "@85 damage @s 10 minecraft:mob_attack",
+    "@87 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "control_llama",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 20,
+   "fotos": [
+    10,
+    16,
+    42
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 20",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu clearcd",
+    "gamemode creative",
+    "@2 execute store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor]",
+    "@3 data get storage qa:q n",
+    "@5 dojutsudojutsu cast amaterasu",
+    "@8 execute store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor]",
+    "@9 data get storage qa:q n",
+    "@12 dojutsudojutsu cast flame_control",
+    "@40 execute store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor]",
+    "@41 data get storage qa:q n",
+    "@42 dojutsudojutsu get"
+   ]
+  },
+  {
+   "nombre": "amaterasu_apunta",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    60
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "kill @e[type=!player]",
+    "@2 fill -3 200 14 3 206 14 stone",
+    "@2 summon husk 0.5 200 7.5 {NoAI:1b,Silent:1b,Tags:[\"b\"]}",
+    "@5 dojutsudojutsu cast amaterasu",
+    "@8 data get entity @e[tag=b,limit=1] Health",
+    "@60 data get entity @e[tag=b,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "al_end",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 30,
+   "fotos": [
+    34,
+    120
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 3000.5 200 3000.5",
+    "@1 setblock 3000 199 3000 stone",
+    "gamemode survival",
+    "effect give @s instant_health 1 10",
+    "@30 dojutsudojutsu cast amenominaka_the_end",
+    "@32 data get entity @s Pos[0]",
+    "@32 data get entity @s Pos[1]",
+    "@32 data get entity @s Pos[2]",
+    "@32 dojutsuchakra get",
+    "@120 data get entity @s Pos[1]",
+    "@120 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "vuelta",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "@2 dojutsudojutsu clearcd",
+    "@3 dojutsudojutsu cast amenominaka_original",
+    "@20 data get entity @s Pos[0]",
+    "@20 data get entity @s Pos[1]",
+    "@20 data get entity @s Pos[2]"
+   ]
+  },
+  {
+   "nombre": "al_end_otra_vez",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 30,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "@3 dojutsudojutsu cast amenominaka_the_end",
+    "@55 data get entity @s Pos[1]",
+    "@55 data get entity @s Health",
+    "@60 dojutsudojutsu clearcd",
+    "@60 dojutsudojutsu cast amenominaka_original"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode creative",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -3 200 14 3 206 14 air",
+    "kill @e[type=!player]",
+    "dojutsudojutsu deactivate",
+    "dojutsudojutsu eternal false"
+   ]
+  }
+ ]
+}

@@ -62,6 +62,12 @@ public final class AmenominakaAbility implements EyeAbility {
     /** Radio en bloques del arrastre colectivo ({@code @a[distance=0..10]}). */
     public static final double PULL_RADIUS = 10.0D;
 
+    /**
+     * Llegada fija al End ({@code positioned 0 68 0}, que Minecraft centra en el bloque). Es la isla central: con las
+     * coordenadas del lanzador se caia al vacio en cuanto saltaba lejos del origen (DJT-350).
+     */
+    static final Vec3 END_ARRIVAL = new Vec3(0.5D, 68.0D, 0.5D);
+
     /** Destino de un salto. */
     public enum Destination {
         /** Al Overworld; borra la posición de regreso. */
@@ -84,6 +90,11 @@ public final class AmenominakaAbility implements EyeAbility {
         /** Id de la habilidad en el catálogo y en el JSON del ojo ({@code "amenominaka_nether"}). */
         public String abilityId() {
             return "amenominaka_" + id;
+        }
+
+        /** Donde se aparece: el End tiene un punto fijo; el resto, las coordenadas de quien lanza. */
+        Vec3 arrival(Vec3 from) {
+            return this == THE_END ? END_ARRIVAL : from;
         }
     }
 
@@ -153,12 +164,12 @@ public final class AmenominakaAbility implements EyeAbility {
         } else if (destination == Destination.OVERWORLD) {
             forgetOrigin(caster);
         }
-        shift(from, caster, target, caster.position());
+        shift(from, caster, target, destination.arrival(caster.position()));
     }
 
     /**
-     * Arrastra al lanzador y a todos los jugadores en {@value #PULL_RADIUS} bloques a las mismas coordenadas de
-     * la dimensión destino.
+     * Arrastra al lanzador y a todos los jugadores en {@value #PULL_RADIUS} bloques al mismo punto de la
+     * dimensión destino.
      */
     private static void shift(ServerLevel from, ServerPlayer caster, ServerLevel target, Vec3 to) {
         List<ServerPlayer> pulled = from.getEntitiesOfClass(ServerPlayer.class,

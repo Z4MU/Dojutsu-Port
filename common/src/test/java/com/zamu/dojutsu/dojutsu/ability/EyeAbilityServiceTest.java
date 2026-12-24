@@ -10,6 +10,7 @@ import com.zamu.dojutsu.data.state.EyeState;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -191,6 +192,15 @@ class EyeAbilityServiceTest {
         assertFalse(EyeAbilityService.isOnCooldown(200L, 200L));  // justo disponible (inclusivo)
         assertFalse(EyeAbilityService.isOnCooldown(200L, 201L));
         assertFalse(EyeAbilityService.isOnCooldown(Long.MIN_VALUE, 0L)); // nunca lanzada: disponible
+    }
+
+    @Test
+    void elEndTieneLlegadaFijaYElRestoNo() {
+        // the_end: positioned 0 68 0; nether y overworld: ~ ~ ~ (DJT-350)
+        Vec3 lejos = new Vec3(5000.0, 70.0, -3000.0);
+        assertEquals(new Vec3(0.5, 68.0, 0.5), AmenominakaAbility.Destination.THE_END.arrival(lejos));
+        assertEquals(lejos, AmenominakaAbility.Destination.NETHER.arrival(lejos));
+        assertEquals(lejos, AmenominakaAbility.Destination.OVERWORLD.arrival(lejos));
     }
 
     @Test

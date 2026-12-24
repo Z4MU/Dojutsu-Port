@@ -1,0 +1,148 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "time set day",
+    "weather clear",
+    "gamerule naturalRegeneration false",
+    "gamerule doMobSpawning false",
+    "forceload add -30 -30 30 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "tp Testigo 0.5 205 6.5 180 0",
+    "dojutsuchakra setmax 90000",
+    "dojutsuchakra full"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "kill @e[type=!player]",
+    "effect clear @a",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0"
+   ]
+  },
+  {
+   "nombre": "amaterasu_al_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20,
+    66
+   ],
+   "comandos": [
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 10",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal true",
+    "dojutsudojutsu clearcd",
+    "@5 dojutsudojutsu cast amaterasu",
+    "@30 data get entity Testigo Health",
+    "@31 dojutsudojutsu cast flame_control",
+    "@60 execute store result storage qa:q n int 1 if entity @e[type=dojutsu:ability_anchor]",
+    "@61 data get storage qa:q n"
+   ]
+  },
+  {
+   "nombre": "susanoo_del_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "effect clear Testigo",
+    "effect give Testigo instant_health 1 10",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu susanoo level 6",
+    "@5 execute as Testigo at @s run dojutsudojutsu cast susanoo",
+    "@10 damage Testigo 10 minecraft:mob_attack",
+    "@12 data get entity Testigo Health"
+   ]
+  },
+  {
+   "nombre": "bansho_al_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10,
+    30
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 4.5 180 0",
+    "@3 dojutsudojutsu cast bansho_tenin",
+    "@20 data get entity Testigo Pos[2] 10",
+    "@28 dojutsuchakra get"
+   ]
+  },
+  {
+   "nombre": "los_dos_al_end",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    130
+   ],
+   "comandos": [
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "tp @s 3000.5 200 3000.5",
+    "tp Testigo 3000.5 200 3003.5",
+    "@1 fill 2998 199 2998 3006 199 3006 stone",
+    "@40 dojutsudojutsu cast amenominaka_the_end",
+    "@130 data get entity @s Pos[0]",
+    "@130 data get entity @s Pos[1]",
+    "@130 data get entity @s Health",
+    "@130 data get entity Testigo Pos[0]",
+    "@130 data get entity Testigo Pos[1]",
+    "@130 data get entity Testigo Health"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "dojutsudojutsu clearcd",
+    "@2 dojutsudojutsu cast amenominaka_original",
+    "@30 tp @s 0.5 200 0.5 0 0",
+    "@30 execute in minecraft:overworld run tp Testigo 0.5 200 4.5",
+    "dojutsudojutsu eternal false"
+   ]
+  }
+ ]
+}
