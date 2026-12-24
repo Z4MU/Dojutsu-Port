@@ -1,6 +1,6 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
-> **Tanda 0 hecha (DJT-350 a DJT-355).** Las fichas y §2 describen el mod **antes** de ella; lo ya arreglado está en «Ticket».
+> **Tandas 0 y 1 hechas (DJT-350 a DJT-360).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
 > Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389.
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
@@ -166,7 +166,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_1`, `_2`, `_3`; el pergamino que recibes también lleva un icono suyo (`textures/item`). Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Ticket:** DJT-360 (letras rojas) ✅
 
 ### S3 · Visión de chakra y visión nocturna (pasiva)
 
@@ -245,7 +245,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el arreglo es local. La barrera es una habilidad nueva que no está en el datapack: la decide el usuario.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_sasuke`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** arreglar lo que borraba de más, aprobado.
-- **Ticket:** DJT-353 ✅
+- **Ticket:** DJT-353 ✅; DJT-359 (onda negra) ✅
 
 ### M3 · Tsukuyomi (`tsukuyomi`) — Itachi y Fugaku
 
@@ -349,7 +349,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** modelo desde cero: bola de 7 capas con la cima rota, unas 22 cajas. La cara de abajo es la que se ve: cuencos casi negros separados por aristas claras. Media.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Ticket:** DJT-359 (cascotes) ✅
 
 ### M7 · Hinokagutsuchi (`hinokagutsuchi`) — Indra
 
@@ -376,7 +376,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Ticket:** DJT-359 (bola negra) ✅
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -430,7 +430,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Ticket:** DJT-359 (haz dorado) ✅
 
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
@@ -455,7 +455,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Ticket:** DJT-359 (metal) ✅
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
@@ -479,7 +479,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Ticket:** DJT-359 (espiral) ✅
 
 ### M12 · Susanoo (`susanoo`) — todos los Mangekyō
 
@@ -539,7 +539,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_*` de los 8 personajes, normal y eterno. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅
 
 ## 7. Rinnegan y Rinne-Sharingan
 
@@ -571,7 +571,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 5):** dos versiones, como el datapack: onda de polvo en el Rinnegan; la grande, con destello blanco y cráter, en el Rinne-Sharingan. No romper terreno por defecto. Recuperar la espera.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅
 
 ### R2 · Bansho Ten'in (`bansho_tenin`)
 
@@ -598,7 +598,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 5):** recuperar la espera. No cobrar sin objetivo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/bansho_tenin`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
-- **Ticket:** DJT-351 y DJT-354 ✅
+- **Ticket:** DJT-351 y DJT-354 ✅; DJT-358 (líneas) ✅
 
 ### R3 · Amenotejikara (`amenotejikara`)
 
@@ -626,7 +626,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 5):** mantener el intercambio, que en la obra es la técnica en sí, y añadir la caída lenta y la espera.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/amenotejikara`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Ticket:** DJT-351 ✅; DJT-358 (parpadeo) ✅
 
 ### R4 · Chibaku Tensei (`chibaku_tensei`)
 
@@ -709,7 +709,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -875,7 +875,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 | Tanda | Qué | Fichas | Código compartido | Dificultad |
 |---|---|---|---|---|
 | **0. Fallos** ✅ | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi y Bansho Ten'in cobran sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No | Baja |
-| **1. Mejoras sin modelos** | Polvo, líneas y parpadeos con partículas; cambiar las bolas de nieve por partículas de Minecraft hasta que haya modelo; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 y las 7 bolas de nieve | P6 solo para el destello | Baja |
+| **1. Mejoras sin modelos** ✅ | Polvo, líneas y parpadeos con partículas; cambiar las bolas de nieve por partículas de Minecraft hasta que haya modelo; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 y las 7 bolas de nieve | P6 solo para el destello | Baja |
 | **2. Modelos propios pequeños** | Misil, hojas de metal, meteorito y columna de luz. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
 | **3. Llama negra** | P1 | M1, M2, M7 | C1, C2, C3 | Media-alta |
 | **4. Remolino** | P2 | M4, M5, M11 | C1 | Media |
@@ -907,6 +907,9 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 4. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
 6. Qué se porta de §8.
+7. Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).
+8. Si Amenominaka busca un sitio seguro al llegar al Nether.
+9. Si el Susanoo se apaga al quitarse el ojo, como en el datapack: hoy sigue encendido.
 
 ## 10. Registro de propuestas y decisiones
 
@@ -923,3 +926,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-23 | Investigador | M6, M10, M12, R4, R6, F4, F5, F7, orden | Envío 6: modelos desde cero, Susanoo reescrito y orden nuevo. Registrado y cotejado; sin decisión del usuario |
 | 2026-12-23 | Usuario, transmitido por el hub | todas | «sí a todo, solo quita el arte, los sonidos dejalos por el momento esos seran para otra etapa». Ver §9 |
 | 2026-12-24 | Investigador | M12, orden | Los sonidos se quedan por ahora y el Susanoo en 3D pasa al final. No copiar las estructuras de bloques es criterio suyo, no norma del usuario |
+| 2026-12-24 | Usuario, transmitido por el hub | tanda 0 | Probada en el juego: «ya lo probe me gusta». Paso a la tanda 1 |
