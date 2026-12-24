@@ -7762,3 +7762,22 @@ Dos decisiones suyas que se apartan del datapack:
 
 - La espera de Tsukuyomi solo bloquea Tsukuyomi. En el datapack bloquea casi todo el Mangekyo.
 - El Susanoo se apaga tambien al pasar a un Sharingan normal. En el datapack, puesto a mano, lo mantenia.
+
+## 2026-12-24 · DJT-369 — Amaterasu se pega a la victima
+
+«Sí a todo, con 1 de daño por segundo». Como `sharingan/mangekyo/sasuke`, menos el dano:
+
+- **La mirada** (`BlackFlameGaze`): sale a un bloque de los ojos, espera 3 ticks y avanza 1.2 por tick hasta unos 8 bloques. Prende a
+  **todos** los que tenga a 3, no solo al primero que miras. La paran los bloques y **el agua**. No se ve.
+- **La llama** (`BlackFlame`, `BlackFlameService`): 300 ticks pegada, un golpe a los 10 y luego cada 20. **1 por golpe, 15 en total**;
+  el datapack, 6 y 90. Ni el agua ni la leche la quitan. Sin fuego naranja.
+- **Cobro:** 40 de chakra y 10 de fatiga solo si prende a alguien, una vez por lanzamiento. En el datapack, si prende a dos en ticks
+  distintos, cobra dos veces. Al fallar, 10 ticks de espera; al acertar, 100. `EyeAbility.paysOnHit` sirve para cualquier otra.
+- **Dano propio** `dojutsu:black_flame`: se salta la armadura, no empuja, la muerte se apunta a quien la lanzo, y no cuenta como golpe con
+  la mano (no descarga un Chidori armado).
+- **Al morir** se acaba. **Al desconectarse** queda en pausa y sigue al volver, como en el datapack. Si se cierra el mundo, se olvida.
+- **Suena** el Mangekyo al acertar: lo hace `sasuke/cost`, y el mod la tenia por muda.
+- No prende a jugadores a los que no puedas herir (PvP apagado o mismo equipo).
+
+**Medido** con dos jugadores: de 20 a 5 de vida justos en 15 segundos, sin regeneracion. Con regeneracion natural se pierde menos.
+Prueba: `tools/pruebas/djt369_dos.json`.

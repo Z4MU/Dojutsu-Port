@@ -16,16 +16,9 @@ class EyeAbilitySfxTest {
     @Test
     void lasDelMangekyoSuenan() {
         for (String id : new String[] {"tsukuyomi", "tengai_shinsei", "hinokagutsuchi", "kotoamatsukami",
-                "beams_of_light", "chakra_blades", "phase_shift", "flame_control"}) {
+                "beams_of_light", "chakra_blades", "phase_shift", "flame_control", "amaterasu"}) {
             assertTrue(EyeAbilitySfx.hasSound(id), id);
         }
-    }
-
-    @Test
-    void amaterasuEsMudoAunqueSeaDelMangekyo() {
-        // La carpeta de Itachi no tiene un solo playsound. Si esto falla, alguien convirtio la tabla en una
-        // regla por familia y le dio voz a una tecnica que el datapack dejo callada.
-        assertFalse(EyeAbilitySfx.hasSound("amaterasu"));
     }
 
     @Test

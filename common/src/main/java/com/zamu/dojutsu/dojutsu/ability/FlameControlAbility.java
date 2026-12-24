@@ -1,7 +1,6 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
-import com.zamu.dojutsu.entity.AbilityAnchor;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -19,20 +18,6 @@ import net.minecraft.world.phys.Vec3;
  * Sasuke frente a Itachi: no solo puede <b>encender</b> el Amaterasu, sino <b>apagarlo</b> a voluntad. Cierra el
  * roster de los 8 Mangekyō por personaje (lote 7). {@code [S05]},
  * {@code sharingan/mangekyo/sasuke/extinguish/cast} → {@code summon} → {@code run}.
- *
- * <p><b>La primera habilidad "de utilidad"</b> del catálogo: no daña ni desplaza — <b>limpia</b>. Un proyectil
- * recorre la zona apagando, en radio {@value #EXTINGUISH_RADIUS}: las <b>entidades ardiendo</b>
- * ({@code d.amat_hit} del datapack → aquí {@code setRemainingFireTicks(0)}), las <b>anclas de Amaterasu</b> del
- * lanzador ({@link AbilityAnchor}, la llama negra persistente de {@link AmaterasuAbility}) y los <b>bloques de
- * fuego</b> del terreno.
- *
- * <p>Coste <b>20 chakra / +10 eye_strain</b> (verificado: {@code extinguish/cost}; exento con ojo eterno) y
- * <b>cooldown 100 ticks</b> ({@code mangekyo_time 100}).
- *
- * <p><b>Divergencia consciente (regla 16):</b> en el datapack el coste solo se cobra <b>si el proyectil acierta</b>
- * a algo ardiendo (el {@code cost} corre desde el {@code run}, no desde el {@code cast}); aquí se cobra por el
- * pipeline al lanzar, como el resto del catálogo. Modelar el cobro diferido exigiría que el pipeline soportara
- * "cobrar más tarde", que hoy no existe — se anota como posible mejora.
  */
 public final class FlameControlAbility implements EyeAbility {
 
@@ -88,11 +73,8 @@ public final class FlameControlAbility implements EyeAbility {
                 e -> e.getRemainingFireTicks() > 0)) {
             burning.setRemainingFireTicks(0);
         }
-        // 2) las anclas de Amaterasu del lanzador (la llama negra persistente que el propio Sasuke domina)
-        for (AbilityAnchor anchor : level.getEntitiesOfClass(AbilityAnchor.class, area,
-                a -> AmaterasuAbility.isFlame(a) && a.ownerUuid().filter(caster.getUUID()::equals).isPresent())) {
-            anchor.discard();
-        }
+        // 2) la llama negra, sea de quien sea
+        level.getEntitiesOfClass(LivingEntity.class, area, BlackFlameService::isBurning).forEach(BlackFlameService::extinguish);
         // 3) el fuego del terreno
         clearFireBlocks(level, pos);
 

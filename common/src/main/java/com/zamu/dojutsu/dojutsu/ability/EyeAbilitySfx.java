@@ -71,9 +71,9 @@ final class EyeAbilitySfx {
         if (!BY_ABILITY.isEmpty()) {
             return BY_ABILITY;
         }
-        // Mangekyo: 0.1 en 10 bloques, con puerta. Ocho tecnicas con la misma linea en ocho ficheros.
+        // Mangekyo: 0.1 en 10 bloques, con puerta. Nueve tecnicas con la misma linea en nueve ficheros.
         for (String id : new String[] {"tsukuyomi", "tengai_shinsei", "hinokagutsuchi", "kotoamatsukami",
-                "beams_of_light", "chakra_blades", "phase_shift", "flame_control"}) {
+                "beams_of_light", "chakra_blades", "phase_shift", "flame_control", "amaterasu"}) {
             BY_ABILITY.put(id, new Spec(() -> ModSounds.MANGEKYO_ACTIVATE.get(), SoundSource.PLAYERS, 0.1F,
                     1.0F, NinjaSfx.RANGE_10, true));
         }

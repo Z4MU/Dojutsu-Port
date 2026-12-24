@@ -195,20 +195,20 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M1 · Amaterasu (`amaterasu`) — Itachi y Sasuke
 
 - **Ficheros:** `AmaterasuAbility` · `sharingan/mangekyo/sasuke/amaterasu`, `run`, `hit_run`
-- **Qué hace hoy:** deja una zona de llama negra donde miras.
+- **Qué hace hoy:** la mirada avanza sin verse y prende a todos los que tenga a 3 bloques; la llama se les queda pegada.
 
 | | Mod | Datapack |
 |---|---|---|
-| Chakra / fatiga | 40 / 10 | 40 / 10, **solo si acierta** |
-| Espera | 100 propia (DJT-366) | 100 propia + 20 común |
-| Alcance | 20 bloques | unos 8, más 3 alrededor: avanza 1.2 por tick y prende a **todos** los que roce; el agua la para |
-| Duración | 200 ticks, en el suelo | 300 ticks, **pegada a la víctima** |
-| Daño | 2 por golpe, unos 20 golpes si no sales | 6 cada 20 ticks: 15 golpes, 90. La armadura no lo frena |
+| Chakra / fatiga | 40 / 10, solo si acierta (una vez por lanzamiento) | 40 / 10, **solo si acierta** |
+| Espera | 100 propia si acierta, 10 si falla | 100 propia + 20 común |
+| Alcance | igual que el datapack | unos 8, más 3 alrededor: avanza 1.2 por tick y prende a **todos** los que roce; el agua la para |
+| Duración | 300 ticks, pegada | 300 ticks, **pegada a la víctima** |
+| Daño | **1 por segundo, 15 en total: decisión del usuario** | 6 cada 20 ticks: 15 golpes, 90. La armadura no lo frena |
 
 - **Se ve hoy:** 10 partículas negras por tick en un punto fijo.
-- **Se oye hoy:** Nada. El código dice que el original es mudo, pero **es un error**: el sonido del Mangekyō está en `sasuke/cost`.
+- **Se oye hoy:** el sonido del Mangekyō al acertar, como en `sasuke/cost` (el código decía que era muda, por error).
 - **Desvío en cómo se ve:** la llama debería envolver a la víctima y crecer con su tamaño (`hit_particles` tiene varios tamaños).
-- **Desvío en cómo se juega:** es otra técnica: hoy basta con salir de la zona; en el original te persigue 15 segundos y solo la quita Control de llama. El mod añade fuego normal.
+- **Desvío en cómo se juega:** solo el daño. Hasta DJT-369 era una zona en el suelo con fuego normal.
 - **Piezas:** C1, C2 y **C3** (es la que más la necesita); C5 para cobrar al acertar.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.42) masa negra de lenguas rasgadas que **aparece sobre el objetivo**, sin proyectil. Media (P1 + P4).
   - Lanza: destello y lágrima de sangre (P6).
@@ -219,8 +219,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** cierto, hoy la mira atraviesa a las criaturas. Las dos cosas acercan al datapack. Falta decidir si se recupera su efecto: 15 segundos pegada y 6 de daño por segundo.
 - **Ajuste del investigador (envío 5):** pegar la llama a la víctima. Los 90 de daño matarían a casi cualquiera: el total lo decide el usuario. Va junto a M2, que es lo único que la quita.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_sasuke`, normal y eterno. Sonido: ninguno suyo.
-- **Decisión del usuario:** que se juegue como en el datapack, con menos daño; la cifra se le propone antes de aplicarla. Apuntar a criaturas, aprobado.
-- **Ticket:** DJT-355 (apuntar) ✅
+- **Decisión del usuario:** que se juegue como en el datapack, con menos daño; «sí a todo, con 1 de daño por segundo» (24 de diciembre): 15 en total en vez de 90.
+- **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega); DJT-370 (cómo se ve)
 
 ### M2 · Control de llama (`flame_control`) — Sasuke
 

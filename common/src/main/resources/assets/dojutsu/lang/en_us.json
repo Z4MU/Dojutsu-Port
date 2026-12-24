@@ -39,6 +39,8 @@
   "vision.dojutsu.chakra_vision.off": "[Chakra Vision]: Deactivated",
   "tenseigan.dojutsu.chakra_mode.on": "[Tenseigan Chakra Mode]: Activated",
   "tenseigan.dojutsu.chakra_mode.off": "[Tenseigan Chakra Mode]: Deactivated",
+  "death.attack.dojutsu.black_flame": "%1$s was burned to ash by black flames",
+  "death.attack.dojutsu.black_flame.player": "%1$s was burned to ash by %2$s's Amaterasu",
   "ability.dojutsu.no_target": "Nothing nearby",
   "ability.dojutsu.on_cooldown": "%s: ready in %s s",
   "screen.dojutsu.awaken_eternal": "Awaken Eternal Mangekyo",

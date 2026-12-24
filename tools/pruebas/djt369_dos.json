@@ -1,0 +1,390 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "time set day",
+    "weather clear",
+    "difficulty easy",
+    "gamerule naturalRegeneration false",
+    "gamerule keepInventory true",
+    "gamerule mobGriefing false",
+    "gamerule doMobSpawning false",
+    "gamerule doFireTick false",
+    "forceload add -30 -30 30 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "tp Testigo 0.5 205 6.5 180 0",
+    "dojutsuchakra setmax 90000"
+   ]
+  },
+  {
+   "nombre": "arde_15_s",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70,
+    345
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 9.5 180 0",
+    "@20 give Testigo milk_bucket",
+    "@24 ESTADO antes",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@45 ESTADO pagado",
+    "@60 setblock 3 200 9 water",
+    "@60 tp Testigo 3.5 200 9.5 90 0",
+    "@100 ESTADO en_agua",
+    "@140 tp Testigo -8.5 200 20.5 90 0",
+    "@200 ESTADO lejos",
+    "@320 ESTADO casi",
+    "@340 ESTADO fin",
+    "@345 ESTADO fin2"
+   ]
+  },
+  {
+   "nombre": "falla_por_lejos",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 13.5 180 0",
+    "@24 ESTADO antes",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@36 tp Testigo 0.5 200 8.5 180 0",
+    "@38 dojutsudojutsu cast amaterasu",
+    "@55 ESTADO segunda"
+   ]
+  },
+  {
+   "nombre": "agua_la_frena",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 9.5 180 0",
+    "fill -3 199 4 3 199 4 stone",
+    "fill -3 200 4 3 203 4 water",
+    "@22 summon cow 0.5 200 5.5 {NoAI:1b}",
+    "@24 ESTADO antes",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@55 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "a_todos",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 10,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 30.5 180 0",
+    "@20 summon cow 1.5 200 4.5 {NoAI:1b}",
+    "@20 summon chicken -1.5 200 5.5 {NoAI:1b}",
+    "@20 summon iron_golem 0.5 200 8.5 {NoAI:1b}",
+    "@20 summon zombie 2.5 200 9.5 {NoAI:1b}",
+    "@24 ESTADO antes",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@58 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "otro_sasuke_apaga",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    75
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@50 ESTADO arde",
+    "@52 execute as Testigo at @s run dojutsudojutsu cast flame_control",
+    "@56 ESTADO se_apaga",
+    "@74 ESTADO sigue_igual"
+   ]
+  },
+  {
+   "nombre": "sasuke_apaga_a_otro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    90
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@20 summon cow 2.5 200 12.5 {NoAI:1b,Fire:300s}",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@50 ESTADO arde",
+    "@52 dojutsudojutsu cast flame_control",
+    "@66 ESTADO apagado",
+    "@86 ESTADO sigue_igual"
+   ]
+  },
+  {
+   "nombre": "apagar_sin_nada",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@24 ESTADO antes",
+    "@25 dojutsudojutsu cast flame_control",
+    "@58 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "muere_ardiendo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    110
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@45 kill Testigo",
+    "@75 ESTADO renace",
+    "@108 ESTADO sigue_igual"
+   ]
+  },
+  {
+   "nombre": "muere_por_la_llama",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    110
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@24 damage Testigo 18.5",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@50 ESTADO queda_medio",
+    "@72 ESTADO muerto",
+    "@108 ESTADO renace"
+   ]
+  },
+  {
+   "nombre": "se_desconecta",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    200
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@60 ESTADO antes",
+    "@62 ECHAR",
+    "@80 ESTADO fuera",
+    "@180 ESTADO vuelve",
+    "@200 ESTADO sigue"
+   ]
+  },
+  {
+   "nombre": "cambia_de_dimension",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    110
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@45 ESTADO antes",
+    "@46 execute in minecraft:the_end run tp Testigo 100 50 0",
+    "@85 ESTADO en_el_end",
+    "@90 execute in minecraft:overworld run tp Testigo 0.5 200 8.5",
+    "@108 ESTADO vuelve"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode creative Testigo",
+    "gamerule naturalRegeneration true",
+    "gamerule doFireTick true",
+    "gamerule mobGriefing true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

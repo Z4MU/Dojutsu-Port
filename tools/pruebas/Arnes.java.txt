@@ -112,7 +112,14 @@ public final class ArnesDePruebas {
     /** El testigo no hace nada por su cuenta: mira hacia donde lo pongan y fotografia a la vez que el anfitrion. */
     private static void testigo(Minecraft mc) {
         if (++quieto > 1200 && mc.player == null || quieto > 400 && mc.player != null) { mc.stop(); return; } // se quedo solo
-        if (mc.player == null) { return; }
+        if (mc.player == null) { // si lo han echado (ECHAR), vuelve a entrar: asi se prueba una desconexion
+            if (quieto == 60 && ultimo.length() > 0) {
+                net.minecraft.client.gui.screens.ConnectScreen.startConnecting(new net.minecraft.client.gui.screens.TitleScreen(), mc,
+                        net.minecraft.client.multiplayer.resolver.ServerAddress.parseString("127.0.0.1:" + PUERTO),
+                        new net.minecraft.client.multiplayer.ServerData("prueba", "127.0.0.1:" + PUERTO, net.minecraft.client.multiplayer.ServerData.Type.OTHER), false, null);
+            }
+            return;
+        }
         if (mc.screen != null) { mc.setScreen(null); }
         if (mc.player.isDeadOrDying()) { mc.player.respawn(); return; }
         try {
@@ -198,10 +205,32 @@ public final class ArnesDePruebas {
         return true;
     }
 
+    /** "ESTADO nota": chakra y fatiga de quien lanza, y vida exacta de cada criatura y jugador a 60 bloques. */
+    private static void estado(net.minecraft.server.MinecraftServer server, net.minecraft.server.level.ServerPlayer p, String nota) {
+        var data = com.zamu.dojutsu.data.NinjaData.get(p);
+        StringBuilder s = new StringBuilder("DATO " + escenas.get(actual).nombre() + " " + nota + " chakra=" + data.chakra().chakra()
+                + " fatiga=" + data.eye().eyeStrain());
+        for (var otro : server.getPlayerList().getPlayers()) {
+            s.append(String.format(java.util.Locale.ROOT, " %s=%.2f", otro.getScoreboardName(), otro.getHealth()));
+        }
+        int visuales = 0;
+        for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(60), e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
+            if (e instanceof com.zamu.dojutsu.entity.JutsuVisual) { visuales++; }
+            if (e instanceof net.minecraft.world.entity.LivingEntity v) {
+                s.append(String.format(java.util.Locale.ROOT, " %s=%.2f%s", e.getType().toShortString(), v.getHealth(), e.isOnFire() ? "(fuego)" : ""));
+            }
+        }
+        System.out.println(s + " visuales=" + visuales);
+    }
+
     private static void ejecutar(Minecraft mc, String comando) {
         if (deCliente(mc, comando)) { return; }
         var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
+            if (p != null && comando.startsWith("ESTADO")) { estado(server, p, comando); return; }
+            if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }
+            if (comando.equals("ECHAR")) { server.getPlayerList().getPlayerByName("Testigo").connection.disconnect(
+                    net.minecraft.network.chat.Component.literal("prueba")); return; }
             if (p != null) { server.getCommands().performPrefixedCommand(
                     p.createCommandSourceStack().withPermission(4).withCallback((bien, n) -> {
                         if (comando.startsWith("data get")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + n); return; }
