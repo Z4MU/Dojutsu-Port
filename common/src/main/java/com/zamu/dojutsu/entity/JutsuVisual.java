@@ -283,6 +283,38 @@ public class JutsuVisual extends Entity {
         return size;
     }
 
+    /**
+     * Es una burbuja (DJT-501): el cliente redondea el modelo, lo tine y lo deja casi transparente en el centro y mas marcado en
+     * el borde, se mire desde donde se mire.
+     */
+    public void shell(ShellLook look) {
+        put(look::write);
+    }
+
+    public boolean isShell() {
+        return entityData.get(DATA_ANIMATION).contains("shell");
+    }
+
+    public ShellLook shellLook() {
+        return ShellLook.read(entityData.get(DATA_ANIMATION));
+    }
+
+    /** Mientras se ve, quien lanza adopta esa postura durante esos ticks (DJT-501). */
+    public void pose(LivingEntity caster, CasterPose pose, int ticks) {
+        put(tag -> {
+            tag.putInt("poser", caster.getId());
+            tag.putInt("pose", pose.ordinal());
+            tag.putInt("poseTicks", ticks);
+        });
+    }
+
+    private void applyPose() {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        if (tag.contains("poser")) {
+            CasterPose.start(tag.getInt("poser"), CasterPose.byId(tag.getInt("pose")), level().getGameTime(), tag.getInt("poseTicks"));
+        }
+    }
+
     private void put(Consumer<CompoundTag> change) {
         CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
         change.accept(tag);
@@ -357,6 +389,7 @@ public class JutsuVisual extends Entity {
         super.tick();
         if (level().isClientSide && tickCount == 1) {
             snapArriving();
+            applyPose();
         }
         if (!level().isClientSide && tickCount >= lifetime()) {
             discard();

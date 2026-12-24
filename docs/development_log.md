@@ -8933,3 +8933,11 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - `JumpAmplifierTest` no deja usar Salto ni levitacion con 128 o mas en codigo ni en datos; falla con el codigo de antes.
 - Pruebas: `djt500_dos`, dos jugadores, NeoForge y Fabric, con el salto pulsado: suelo, borde, agua honda, charco, con Salto IV, slime, muerte,
   dimension y desconexion.
+
+## 2026-12-24 · DJT-501 — La burbuja comun de Shinra Tensei y Preta
+
+- Un solo modelo (`gravity_shell`, con su `.bbmodel`) para las tres. Es una esfera de cubos; `ShellBuffers` lleva las esquinas a la esfera de verdad,
+  la tine y decide lo opaca que es segun lo de canto que se mire: centro casi invisible y borde marcado. `ShellLook` dice color, borde, borrado y parpadeos.
+- `preta_neck`: el cuello de luz por el que Preta se traga un jutsu.
+- `CasterPose`: palma al frente, o brazos en cruz y algo elevado. La trae el dibujo y solo existe en los clientes; elevar es del mixin `PlayerLiftMixin`.
+- Hechos con `tools/modelos/gravity_shell_modelo.py`, sin Blockbench.

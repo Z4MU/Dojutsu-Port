@@ -18,6 +18,7 @@
     "client.HeldItemLayerMixin",
     "client.HumanoidPoseMixin",
     "client.KeyboardInputMixin",
+    "client.PlayerLiftMixin",
     "client.ScreenFlameMixin"
   ],
   "injectors": {

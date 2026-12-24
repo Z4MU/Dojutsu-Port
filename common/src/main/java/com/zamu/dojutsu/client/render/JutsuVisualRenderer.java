@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.entity.JutsuVisual;
+import com.zamu.dojutsu.entity.ShellLook;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /** Dibuja los modelos de jutsu colocados en el mundo (F11/DJT-303). <b>Solo cliente.</b> */
 public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
@@ -54,6 +56,10 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         Minecraft minecraft = Minecraft.getInstance();
         if (visual.model().isEmpty() || minecraft.options.getCameraType().isFirstPerson()
                 && visual.isHiddenFrom(minecraft.getCameraEntity())) {
+            return;
+        }
+        if (visual.isShell()) {
+            drawShell(visual, partialTick, poseStack, buffers);
             return;
         }
         if (visual.follows()) {
@@ -99,6 +105,38 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         poseStack.popPose();
     }
 
+    /** Una burbuja (DJT-501): con centro donde este el dibujo, o a media altura de quien sigue. Su escala es su radio en bloques. */
+    private void drawShell(JutsuVisual visual, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
+        LivingEntity host = visual.host();
+        if (visual.follows() && (host == null || host.isSpectator())) {
+            return;
+        }
+        ShellLook look = visual.shellLook();
+        float age = visual.tickCount + partialTick;
+        float strength = look.strength(age, visual.lifetime());
+        float radius = visual.scale() * visual.waveSize(age) * visual.standing(partialTick);
+        if (strength <= 0.01F || radius <= 0.02F) {
+            return;
+        }
+        poseStack.pushPose();
+        if (host != null) {
+            moveToHost(visual, host, partialTick, poseStack);
+            poseStack.translate(0.0F, host.getBbHeight() / 2.0F, 0.0F);
+        }
+        Vector3f centre = poseStack.last().pose().transformPosition(new Vector3f());
+        poseStack.scale(radius, radius, radius);
+        items.renderStatic(visual.model(), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                new ShellBuffers(buffers, look, strength, centre, radius, true), visual.level(), visual.getId());
+        poseStack.popPose();
+    }
+
+    /** De donde esta el dibujo, que llega con retraso, a donde se ve a quien sigue. */
+    private static void moveToHost(JutsuVisual visual, LivingEntity host, float partialTick, PoseStack poseStack) {
+        poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
+                Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),
+                Mth.lerp(partialTick, host.zOld, host.getZ()) - Mth.lerp(partialTick, visual.zOld, visual.getZ()));
+    }
+
     /**
      * Pegado a una criatura (DJT-370): sobre ella y no donde este la entidad, que llega con retraso; girado con su cuerpo,
      * no con su mirada. El modelo tiene los pies en Y -8.
@@ -117,9 +155,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             return;
         }
         poseStack.pushPose();
-        poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
-                Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),
-                Mth.lerp(partialTick, host.zOld, host.getZ()) - Mth.lerp(partialTick, visual.zOld, visual.getZ()));
+        moveToHost(visual, host, partialTick, poseStack);
         if (visual.hoversAbove()) {
             drawAbove(visual, host, partialTick, poseStack, buffers);
         } else {

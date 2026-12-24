@@ -3,6 +3,7 @@ package com.zamu.dojutsu.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.client.ClientAttachedVisuals;
+import com.zamu.dojutsu.entity.CasterPose;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.jutsu.effect.AttachedVisual;
 import com.zamu.dojutsu.jutsu.effect.AttachmentBook;
@@ -127,6 +128,7 @@ public final class AttachedVisualRenderer {
      * los mixins de cada loader al acabar la pose del cuerpo; la manga, la armadura y el modelo copian ese brazo.
      */
     public static void poseArm(LivingEntity holder, HumanoidModel<?> model) {
+        poseCaster(holder, model);
         if (ClientAttachedVisuals.isEmpty() || !(holder instanceof AbstractClientPlayer)) {
             return;
         }
@@ -136,6 +138,24 @@ public final class AttachedVisualRenderer {
                 arm.setRotation(-entry.value().placement().armPitch().get() * Mth.DEG_TO_RAD, 0.0F, 0.0F);
             }
         }
+    }
+
+    /** La palma al frente o los brazos en cruz de Shinra Tensei y Preta (DJT-501). */
+    private static void poseCaster(LivingEntity holder, HumanoidModel<?> model) {
+        CasterPose pose = CasterPose.of(holder.getId(), holder.level().getGameTime());
+        if (pose == CasterPose.PALM) {
+            boolean right = holder.getMainArm() == HumanoidArm.RIGHT;
+            (right ? model.rightArm : model.leftArm).setRotation(model.head.xRot - Mth.HALF_PI, model.head.yRot, 0.0F);
+        } else if (pose == CasterPose.CROSS) {
+            model.rightArm.setRotation(0.0F, 0.0F, Mth.HALF_PI);
+            model.leftArm.setRotation(0.0F, 0.0F, -Mth.HALF_PI);
+        }
+    }
+
+    /** Cuanto sube quien lanza la grande, solo en el dibujo. Lo llaman los mixins de cada loader. */
+    public static Vec3 lift(LivingEntity holder, float partialTick, Vec3 offset) {
+        float up = CasterPose.lift(holder.getId(), holder.level().getGameTime(), partialTick);
+        return up <= 0.0F ? offset : offset.add(0.0D, up, 0.0D);
     }
 
     private static void emitParticles(Minecraft minecraft, AbstractClientPlayer player) {
