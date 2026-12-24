@@ -7458,12 +7458,11 @@ DJT-320). Entre los dos, 10 como mucho. Sin declararlo no cambia nada. Falta ver
 
 ## 2026-12-23 · DJT-262 — El Rasenshuriken, un disco de viento y su cúpula
 
-Disco de 3 bloques que gira tumbado, con las aspas del resource pack original en relieve y la bola del Rasengan, más clara,
+Disco de 3 bloques que gira tumbado, con cuatro aspas en relieve (rehechas en DJT-346) y la bola del Rasengan, más clara,
 en el centro. Al chocar abre una cúpula blanca de 6 bloques de radio. Borrador corregido por el investigador (ficha 3.17) y
 aprobado por el usuario, que eligió el radio.
 
-- **Aspas:** la textura original de 97 x 97, sin repintar (`tools/modelos/rasenshuriken_aspas_original.png`); el modelo
-  solo les da grosor. Entre ellas, un disco de aire casi transparente.
+- **Aspas:** eran un dibujo del resource pack original; desde DJT-346 son propias. Entre ellas, un disco de aire casi transparente.
 - **Movimiento** (DJT-312): `axis: "y"`, `tilt: 15`, `spin: -28`. No 45 ni 90 por tick: con cuatro aspas parecería quieto.
 - **Cúpula:** modelo 14531 (el del segundo fotograma del disco), 516 piezas de una cara. Los trazos se calculan sobre los
   bloques del modelo y no sobre una esfera lisa, que los rompía en cada escalón; nunca se cruzan, o parecen grietas en hielo.
@@ -7761,3 +7760,17 @@ Visto en los dos loaders (`tools/pruebas/djt267.json`), probado y aprobado por e
   alejarse 400 bloques y volver. Rock Gun quita 6 de vida a otro jugador; Vacuum Wave lo sube 8 bloques sin daño;
   tres Propelling Winds encadenados acaban con la vida entera. Las dos prisiones lo atrapan.
 - **Sin probar:** sonidos, servidor dedicado con dos jugadores, y entrar en la partida cuando el otro ya lleva un efecto puesto.
+
+## 2026-12-23 · DJT-346 — Aspas propias para el Rasenshuriken
+
+Las de DJT-262 eran un dibujo de ProfTechnic. **Norma del usuario: no se usa arte suyo**, ni como base ni calcando la silueta; sus
+sonidos se quedan por ahora. Las nuevas salen de la descripción del investigador (ficha 3.17).
+
+- **Forma calculada** en `rasenshuriken_textura.py` (`blade_field`): ganchos gruesos que nacen juntos en la bola y acaban en punta, con
+  3, 2 y 1 píxeles de grosor hacia fuera. Raíces anchas y gancho que vuelve en la
+  punta, con las medidas del investigador. Blancas, con tres pinceladas celestes que siguen la curva y borde escalonado.
+- **Canto casi blanco:** en celeste se perdía contra el cielo visto de lado.
+- **No cambian** la bola, el disco de aire, la cúpula, el tamaño (3 bloques), el giro, la estela, el daño ni la velocidad.
+- **Revisados los demás modelos de viento (DJT-260 a 269):** ninguno lee imágenes de fuera; todas sus texturas las pintan sus scripts.
+
+**Pendiente:** es un borrador; falta que el usuario lo vea y lo apruebe (`tools/pruebas/djt346.json`).
