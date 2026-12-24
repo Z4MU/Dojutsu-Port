@@ -8110,3 +8110,11 @@ investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, mano
 - **Earth Golem:** pasa de `structure` a `summon`.
 - Los dos con el temblor de Earth Prison; en el datapack no sonaban.
 - Escenas `djt273.json` y `djt275.json`, y sus checklists. Falta verlos en el juego.
+
+## 2026-12-23 · DJT-331 — Rising Water Slicer y Water Severing Wave hieren al pasar
+
+Conectados con `damageRadius` y `lifetimeByAffinity`, aprobado por el usuario: 6 de daño a todos los que tengan a menos de 5
+bloques, cada medio segundo, y de 20 a 100 ticks según la afinidad. Antes golpeaban a uno (8 y 12 de daño) y se paraban. Fuera
+el `radius` de Water Severing Wave, que sin fuego no hacía nada.
+
+Build y tests en verde. **Falta:** verlo en partida.
