@@ -35,7 +35,9 @@
 8. **Susanoo de nivel 5 y 6 hace invulnerable**: Resistencia V quita el 100 % del daño normal. El datapack lo limita al nivel 3 (60 %).
 9. **Amenominaka al End usa tus coordenadas.** El datapack te lleva siempre a (0, 68, 0). En el mod, lejos del centro,
    caerías al vacío. Parece un **fallo**, no una decisión.
-10. **Faltan por portar 11 técnicas** (§8) y la página de Mangekyō del Rinne-Sharingan.
+10. **Control de llama borra cosas que no debe.** Quita toda ancla propia a 3 bloques, sea o no Amaterasu: también el avatar
+    de tu Susanoo y tu Kotoamatsukami. Es un **fallo**. Lo encontró el investigador; confirmado en el código.
+11. **Faltan por portar 11 técnicas** (§8) y la página de Mangekyō del Rinne-Sharingan.
 
 ## 3. Piezas compartidas
 
@@ -51,6 +53,17 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | **C4** | Efecto en **toda la pantalla** de un jugador | No existe. Serviría para Tsukuyomi, Kamui o Amenominaka |
 | **C5** | Espera común por ojo y cobro al acertar | `EyeAbilityService` cobra siempre antes de lanzar y guarda la espera por técnica |
 | **C6** | Estructura de bloques temporal que se retira sola | Para Chibaku Tensei e Inukai. Comprobar antes con el hub qué hay hecho en los jutsus de tierra |
+
+### Piezas que propone el investigador (sin aprobar)
+
+| Pieza | Qué es | Para qué | Dificultad según él | Equivale a |
+|---|---|---|---|---|
+| **P1** | Llama negra animada, con borde gris verdoso para verse de noche | M1, M2, M7 | Media | C1 + C2 |
+| **P2** | Remolino: espiral que gira y encoge | M4, M5, M11 | Media | C1 |
+| **P3** | Capa sobre la pantalla de quien lo sufre, suave y **reducible** en opciones | S1, M3, M8, M9, RS1 | Alta la primera vez, baja después | C4; puede ir sobre `HudOverlays` |
+| **P4** | Modelo pegado a cualquier víctima | M1 y genjutsus | Media | C3 |
+| **P5** | Onda y burbuja translúcidas | R1, R2, R5 | Media | C1; la onda ya crece con `WaveGrowth` |
+| **P6** | Destello del ojo al usar la técnica; lágrima de sangre con el Mangekyō | Todas | Baja o media | Nueva: ampliar `EyeOverlayLayer` y avisar a los clientes |
 
 ## 4. Qué ojo tiene cada habilidad
 
@@ -94,8 +107,15 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el datapack repite tinta y polvo negro cada tick durante los 5 segundos.
 - **Desvío en cómo se juega:** afecta a uno solo y no a todos los que estén a 3 bloques; no exige 3 tomoe; no hay que apuntar bien.
 - **Piezas:** Existe para partículas; C3 para algo pegado a la víctima; C4 si ella debe ver algo en pantalla.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.40)
+  - Lanza: destello rojo en los ojos (P6), sin proyectil.
+  - Desde fuera: tres tomoe rojos pequeños giran sobre la cabeza de la víctima (P4). Es inventado, para que se entienda.
+  - La víctima, si es jugador: ondas rojas suaves en los bordes y el ojo un instante, sin taparle la vista (P3).
+  - Al acabar: los tomoe se apagan de uno en uno en el último segundo, como aviso.
+  - Dificultad media; baja con P3 y P4 hechas.
+  - **Cotejo:** necesita C1, C3 y C4 (código compartido). El destello P6 es ampliar `EyeOverlayLayer`, también compartido.
+- **Propuesta del investigador — cómo se juega:** exigir que el lanzador **mire** a la víctima. No recomienda exigir que ella también mire.
+  - **Cotejo:** cierto, hoy puede coger a alguien detrás (unos 5 bloques). Va en la línea del datapack, que lanza un proyectil recto. No necesita código compartido.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -115,8 +135,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el datapack no muestra nada; las partículas son del mod.
 - **Desvío en cómo se juega:** la espera es un añadido del mod. Los Mangekyō ya no la ofrecen, y en el datapack sí.
 - **Piezas:** Existe.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.41) las letras viajan en rojo **desde el ninja copiado** hasta los ojos de quien copia, medio segundo, con destello al llegar (P6). El copiado no recibe aviso. Dificultad baja.
+  - **Cotejo:** se puede con lo que existe, salvo P6. El registro guarda dónde se lanzó el jutsu: las letras saldrían de ahí, no de donde esté ahora el ninja.
+- **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -725,4 +746,5 @@ Es una sugerencia para hablarla con el usuario; las propuestas del investigador 
 
 | Fecha | Quién | Ficha | Qué |
 |---|---|---|---|
-| 2026-12-23 | — | todas | Inventario inicial; aún no hay propuestas |
+| 2026-12-23 | — | todas | Inventario inicial |
+| 2026-12-23 | Investigador | S1, S2, P1-P6 | Envío 1 de 4: hallazgos comunes, piezas y Sharingan. Registrado y cotejado; sin decisión del usuario |
