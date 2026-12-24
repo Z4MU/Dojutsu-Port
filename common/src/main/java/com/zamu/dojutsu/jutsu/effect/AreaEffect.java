@@ -2,10 +2,12 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
+import com.zamu.dojutsu.entity.WaveGrowth;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,13 +17,15 @@ import net.minecraft.world.entity.LivingEntity;
  * Piloto: {@code vacuum_wave} (radio 10; cada objetivo es lanzado 8 bloques hacia arriba y
  * recibe slow_falling 6s nivel 8 — el "dano" del datapack era la caida).
  *
- * <p>Parametros: {@code radius} (def. 5) · {@code launchY} (teleport vertical, def. 0) ·
+ * <p>Parametros: {@code radius} (def. 5) · {@code launchY} (teleport vertical, def. 0; para bajo los techos, DJT-341) ·
  * {@code damage} (dano directo, def. 0) · {@code effects} (lista de {@link MobEffectSpec}) ·
  * {@code skyBolts} (rayos del cielo sobre cada objetivo, def. 0) · {@code vfxOn} ({@code "caster"}, def., o
  * {@code "targets"}: un visual en cada victima, DJT-311; {@code "nearest"}: uno solo, en la mas cercana, DJT-339) · {@code damageDelayTicks} (def. 0: cuando llega el dano, para
  * que caiga con la mordida del modelo; los rayos caen a la vez) · {@code boltStagger} (def. 0: ticks entre una victima y
  * la siguiente, empezando por la mas cercana, DJT-339) · {@code sound} y compania ({@link EffectSfx}, DJT-315): con {@code vfxOn: targets}
  * suena en cada victima a la vez que el dano; si no, una vez en quien lanza.
+ * {@code vfxWave} ({@link WaveGrowth}, DJT-342): el modelo crece como una onda y a cada victima le pasa todo cuando le llega;
+ * {@code vfxTarget} pone entonces otro modelo a sus pies, y el sonido suena en ella.
  * El caster nunca se incluye. Requiere al menos un objetivo ({@code canApply} — el
  * "Nothing nearby" del datapack se valida antes de cobrar).
  */
@@ -45,7 +49,7 @@ public final class AreaEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double radius, double launchY, float damage, List<MobEffectSpec> effects,
-            int skyBolts, VfxOn vfxOn, int damageDelayTicks, int boltStagger, EffectSfx sfx) {
+            int skyBolts, VfxOn vfxOn, int damageDelayTicks, int boltStagger, Optional<WaveGrowth> wave, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -57,7 +61,13 @@ public final class AreaEffect implements JutsuEffect {
                     VfxOn.byName(GsonHelper.getAsString(json, "vfxOn", "caster")),
                     Math.max(0, GsonHelper.getAsInt(json, "damageDelayTicks", 0)),
                     Math.max(0, GsonHelper.getAsInt(json, "boltStagger", 0)),
+                    WaveGrowth.parse(json),
                     EffectSfx.parse(json));
+        }
+
+        /** Cuando le llega la onda a quien esta a esa distancia; 0 si no hay onda. */
+        int waveDelay(double distance) {
+            return wave.map(growth -> growth.ticksToReach(distance / radius)).orElse(0);
         }
 
         /** Cuando le toca a la victima numero {@code order}, contando desde la mas cercana. */
@@ -89,7 +99,9 @@ public final class AreaEffect implements JutsuEffect {
         // dano y no se veia. Se dibuja alrededor del caster y del tamano del radio real del efecto.
         if (params.vfxOn() == VfxOn.CASTER) {
             VfxService.playAt(level, jutsu, caster, params.radius());
-            params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
+            if (params.wave().isEmpty()) {
+                params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
+            }
         }
         List<LivingEntity> targets = new ArrayList<>(targets(level, caster, params));
         targets.sort(Comparator.comparingDouble(caster::distanceToSqr));
@@ -100,13 +112,35 @@ public final class AreaEffect implements JutsuEffect {
             } else if (params.vfxOn() == VfxOn.NEAREST && order == 0) {
                 VfxService.playOnce(level, jutsu, caster, target);
             }
-            if (params.launchY() > 0) {
-                target.teleportTo(target.getX(), target.getY() + params.launchY(), target.getZ());
+            int place = order;
+            int delay = params.waveDelay(caster.distanceTo(target));
+            if (delay == 0) {
+                strike(level, caster, target, jutsu, params, place);
+            } else {
+                ServerTickDispatcher.get().scheduler().schedule(delay, () -> {
+                    if (target.isAlive() && target.level() == level) {
+                        strike(level, caster, target, jutsu, params, place);
+                    }
+                });
             }
-            bite(level, caster, target, params, order);
-            for (MobEffectSpec spec : params.effects()) {
-                spec.applyTo(target);
-            }
+        }
+    }
+
+    /** Todo lo que le pasa a una victima. */
+    private static void strike(ServerLevel level, LivingEntity caster, LivingEntity target, JutsuEntry jutsu,
+            Params params, int order) {
+        if (params.wave().isPresent()) {
+            VfxService.placeOnTarget(level, jutsu, target);
+        }
+        if (params.launchY() > 0) {
+            Lift.raise(target, params.launchY());
+        }
+        if (params.wave().isPresent()) {
+            params.sfx().play(level, target.getX(), target.getY(), target.getZ());
+        }
+        bite(level, caster, target, params, order);
+        for (MobEffectSpec spec : params.effects()) {
+            spec.applyTo(target);
         }
     }
 
