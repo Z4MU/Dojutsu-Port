@@ -7,6 +7,7 @@ import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.registry.ModBlocks;
+import com.zamu.dojutsu.world.BlackBurning;
 import com.zamu.dojutsu.world.BlackFireBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -104,6 +105,7 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         Vec3 pos = flame.position();
         for (LivingEntity target : EyeAbilityEffects.livingAround(level, caster, pos, AURA_RADIUS)) {
             target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), FIRE_TICKS));
+            BlackBurning.touch(target); // la bola es del mismo fuego negro (DJT-376)
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
         ignite(level, pos);

@@ -222,6 +222,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Decisión del usuario:** que se juegue como en el datapack, con menos daño; «sí a todo, con 1 de daño por segundo» (24 de diciembre): 15 en total en vez de 90.
 - **Añadido nuestro:** quien arde no se cura con la comida mientras dure la llama. El datapack no lo hace; lo pidió el usuario (24 de diciembre).
 - **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega) ✅; DJT-370 (cómo se ve) ✅; DJT-373 (sin curación por comida)
+- **Decisión del usuario:** el Susanoo frena el Amaterasu (unos 3 de daño en vez de 15); se queda así (24 de diciembre).
 
 ### M2 · Control de llama (`flame_control`) — Sasuke
 
@@ -378,7 +379,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
-- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro)
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro); DJT-376 (llamas negras sobre quien se quema)
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -939,3 +940,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | «sí a todo, con 1 de daño por segundo». Aprueba la propuesta de la tanda 3: DJT-369 a DJT-372. Los modelos son borradores hasta que los vea |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | «sí a todo, y ábreme el minecraft para probarlo»: quien arde no se cura con la comida (DJT-373) |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | Probado en partida, en NeoForge, sobre `aa2a4d6`: «se podria que el fuego que deje sea negro? […] fuera de eso todo me gusto». Cierra DJT-369 a DJT-372 y abre DJT-374 |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | Vistas las fotos del fuego negro: «sí a las dos». Llamas negras sobre quien se queme con él (DJT-376) y el Susanoo sigue frenando el Amaterasu. El ghast se queda como está |

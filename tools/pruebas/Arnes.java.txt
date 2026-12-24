@@ -214,16 +214,22 @@ public final class ArnesDePruebas {
         StringBuilder s = new StringBuilder("DATO " + escenas.get(actual).nombre() + " " + nota + " chakra=" + data.chakra().chakra()
                 + " fatiga=" + data.eye().eyeStrain());
         for (var otro : server.getPlayerList().getPlayers()) {
-            s.append(String.format(java.util.Locale.ROOT, " %s=%.2f", otro.getScoreboardName(), otro.getHealth()));
+            s.append(String.format(java.util.Locale.ROOT, " %s=%.2f%s", otro.getScoreboardName(), otro.getHealth(), color(otro)));
         }
         int visuales = 0;
         for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(60), e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
             if (e instanceof com.zamu.dojutsu.entity.JutsuVisual) { visuales++; }
             if (e instanceof net.minecraft.world.entity.LivingEntity v) {
-                s.append(String.format(java.util.Locale.ROOT, " %s=%.2f%s", e.getType().toShortString(), v.getHealth(), e.isOnFire() ? "(fuego)" : ""));
+                s.append(String.format(java.util.Locale.ROOT, " %s=%.2f%s", e.getType().toShortString(), v.getHealth(), color(e)));
             }
         }
         System.out.println(s + " visuales=" + visuales);
+    }
+
+    /** Si arde, de que color y cuanto le queda. */
+    private static String color(net.minecraft.world.entity.Entity e) {
+        boolean negro = com.zamu.dojutsu.world.BlackBurning.isBlack(e);
+        return e.getRemainingFireTicks() > 0 ? (negro ? "(negro " : "(naranja ") + e.getRemainingFireTicks() + ")" : negro ? "(RESTO NEGRO)" : "";
     }
 
     /** Cuantos bloques de cada fuego y cuantos tablones quedan en la zona de pruebas. */
