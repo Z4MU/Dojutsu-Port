@@ -156,8 +156,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el datapack usa partículas de color que **solo ve el dueño** del ojo; el contorno del mod lo ven todos (decisión ya anotada en el código).
 - **Desvío en cómo se juega:** en multijugador, tu visión delata a los demás. **Falta la visión nocturna**: el original la da con el Sharingan (desde 2 tomoe), el Mangekyō, el Rinnegan de 6 tomoe y el Rinne-Sharingan; en el código no aparece.
 - **Piezas:** Un contorno privado por jugador sería código compartido nuevo.
-- **Propuesta del investigador — cómo se ve:** no ha propuesto nada.
-- **Propuesta del investigador — cómo se juega:** no ha propuesto nada. La visión nocturna que falta es del datapack.
+- **Propuesta del investigador — cómo se ve:** un contorno que solo vea el dueño, con el color del chakra en vez de amigo o enemigo; es idea suya. Si no, volver a las partículas privadas del datapack (baja).
+  - **Cotejo:** el contorno privado es código compartido nuevo. Las partículas se pueden hacer ya, pero deshacen la mejora de rendimiento por la que se cambió: hay que medirlo.
+- **Propuesta del investigador — cómo se juega:** añadir la visión nocturna del datapack. Lo importante es dejar de delatar a los demás.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -188,6 +189,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** necesita C1, C2 y C3; las llamas en su pantalla, C4.
 - **Propuesta del investigador — cómo se juega:** apuntar también a criaturas; que el agua no la apague.
   - **Cotejo:** cierto, hoy la mira atraviesa a las criaturas. Las dos cosas acercan al datapack. Falta decidir si se recupera su efecto: 15 segundos pegada y 6 de daño por segundo.
+- **Ajuste del investigador (envío 5):** pegar la llama a la víctima. Los 90 de daño matarían a casi cualquiera: el total lo decide el usuario. Va junto a M2, que es lo único que la quita.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -238,6 +240,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** necesita C4. Contra criaturas no se vería nada: conviene dejar una señal pequeña fuera.
 - **Propuesta del investigador — cómo se juega:** no cobrar sin objetivo; exigir mirar a la víctima; quitar la ceguera, que tapa el efecto; durar unos 5 segundos.
   - **Cotejo:** los dos primeros acercan al datapack. Quitar la ceguera y los 5 segundos se desvían: el original ciega y dura 10. No habla de la espera: el original tiene 30 segundos y el mod ninguna.
+- **Ajuste del investigador (envío 5):** parálisis total y espera de 600 ticks, como el datapack. Mantiene unos 5 segundos de duración: 10 sin poder jugar es mucho.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -261,6 +264,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** remolino con C1. **Encoger al jugador** es dibujo nuevo y compartido. La marca visible solo para el dueño también está en el datapack (para portadores).
 - **Propuesta del investigador — cómo se juega:** esperar a que se cierre el remolino para viajar. Idea aparte: volverse intangible.
   - **Cotejo:** el datapack viaja al instante. La intangibilidad es una habilidad nueva. No menciona que la marca se gaste, que es otro desvío por decidir.
+- **Ajuste del investigador (envío 5):** que la marca no se gaste. La espiral tenue, para los portadores a 8 bloques, como la mancha del datapack.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -308,6 +312,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** se puede con lo que hay más C1. El modelo tiene 480 cubos: comprobar rendimiento.
 - **Propuesta del investigador — cómo se juega:** que caiga más despacio; bajo techo, avisar o no dejar lanzarlo.
   - **Cotejo:** caer despacio acerca al datapack (2.5 segundos). Lo del techo es cierto por el código: nace 30 bloques arriba sin mirar si hay roca.
+- **Ajuste del investigador (envío 5):** mantiene la idea del modelo `meteor`, sabiendo que el datapack usaba partículas.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -385,6 +390,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** C1 y `JutsuVisual`, que ya cae del cielo; el fogonazo, C4.
 - **Propuesta del investigador — cómo se juega:** el daño cae del cielo en vez de viajar desde quien lanza.
   - **Cotejo:** coincide con el datapack. Falta decidir si alcanza a todos los que estén a 10 bloques, como el original.
+- **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -463,6 +469,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el color por ojo coincide con el datapack y se puede hacer ya, sin modelos. Los modelos necesitan C1 y dibujo translúcido compartido. El usuario había dejado este arte para más adelante: hay que preguntarle. Si se recupera el tope de nivel 3 del datapack, el cuerpo completo **no hace falta**.
 - **Propuesta del investigador — cómo se juega:** ningún cambio de entrada. Atacar con brazo o espada sería otra tanda.
   - **Cotejo:** antes hay que decidir el nivel máximo (§2).
+- **Ajuste del investigador (envío 5):** quitar la invulnerabilidad. Mientras el usuario no reabra el arte del Susanoo, hacer solo el color por personaje.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -493,6 +500,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** la versión de polvo se puede hacer ya, sin código compartido. La burbuja necesita C1 y dibujo translúcido.
 - **Propuesta del investigador — cómo se juega:** desviar proyectiles; 5 segundos de espera; la versión grande con cráter, solo como carga larga.
   - **Cotejo:** el datapack espera **10** segundos en el Rinnegan y 15 en el Rinne-Sharingan. Desviar y cargar son añadidos. El medio segundo de calma retrasaría el golpe.
+- **Ajuste del investigador (envío 5):** dos versiones, como el datapack: onda de polvo en el Rinnegan; la grande, con destello blanco y cráter, en el Rinne-Sharingan. No romper terreno por defecto. Recuperar la espera.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -518,6 +526,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** se puede con lo que existe.
 - **Propuesta del investigador — cómo se juega:** **apuntar** a uno y arrastrarlo hasta 2 bloques. Muy recomendable.
   - **Cotejo:** acerca al datapack, que apunta a unos 40 bloques, pero allí arrastra a **todos** los que estén a 5 de ese punto, no solo a uno.
+- **Ajuste del investigador (envío 5):** recuperar la espera. No cobrar sin objetivo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -544,6 +553,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** el parpadeo con partículas se puede ya. La **silueta** es dibujo nuevo y compartido; la pantalla, C4.
 - **Propuesta del investigador — cómo se juega:** cambiarse también con objetos o proyectiles, en una segunda tanda.
   - **Cotejo:** no está en el datapack, como tampoco el intercambio actual. Faltan la espera y la caída lenta.
+- **Ajuste del investigador (envío 5):** mantener el intercambio, que en la obra es la técnica en sí, y añadir la caída lenta y la espera.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -569,6 +579,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** el tamaño es el del datapack, que la pone a 20 bloques. Con modelo por fotogramas basta C1; no hace falta C6.
 - **Propuesta del investigador — cómo se juega:** apuntar al objetivo en vez de centrarse en uno mismo. No poner bloques de verdad.
   - **Cotejo:** apuntar y encerrar acercan al datapack. No usar bloques es más seguro y evita romper el mundo.
+- **Ajuste del investigador (envío 5):** recuperar la espera.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -593,6 +604,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** `AttachedVisualService` ya la pega al jugador; falta C1 y dibujo translúcido.
 - **Propuesta del investigador — cómo se juega:** recuperar la absorción de jutsus y quitar la resistencia a golpes. Media o alta.
   - **Cotejo:** es lo que hace el datapack: +100 de chakra por jutsu a 5 bloques. Marcar qué jutsus se absorben es código compartido. Falta decidir si también roba chakra al golpear.
+- **Ajuste del investigador (envío 5):** recuperar la espera.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -619,6 +631,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** se puede con lo que existe más C1.
 - **Propuesta del investigador — cómo se juega:** 3 a 5 misiles en abanico con el mismo daño total, sin el azar entre tres armas.
   - **Cotejo:** se desvía del datapack, que lanza un disparo y elige arma al azar. Lo decide el usuario. Un solo misil con su modelo no cambia el juego.
+- **Ajuste del investigador (envío 5):** recuperar la espera. Si se quieren las tres armas, mejor elegirla que al azar; la energía azul claro coincide con el anime.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -643,6 +656,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** el ojo en pantalla es C4. El círculo, C1 o partículas.
 - **Propuesta del investigador — cómo se juega:** que cada uno conserve su posición respecto a los demás; buscar suelo seguro. El segundo de aviso permite escapar.
   - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
+- **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -700,8 +714,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 900 de chakra, espera 600 + 60 común. Sustituye al normal en ese modo sabio: bola de 13×13×13 a 40 bloques y 24 de daño.
 - **Qué se ve y se oye en el datapack:** bola de roca y 1400 partículas al romperse.
 - **Piezas:** Igual que R4. Hacerla con ella.
-- **Propuesta del investigador — cómo se ve:** no la menciona. Se haría junto a R4.
-- **Propuesta del investigador — cómo se juega:** no la menciona.
+- **Propuesta del investigador — cómo se ve:** el mismo efecto de R4, más grande y sin arte nuevo. Hacerla con R4.
+- **Propuesta del investigador — cómo se juega:** como el datapack.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -711,8 +725,8 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** exige 1000 de chakra y te deja en 1 (o en la mitad, según el clan). Es el camino para revivir al Diez Colas.
 - **Qué se ve y se oye en el datapack:** estatua en 3D (`demonic_statue_*`), nubes y rugido de dragón.
 - **Piezas:** Es del sistema de bestias, cuyo arte está pendiente. Propongo dejarla fuera de este chat.
-- **Propuesta del investigador — cómo se ve:** no la menciona. Es del sistema de bestias.
-- **Propuesta del investigador — cómo se juega:** no la menciona.
+- **Propuesta del investigador — cómo se ve:** no la ha investigado. De acuerdo en dejarla fuera de este chat.
+- **Propuesta del investigador — cómo se juega:** ninguna.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -780,7 +794,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 
 | Tanda | Qué | Fichas | Código compartido |
 |---|---|---|---|
-| **0. Fallos** | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi cobra sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No |
+| **0. Fallos** | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi y Bansho Ten'in cobran sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No |
 | **1. Arte que ya existe** | Meteorito, misil, quitar las otras cinco bolas de nieve; polvo y destellos | M6, R6, M2, M7, M9, M10, M11, R1, R2, R3 | C1; P6 para el destello |
 | **2. Susanoo** | Etapas con los modelos del resource pack y color por ojo | M12 | C1, dibujo translúcido |
 | **3. Llama negra** | P1 | M1, M7, M2 | C1, C2, C3 |
@@ -810,3 +824,4 @@ Une el orden del investigador con los fallos encontrados aquí.
 | 2026-12-23 | Investigador | M1-M12 | Envío 2 de 4: Mangekyō. Registrado y cotejado; sin decisión del usuario |
 | 2026-12-23 | Investigador | R1-R6, F1-F11 | Envío 3 de 4: Rinnegan y lo no portado. Registrado y cotejado |
 | 2026-12-23 | Investigador | RS1, orden | Envío 4 de 4: Rinne-Sharingan y orden. Registrado y cotejado. Todo sin decisión del usuario |
+| 2026-12-23 | Investigador | M1-M12, R1-R6, RS1, S3, F5, F6 | Envío 5: correcciones y ajustes. Registrado; sin decisión del usuario |
