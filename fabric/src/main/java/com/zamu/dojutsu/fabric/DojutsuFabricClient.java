@@ -2,6 +2,7 @@ package com.zamu.dojutsu.fabric;
 
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.client.render.AttachedVisualLayer;
+import com.zamu.dojutsu.client.render.EarthGolemRenderer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
@@ -36,6 +37,7 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.TAILED_BEAST.get(), TailedBeastRenderer::new);
         // El shinobi toma prestado el humanoide del zombi; skins por aldea en F10 (F8/DJT-185).
         EntityRendererRegistry.register(ModEntities.SHINOBI.get(), ShinobiRenderer::new);
+        EntityRendererRegistry.register(ModEntities.EARTH_GOLEM.get(), EarthGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         EntityRendererRegistry.register(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
         // El dojutsu sobre la cara (F11/DJT-248), en los dos modelos de jugador: brazos anchos y finos.

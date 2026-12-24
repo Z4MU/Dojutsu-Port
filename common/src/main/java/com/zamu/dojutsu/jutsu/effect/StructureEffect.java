@@ -2,6 +2,7 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
@@ -20,12 +21,14 @@ import net.minecraft.world.level.block.Blocks;
  * parametrizan con {@code width} al portarlas).
  *
  * <p>Parametros: {@code block} (def. dirt) · {@code width} (impar, def. 3) · {@code height}
- * (def. 4) · {@code forward} (bloques por delante, def. 2).
+ * (def. 4) · {@code forward} (bloques por delante, def. 2) · {@code rise} (F11/DJT-332, sube columna a columna con su
+ * modelo y su tamano depende de la afinidad; manda sobre {@code width} y {@code height}; ver {@link RisingStructure}).
  */
 public final class StructureEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
-    public record Params(String block, int width, int height, int forward, EffectSfx sfx) {
+    public record Params(String block, int width, int height, int forward, EffectSfx sfx,
+            Optional<RisingStructure> rise) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -33,7 +36,7 @@ public final class StructureEffect implements JutsuEffect {
                     GsonHelper.getAsInt(json, "width", 3),
                     GsonHelper.getAsInt(json, "height", 4),
                     GsonHelper.getAsInt(json, "forward", 2),
-                    EffectSfx.parse(json));
+                    EffectSfx.parse(json), RisingStructure.parse(json));
         }
     }
 
@@ -49,16 +52,24 @@ public final class StructureEffect implements JutsuEffect {
         Direction facing = caster.getDirection(); // mirada horizontal (el muro es vertical)
         Direction right = facing.getClockWise();
         BlockPos center = caster.blockPosition().relative(facing, params.forward());
+        if (params.rise().isPresent()) {
+            params.rise().get().raise(level, jutsu.id(), CasterAffinity.of(level, caster, jutsu).orElse(0), center,
+                    facing, block);
+            return;
+        }
         int half = params.width() / 2;
         for (int w = -half; w <= half; w++) {
             for (int h = 1; h <= params.height(); h++) {
-                BlockPos pos = center.relative(right, w).above(h);
-                // setblock ... destroy: rompe (y dropea) lo que hubiera, como el datapack.
-                if (!level.getBlockState(pos).isAir()) {
-                    level.destroyBlock(pos, true);
-                }
-                level.setBlockAndUpdate(pos, block.defaultBlockState());
+                place(level, center.relative(right, w).above(h), block);
             }
         }
+    }
+
+    /** {@code setblock ... destroy}: rompe (y dropea) lo que hubiera, como el datapack. */
+    static void place(ServerLevel level, BlockPos pos, Block block) {
+        if (!level.getBlockState(pos).isAir()) {
+            level.destroyBlock(pos, true);
+        }
+        level.setBlockAndUpdate(pos, block.defaultBlockState());
     }
 }
