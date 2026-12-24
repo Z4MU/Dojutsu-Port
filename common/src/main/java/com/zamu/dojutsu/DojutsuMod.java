@@ -39,6 +39,7 @@ import com.zamu.dojutsu.core.DojutsuLifecycle;
 import com.zamu.dojutsu.core.command.AdminCommands;
 import dev.architectury.event.events.client.ClientPlayerEvent;
 import com.zamu.dojutsu.registry.ModAttachments;
+import com.zamu.dojutsu.registry.ModBlocks;
 import com.zamu.dojutsu.registry.ModDataComponents;
 import com.zamu.dojutsu.registry.ModAttributes;
 import com.zamu.dojutsu.registry.ModEntities;
@@ -86,6 +87,7 @@ public final class DojutsuMod {
     /** Inicializacion comun a cliente y servidor (registro, config, red, eventos). */
     public static void init() {
         // Registro base de contenido (una entrada placeholder por tipo).
+        ModBlocks.register();
         ModItems.register();
         ModEntities.register();
         ModAttributes.register();

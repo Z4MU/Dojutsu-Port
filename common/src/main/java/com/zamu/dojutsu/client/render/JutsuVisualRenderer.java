@@ -86,6 +86,9 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         }
         Minecraft minecraft = Minecraft.getInstance();
         boolean ownEyes = host == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson();
+        if (ownEyes && (host.isVisuallySwimming() || host.isFallFlying())) {
+            return; // tumbado, los ojos quedan dentro de la llama: solo la ven los demas (DJT-375)
+        }
         poseStack.pushPose();
         poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
                 Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),

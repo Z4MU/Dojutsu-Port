@@ -8670,3 +8670,49 @@ o que quien arde no se cure solo. El datapack no la frena, pero alli quemaba 6 p
 
 NeoForge y Fabric dan lo mismo en `djt369_dos.json`: 15 de dano, otro Sasuke la apaga, sigue en el agua y en el End, y ni al morir ni al
 desconectarse deja restos.
+
+## 2026-12-24 · DJT-373 — Quien arde con Amaterasu no se cura con la comida
+
+Anadido nuestro, por decision del usuario; el datapack no lo tiene. Cierra la duda de las medidas de arriba.
+
+- `FoodDataMixin`, uno igual en cada loader: para quien arde, y solo para el, es como si `naturalRegeneration` estuviera apagada. No se
+  toca la gamerule. El juego tampoco cobra el hambre de una curacion que no da. No hay estado que limpiar: se pregunta si arde.
+- Pociones, manzanas doradas y jutsus no pasan por ahi. En paz (dificultad Pacifico) el juego cura por otro camino, que no se ha tocado.
+
+Medido con dos jugadores, con la comida y la saturacion a 20; NeoForge y Fabric dan lo mismo (`djt373_dos.json`):
+
+| Caso | Resultado |
+|---|---|
+| Arde 15 segundos | de 20 a **5** (antes, 19); comida y saturacion siguen a 20; al apagarse vuelve a curarse |
+| Pocion de curacion ardiendo | de 18 a 20 |
+| Otro se la apaga | se cura otra vez |
+| Muere ardiendo y renace | se cura con normalidad |
+| Se desconecta, o va al End y vuelve | sigue ardiendo y sin curarse |
+| Con el Susanoo | de 20 a 17: la resistencia del Susanoo tambien frena la llama |
+
+## 2026-12-24 · DJT-374 — Fuego negro para Hinokagutsuchi (borrador)
+
+Bloque propio, `dojutsu:black_fire`. La textura del fuego de Minecraft no se toca: el fuego normal sigue naranja.
+
+- **Se porta igual porque es el mismo codigo:** `BlackFireBlock` hereda de `FireBlock`. Lo que el juego decide mirando a `Blocks.FIRE` lo
+  corrige `FireBlockMixin` (uno igual en cada loader): que arde y cuanto, y que lo que nace de el tambien sea negro.
+- Lo dejan el choque y el bloque por el que pasa la bola. La explosion es la misma: el fuego que nace en ella se cambia por negro, y el
+  naranja o de almas que ya hubiera cerca se respeta.
+- Esta en la etiqueta `minecraft:fire`: por eso lo apagan Control de llama y las botellas de agua. Sin objeto ni botin.
+- **No da luz**, pero se dibuja a plena luz y de noche se ve por su borde gris. Por no dar luz, no derrite hielo ni nieve.
+- Textura dibujada desde cero por `tools/modelos/black_fire_textura.py`: 32x32, ocho fotogramas, dos variantes, colores de la llama del Amaterasu.
+- El rastro dibujado no sale donde ya hay fuego negro, y el choque lo quita de donde lo pone.
+
+Medido (`djt374_dos.json`), negro contra naranja: 2 segundos encima, de 20 a 16 los dos; de 372 bloques quedan a los 30 segundos 59 y 59
+en NeoForge, 69 y 65 en Fabric; una casa de madera arde a un ritmo parecido (es al azar) y todo lo que nace es negro. Lo apagan el agua,
+un golpe, la lluvia y Control de llama.
+
+**Sin cambiar:** a quien arde, Minecraft le dibuja llamas naranjas encima y en su pantalla. Es viable ponerlas en negro con dos mixins de
+cliente, pero hay que avisar al cliente de que fuego lo prendio.
+
+## 2026-12-24 · DJT-375 — Dos arreglos de la llama del Amaterasu
+
+Salieron al probar lo pendiente de DJT-370.
+
+- **Gateando, nadando o planeando,** los ojos quedaban dentro de la llama y tapaba la vista. Tumbado, uno ya no ve la suya; los demas, si.
+- **En el dragon** flotaba sobre el lomo: su caja es casi el doble de alta que el cuerpo. Ahora va a la altura del cuerpo.

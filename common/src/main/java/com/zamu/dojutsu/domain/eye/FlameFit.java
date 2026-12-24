@@ -18,6 +18,10 @@ public record FlameFit(float side, float up, float front) {
     /** Las alas de una gallina no caben en su caja: mas estrecha, la llama quedaria dentro de ella. */
     private static final float SMALLEST_LONG = 0.95F;
 
+    /** La caja del dragon es casi el doble de alta que su cuerpo: a la altura entera, la llama flotaria sobre el lomo. */
+    private static final float HUGE_WIDTH = 10.0F;
+    private static final float HUGE_HEIGHT = 0.45F;
+
     /** Un dragon no necesita lenguas de quince bloques. */
     private static final float MAX = 8.0F;
 
@@ -26,6 +30,9 @@ public record FlameFit(float side, float up, float front) {
         float tall = height / PLAYER_HEIGHT;
         if (height >= width * UPRIGHT) {
             return new FlameFit(clamp(wide), clamp(tall), clamp(wide));
+        }
+        if (width >= HUGE_WIDTH) {
+            tall *= HUGE_HEIGHT;
         }
         wide = Math.max(wide, SMALLEST_LONG);
         return new FlameFit(clamp(wide * 0.8F), clamp(tall * 1.15F), clamp(wide * 1.3F));
