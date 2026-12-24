@@ -29,6 +29,16 @@ final class Lift {
         entity.resetFallDistance();
     }
 
+    /**
+     * Ha dejado de caer. No basta con {@code onGround()}: en un jugador lo dice su cliente, y recien subido sigue diciendo
+     * que si hasta que le llega el salto; por eso se mira tambien que haya algo debajo.
+     */
+    static boolean landed(LivingEntity entity) {
+        return entity.isInWater() || entity.isPassenger() || entity.isFallFlying() || entity.onClimbable()
+                || entity.onGround() && !entity.level().noCollision(entity,
+                        entity.getBoundingBox().deflate(SKIN).move(0.0D, -SKIN * 10.0D, 0.0D));
+    }
+
     /** Cuanto puede subir sin tocar nada, hasta {@code height}. */
     static double clearance(double height, DoublePredicate fits) {
         double free = 0.0D;
