@@ -7781,3 +7781,20 @@ Dos decisiones suyas que se apartan del datapack:
 
 **Medido** con dos jugadores: de 20 a 5 de vida justos en 15 segundos, sin regeneracion. Con regeneracion natural se pierde menos.
 Prueba: `tools/pruebas/djt369_dos.json`.
+
+## 2026-12-24 · DJT-370 — La lengua negra (borrador)
+
+Modelo propio, desde cero, con la ficha 3.42 y las respuestas del investigador: 16 lenguas recortadas alrededor del cuerpo, interior casi
+negro y borde ceniza a trozos; cuatro fotogramas de 3 ticks. La cabeza queda libre para reconocer a quien arde.
+
+- **C3 hecha:** un `JutsuVisual` puede ir pegado a cualquier criatura (`follow`). El cliente lo dibuja sobre ella y con su giro, no donde
+  este la entidad, asi que no se queda atras al correr. Se estira a su caja (`FlameFit`); si no va de pie, tambien a lo largo.
+- Brota en 10 ticks; mengua en los 2 ultimos segundos con ceniza gris; al morir la victima, en 10 ticks. Al desconectarse, se quita.
+- **En primera persona** quien arde la ve algo mas baja: mirando al frente no le tapa nada; mirando abajo, si se ve arder.
+
+## 2026-12-24 · DJT-371 — Control de llama apaga la de cualquiera
+
+- Quita la llama negra a uno mismo al lanzarla y a cualquiera a 3 bloques de la onda, sea de quien sea.
+- **Cobra solo si apaga algo**, una vez por lanzamiento. Sigue apagando el fuego normal, que tambien cuenta. Si no apaga nada, espera 10 ticks.
+- **Fallo antiguo, arreglado:** la onda se paraba en la primera criatura; el original las atraviesa.
+- Al apagarse, la llama mengua en su sitio en 18 ticks y suelta un poco de vapor blanco. El siseo suena solo si apaga algo.

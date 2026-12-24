@@ -5,6 +5,7 @@ el dibujo pasa de una caja a otra sin costuras y la luz puede ir pintada (en el 
 """
 import math
 import os
+import time
 
 import numpy as np
 from PIL import Image
@@ -68,6 +69,25 @@ def bake(boxes, colour, size, density):
     return els, Image.fromarray(sheet)
 
 
+def merge(solid):
+    """Junta los cubos de una rejilla de booleanos en cajas grandes: [(desde, hasta), ...] en celdas."""
+    left, boxes = solid.copy(), []
+    for x, y, z in np.argwhere(solid):
+        if not left[x, y, z]:
+            continue
+        end = [x + 1, y + 1, z + 1]
+        for axis in (0, 1, 2):
+            while end[axis] < solid.shape[axis]:
+                grown = [slice(x, end[0]), slice(y, end[1]), slice(z, end[2])]
+                grown[axis] = slice(end[axis], end[axis] + 1)
+                if not left[tuple(grown)].all():
+                    break
+                end[axis] += 1
+        left[x:end[0], y:end[1], z:end[2]] = False
+        boxes.append(((x, y, z), tuple(end)))
+    return boxes
+
+
 def ramp(stops, value):
     """Color de una escala [(0..1, 0xRRGGBB), ...], a saltos suaves."""
     xs = [s[0] for s in stops]
@@ -89,5 +109,7 @@ def mount(name, boxes, colour, size, density, display, texture=None):
                      "new Texture({name:'%s'}).fromPath('%s').add(false); return 1})()"
                      % (name, os.path.basename(path), path))
     count = montar.build(name, els, sorted({b["g"] for b in boxes}), display, texture)
+    montar.bb.js("Texture.all.forEach(t=>t.reloadTexture()); 1")   # si no, se queda con la pintura de la vez anterior
+    time.sleep(0.4)
     montar.export(name)
     return count

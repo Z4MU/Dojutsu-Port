@@ -205,9 +205,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Duración | 300 ticks, pegada | 300 ticks, **pegada a la víctima** |
 | Daño | **1 por segundo, 15 en total: decisión del usuario** | 6 cada 20 ticks: 15 golpes, 90. La armadura no lo frena |
 
-- **Se ve hoy:** 10 partículas negras por tick en un punto fijo.
+- **Se ve hoy:** lenguas negras con borde ceniza pegadas al cuerpo, con la cabeza libre, estiradas al tamaño de cada criatura. Brotan en medio segundo y menguan en los dos últimos, soltando ceniza (DJT-370, borrador).
 - **Se oye hoy:** el sonido del Mangekyō al acertar, como en `sasuke/cost` (el código decía que era muda, por error).
-- **Desvío en cómo se ve:** la llama debería envolver a la víctima y crecer con su tamaño (`hit_particles` tiene varios tamaños).
+- **Desvío en cómo se ve:** modelo 3D en vez de partículas; el tamaño sale de la caja de la criatura.
 - **Desvío en cómo se juega:** solo el daño. Hasta DJT-369 era una zona en el suelo con fuego normal.
 - **Piezas:** C1, C2 y **C3** (es la que más la necesita); C5 para cobrar al acertar.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.42) masa negra de lenguas rasgadas que **aparece sobre el objetivo**, sin proyectil. Media (P1 + P4).
@@ -225,27 +225,27 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M2 · Control de llama (`flame_control`) — Sasuke
 
 - **Ficheros:** `FlameControlAbility` · `sasuke/extinguish/`
-- **Qué hace hoy:** onda que apaga fuego a su paso.
+- **Qué hace hoy:** apaga la llama negra de cualquiera, incluida la propia, y el fuego normal.
 
 | | Mod | Datapack |
 |---|---|---|
-| Chakra / fatiga | 20 / 10 | 20 / 10, **solo si apaga algo** |
-| Espera | 100 ticks | 100 |
+| Chakra / fatiga | 20 / 10, solo si apaga algo | 20 / 10, **solo si apaga algo** |
+| Espera | 100 ticks si apaga algo, 10 si no | igual |
 | Alcance | 60 bloques, radio 3 | 12 bloques por tick, unos 70 en total, radio 3 al final de cada tick |
 | Daño | 0 | 0 |
 
 - **Se ve hoy:** **bola de nieve** y nubes blancas.
 - **Se oye hoy:** Fuego apagándose (añadido del mod) y el sonido del Mangekyō.
 - **Desvío en cómo se ve:** el datapack no dibuja nada.
-- **Desvío en cómo se juega:** el original solo quita Amaterasu, incluso a uno mismo; el mod apaga cualquier fuego y las zonas de Amaterasu **propias**. Si se cambia Amaterasu, hay que cambiar esta a la vez.
+- **Desvío en cómo se juega:** el original solo quita Amaterasu; el mod apaga además el fuego normal, y eso también cuenta como acertar: **lo conserva el usuario**. La onda va más despacio (1.5 bloques por tick).
 - **Piezas:** Existe + C1/C2.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.45) mínimo: quitar la bola; una onda negra fina recoge las llamas, que vuelven encogiendo hacia el ojo. Baja.
   - **Cotejo:** necesita C1 o C2; hacerla junto a M1.
 - **Propuesta del investigador — cómo se juega:** arreglar que borra el Susanoo. Aparte, levantar una **barrera de picos negros** con la llama ya puesta (media).
   - **Cotejo:** el arreglo es local. La barrera es una habilidad nueva que no está en el datapack: la decide el usuario.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_sasuke`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** arreglar lo que borraba de más, aprobado.
-- **Ticket:** DJT-353 ✅; DJT-359 (onda negra) ✅
+- **Decisión del usuario:** arreglar lo que borraba de más, aprobado. Que apague el Amaterasu de cualquiera y cobre solo si apaga algo: «sí a todo» (24 de diciembre).
+- **Ticket:** DJT-353 ✅; DJT-359 (onda negra) ✅; DJT-371 (de cualquiera, cobro y cómo se apaga)
 
 ### M3 · Tsukuyomi (`tsukuyomi`) — Itachi y Fugaku
 

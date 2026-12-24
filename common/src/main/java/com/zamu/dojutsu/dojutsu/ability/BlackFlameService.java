@@ -2,12 +2,16 @@ package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.dojutsu.EyeFx;
+import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.domain.eye.BlackFlame;
+import com.zamu.dojutsu.entity.JutsuVisual;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -17,6 +21,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Quien arde con la llama negra del Amaterasu (DJT-369), la etiqueta {@code d.amat_hit} del datapack. Todo en el servidor.
@@ -30,14 +35,21 @@ public final class BlackFlameService {
     private static final ResourceKey<DamageType> DAMAGE_TYPE =
             ResourceKey.create(Registries.DAMAGE_TYPE, DojutsuMod.id("black_flame"));
 
-    /** {@code dust 0.05 0.05 0.05 0.9} y {@code dust 0.02 0.03 0.03 0.5} de {@code hit_particles}. */
-    private static final DustParticleOptions CORE = EyeFx.dust(0x0D0D0D, 0.9F);
-    private static final DustParticleOptions HALO = EyeFx.dust(0x050808, 0.5F);
+    private static final DustParticleOptions EMBER = EyeFx.dust(0x0A0A0B, 0.7F);
+    private static final DustParticleOptions ASH = EyeFx.dust(0x8A918C, 0.6F);
+
+    /** El dibujo (DJT-370): brota en medio segundo, mengua en los dos ultimos y, si se la quitan, en poco menos de uno. */
+    private static final ProjectileAnimationSpec FLICKER = new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 4, 3);
+    private static final int SPROUT_TICKS = 10;
+    private static final int LAST_TICKS = 40;
+    private static final int OBEY_TICKS = 18;
+    private static final int DEATH_TICKS = 10;
 
     private static final class Burn {
         private final UUID caster;
         private final boolean player;
         private final BlackFlame flame = new BlackFlame();
+        private JutsuVisual visual;
 
         private Burn(UUID caster, boolean player) {
             this.caster = caster;
@@ -61,7 +73,15 @@ public final class BlackFlameService {
 
     /** Se la quita; dice si la tenia. */
     static boolean extinguish(LivingEntity victim) {
-        return BURNING.remove(victim.getUUID()) != null;
+        Burn burn = BURNING.remove(victim.getUUID());
+        if (burn == null) {
+            return false;
+        }
+        if (burn.visual != null) {
+            burn.visual.wither(OBEY_TICKS);
+        }
+        steam((ServerLevel) victim.level(), victim);
+        return true;
     }
 
     /** Un tick de servidor. */
@@ -69,13 +89,18 @@ public final class BlackFlameService {
         for (Iterator<Map.Entry<UUID, Burn>> it = BURNING.entrySet().iterator(); it.hasNext();) {
             Map.Entry<UUID, Burn> entry = it.next();
             LivingEntity victim = find(server, entry.getKey());
+            Burn burn = entry.getValue();
             if (victim == null) {
-                if (!entry.getValue().player) {
+                hide(burn);
+                if (!burn.player) {
                     it.remove(); // una criatura que ya no esta cargada
                 }
                 continue; // un jugador desconectado: se queda en pausa
             }
-            if (!victim.isAlive() || !burn(server, victim, entry.getValue())) {
+            if (!victim.isAlive() || !burn(server, victim, burn)) {
+                if (burn.visual != null) {
+                    burn.visual.wither(DEATH_TICKS); // si llego a su fin ya estaba menguando
+                }
                 it.remove();
             }
         }
@@ -96,7 +121,7 @@ public final class BlackFlameService {
         if (flame.isOut() || !victim.isAlive()) {
             return false;
         }
-        draw(victim);
+        draw(victim, burn);
         return true;
     }
 
@@ -122,15 +147,43 @@ public final class BlackFlameService {
         return null;
     }
 
-    private static void draw(LivingEntity victim) {
+    /** Mantiene el modelo sobre la victima y suelta algo de ceniza. */
+    private static void draw(LivingEntity victim, Burn burn) {
         ServerLevel level = (ServerLevel) victim.level();
-        double wide = victim.getBbWidth() * 0.6D;
-        double high = victim.getBbHeight();
-        for (int i = 0; i < 6; i++) {
-            EyeFx.show(level, CORE, EyeFx.near(level, victim.position().add(0.0D, high * 0.35D, 0.0D), wide, high * 0.3D));
+        if (burn.visual == null || burn.visual.isRemoved() || burn.visual.level() != level) {
+            hide(burn); // cambio de dimension, o vuelve de desconectarse
+            burn.visual = JutsuVisual.create(level, EyeModels.of("black_flame"), 1.0F, FLICKER, burn.flame.ticksLeft() + 1,
+                    false, 0, 0, victim.position(), 0.0F, null);
+            burn.visual.follow(victim);
+            burn.visual.sprout(SPROUT_TICKS);
+            burn.visual.show();
         }
-        for (int i = 0; i < 3; i++) {
-            EyeFx.show(level, HALO, EyeFx.near(level, victim.position().add(0.0D, high * 0.65D, 0.0D), wide, high * 0.3D));
+        burn.visual.setPos(victim.position());
+        boolean ending = burn.flame.ticksLeft() <= LAST_TICKS;
+        if (ending) {
+            burn.visual.wither(LAST_TICKS);
         }
+        if (level.random.nextInt(ending ? 1 : 3) == 0) {
+            EyeFx.show(level, ending ? ASH : EMBER, inside(level, victim, 0.75D), new Vec3(0.0D, 0.04D, 0.0D));
+        }
+    }
+
+    private static void hide(Burn burn) {
+        if (burn.visual != null) {
+            burn.visual.discard();
+            burn.visual = null;
+        }
+    }
+
+    /** Al obedecer suelta un poco de vapor blanco. */
+    private static void steam(ServerLevel level, LivingEntity victim) {
+        for (int i = 0; i < 10; i++) {
+            EyeFx.show(level, ParticleTypes.CLOUD, inside(level, victim, 0.8D), new Vec3(0.0D, 0.05D, 0.0D));
+        }
+    }
+
+    private static Vec3 inside(ServerLevel level, LivingEntity victim, double part) {
+        double high = victim.getBbHeight() * part;
+        return EyeFx.near(level, victim.position().add(0.0D, high / 2.0D, 0.0D), victim.getBbWidth() * 0.7D, high / 2.0D);
     }
 }

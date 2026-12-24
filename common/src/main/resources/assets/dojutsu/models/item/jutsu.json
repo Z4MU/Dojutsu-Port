@@ -139,12 +139,16 @@
     { "predicate": { "custom_model_data": 3902 }, "model": "dojutsu:item/jutsu_3d/asura_path" },
     { "predicate": { "custom_model_data": 3903 }, "model": "dojutsu:item/jutsu_3d/chakra_blades" },
     { "predicate": { "custom_model_data": 3904 }, "model": "dojutsu:item/jutsu_3d/beams_of_light" },
+    { "predicate": { "custom_model_data": 3905 }, "model": "dojutsu:item/jutsu_3d/black_flame" },
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
     { "predicate": { "custom_model_data": 19021 }, "model": "dojutsu:item/jutsu_3d/asura_path_1" },
     { "predicate": { "custom_model_data": 19022 }, "model": "dojutsu:item/jutsu_3d/asura_path_2" },
     { "predicate": { "custom_model_data": 19041 }, "model": "dojutsu:item/jutsu_3d/beams_of_light_1" },
-    { "predicate": { "custom_model_data": 19042 }, "model": "dojutsu:item/jutsu_3d/beams_of_light_2" }
+    { "predicate": { "custom_model_data": 19042 }, "model": "dojutsu:item/jutsu_3d/beams_of_light_2" },
+    { "predicate": { "custom_model_data": 19051 }, "model": "dojutsu:item/jutsu_3d/black_flame_1" },
+    { "predicate": { "custom_model_data": 19052 }, "model": "dojutsu:item/jutsu_3d/black_flame_2" },
+    { "predicate": { "custom_model_data": 19053 }, "model": "dojutsu:item/jutsu_3d/black_flame_3" }
   ]
 }
