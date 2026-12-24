@@ -7537,4 +7537,4 @@ Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el 
 - `vfxGrow` false: la forma ya cambia sola y dura muy poco. Salto, espera, sonido y chispas, sin cambios.
 - **No incluido:** la silueta negra con la que aparece en Storm 4; pide código compartido.
 
-**Falta en partida:** `tools/pruebas/djt294.json`.
+**Cerrado (2026-12-23):** el usuario lo probó en partida y lo aprueba. Escenas en `tools/pruebas/djt294.json`.
