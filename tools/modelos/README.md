@@ -104,6 +104,8 @@ Exporta con *File > Export > Java Block/Item* a `assets/dojutsu/models/item/juts
 ## Estilo nuevo (DJT-254 en adelante)
 
 - `llamas.py`: pinta fuego animado (16 fotogramas y su `.mcmeta`). Lo usan los `*_textura.py`.
+- `a_bbmodel.py`: crea el `.bbmodel` de un modelo que solo existe como JSON del juego (fotogramas, modelos hechos por script). Todo modelo de
+  `jutsu_3d` debe tener el suyo (DJT-347).
 - `montar.py`: monta, exporta y fotografía un proyecto en Blockbench a través de `blockbench.py`.
 - `agua.py`: lo mismo para el agua (DJT-280).
 - `fotogramas.py`: escribe o monta en Blockbench los fotogramas de un modelo que comparten textura (DJT-283).

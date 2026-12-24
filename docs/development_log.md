@@ -8934,7 +8934,7 @@ con dibujo propio. No caduca y no pide pisar suelo, como en el datapack.
 cupulas de madera y acero. Distinto del datapack, a peticion del usuario: no vacia el sitio. Solo ocupa aire, liquidos y plantas silvestres
 (las flores se sueltan), y deja libre la casilla de quien este en la pared, que se queda abierta. Donde el terreno cae, baja hasta 3 bloques.
 
-Escenas en `djt401`, sin pasar todavia por el juego.
+Escenas en `djt401`, vistas en los dos loaders.
 
 ## 2026-12-24 · DJT-402 — Ice Spear sale bajo el enemigo
 
@@ -8948,7 +8948,7 @@ montura de quien lanza. Falta el modelo del abanico (DJT-407).
 
 La cupula y el pincho paran en el techo que haya sobre su centro; antes seguian en el piso de encima.
 
-Escenas en `djt402` y, con dos jugadores, `djt402_dos` (picar desde dentro), sin pasar todavia por el juego.
+Escenas en `djt402` y, con dos jugadores, `djt402_dos` (picar desde dentro), vistas en los dos loaders (la de dos jugadores, en NeoForge).
 
 ## 2026-12-24 · DJT-403 — Blizzard es una rafaga que avanza
 
@@ -8961,7 +8961,7 @@ Parametros nuevos de `projectile`: `damageOnce`, `victimEffects`, `instakill` y 
 La victima lleva 1 s de lentitud VII y fatiga minera IV y no puede saltar (`dojutsu:grounded`, DJT-500). Quien lanza lleva lentitud VII hasta
 1 s o hasta que la rafaga acaba, y si puede: alli su salto es 255, que en las versiones viejas era un salto normal. El modelo es DJT-408.
 
-Escenas en `djt403`, sin pasar todavia por el juego.
+Escenas en `djt403`, vistas en los dos loaders.
 
 ## 2026-12-24 · DJT-404 — Frozen Waste corre por el suelo y deja hielo
 
@@ -8974,7 +8974,7 @@ Distinto del datapack, a peticion del usuario: no sigue la mirada ni deja la fil
 encima de un cofre ni donde haya alguien. `BlockFill` es lo que ya usaba la cupula para no romper nada. `"releaseCaster"` suelta a quien
 lanza cuando acaba. Los picos son DJT-409.
 
-Escenas en `djt404`, sin pasar todavia por el juego.
+Escenas en `djt404`, vistas en los dos loaders.
 
 ## 2026-12-24 · DJT-405 — El golem de hielo es una criatura
 
@@ -8984,7 +8984,7 @@ el de tierra, no ataca a quien lo creo. Se ve como el del juego hasta el modelo 
 
 Los dos golems comparten `SummonedGolem`, `GolemRise` y `GolemCreator`; el de tierra se comporta igual.
 
-Escenas en `djt405`, sin pasar todavia por el juego.
+Escenas en `djt405`, vistas en los dos loaders.
 
 ## 2026-12-24 · DJT-500 — Quien esta clavado no salta
 
