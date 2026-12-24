@@ -25,6 +25,7 @@ public final class KamuiAbility implements EyeAbility {
     static final int COOLDOWN_TICKS = 300;
     /** Espera comun de los dos Kamui. */
     static final String COOLDOWN_GROUP = "#kamui";
+    static final String OPENING = "ability.dojutsu.kamui.opening";
 
     @Override
     public int chakraCost() {
@@ -48,21 +49,31 @@ public final class KamuiAbility implements EyeAbility {
 
     @Override
     public boolean canApply(EyeAbilityContext context) {
-        return problem(context.caster()) == null;
+        return cannotApplyKey(context) == null;
     }
 
     @Override
     public String cannotApplyKey(EyeAbilityContext context) {
-        return problem(context.caster());
+        ServerPlayer caster = context.caster();
+        String problem = problem(caster);
+        if (problem != null) {
+            return problem;
+        }
+        KamuiMark mark = mark(caster).orElseThrow();
+        if (!KamuiArrival.ready(caster, mark, "kamui")) {
+            return OPENING;
+        }
+        return KamuiArrival.landing(caster, mark).isEmpty() ? "ability.dojutsu.kamui.blocked" : null;
     }
 
     @Override
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
         KamuiMark mark = mark(caster).orElseThrow(); // canApply ya lo comprobo
+        Vec3 to = KamuiArrival.landing(caster, mark).orElse(mark.pos()); // mismo tick, mismo sitio
         KamuiEffects.poof(caster);
-        caster.teleportTo(caster.server.getLevel(mark.dimension()), mark.pos().x, mark.pos().y, mark.pos().z,
-                mark.yaw(), mark.pitch());
+        caster.teleportTo(caster.server.getLevel(mark.dimension()), to.x, to.y, to.z, mark.yaw(), mark.pitch());
+        caster.resetFallDistance(); // si no, quien iba cayendo se mata al llegar
         KamuiEffects.poof(caster);
     }
 

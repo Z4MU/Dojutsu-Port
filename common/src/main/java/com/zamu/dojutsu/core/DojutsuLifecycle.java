@@ -164,6 +164,7 @@ public final class DojutsuLifecycle {
 
         // EP-EYE-ABILITIES: Amenominaka espera al terreno del Nether sin parar el servidor (DJT-367).
         dispatcher.pipeline().register(new NetherArrival());
+        dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.ability.KamuiArrival()); // DJT-378
 
         // EP-VISION: chakra vision (TickPhase.DOJUTSU). Resalta las entidades cercanas con el glow nativo,
         // coloreado por relacion (equipos de scoreboard), reescaneando por intervalo (no cada tick, RB-3).

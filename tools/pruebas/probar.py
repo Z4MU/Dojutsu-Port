@@ -17,6 +17,8 @@ vista: primera | espalda | frente | camara:x,y,z,yaw,pitch (coordenadas del mund
 Para moverse o chocar usa espalda, frente o primera: con "camara:" Minecraft no mueve al jugador ni manda su posicion.
 "data get ..." escribe el numero en la salida (DATO). "ESTADO nota" escribe chakra, fatiga y la vida de todos.
 "APAGAR" quita la llama negra a todos.
+"SITIO nota" escribe donde esta cada jugador y cada criatura con la etiqueta v, en cualquier dimension, y el peor tick
+reciente del servidor. "MARCA dimension x y z" pone la marca de Kamui a mano.
 Con --dos, "ECHAR" desconecta al testigo; en una escena que empiece por "agachado" o "nadando" lo hace y a los 3 segundos vuelve a entrar.
 Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 

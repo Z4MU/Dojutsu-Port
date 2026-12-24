@@ -7895,3 +7895,15 @@ se guarda en `EyeState.kamuiMark`: sobrevive a salir y a morir. Las partidas vie
 sola, sin tocar el resto del ojo; si su mundo ya no existe se avisa y no se cobra, pero la marca se conserva.
 
 Los dos Kamui pasan al pipeline comun (coste, espera y avisos); `EyeAbility.sharedCooldownGroup` separa su espera de la del Rinnegan.
+
+## 2026-12-24 · DJT-378 — Kamui: la llegada, y a otra dimension (borrador)
+
+- **Terreno sin cargar:** el datapack dejaba el chunk de la marca cargado para siempre. Aqui se pide sin parar el servidor y el lanzamiento
+  se repite solo al llegar (`KamuiArrival`, mismo sistema que el salto al Nether; lo comun esta en `ArrivalTerrain`). Peor tick: 14 ms.
+- **Quien vuelve:** a la marca si se cabe, hay suelo y no quema; si no, al sitio firme mas cercano, hasta 15 bloques; si no hay, no viaja ni
+  paga. El datapack no miraba nada. **Pendiente de que lo confirme el usuario.**
+- **Kamui a otros:** al punto exacto aunque haya piedra o lava, y tambien a otra dimension, como el datapack. A los montados se los baja.
+  Al dragon no se le saca del End: su combate crearia otro.
+
+Probado con `djt378_dos.json` en NeoForge: victima que muere o se desconecta en ese instante, lanzador que muere o se desconecta con la marca
+puesta, marca en un mundo que no existe.

@@ -445,8 +445,8 @@ declarar en ningún ojo.**
 | `susanoo` | 0 | 0 | — | Activa el modo (§2.4) |
 | `tenseigan_chakra_mode` | 0 | 0 | — | Activa el modo (buffs + vuelo) |
 | `kamui_mark` | 0 | 0 | — | Marca el sitio (`EyeState.kamuiMark`) |
-| `kamui` | 20 | 2 | 300 (común) | Vuelve al sitio marcado |
-| `kamui_others` | 20 | 3 | 300 (común) | Envía a otros al punto marcado |
+| `kamui` | 20 | +2 | 300 (común) | Vuelve al sitio marcado |
+| `kamui_others` | 20 | +3 | 300 (común) | Envía a otros al punto marcado |
 | `tengai_shinsei` | 200 | +13 | 200 t | Meteorito |
 | `hinokagutsuchi` | 20 | +5 | 200 t | Llama negra |
 | `kotoamatsukami` | 50 | +15 | 500 t | Genjutsu supremo |
