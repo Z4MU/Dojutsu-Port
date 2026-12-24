@@ -7674,3 +7674,17 @@ barra gris dentro de la columna. Se conservan su trueno y su destello.
 ## 2026-12-23 · DJT-297 — Lightning Net se queda sin modelo
 
 Cerrado sin modelo, por decisión del usuario: Lightning Net no cambia, ni en cómo se ve ni en cómo se juega.
+
+## 2026-12-23 · DJT-296 — Tiger Scissors es un cepo de rayo
+
+Primer borrador, aprobado por el usuario; sale de la ficha 3.21. *Torabasami* significa "cepo", y no hay imagen oficial.
+
+- **Un cepo de caza por víctima** (`vfxOn: targets`), a la medida de su cuerpo: abierto en el suelo (4 ticks), se levanta (2), cerrado
+  y soltando descargas (10) y se deshace (4). El daño, 8 como antes, llega al cerrarse (`damageDelayTicks: 6`).
+- Cuatro modelos y diez fotogramas. Cada mandíbula se describe de pie en `tiger_scissors_textura.py` y se inclina entera
+  sobre su bisagra. Los dientes llevan su propio giro, para que se crucen por encima de los arcos y se vean.
+- `vfxRandomYaw`: cada cepo, girado distinto. Es del código compartido y llega con `base-modelos`.
+- **Distinto del datapack, por decisión del usuario:** allí era una trampa que se dejaba en el suelo y saltaba al acercarse alguien
+  a 2 bloques, con 12 de daño. Aquí golpea al momento a todos los que haya a 4.
+
+**Falta en partida:** `tools/pruebas/djt296.json`.

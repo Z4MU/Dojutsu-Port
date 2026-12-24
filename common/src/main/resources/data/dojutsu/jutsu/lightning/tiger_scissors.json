@@ -5,5 +5,8 @@
   "affinity": { "nature": "lightning", "amount": 100 },
   "category": "lightning",
   "effect": "area",
-  "effectParams": { "radius": 4.0, "damage": 8.0 }
+  "effectParams": { "radius": 4.0, "damage": 8.0, "damageDelayTicks": 6,
+    "vfxOn": "targets", "vfxRandomYaw": true,
+    "vfxModel3d": true, "vfxModelScale": 1.5, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 20, "vfxGrow": false,
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 2 } }
 }

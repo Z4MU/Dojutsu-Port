@@ -1,0 +1,95 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/tiger_scissors",
+		"particle": "dojutsu:item/jutsu_3d/tiger_scissors"
+	},
+	"elements": [
+		{
+			"name": "suelo",
+			"from": [-12, 8.2, -12],
+			"to": [28, 8.2, 28],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [0, 5, 10, 15], "texture": "#0"},
+				"down": {"uv": [0, 5, 10, 15], "texture": "#0"}
+			}
+		},
+		{
+			"name": "trozos_0-1",
+			"from": [-2.667, 8.667, 2],
+			"to": [18.667, 26, 2],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [16, 2, 10, 8], "texture": "#0"},
+				"south": {"uv": [10, 2, 16, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "trozos_01",
+			"from": [-2.667, 8.667, 14],
+			"to": [18.667, 26, 14],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [16, 2, 10, 8], "texture": "#0"},
+				"south": {"uv": [10, 2, 16, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "trozos_1-1",
+			"from": [-2.667, 8.667, 2],
+			"to": [18.667, 26, 2],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [16, 8, 10, 14], "texture": "#0"},
+				"south": {"uv": [10, 8, 16, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "trozos_11",
+			"from": [-2.667, 8.667, 14],
+			"to": [18.667, 26, 14],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [16, 8, 10, 14], "texture": "#0"},
+				"south": {"uv": [10, 8, 16, 14], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "mandibula_a",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "mandibula_b",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "suelo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "rayos",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1, 2, 3, 4]
+		}
+	]
+}
