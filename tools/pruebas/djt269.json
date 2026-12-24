@@ -121,6 +121,7 @@
     90
    ],
    "comandos": [
+    "gamerule naturalRegeneration false",
     "gamemode survival",
     "effect give @s instant_health 1 10",
     "tp @s 0.5 200 0.5 0 0",
