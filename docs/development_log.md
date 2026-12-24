@@ -7972,3 +7972,11 @@ Con esto no queda ningun ojo de ProfTechnic. El Naka era un hueco sin tecnicas: 
 eterno, la cara y el editor de posicion ensenan la skin tal cual, sin errores (NeoForge y Fabric).
 
 Un test comprueba que son 24, de 32x32 y ninguno repetido. Pruebas: `djt381_caras` y `djt384_parpadeo`.
+
+## 2026-12-24 · DJT-386 — Los ojos ya no parpadean de lejos
+
+`EyeTexture` carga cada ojo con copias reducidas y suaves, y el juego elige segun el tamano en pantalla. A 1 y 2 bloques se ve el dibujo
+entero; desde unos 4, los aros del Rinnegan pasan a ser un disco lila. El dibujo no cambia.
+
+Medido girando, a 1080p: lo que cambia mucho de un fotograma al siguiente en el Rinnegan baja del 27 % al 0 % a 4 bloques y del 38 % al 3 %
+a 8 (NeoForge); en Fabric, 0 y 2 %. Tambien medidos el Sharingan de 3 tomoe e Indra: entre 0 y 2 %. Prueba: `djt386`.

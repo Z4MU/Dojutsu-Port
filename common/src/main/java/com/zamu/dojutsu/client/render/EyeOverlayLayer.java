@@ -63,7 +63,7 @@ public final class EyeOverlayLayer extends RenderLayer<AbstractClientPlayer, Pla
         // El propio sale de este ordenador: en el editor se mueve al instante, sin esperar al servidor (DJT-237).
         EyePlacement placement = own ? EyeAlignment.current() : shown.placement();
         Optional<RenderType> type = renderTypes.computeIfAbsent(look,
-                key -> textureOf(key).map(texture -> RenderType.beaconBeam(texture, true)));
+                key -> textureOf(key).map(texture -> RenderType.beaconBeam(EyeTexture.prepare(texture), true)));
         if (type.isEmpty()) {
             return;
         }
