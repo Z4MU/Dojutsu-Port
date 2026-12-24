@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-346 (aspas propias del Rasenshuriken)
+================================================================
+
+ESTADO: BORRADOR, sin aprobar.
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode creative
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast rasenshuriken      (1 minuto entre usos)
+
+  [ ] 1  Cuatro aspas blancas y gruesas, en gancho y con punta. No se parecen al dibujo de antes.
+  [ ] 2  Gira en el sentido del reloj visto desde arriba, con las puntas atrasadas.
+  [ ] 3  La bola del centro es la de siempre y asoma por arriba y por abajo.
+  [ ] 4  La estela sale de las puntas de las aspas.
+  [ ] 5  De canto se ve una linea blanca con la bola en medio.
+  [ ] 6  Se distingue sobre la nieve y de noche.
+  [ ] 7  Al chocar abre la cupula blanca de siempre. El dano y la velocidad no cambian.
