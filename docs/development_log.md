@@ -8056,3 +8056,8 @@ sueltan volutas, que le tapaban la cara.
 
 Llena un segundo la pantalla de todos los arrastrados, tambien la de quien lanza. Empieza ya puesto, porque el paisaje ha cambiado de golpe, y
 no cuenta el tiempo de la pantalla de carga.
+
+## 2026-12-24 · DJT-398 — Kotoamatsukami ya no ciega a los jugadores
+
+Decidido por el usuario, distinto del datapack: la victima no debe notar que esta dentro. Tampoco ve la tinta. Sigue frenandola y dandole la
+vuelta cada 2,5 segundos. A las criaturas las ciega como antes.
