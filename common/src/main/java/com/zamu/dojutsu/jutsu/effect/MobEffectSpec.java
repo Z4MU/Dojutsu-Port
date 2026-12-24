@@ -44,6 +44,20 @@ public record MobEffectSpec(String id, int seconds, int amplifier) {
         return List.copyOf(specs);
     }
 
+    /** Quita el efecto si es el que puso {@link #applyTo}: una pocion mas larga o mas fuerte se respeta. */
+    public void removeFrom(LivingEntity target) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        if (rl == null) {
+            return;
+        }
+        BuiltInRegistries.MOB_EFFECT.getHolder(rl).ifPresent(effect -> {
+            MobEffectInstance active = target.getEffect(effect);
+            if (active != null && active.getAmplifier() == amplifier && active.endsWithin(seconds * 20)) {
+                target.removeEffect(effect);
+            }
+        });
+    }
+
     /** Aplica el efecto al objetivo (ambient=true, como el {@code true} de los effect give del datapack). */
     public void applyTo(LivingEntity target) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
