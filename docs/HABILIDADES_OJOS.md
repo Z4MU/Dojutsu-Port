@@ -67,7 +67,7 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | **P3** | Capa sobre la pantalla de quien lo sufre, suave y **reducible** en opciones | S1, M3, M8, M9, RS1 | Alta la primera vez, baja después | C4; puede ir sobre `HudOverlays` |
 | **P4** | Modelo pegado a cualquier víctima | M1 y genjutsus | Media | C3 |
 | **P5** | Onda y burbuja translúcidas | R1, R2, R5 | Media | C1; la onda ya crece con `WaveGrowth` |
-| **P6** | Destello del ojo al usar la técnica; lágrima de sangre con el Mangekyō | Todas | Baja o media | Nueva: ampliar `EyeOverlayLayer` y avisar a los clientes |
+| **P6** | Destello del ojo al usar la técnica; lágrima de sangre con el Mangekyō | Todas | Baja o media | Nueva: ampliar `EyeOverlayLayer` y avisar a los clientes. No debe depender de la forma de los ojos actuales: se van a redibujar |
 
 ### Arte de ProfTechnic que el mod usa hoy, por sustituir
 
@@ -126,7 +126,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Daño | 0 | 0 |
 
 - **Se ve hoy:** 10 partículas de tinta sobre la víctima, **una sola vez**.
-- **Se oye hoy:** Sonido propio de genjutsu, fuerte y cercano, como el datapack.
+- **Se oye hoy:** Sonido de genjutsu (de ProfTechnic), fuerte y cercano, como el datapack.
 - **Desvío en cómo se ve:** el datapack repite tinta y polvo negro cada tick durante los 5 segundos.
 - **Desvío en cómo se juega:** afecta a uno solo y no a todos los que estén a 3 bloques; no exige 3 tomoe; no hay que apuntar bien.
 - **Piezas:** Existe para partículas; C3 para algo pegado a la víctima; C4 si ella debe ver algo en pantalla.
@@ -344,6 +344,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** que caiga más despacio; bajo techo, avisar o no dejar lanzarlo.
   - **Cotejo:** caer despacio acerca al datapack (2.5 segundos). Lo del techo es cierto por el código: nace 30 bloques arriba sin mirar si hay roca.
 - **Ajuste del investigador (envío 5):** proponía el modelo `meteor`. **Retirado** por la norma del usuario: modelo propio.
+- **Ajuste del investigador (envío 6):** modelo desde cero: bola de 7 capas con la cima rota, unas 22 cajas. La cara de abajo es la que se ve: cuencos casi negros separados por aristas claras. Media.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -449,6 +450,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** (ficha 3.50) un solo modelo con 6 a 8 hojas de **metal**, unos 3 bloques, que salen de detrás del lanzador y giran. Al acabar se clavan un momento. Baja o media.
   - **Cotejo:** se puede con lo que existe más C1. El datapack también usa metal.
 - **Propuesta del investigador — cómo se juega:** ningún cambio. **Cotejo:** queda por decidir la velocidad, 4 veces mayor que la original.
+- **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -493,22 +495,46 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Apagar | otra pulsación al llegar al tope | opción propia |
 
 - **Se ve hoy:** dos anillos de partículas y llamas azules; el color depende del **nivel**.
-- **Se oye hoy:** Sonido propio al encender y apagar.
+- **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
 - **Desvío en cómo se ve:** el original pone modelos 3D (costillas, esqueleto, armadura) y el color depende del **personaje**.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.52) modelos **propios**, hechos desde cero, translúcidos y con llamas. El investigador lo veía como la mejor inversión cuando contaba con los modelos originales; **ya no vale**.
-  - Etapas: 1 costillas, 2 esqueleto, 3 y 4 armadura (la 4 más grande), 5 y 6 cuerpo completo (la 5 sin alas).
-  - Color por ojo: Itachi y Fugaku naranja, Sasuke e Indra morado, Madara azul, Shisui verde, Obito azul claro. Shin, por decidir: el datapack le da el rojo del autor.
+  - Etapas, en el orden de la obra. Las cajas son una estimación:
+
+    | Etapa | Qué se ve | Cajas |
+    |---|---|---|
+    | 1 Costillas | cinco pares **flotando**, sin columna ni cabeza | 30 |
+    | 2 Esqueleto | calavera, columna, costillas y brazos; el usuario, dentro del pecho | 60 |
+    | 3 Humanoide | cuerpo con vetas de músculo, cara propia y arma | 40 |
+    | 4 Armadura | manto con capucha en forma de tengu; los ojos brillan dentro de la boca | 40 |
+    | 5 Cuerpo entero | con piernas, sin alas | sin dato |
+    | 6 Completo | samurái con hombreras de placas y dos alas de plumas | 80 |
+
+  - Una base común teñida. Por personaje cambian cabeza, arma y capucha. [L] = leído, no visto en imagen:
+
+    | Personaje | Color | Lo suyo |
+    |---|---|---|
+    | Itachi | rojo en esqueleto y armadura; naranja en humanoide y completo | espada Totsuka y espejo Yata |
+    | Sasuke | morado, contorno oscuro | cuernos, tengu de pico de cuervo, arco en la muñeca |
+    | Madara | azul | dos cuerpos unidos por la espalda [L], capucha abierta por la mitad, espadas onduladas [L] |
+    | Indra | morado rosado | ojos cuadrados, espada corta; humanoide y armadura **sin fuente** |
+    | Shisui | verde | solo sale en juegos [L]; dos filas de botones, lanza en taladro |
+    | Obito | azul claro | sin Susanoo propio [L]: se basa en el de Kakashi, que sale de sus ojos [L]; shuriken con forma de Mangekyō, sin la cicatriz |
+    | Fugaku | rojo oscuro | **sin fuente**, idea del investigador: katana simple, sin las armas de Itachi |
+    | Shin | gris ceniza | **sin fuente**, idea del investigador: cuchillas flotando |
+
+  - Obito, Fugaku y Shin: también sería fiel a la obra no darles Susanoo.
+  - Medidas y piezas completas en la ficha 3.52 de la investigación.
   - Al activar sube del suelo en medio segundo; al apagar se deshace hacia arriba.
   - En primera persona, solo contornos tenues en los bordes.
-  - **Dificultad nueva: muy alta**, el trabajo más caro del documento. Para abaratarlo: costillas y esqueleto comunes a todos,
-    cambiando solo el color (2 modelos); armadura distinta por personaje (hasta 8); cuerpo completo solo si se mantienen los niveles 5 y 6.
-    Empezar por las costillas y enseñarlas antes de seguir. Los brazos no se mueven.
-  - **Cotejo:** el color por ojo coincide con el datapack y se puede hacer ya, sin modelos. Los modelos necesitan C1 y dibujo translúcido compartido. El usuario había dejado este arte para más adelante: hay que preguntarle. Si se recupera el tope de nivel 3 del datapack, el cuerpo completo **no hace falta**.
+  - **Dificultad:** costillas y esqueleto comunes, **media**; el resto, **alta**. Todo junto es lo más caro del documento.
+    Empezar por las costillas y enseñarlas antes de seguir. No hay esqueleto animado: solo un balanceo leve y las llamas.
+  - **Cotejo:** el color por personaje se puede hacer ya, sin modelos. El datapack también lo cambia por personaje, pero estos tonos son de la obra: Fugaku y Shin no coinciden con él. Los modelos necesitan C1 y dibujo translúcido compartido. El usuario había dejado este arte para más adelante: hay que preguntarle. Si se recupera el tope de nivel 3 del datapack, el cuerpo completo **no hace falta**.
 - **Propuesta del investigador — cómo se juega:** ningún cambio de entrada. Atacar con brazo o espada sería otra tanda.
   - **Cotejo:** antes hay que decidir el nivel máximo (§2).
 - **Ajuste del investigador (envío 5):** quitar la invulnerabilidad. Mientras el usuario no reabra el arte del Susanoo, hacer solo el color por personaje.
+- **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_*` de los 8 personajes, normal y eterno. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -559,7 +585,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 | Daño | 0 | 0 |
 
 - **Se ve hoy:** 20 partículas de portal.
-- **Se oye hoy:** Sonido propio.
+- **Se oye hoy:** Sonido específico de la técnica (de ProfTechnic).
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** hoy solo atrae a quien ya está cerca: pierde su utilidad. Cobra aunque no haya nadie.
 - **Piezas:** Existe para el arrastre (`AbilityAnchor`); C1 y C5.
@@ -587,7 +613,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 | Quién | cualquier Rinnegan | solo el de 6 tomoe |
 
 - **Se ve hoy:** 30 partículas de portal, solo donde estabas.
-- **Se oye hoy:** Sonido propio.
+- **Se oye hoy:** Sonido específico de la técnica (de ProfTechnic).
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** el intercambio es lo que hace en Naruto, pero no está en el datapack: conviene que el usuario lo confirme. Sin caída lenta puedes matarte.
 - **Piezas:** Existe + C1.
@@ -623,6 +649,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** apuntar al objetivo en vez de centrarse en uno mismo. No poner bloques de verdad.
   - **Cotejo:** apuntar y encerrar acercan al datapack. No usar bloques es más seguro y evita romper el mundo.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
+- **Ajuste del investigador (envío 6):** núcleo negro con halo blanco y 12 a 16 losas que aparecen por fotogramas. No copiar la estructura `.nbt`.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -677,6 +704,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** 3 a 5 misiles en abanico con el mismo daño total, sin el azar entre tres armas.
   - **Cotejo:** se desvía del datapack, que lanza un disparo y elige arma al azar. Lo decide el usuario. Un solo misil con modelo propio no cambia el juego.
 - **Ajuste del investigador (envío 5):** recuperar la espera. Si se quieren las tres armas, mejor elegirla que al azar; la energía azul claro coincide con el anime.
+- **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -694,7 +722,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 | Llegada al End | **tus coordenadas** | **siempre (0, 68, 0)** |
 
 - **Se ve hoy:** partículas de portal al salir; nada al llegar.
-- **Se oye hoy:** Sonido propio.
+- **Se oye hoy:** Sonido específico de la técnica (de ProfTechnic).
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** **probable fallo grave en el End**, ver §2. En el Nether usa tus coordenadas igual que el original: puedes salir dentro de roca.
 - **Piezas:** Existe + C1; C4 opcional.
@@ -752,6 +780,7 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Existe: parecido a los kunais. Falta el modelo, propio.
 - **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo **propio** y muy sencillo. Baja: el investigador la portaría la primera.
 - **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
+- **Ajuste del investigador (envío 6):** vara negra mate, 3 o 4 cajas. Baja.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -763,6 +792,7 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Igual que R4. Hacerla con ella.
 - **Propuesta del investigador — cómo se ve:** el mismo efecto de R4, más grande y sin arte nuevo. Hacerla con R4.
 - **Propuesta del investigador — cómo se juega:** como el datapack.
+- **Ajuste del investigador (envío 6):** como R4, con las mismas losas.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -783,8 +813,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Qué hace y números:** 30 de chakra, espera 600. Te lleva a tu cama, o a un sitio al azar entre 50 y 100 bloques.
 - **Qué se ve y se oye en el datapack:** 10 grullas de papel que caen en 3D; sonido del Rinnegan.
 - **Piezas:** C1. Exige antes la variante del ojo.
-- **Propuesta del investigador — cómo se ve:** diez grullas **rojas** brillantes que bajan flotando. Modelo **propio**. Media. Es de Urashiki.
+- **Propuesta del investigador — cómo se ve:** diez grullas **rojas** brillantes que bajan flotando. Modelo **propio**. Es de Urashiki.
 - **Propuesta del investigador — cómo se juega:** que salte al **recibir un golpe**. **Cotejo:** en el datapack se lanza a mano y te lleva a la cama o a un sitio al azar.
+- **Ajuste del investigador (envío 6):** papel rojo translúcido y encendido, dobleces rosa claro, unas 7 cajas. Baja.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -842,18 +873,20 @@ Une el orden del investigador con los fallos encontrados aquí.
 | Tanda | Qué | Fichas | Código compartido | Dificultad |
 |---|---|---|---|---|
 | **0. Fallos** | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi y Bansho Ten'in cobran sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No | Baja |
-| **1. Mejoras sin modelos** | Polvo, líneas y parpadeos con partículas; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 | P6 solo para el destello | Baja |
-| **2. Modelos propios pequeños** | Misil, hojas de metal, meteorito y columna de luz: quitan 4 de las 7 bolas de nieve. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
-| **3. Llama negra** | P1. Quita otras 2 bolas de nieve | M1, M2, M7 | C1, C2, C3 | Media-alta |
-| **4. Remolino** | P2. Quita la última bola de nieve | M4, M5, M11 | C1 | Media |
+| **1. Mejoras sin modelos** | Polvo, líneas y parpadeos con partículas; cambiar las bolas de nieve por partículas de Minecraft hasta que haya modelo; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 y las 7 bolas de nieve | P6 solo para el destello | Baja |
+| **2. Modelos propios pequeños** | Misil, hojas de metal, meteorito y columna de luz. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
+| **3. Llama negra** | P1 | M1, M2, M7 | C1, C2, C3 | Media-alta |
+| **4. Remolino** | P2 | M4, M5, M11 | C1 | Media |
 | **5. Ojos y sonidos propios** | Redibujar 23 ojos y sustituir 9 sonidos. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
-| **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
-| **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
-| **9. Susanoo en 3D** | Desde cero y por etapas: costillas, esqueleto, armaduras, cuerpo completo | M12 | C1, dibujo translúcido | **Muy alta** |
+| **7. Susanoo, primera parte** | Costillas y esqueleto comunes, teñidos por personaje. Solo si el usuario reabre ese arte | M12 | C1, dibujo translúcido | Media |
+| **8. Burbuja** | P5 | R1, R5 | C1, absorción (dibujo translúcido, ya de la 7) | Media-alta |
+| **9. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
+| **10. Susanoo, resto** | Humanoide y armadura de Itachi y Sasuke, después Madara y los demás; el completo, al final | M12 | C1, dibujo translúcido | **Alta, y mucha cantidad** |
 
-La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario. El Susanoo pasa de la 2 a la última: era
-barato solo porque se contaba con los modelos de ProfTechnic. Mientras tanto se queda con su color por personaje (tanda 1).
+La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario. El Susanoo se parte en dos: las costillas y el
+esqueleto sirven para los ocho Mangekyō y salen a cuenta antes; el resto es lo más caro. Mientras tanto lleva solo su color (tanda 1).
+El investigador coincide en este orden; solo junta la 8, la 9 y la 10, y no incluía la 5 (ojos y sonidos).
 
 ### Decisiones que faltan
 
@@ -861,7 +894,7 @@ barato solo porque se contaba con los modelos de ProfTechnic. Mientras tanto se 
 2. Si se recupera cómo se juega el datapack en lo que más se aleja: apuntar en R2 y R4, absorber en R5, la llama pegada en M1.
 3. Si los genjutsus (S1, M3) exigen mirar a la víctima.
 4. Nivel máximo del Susanoo: 3 como el datapack, o 6 sin llegar a ser invulnerable.
-5. Si se hace el Susanoo en 3D desde cero, sabiendo que es lo más caro, y qué forma llevan Obito, Fugaku y Shin.
+5. Si se hace el Susanoo en 3D desde cero, sabiendo que es lo más caro; si Obito, Fugaku y Shin lo llevan, y si el humanoide va antes que la armadura.
 6. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
 7. Si Control de llama gana la barrera de picos (habilidad nueva).
 8. Qué se porta de §8, y confirmar que Bakuhatsu y Yatagarasu se descartan.
@@ -879,3 +912,4 @@ barato solo porque se contaba con los modelos de ProfTechnic. Mientras tanto se 
 | 2026-12-23 | Investigador | M1-M12, R1-R6, RS1, S3, F5, F6 | Envío 5: correcciones y ajustes. Registrado; sin decisión del usuario |
 | 2026-12-23 | Usuario, transmitido por el hub | todas | **Norma: no se reutiliza arte de ProfTechnic.** Retirados sus modelos de las propuestas, marcado lo suyo que ya usa el mod y rehecho el orden de §9 |
 | 2026-12-23 | Hub | F10, F11 | Descartadas a propuesta nuestra; falta que el usuario lo confirme |
+| 2026-12-23 | Investigador | M6, M10, M12, R4, R6, F4, F5, F7, orden | Envío 6: modelos desde cero, Susanoo reescrito y orden nuevo. Registrado y cotejado; sin decisión del usuario |
