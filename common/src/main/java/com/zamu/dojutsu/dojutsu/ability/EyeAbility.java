@@ -29,6 +29,19 @@ public interface EyeAbility {
         return 0;
     }
 
+    /** Espera propia segun el ojo que la lanza: casi siempre es la misma. */
+    default int cooldownTicks(String eyeId) {
+        return cooldownTicks();
+    }
+
+    /**
+     * Pausa comun del Rinnegan ({@code d.rin_timer}, DJT-351): ticks que esta habilidad deja sin poder lanzar
+     * <b>ninguna</b> de las que tambien declaran pausa. 0 = no participa: ni la provoca ni la respeta.
+     */
+    default int sharedCooldownTicks(String eyeId) {
+        return 0;
+    }
+
     /**
      * Precondicion de "hay algo que hacer": {@code false} aborta el cast <b>sin cobrar</b> chakra ni fatiga
      * ("Nothing nearby"). Por defecto {@code true} (AoE, auto-buff, proyectil y punto de mira siempre aplican).

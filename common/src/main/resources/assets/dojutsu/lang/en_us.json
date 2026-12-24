@@ -40,6 +40,7 @@
   "tenseigan.dojutsu.chakra_mode.on": "[Tenseigan Chakra Mode]: Activated",
   "tenseigan.dojutsu.chakra_mode.off": "[Tenseigan Chakra Mode]: Deactivated",
   "ability.dojutsu.no_target": "Nothing nearby",
+  "ability.dojutsu.on_cooldown": "%s: ready in %s s",
   "screen.dojutsu.awaken_eternal": "Awaken Eternal Mangekyo",
   "eternal.dojutsu.awakened": "You have awoken the Eternal Mangekyo Sharingan!",
   "eternal.dojutsu.already": "You have already awoken the Eternal Mangekyo Sharingan.",

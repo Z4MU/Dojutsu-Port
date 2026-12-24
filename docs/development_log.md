@@ -7601,3 +7601,11 @@ datapack, para todos los arrastrados. Nether y Overworld no cambian.
 
 **Para probar:** `/dojutsudojutsu cast <habilidad>` la elige y la lanza por el camino real, y `clearcd` olvida sus esperas.
 Escenas en `tools/pruebas/djt350.json` y, con dos jugadores, `djt350_dos.json`; cubren DJT-350 a DJT-355.
+
+## 2026-12-24 · DJT-351 — Las técnicas del Rinnegan vuelven a tener espera
+
+- Cada una tiene la suya y, además, una pausa común que frena a las otras (`d.rin_timer`). Propia + común, en ticks: Shinra Tensei
+  200 + 40 (en el Rinne Sharingan, solo 300 comunes), Bansho Ten'in 300 + 40, Amenotejikara 210 + 60, Chibaku Tensei 600 + 60,
+  Preta 200 + 60, Asura 200 + 40.
+- **Aviso nuevo:** lanzar antes de tiempo dice cuántos segundos faltan. El datapack tachaba el nombre; el mod no decía nada. Vale para
+  las habilidades oculares que llevan espera en el servicio común; con menos de un segundo no sale.
