@@ -8357,7 +8357,7 @@ viento en el canon: es propuesta del investigador (ficha 3.10). Segundo borrador
   las 140 de siempre tapaban el modelo.
 - `tools/modelos/viento.py`: piezas comunes de DJT-267, 268 y 269.
 
-**Pendiente:** verlo en partida (`tools/pruebas/djt268.json`), sobre todo en la nieve, donde las cintas son finas.
+Visto en los dos loaders (`tools/pruebas/djt268.json`), probado y aprobado por el usuario. **Cerrado.**
 
 ## 2026-12-23 · DJT-341 — Un buff que sube de golpe
 
@@ -8380,12 +8380,13 @@ Un anillo denso a ras de suelo con el borde en jirones, dos aros finos a trozos 
 final el anillo se rompe y sale hacia fuera. Se queda en el punto de salida. Modelos 3307 y 13071 a 13074. La guía es Boruto Stream
 (ficha 3.8). Segundo borrador, aprobado por el usuario.
 
-- **Cómo se juega, a elección del usuario: como el datapack.** Sube 10 bloques de golpe (`riseBlocks`, DJT-341), caída lenta 3 s y 20
+- **Cómo se juega, a elección del usuario: casi como el datapack.** Sube 10 bloques de golpe (`riseBlocks`, DJT-341), caída lenta y 20
   ticks entre usos. Antes: salto 4 y caída lenta 6 s, 100 ticks. Con el sonido que faltaba.
 - **Se aparta del datapack** en que para bajo los techos. Se puede encadenar en el aire, como allí.
-- La caída lenta dura 3 s: si se encadenan varios, el final de la caída es normal y puede quitar vida. El datapack hace lo mismo.
+- **Desvío del datapack, decidido por el usuario:** la caída lenta dura hasta tocar el suelo (`effectsUntilLanding`, DJT-344), no 3 s.
+  Con 3 s, tres impulsos seguidos quitaban 11 de vida y cuatro mataban.
 
-**Pendiente:** verlo en partida (`tools/pruebas/djt269.json`).
+El dibujo, visto y aprobado por el usuario. **Pendiente:** ver en partida la caída hasta el suelo (`tools/pruebas/djt269.json`).
 
 ## 2026-12-23 · DJT-267 — Vacuum Wave, un corte de aire que da la vuelta
 
@@ -8400,7 +8401,7 @@ grados vacíos. En cada víctima, cinco rayas desiguales que suben tras ella. Mo
   `vfxTarget`, DJT-342). En el datapack subían todas a la vez. Con el sonido que faltaba.
 - Un test comprueba que el filo acaba en el borde del área: si se cambia la escala o el radio, dejarían de coincidir.
 
-**Pendiente:** verlo en partida (`tools/pruebas/djt267.json`), sobre todo que el giro vaya suave.
+Visto en los dos loaders (`tools/pruebas/djt267.json`), probado y aprobado por el usuario. **Cerrado.**
 
 ## 2026-12-23 · DJT-343 — Menos nubes en el teletransporte de viento
 

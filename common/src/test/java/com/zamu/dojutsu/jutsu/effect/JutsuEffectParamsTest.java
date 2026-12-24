@@ -146,6 +146,7 @@ class JutsuEffectParamsTest {
         BuffEffect.Params p = BuffEffect.Params.parse(effectParams("wind/propelling_winds"));
         assertEquals(10.0D, p.riseBlocks());   // tp @s ~ ~10 ~
         assertEquals(List.of(new MobEffectSpec("minecraft:slow_falling", 3, 0)), p.effects());
+        assertTrue(p.untilLanding()); // el datapack la deja en 3 s; hasta el suelo por decision del usuario (DJT-344)
     }
 
     /** La onda golpea cuando el filo llega: dibujo y radio tienen que acabar en el mismo sitio (DJT-267). */
