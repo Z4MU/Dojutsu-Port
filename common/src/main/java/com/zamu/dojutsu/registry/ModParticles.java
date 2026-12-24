@@ -21,6 +21,11 @@ public final class ModParticles {
             PARTICLES.register(DojutsuMod.id("chakra_debug"), () -> new SimpleParticleType(false) {
             });
 
+    /** Letra roja que viaja del ninja copiado a los ojos de quien copia (DJT-360). */
+    public static final RegistryEntry<SimpleParticleType> COPIED_SIGN =
+            PARTICLES.register(DojutsuMod.id("copied_sign"), () -> new SimpleParticleType(false) {
+            });
+
     private ModParticles() {
     }
 

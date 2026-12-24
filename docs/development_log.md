@@ -8473,3 +8473,38 @@ sonidos se quedan por ahora. Las nuevas salen de la descripción del investigado
 - **Revisados los demás modelos de viento (DJT-260 a 269):** ninguno lee imágenes de fuera; todas sus texturas las pintan sus scripts.
 
 Visto en los dos loaders (`tools/pruebas/djt346.json`), probado y aprobado por el usuario en partida. **Cerrado.**
+
+## 2026-12-24 · DJT-356 — El Susanoo lleva el color de su personaje
+
+Los anillos y las llamas toman el color del Mangekyo (`SusanooPalette`): antes dependía del nivel y las llamas eran siempre azules. El de
+Itachi es rojo, y naranja en las etapas 4 y 6. Con el Rinne Sharingan manda el Mangekyo que despertó el jugador, como en el datapack; si no
+consta, el de Sasuke.
+
+`EyeFx` manda las partículas jugador a jugador y se calla las que caerían pegadas a sus ojos; lo usan DJT-356 a DJT-360.
+Escenas: `tools/pruebas/djt356.json` y, con dos jugadores, `djt356_dos.json`.
+
+## 2026-12-24 · DJT-357 — Shinra Tensei levanta el suelo en vez de estallar
+
+Un anillo de trozos del bloque pisado y rayas de aire, de dentro afuera en 0.3 segundos. Sustituye a ocho explosiones. El empuje, el daño
+y el radio no cambian, y no rompe terreno.
+
+## 2026-12-24 · DJT-358 — Se ve a quién atrae Bansho Ten'in y que Amenotejikara es un cambio
+
+- Bansho Ten'in: líneas claras del objetivo a la mano y polvo bajo sus pies.
+- Amenotejikara: parpadeo morado oscuro con el bulto de cada uno, en los dos sitios a la vez.
+
+## 2026-12-24 · DJT-359 — Siete habilidades oculares dejan de ser una bola de nieve
+
+`NinjaProjectile.withoutItem()` no dibuja nada y las pintan sus partículas, hasta que tengan modelo:
+
+- Control de llama: onda negra. Hinokagutsuchi: bola de llama negra, sin el azul.
+- Chakra Blades: esquirlas de metal girando. Phase Shift: discos de espiral gris al salir, viajar y llegar.
+- Beams of Light: haz blanco y dorado. Camino Asura: punta de metal, llama y humo.
+- Tengai Shinsei: masa de cascotes de unos 7 bloques, sin fuego. **Límite:** de lejos parece una nube; la roca necesita su modelo.
+
+Velocidad, daño y alcance no cambian.
+
+## 2026-12-24 · DJT-360 — Al copiar un jutsu, letras rojas salen del ninja copiado
+
+Van de él a los ojos de quien copia, en algo más de medio segundo. Las ven todos menos el copiado: nadie le avisa. Partícula propia
+(`copied_sign`) con las letras de Minecraft, registrada en los dos loaders.

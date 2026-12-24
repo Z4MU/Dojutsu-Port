@@ -1,6 +1,8 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import java.util.List;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +27,11 @@ public final class ShinraTenseiAbility implements EyeAbility {
     private static final double PUSH_HORIZONTAL = 1.6;
     private static final double PUSH_VERTICAL = 0.5;
     private static final float DAMAGE = 4.0f;
+
+    /** Lo que tarda el polvo en llegar al borde: 0.3 segundos. El golpe es inmediato. */
+    private static final int WAVE_TICKS = 6;
+    private static final int SPOKES = 18;
+    private static final DustParticleOptions STREAK = EyeFx.dust(0xD9D4C8, 0.7F);
 
     @Override
     public int chakraCost() {
@@ -62,6 +69,31 @@ public final class ShinraTenseiAbility implements EyeAbility {
             EyeAbilityEffects.impulse(target, push);
             EyeAbilityEffects.damage(level, caster, target, DAMAGE);
         }
-        level.sendParticles(ParticleTypes.EXPLOSION, origin.x, origin.y + 1, origin.z, 8, RADIUS / 2, 1, RADIUS / 2, 0);
+        EyeFx.overTicks(level, caster, WAVE_TICKS, tick -> drawWave(level, origin, RADIUS * tick / WAVE_TICKS));
+    }
+
+    /**
+     * La fuerza no se ve: se ve lo que empuja (DJT-357). Un anillo que levanta el suelo que pisa y rayas de aire hacia
+     * fuera. Antes eran ocho explosiones, y aqui no estalla nada.
+     */
+    private static void drawWave(ServerLevel level, Vec3 origin, double radius) {
+        int chips = (int) (12 + radius * 8);
+        for (int i = 0; i < chips; i++) {
+            double angle = Math.PI * 2.0D * i / chips;
+            Vec3 out = new Vec3(Math.cos(angle), 0.0D, Math.sin(angle));
+            Vec3 at = origin.add(out.scale(radius));
+            EyeFx.groundChip(level, at, out.add(0.0D, 0.6D, 0.0D));
+            if (i % 3 == 0) {
+                EyeFx.show(level, ParticleTypes.POOF, at.add(0.0D, 0.2D, 0.0D), out.scale(0.25D));
+            }
+        }
+        for (int i = 0; i < SPOKES; i++) {
+            double angle = Math.PI * 2.0D * i / SPOKES;
+            Vec3 out = new Vec3(Math.cos(angle), 0.0D, Math.sin(angle));
+            double height = 0.6D + i % 3 * 0.5D;
+            for (int step = 0; step < 4; step++) {
+                EyeFx.show(level, STREAK, origin.add(out.scale(radius - step * 0.25D)).add(0.0D, height, 0.0D));
+            }
+        }
     }
 }

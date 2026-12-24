@@ -2,14 +2,16 @@ package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.items.JutsuItem;
 import com.zamu.dojutsu.jutsu.LastCastRegistry;
+import com.zamu.dojutsu.registry.ModParticles;
 import java.util.Comparator;
 import java.util.Optional;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -35,6 +37,10 @@ public final class CopyJutsuAbility implements EyeAbility {
     private static final int COOLDOWN_TICKS = 200; // sin cd propio en el datapack; acota el spam de la consulta
     private static final double SIGHT_RADIUS = 20.0;
 
+    /** Ticks soltando letras. Cada una tarda ocho en llegar: en total, algo mas de medio segundo. */
+    private static final int READ_TICKS = 5;
+    private static final int SIGNS_PER_TICK = 7;
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -58,7 +64,7 @@ public final class CopyJutsuAbility implements EyeAbility {
             caster.sendSystemMessage(Component.translatable("ability.dojutsu.copy_jutsu.hand_not_empty"));
             return;
         }
-        Optional<String> seen = nearestCopyableJutsu(caster, level);
+        Optional<LastCastRegistry.CastRecord> seen = nearestCopyableJutsu(caster, level);
         if (seen.isEmpty()) {
             caster.sendSystemMessage(Component.translatable("ability.dojutsu.copy_jutsu.nothing_seen"));
             return;
@@ -67,14 +73,14 @@ public final class CopyJutsuAbility implements EyeAbility {
     }
 
     /** El jutsu del cast copiable más cercano al observador (vivo, en su dimensión, radio 20), o vacío. */
-    private static Optional<String> nearestCopyableJutsu(ServerPlayer caster, ServerLevel level) {
+    private static Optional<LastCastRegistry.CastRecord> nearestCopyableJutsu(ServerPlayer caster, ServerLevel level) {
         Vec3 pos = caster.position();
         return LastCastRegistry.recentCastsNear(level, pos, SIGHT_RADIUS, caster.getUUID()).stream()
-                .min(Comparator.comparingDouble(record -> record.position().distanceToSqr(pos)))
-                .map(LastCastRegistry.CastRecord::jutsuId);
+                .min(Comparator.comparingDouble(record -> record.position().distanceToSqr(pos)));
     }
 
-    private static void copy(ServerPlayer caster, ServerLevel level, String jutsuId) {
+    private static void copy(ServerPlayer caster, ServerLevel level, LastCastRegistry.CastRecord seen) {
+        String jutsuId = seen.jutsuId();
         PlayerNinjaData data = NinjaData.get(caster);
         Component jutsuName = Component.translatable("jutsu.dojutsu." + jutsuId);
         if (data.jutsu().knows(jutsuId)) {
@@ -87,7 +93,22 @@ public final class CopyJutsuAbility implements EyeAbility {
             caster.drop(stack, false);
         }
         caster.sendSystemMessage(Component.translatable("ability.dojutsu.copy_jutsu.copied", jutsuName));
-        Vec3 pos = caster.position();
-        level.sendParticles(ParticleTypes.ENCHANT, pos.x, pos.y + 1.5, pos.z, 30, 0.5, 0.5, 0.5, 0.5);
+        EyeFx.overTicks(level, caster, READ_TICKS, tick -> drawReading(level, caster, seen));
+    }
+
+    /**
+     * Las letras salen en rojo del ninja copiado y llegan a los ojos de quien copia (DJT-360), para que se vea de quien
+     * era el jutsu. Si ya no esta, salen de donde lo lanzo. <b>El copiado no las ve</b>: nadie le avisa.
+     */
+    private static void drawReading(ServerLevel level, ServerPlayer caster, LastCastRegistry.CastRecord seen) {
+        Entity copied = level.getEntity(seen.caster());
+        Vec3 from = copied != null ? copied.getBoundingBox().getCenter() : seen.position().add(0.0D, 1.0D, 0.0D);
+        Vec3 eyes = caster.getEyePosition();
+        Vec3 end = eyes.add(from.subtract(eyes).normalize().scale(0.7D)); // no se le echan encima
+        for (int i = 0; i < SIGNS_PER_TICK; i++) {
+            Vec3 start = EyeFx.near(level, from, 0.5D, 0.7D);
+            EyeFx.show(level, ModParticles.COPIED_SIGN.get(), start, EyeFx.near(level, end, 0.15D, 0.1D).subtract(start),
+                    viewer -> !viewer.getUUID().equals(seen.caster()));
+        }
     }
 }

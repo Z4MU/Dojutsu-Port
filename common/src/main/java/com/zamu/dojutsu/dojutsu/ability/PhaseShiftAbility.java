@@ -1,7 +1,8 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -35,6 +36,11 @@ public final class PhaseShiftAbility implements EyeAbility {
     private static final float PROJECTILE_SPEED = 2.0f;
     private static final int SLOW_FALLING_TICKS = 100; // slow_falling al reaparecer
 
+    private static final int SPIRAL_ARMS = 4;
+    private static final double DISC_RADIUS = 1.2D;
+    private static final DustParticleOptions GRAY = EyeFx.dust(0x5E5E64, 0.6F);
+    private static final DustParticleOptions PALE = EyeFx.dust(0xB4B4BA, 0.6F);
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -57,6 +63,7 @@ public final class PhaseShiftAbility implements EyeAbility {
         // Un solo disparo del salto, lo provoque el fin del vuelo o un choque antes de tiempo.
         java.util.concurrent.atomic.AtomicBoolean shifted = new java.util.concurrent.atomic.AtomicBoolean();
         NinjaProjectile rift = NinjaProjectile.create(level, caster)
+                .withoutItem()
                 .withGravity(0.0)
                 .withLifetime(TRAVEL_TICKS)
                 .withFlightTick(projectile -> travel(caster, projectile, shifted))
@@ -75,7 +82,7 @@ public final class PhaseShiftAbility implements EyeAbility {
             return;
         }
         Vec3 pos = rift.position();
-        level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.x, pos.y, pos.z, 12, 0.3, 0.3, 0.3, 0.05);
+        drawSpiral(level, rift.getBoundingBox().getCenter(), rift.getDeltaMovement(), 0.5D);
         if (rift.tickCount >= TRAVEL_TICKS - 1) {
             shiftOnce(caster, pos, shifted);
         }
@@ -94,14 +101,23 @@ public final class PhaseShiftAbility implements EyeAbility {
         if (!(caster.level() instanceof ServerLevel level) || caster.isRemoved()) {
             return;
         }
-        poof(level, caster.position());
+        Vec3 facing = caster.getLookAngle().multiply(1.0D, 0.0D, 1.0D);
+        drawSpiral(level, caster.position().add(0.0D, 1.0D, 0.0D), facing, DISC_RADIUS);
         caster.teleportTo(destination.x, destination.y, destination.z);
         caster.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SLOW_FALLING_TICKS, 1, true, false));
-        poof(level, destination);
+        drawSpiral(level, destination.add(0.0D, 1.0D, 0.0D), facing, DISC_RADIUS);
         level.playSound(null, caster.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.2f);
     }
 
-    private static void poof(ServerLevel level, Vec3 pos) {
-        level.sendParticles(ParticleTypes.PORTAL, pos.x, pos.y + 1, pos.z, 30, 0.4, 0.6, 0.4, 0.3);
+    /** Disco plano de espiral gris (DJT-359): uno donde se va, uno pequeno viajando y otro donde llega. */
+    private static void drawSpiral(ServerLevel level, Vec3 center, Vec3 axis, double radius) {
+        int points = (int) (radius * 22.0D);
+        for (int arm = 0; arm < SPIRAL_ARMS; arm++) {
+            for (int i = 1; i <= points; i++) {
+                double out = (double) i / points;
+                double angle = Math.PI * 2.0D * arm / SPIRAL_ARMS + out * 4.0D;
+                EyeFx.show(level, arm % 2 == 0 ? GRAY : PALE, EyeFx.around(center, axis, angle, out * radius));
+            }
+        }
     }
 }

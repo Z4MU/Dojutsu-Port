@@ -7,8 +7,11 @@ import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
+import com.zamu.dojutsu.client.particle.CopiedSignParticle;
 import com.zamu.dojutsu.registry.ModEntities;
+import com.zamu.dojutsu.registry.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.renderer.entity.NoopRenderer;
@@ -40,6 +43,8 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.EARTH_GOLEM.get(), EarthGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         EntityRendererRegistry.register(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.COPIED_SIGN.get(),
+                CopiedSignParticle::provider); // DJT-360
         // El dojutsu sobre la cara (F11/DJT-248), en los dos modelos de jugador: brazos anchos y finos.
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof PlayerRenderer playerRenderer) {
