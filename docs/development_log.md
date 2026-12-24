@@ -7491,3 +7491,11 @@ Como en el datapack, a peticion del usuario, para Wind Torpedo, Rising Water Sli
 - `"lifetimeByAffinity": true`: dura 1/5, 2/5... de `lifetimeTicks` segun la afinidad (tramos de 400; entera desde 1600). Un shinobi
   de la IA no tiene afinidad y usa la duracion entera.
 - `"impactGust": true`: un aro de aire al chocar.
+
+## 2026-12-23 · DJT-332 — Muros que salen del suelo columna a columna
+
+Para Earth Wall (DJT-275). En la familia `structure`, `"rise"`: un modelo por columna que sube y se para en su altura; al llegar
+aparecen sus bloques. `tiers` da el ancho y las filas segun la afinidad (3, 5 y 7 de ancho en el datapack) y `delays` lo que espera
+cada columna. Empieza en la fila de los pies: el del datapack dejaba un hueco por debajo.
+
+`"needsGround": true`, en cualquier familia: hay que tener los pies en el suelo; si no, avisa y no cobra.
