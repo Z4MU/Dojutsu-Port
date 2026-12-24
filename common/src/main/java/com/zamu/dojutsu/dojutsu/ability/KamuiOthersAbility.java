@@ -64,10 +64,15 @@ public final class KamuiOthersAbility implements EyeAbility {
         KamuiMark mark = mark(context); // canApply ya lo comprobo
         ServerLevel to = context.level().getServer().getLevel(mark.dimension());
         List<LivingEntity> targets = targets(context);
-        KamuiAbility.KamuiEffects.poof(context.caster());
+        KamuiAbility.sound(context.caster());
         for (LivingEntity target : targets) {
+            KamuiVfx.leaveByChest(target);
             target.stopRiding(); // montado, volveria con su montura
             target.teleportTo(to, mark.pos().x, mark.pos().y, mark.pos().z, Set.of(), target.getYRot(), target.getXRot());
+            // a otra dimension una criatura llega como una entidad nueva: hay que buscarla
+            if (to.getEntity(target.getUUID()) instanceof LivingEntity arrived && arrived.isAlive()) {
+                KamuiVfx.arriveByChest(arrived);
+            }
         }
     }
 

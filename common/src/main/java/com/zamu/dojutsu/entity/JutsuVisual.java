@@ -113,6 +113,59 @@ public class JutsuVisual extends Entity {
         entityData.set(DATA_ANIMATION, tag);
     }
 
+    /** Plano y siempre de cara a quien lo mira, tambien desde arriba, girando sobre si mismo como una rueda (DJT-379). */
+    public void wheel(float degreesPerTick) {
+        put(tag -> tag.putFloat("wheel", degreesPerTick));
+    }
+
+    public boolean isWheel() {
+        return entityData.get(DATA_ANIMATION).contains("wheel");
+    }
+
+    public float wheelDegrees(float age) {
+        return age * entityData.get(DATA_ANIMATION).getFloat("wheel");
+    }
+
+    /** Se encoge si la camara esta dentro: pegado a la cara taparia la vista entera (DJT-379). */
+    public void clearNearCamera() {
+        put(tag -> tag.putBoolean("clear", true));
+    }
+
+    public boolean isClearNearCamera() {
+        return entityData.get(DATA_ANIMATION).getBoolean("clear");
+    }
+
+    /**
+     * Quien llega aparece de golpe donde esta el servidor (DJT-379). Minecraft lleva a los demas de un sitio a otro en tres
+     * ticks, y se veia a quien viaja cruzar el aire.
+     */
+    public void snap(LivingEntity arriving) {
+        put(tag -> {
+            tag.putInt("snap", arriving.getId());
+            tag.putDouble("snapX", arriving.getX());
+            tag.putDouble("snapY", arriving.getY());
+            tag.putDouble("snapZ", arriving.getZ());
+        });
+    }
+
+    private void snapArriving() {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        if (tag.contains("snap") && level().getEntity(tag.getInt("snap")) instanceof LivingEntity arriving
+                && !arriving.isControlledByLocalInstance()) {
+            arriving.moveTo(tag.getDouble("snapX"), tag.getDouble("snapY"), tag.getDouble("snapZ"));
+        }
+    }
+
+    /** Sus fotogramas salen del ultimo al primero: la misma tecnica, deshaciendose (DJT-379). */
+    public void playBackwards() {
+        put(tag -> tag.putBoolean("backwards", true));
+    }
+
+    /** Fotograma que toca, contando que vaya del reves. */
+    public int ordered(int frame) {
+        return entityData.get(DATA_ANIMATION).getBoolean("backwards") ? animation().frames() - 1 - frame : frame;
+    }
+
     public boolean facesViewer() {
         return entityData.get(DATA_ANIMATION).getBoolean("facing");
     }
@@ -293,6 +346,9 @@ public class JutsuVisual extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide && tickCount == 1) {
+            snapArriving();
+        }
         if (!level().isClientSide && tickCount >= lifetime()) {
             discard();
         }

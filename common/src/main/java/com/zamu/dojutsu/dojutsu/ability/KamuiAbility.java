@@ -5,8 +5,6 @@ import com.zamu.dojutsu.core.NinjaSfx;
 import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.state.KamuiMark;
 import java.util.Optional;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -71,10 +69,12 @@ public final class KamuiAbility implements EyeAbility {
         ServerPlayer caster = context.caster();
         KamuiMark mark = mark(caster).orElseThrow(); // canApply ya lo comprobo
         Vec3 to = KamuiArrival.landing(caster, mark).orElse(mark.pos()); // mismo tick, mismo sitio
-        KamuiEffects.poof(caster);
+        KamuiVfx.leaveByEye(caster);
+        sound(caster);
         caster.teleportTo(caster.server.getLevel(mark.dimension()), to.x, to.y, to.z, mark.yaw(), mark.pitch());
         caster.resetFallDistance(); // si no, quien iba cayendo se mata al llegar
-        KamuiEffects.poof(caster);
+        KamuiVfx.arriveByEye(caster);
+        sound(caster);
     }
 
     static Optional<KamuiMark> mark(ServerPlayer caster) {
@@ -93,21 +93,11 @@ public final class KamuiAbility implements EyeAbility {
         return ChakraService.has(NinjaData.get(caster), CHAKRA) ? null : "ability.dojutsu.kamui.no_chakra";
     }
 
-    /** Efectos de Kamui (sonido y particulas), comunes con {@link KamuiOthersAbility}. */
-    static final class KamuiEffects {
-        private KamuiEffects() {
-        }
-
-        /**
-         * {@code kamui_tp}: {@code entity.enderman.teleport master @a[distance=..5] ~ ~ ~ 0.8 0} — a <b>tono 0</b>, que le
-         * da el timbre grave y hueco, y por el canal <b>master</b> (F10/DJT-227). El datapack lo toca en el origen y en el
-         * destino; por eso {@code poof} se llama dos veces.
-         */
-        static void poof(ServerPlayer at) {
-            ServerLevel level = at.serverLevel();
-            Vec3 pos = at.position();
-            NinjaSfx.at(at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.MASTER, 0.8F, 0.0F, 5.0D);
-            level.sendParticles(ParticleTypes.PORTAL, pos.x, pos.y + 1, pos.z, 40, 0.4, 0.8, 0.4, 0.3);
-        }
+    /**
+     * {@code kamui_tp}: {@code entity.enderman.teleport master @a[distance=..5] ~ ~ ~ 0.8 0} — a <b>tono 0</b>, que le da el
+     * timbre grave y hueco, y por el canal <b>master</b> (F10/DJT-227). El datapack lo toca en el origen y en el destino.
+     */
+    static void sound(ServerPlayer at) {
+        NinjaSfx.at(at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.MASTER, 0.8F, 0.0F, 5.0D);
     }
 }

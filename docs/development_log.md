@@ -7907,3 +7907,14 @@ Los dos Kamui pasan al pipeline comun (coste, espera y avisos); `EyeAbility.shar
 
 Probado con `djt378_dos.json` en NeoForge: victima que muere o se desconecta en ese instante, lanzador que muere o se desconecta con la marca
 puesta, marca en un mundo que no existe.
+
+## 2026-12-24 · DJT-379 — Kamui: un agujero negro y el cuerpo en cintas (borrador)
+
+Dos modelos hechos desde cero con la ficha 3.44: `kamui_hole` (agujero de 0.4 bloques y seis hilos de rayitas sueltas) y `kamui_ribbons`
+(ocho fotogramas de cintas que entran en el). Sustituyen a las particulas moradas de portal. Quien lanza se va por su ojo derecho; a cada
+victima se la traga un agujero en el pecho. La llegada es lo mismo del reves. El viaje sigue siendo instantaneo.
+
+Piezas nuevas de `JutsuVisual`: `wheel` (plano, siempre de cara a quien mira), `playBackwards`, `clearNearCamera` (dentro de la camara se
+encoge) y `snap`: Minecraft lleva a los demas de un sitio a otro en tres ticks y se veia a quien viaja cruzar el aire; ahora aparece de golpe.
+
+**Limite:** si varios llegan a la vez, caen en el mismo punto, como en el datapack, y sus dibujos se superponen.
