@@ -34,6 +34,16 @@ public final class AmenotejikaraAbility implements EyeAbility {
     }
 
     @Override
+    public int cooldownTicks() {
+        return 210; // espera propia del datapack (DJT-351)
+    }
+
+    @Override
+    public int sharedCooldownTicks(String eyeId) {
+        return 60; // d.rin_timer
+    }
+
+    @Override
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();

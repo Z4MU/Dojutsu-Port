@@ -15,6 +15,8 @@ import com.zamu.dojutsu.domain.susanoo.SusanooCostTable;
 import com.zamu.dojutsu.domain.susanoo.SusanooTier;
 import com.zamu.dojutsu.dojutsu.EyeDefinition;
 import com.zamu.dojutsu.dojutsu.EyeRegistry;
+import com.zamu.dojutsu.dojutsu.ability.EyeAbilityRegistry;
+import com.zamu.dojutsu.dojutsu.ability.EyeAbilityService;
 import com.zamu.dojutsu.dojutsu.susanoo.SusanooService;
 import java.util.Arrays;
 import java.util.Locale;
@@ -39,6 +41,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code eternal <true|false>} — fija el flag eterno (EMS: exime de fatiga y de ceguera/apagado).</li>
  *   <li>{@code susanoo level <1-6>} — fija el nivel del Susanoo (DJT-120): recorre la tabla entera sin esperar
  *       los 32000 ticks de uso por nivel.</li>
+ *   <li>{@code cast <ability>} — elige esa habilidad y la lanza por el camino real (coste, espera y objetivo).</li>
+ *   <li>{@code clearcd} — olvida las esperas de las habilidades oculares.</li>
  *   <li>{@code susanoo use <n>} — fija el uso acumulado (ponlo cerca del umbral para ver la subida de nivel).</li>
  * </ul>
  *
@@ -69,6 +73,10 @@ public final class EyeDebugCommand {
                                 .then(Commands.argument("eye", StringArgumentType.word())
                                         .suggests(EYES)
                                         .executes(EyeDebugCommand::activate)))
+                        .then(Commands.literal("cast")
+                                .then(Commands.argument("ability", StringArgumentType.word())
+                                        .executes(EyeDebugCommand::castAbility)))
+                        .then(Commands.literal("clearcd").executes(EyeDebugCommand::clearCooldowns))
                         .then(Commands.literal("deactivate").executes(EyeDebugCommand::deactivate))
                         .then(Commands.literal("toggle").executes(EyeDebugCommand::toggle))
                         .then(Commands.literal("use")
@@ -181,6 +189,25 @@ public final class EyeDebugCommand {
         data.setEye(data.eye().withUseLevel(family, level));
         ctx.getSource().sendSuccess(() -> Component.literal(
                 "uso " + familyName + "=" + data.eye().useLevel(family) + " (la evolucion se evalua al tick)"), false);
+        return 1;
+    }
+
+    /** Elige y lanza una habilidad: sin teclado (pruebas automaticas) no hay otra forma de usarlas. */
+    private static int castAbility(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        String ability = StringArgumentType.getString(ctx, "ability");
+        if (EyeAbilityRegistry.get(ability).isEmpty()) {
+            ctx.getSource().sendFailure(Component.literal("habilidad desconocida: " + ability));
+            return 0;
+        }
+        PlayerNinjaData data = NinjaData.get(player);
+        data.setEye(data.eye().withSelectedAbility(ability));
+        EyeAbilityService.cast(player);
+        return 1;
+    }
+
+    private static int clearCooldowns(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        EyeAbilityService.forget(ctx.getSource().getPlayerOrException().getUUID());
         return 1;
     }
 

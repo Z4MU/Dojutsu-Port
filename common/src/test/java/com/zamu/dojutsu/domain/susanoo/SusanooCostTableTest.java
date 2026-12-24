@@ -57,8 +57,16 @@ class SusanooCostTableTest {
     void laProteccionSubeConElNivel() {
         // effects.mcfunction: resistance y fire_resistance con amplificador nivel-1
         for (SusanooTier tier : SusanooCostTable.tiers()) {
-            assertEquals(tier.level() - 1, tier.resistanceAmplifier());
+            assertEquals(Math.min(tier.level() - 1, 3), tier.resistanceAmplifier());
             assertEquals(tier.level() - 1, tier.fireResistanceAmplifier());
+        }
+    }
+
+    @Test
+    void ningunNivelEsInvulnerable() {
+        // cada amplificador quita un 20 %: de 4 en adelante no entra ningun dano (DJT-352)
+        for (SusanooTier tier : SusanooCostTable.tiers()) {
+            assertTrue((tier.resistanceAmplifier() + 1) * 20 <= 80, "nivel " + tier.level());
         }
     }
 

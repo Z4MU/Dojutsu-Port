@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class ShinraTenseiAbility implements EyeAbility {
 
+    private static final String RINNE_SHARINGAN = "rinne_sharingan";
     private static final int CHAKRA_COST = 600;
     private static final int STRAIN_COST = 0; // el datapack no añade eye_strain en el Deva/Shinra Tensei
     private static final double RADIUS = 6.0;
@@ -33,6 +34,20 @@ public final class ShinraTenseiAbility implements EyeAbility {
     @Override
     public int strainCost() {
         return STRAIN_COST;
+    }
+
+    /**
+     * Las dos versiones del datapack esperan distinto (DJT-351): la del Rinnegan ({@code deva}), 200 propios y 40
+     * comunes; la del Rinne Sharingan ({@code shinra_tensei/summon}), solo 300 comunes, que bloquean las demas.
+     */
+    @Override
+    public int cooldownTicks(String eyeId) {
+        return RINNE_SHARINGAN.equals(eyeId) ? 0 : 200;
+    }
+
+    @Override
+    public int sharedCooldownTicks(String eyeId) {
+        return RINNE_SHARINGAN.equals(eyeId) ? 300 : 40;
     }
 
     @Override

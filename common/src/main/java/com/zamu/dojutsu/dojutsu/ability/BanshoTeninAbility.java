@@ -33,6 +33,23 @@ public final class BanshoTeninAbility implements EyeAbility {
     }
 
     @Override
+    public int cooldownTicks() {
+        return 300; // espera propia del datapack (DJT-351)
+    }
+
+    @Override
+    public int sharedCooldownTicks(String eyeId) {
+        return 40; // d.rin_timer
+    }
+
+    /** Sin nadie a quien atraer no se cobra: en el datapack el coste sale al acertar (DJT-354). */
+    @Override
+    public boolean canApply(EyeAbilityContext context) {
+        ServerPlayer caster = context.caster();
+        return !EyeAbilityEffects.livingAround(context.level(), caster, caster.position(), RADIUS).isEmpty();
+    }
+
+    @Override
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();

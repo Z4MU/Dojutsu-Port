@@ -9,7 +9,9 @@ import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Function;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -191,6 +193,53 @@ class EyeAbilityServiceTest {
         assertFalse(EyeAbilityService.isOnCooldown(200L, 200L));  // justo disponible (inclusivo)
         assertFalse(EyeAbilityService.isOnCooldown(200L, 201L));
         assertFalse(EyeAbilityService.isOnCooldown(Long.MIN_VALUE, 0L)); // nunca lanzada: disponible
+    }
+
+    @Test
+    void lasEsperasDelRinneganSonLasDelDatapack() {
+        // propia + comun (d.rin_timer), DJT-351
+        assertEsperas(new ShinraTenseiAbility(), "rinnegan", 200, 40);
+        assertEsperas(new ShinraTenseiAbility(), "rinne_sharingan", 0, 300);
+        assertEsperas(new BanshoTeninAbility(), "rinnegan", 300, 40);
+        assertEsperas(new AmenotejikaraAbility(), "rinnegan", 210, 60);
+        assertEsperas(new ChibakuTenseiAbility(), "rinnegan", 600, 60);
+        assertEsperas(new PretaPathAbility(), "rinnegan", 200, 60);
+        assertEsperas(new AsuraPathAbility(), "rinnegan", 200, 40);
+    }
+
+    private static void assertEsperas(EyeAbility ability, String eye, int own, int shared) {
+        assertEquals(own, ability.cooldownTicks(eye));
+        assertEquals(shared, ability.sharedCooldownTicks(eye));
+    }
+
+    @Test
+    void laPausaComunFrenaAlRestoDelRinneganPeroNoALasDemas() {
+        UUID player = UUID.randomUUID();
+        EyeAbility shinra = new ShinraTenseiAbility();
+        EyeAbility asura = new AsuraPathAbility();
+        EyeAbilityService.startCooldowns(player, "shinra_tensei", shinra, "rinnegan", 1000L);
+        assertEquals(1200L, EyeAbilityService.readyAt(player, "shinra_tensei", shinra, "rinnegan")); // la propia
+        assertEquals(1040L, EyeAbilityService.readyAt(player, "asura_path", asura, "rinnegan"));     // la comun
+        assertEquals(Long.MIN_VALUE, EyeAbilityService.readyAt(player, "copy_jutsu", new CopyJutsuAbility(), "rinnegan"));
+        assertEquals(Long.MIN_VALUE, EyeAbilityService.readyAt(UUID.randomUUID(), "asura_path", asura, "rinnegan"));
+        EyeAbilityService.forget(player);
+        assertEquals(Long.MIN_VALUE, EyeAbilityService.readyAt(player, "asura_path", asura, "rinnegan"));
+    }
+
+    @Test
+    void losSegundosQueFaltanSeRedondeanHaciaArriba() {
+        assertEquals(1L, EyeAbilityService.secondsLeft(101L, 100L));
+        assertEquals(1L, EyeAbilityService.secondsLeft(120L, 100L));
+        assertEquals(2L, EyeAbilityService.secondsLeft(121L, 100L));
+    }
+
+    @Test
+    void elEndTieneLlegadaFijaYElRestoNo() {
+        // the_end: positioned 0 68 0; nether y overworld: ~ ~ ~ (DJT-350)
+        Vec3 lejos = new Vec3(5000.0, 70.0, -3000.0);
+        assertEquals(new Vec3(0.5, 68.0, 0.5), AmenominakaAbility.Destination.THE_END.arrival(lejos));
+        assertEquals(lejos, AmenominakaAbility.Destination.NETHER.arrival(lejos));
+        assertEquals(lejos, AmenominakaAbility.Destination.OVERWORLD.arrival(lejos));
     }
 
     @Test

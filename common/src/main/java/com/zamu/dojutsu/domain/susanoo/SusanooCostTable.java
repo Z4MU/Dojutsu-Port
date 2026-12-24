@@ -11,7 +11,7 @@ import java.util.List;
  * Sostener el Susanoo es <b>mas barato cuanto mayor es el nivel</b>: 6 chakra/20t en Ribcage frente a 1
  * chakra/80t en Perfect — el pulso se espacia y el importe baja. Es la maestria del portador, no un error de
  * lectura. La proteccion, en cambio, sube con el nivel ({@code resistance}/{@code fire_resistance} amp
- * {@code level-1}).
+ * {@code level-1}), con tope en {@link #MAX_RESISTANCE_AMPLIFIER}.
  *
  * <h2>El ojo eterno (EMS) casi no lo paga</h2>
  * Con {@code wearing_eternal} el datapack <b>salta todo el bloque de coste por nivel</b> y aplica una sola
@@ -40,14 +40,21 @@ public final class SusanooCostTable {
     /** Amplificador de {@code slowness} de los niveles que lastran (3 y 4). */
     public static final int SLOWNESS_AMPLIFIER = 1;
 
+    /**
+     * Tope de proteccion: amplificador 3 = 80 %. Con la formula del datapack (nivel-1), los niveles 5 y 6 llegaban al
+     * 100 % y nada podia herir al portador; alli no se notaba porque no se pasa del nivel 3. Decision del usuario
+     * (DJT-352): seis niveles, pero nunca invulnerable.
+     */
+    public static final int MAX_RESISTANCE_AMPLIFIER = 3;
+
     private static final List<SusanooTier> TIERS = List.of(
             // nivel, nombre,       chakra, strain, pulso, resist, fuego, lastra, xp
             new SusanooTier(1, "Ribcage",   6, 3, 20, 0, 0, false, 10),
             new SusanooTier(2, "Skeletal",  4, 2, 20, 1, 1, false, 12),
             new SusanooTier(3, "Armored",   2, 1, 40, 2, 2, true,  13),
             new SusanooTier(4, "Humanoid",  1, 1, 50, 3, 3, true,  14),
-            new SusanooTier(5, "Full-Body", 1, 1, 60, 4, 4, false, 15),
-            new SusanooTier(6, "Perfect",   1, 1, 80, 5, 5, false, 16));
+            new SusanooTier(5, "Full-Body", 1, 1, 60, MAX_RESISTANCE_AMPLIFIER, 4, false, 15),
+            new SusanooTier(6, "Perfect",   1, 1, 80, MAX_RESISTANCE_AMPLIFIER, 5, false, 16));
 
     private SusanooCostTable() {
     }

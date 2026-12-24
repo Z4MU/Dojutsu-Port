@@ -8425,3 +8425,38 @@ Visto en los dos loaders (`tools/pruebas/djt267.json`), probado y aprobado por e
   alejarse 400 bloques y volver. Rock Gun quita 6 de vida a otro jugador; Vacuum Wave lo sube 8 bloques sin daño;
   tres Propelling Winds encadenados acaban con la vida entera. Las dos prisiones lo atrapan.
 - **Sin probar:** sonidos, servidor dedicado con dos jugadores, y entrar en la partida cuando el otro ya lleva un efecto puesto.
+
+## 2026-12-24 · DJT-350 — Amenominaka te deja en la isla del End
+
+Saltar al End usaba las coordenadas del lanzador: lejos del centro, se caía al vacío. Ahora la llegada es siempre (0, 68, 0), como el
+datapack, para todos los arrastrados. Nether y Overworld no cambian.
+
+**Para probar:** `/dojutsudojutsu cast <habilidad>` la elige y la lanza por el camino real, y `clearcd` olvida sus esperas.
+Escenas en `tools/pruebas/djt350.json` y, con dos jugadores, `djt350_dos.json`; cubren DJT-350 a DJT-355.
+
+## 2026-12-24 · DJT-351 — Las técnicas del Rinnegan vuelven a tener espera
+
+- Cada una tiene la suya y, además, una pausa común que frena a las otras (`d.rin_timer`). Propia + común, en ticks: Shinra Tensei
+  200 + 40 (en el Rinne Sharingan, solo 300 comunes), Bansho Ten'in 300 + 40, Amenotejikara 210 + 60, Chibaku Tensei 600 + 60,
+  Preta 200 + 60, Asura 200 + 40.
+- **Aviso nuevo:** lanzar antes de tiempo dice cuántos segundos faltan. El datapack tachaba el nombre; el mod no decía nada. Vale para
+  las habilidades oculares que llevan espera en el servicio común; con menos de un segundo no sale.
+
+## 2026-12-24 · DJT-352 — El Susanoo ya no hace invulnerable
+
+Los niveles 5 y 6 quitaban el 100 % del daño. Ahora el tope es el 80 %, el del nivel 4. **Decisión del usuario:** el datapack no pasa del
+nivel 3 (60 %); aquí se conservan los seis.
+
+## 2026-12-24 · DJT-353 — Control de llama solo apaga la llama
+
+Borraba cualquier ancla propia a 3 bloques: también el avatar del Susanoo y el Kotoamatsukami. Ahora el ancla de Amaterasu lleva una marca y
+solo se retira esa.
+
+## 2026-12-24 · DJT-354 — Tsukuyomi y Bansho Ten'in no cobran sin objetivo
+
+Si no hay nadie al alcance, avisan y no gastan chakra ni fatiga, ni empieza la espera.
+
+## 2026-12-24 · DJT-355 — Amaterasu prende al enemigo que miras
+
+La mirada solo chocaba con bloques: atravesaba al enemigo y la llama salía detrás. Ahora prende a los pies de la primera criatura que mires,
+hasta 20 bloques. Que se le pegue como en el datapack es de la tanda 3.

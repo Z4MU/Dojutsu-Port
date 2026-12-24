@@ -47,6 +47,12 @@ public final class EyeAbilityService {
     /** Tick de mundo en el que cada (jugador, habilidad) vuelve a estar disponible. */
     private static final Map<CooldownKey, Long> READY_AT_TICK = new ConcurrentHashMap<>();
 
+    /** "Habilidad" ficticia bajo la que se guarda la pausa comun del Rinnegan ({@code d.rin_timer}). */
+    private static final String SHARED = "#rinnegan";
+
+    /** Por debajo de esto no se avisa: seria un parpadeo (el Susanoo espera 14 ticks entre pulsaciones). */
+    private static final int NOTICE_TICKS = 20;
+
     private EyeAbilityService() {
     }
 
@@ -102,6 +108,30 @@ public final class EyeAbilityService {
         return nowTick < readyAtTick;
     }
 
+    /** Tick en que podra lanzarse: la mas tardia de su espera propia y, si participa, la pausa comun. */
+    static long readyAt(UUID player, String abilityId, EyeAbility ability, String eyeId) {
+        long own = READY_AT_TICK.getOrDefault(new CooldownKey(player, abilityId), Long.MIN_VALUE);
+        if (ability.sharedCooldownTicks(eyeId) <= 0) {
+            return own;
+        }
+        return Math.max(own, READY_AT_TICK.getOrDefault(new CooldownKey(player, SHARED), Long.MIN_VALUE));
+    }
+
+    /** Arranca las esperas de una habilidad recien lanzada. */
+    static void startCooldowns(UUID player, String abilityId, EyeAbility ability, String eyeId, long now) {
+        if (ability.cooldownTicks(eyeId) > 0) {
+            READY_AT_TICK.put(new CooldownKey(player, abilityId), now + ability.cooldownTicks(eyeId));
+        }
+        if (ability.sharedCooldownTicks(eyeId) > 0) {
+            READY_AT_TICK.put(new CooldownKey(player, SHARED), now + ability.sharedCooldownTicks(eyeId));
+        }
+    }
+
+    /** Segundos que faltan, redondeados hacia arriba: nunca dice 0 si aun no se puede. */
+    static long secondsLeft(long readyAt, long now) {
+        return (readyAt - now + 19) / 20;
+    }
+
     static boolean isRateLimited(UUID playerId, long nowMs) {
         Long last = LAST_USE_MS.get(playerId);
         if (last != null && nowMs - last < MIN_INTERVAL_MS) {
@@ -142,10 +172,16 @@ public final class EyeAbilityService {
         }
         EyeAbility ability = resolved.get();
         String abilityId = data.eye().selectedAbility().orElseThrow(); // resolveCast ya garantizo que existe
-        CooldownKey key = new CooldownKey(player.getUUID(), abilityId);
+        String eyeId = data.eye().poweredEye().orElseThrow();      // idem
         long now = player.serverLevel().getGameTime();
-        if (isOnCooldown(READY_AT_TICK.getOrDefault(key, Long.MIN_VALUE), now)) {
-            return; // aun en enfriamiento: no castea (el datapack tampoco)
+        long readyAt = readyAt(player.getUUID(), abilityId, ability, eyeId);
+        if (isOnCooldown(readyAt, now)) { // no castea; el datapack tachaba el nombre, aqui se dice cuanto falta
+            if (readyAt - now >= NOTICE_TICKS) {
+                player.displayClientMessage(Component.translatable("ability.dojutsu.on_cooldown",
+                        Component.translatable("ability.dojutsu." + abilityId), secondsLeft(readyAt, now))
+                        .withStyle(ChatFormatting.RED), true);
+            }
+            return;
         }
         EyeAbilityContext context = new EyeAbilityContext(player);
         if (!ability.canApply(context)) {
@@ -161,9 +197,7 @@ public final class EyeAbilityService {
         EyeStrainService.addStrain(data, strain);
         ability.execute(context);
         EyeAbilitySfx.play(player, abilityId); // el playsound del coste de cada tecnica (F10/DJT-227)
-        if (ability.cooldownTicks() > 0) {
-            READY_AT_TICK.put(key, now + ability.cooldownTicks());
-        }
+        startCooldowns(player.getUUID(), abilityId, ability, eyeId, now);
         NinjaSync.sendDelta(player); // empuja el chakra consumido al HUD
     }
 
