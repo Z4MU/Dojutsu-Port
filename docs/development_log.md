@@ -8032,8 +8032,8 @@ corregido por el investigador (ficha 3.12, que describía por error la bala de a
 - **Estela ligera:** `"trailDensity": 0.15` (DJT-330), un copo por tick. Tan lenta, la estela normal se amontonaba detrás y le
   tapaba la burbuja a quien la lanza.
 
-Visto en los dos loaders (vuelo, arrastre a 2 y 4 bloques y choque), probado y aprobado por el usuario. **Cerrado.** Queda aparte,
-en código compartido, que la duración dependa de la afinidad de viento como en el datapack (aprobado); ahora son 100 ticks fijos.
+Visto en los dos loaders (vuelo, arrastre a 2 y 4 bloques y choque), probado y aprobado por el usuario. **Cerrado.** Dura de 20
+a 100 ticks según la afinidad de viento, como en el datapack (DJT-331 y DJT-334); también probado por el usuario.
 
 
 ## 2026-12-23 · DJT-319 — Efectos que se quedan en un sitio, y modelos que se repiten bajo el agua
@@ -8142,6 +8142,7 @@ el `radius` de Water Severing Wave, que sin fuego no hacía nada.
 
 Build y tests en verde. **Falta:** verlo en partida.
 
+
 ## 2026-12-23 · DJT-264 — Wind Torpedo, un tubo de aire que hiere al pasar
 
 Tubo translúcido de 0,55 x 2,2 bloques con el morro blanco y la cola deshecha. 108 piezas, modelo 3317. No existe en el anime; la
@@ -8158,6 +8159,11 @@ Drilling Air Bullet usa ya `lifetimeByAffinity`.
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt264.json`). La afinidad del mod tiene tope 500, así que con los tramos de 400 de
 DJT-331 nunca se pasa de 40 de los 100 ticks; está avisado para corregirlo en `CasterAffinity`.
+
+Visto en los dos loaders (`tools/pruebas/djt264.json`), probado y aprobado por el usuario, con los tramos de afinidad cada 100
+(DJT-334). **Cerrado.**
+
+## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
 
 ## 2026-12-23 · DJT-275 — Tamaños de Earth Wall con 100 y 200 de afinidad (PENDIENTE de que el usuario lo confirme)
 
