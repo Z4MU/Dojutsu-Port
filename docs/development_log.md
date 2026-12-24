@@ -8950,3 +8950,12 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
   lanzo. Para eso, `NinjaProjectile.shooter` sustituye al lanzador guardado en cada tecnica. El tridente, la perla y la marca del kunai de Minato siguen siendo de su
   dueno. No se desvian el meteorito ni los proyectiles invisibles, que son guias de su habilidad.
 - Aprobado por el usuario y distinto del datapack: dano mucho menor de cerca (alli, hasta unos 35), no rompe terreno y desvia proyectiles.
+
+## 2026-12-24 · DJT-503 — Shinra Tensei del Rinne-Sharingan
+
+- La grande: 600 de chakra, 12 bloques, 30 de dano hasta 5 bloques bajando a 8 en el borde. Burbuja blanca que crece 12 ticks, un solo destello alrededor de quien
+  lanza (nunca a pantalla completa), brazos en cruz, algo elevado solo en el dibujo, y polvo tres segundos.
+- `Crater`: unos 18 bloques de ancho y 3 de hondo, con el borde en ocho puntas. Se abre con la onda y no suelta bloques. No hace nada sin `mobGriefing`. No toca lo
+  irrompible ni la obsidiana, ni lo que guarda algo ni lo de al lado, ni nada pegado a agua o lava. Deja siempre un bloque firme debajo, asi que no abre cuevas ni
+  agujerea islas. Donde no hay suelo cerca (precipicio, muro, casa) no toca la columna. No levanta tierra donde haya alguien ni copia bloques valiosos.
+- Aprobado por el usuario y distinto del datapack: dano menor (alli, hasta unos 46) y crater propio en vez de 54 vagonetas de TNT.

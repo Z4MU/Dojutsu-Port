@@ -26,7 +26,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code rinnegan/six_paths/deva} y {@code rinne_sharingan/shinra_tensei}: dos versiones, segun el ojo ({@link ShinraForce}).
  *
  * <p>El golpe es inmediato. La fuerza casi no se ve: una burbuja gris que crece hasta donde llega el golpe y se va, y el polvo que
- * levanta (DJT-502, fichas 3.53). Quien lanza no la ve en primera persona, solo el polvo.
+ * levanta (DJT-502, ficha 3.53). La grande, en {@link GreatShinraFx} y {@link Crater}. Quien lanza no ve la burbuja en primera
+ * persona, solo el polvo.
  */
 public final class ShinraTenseiAbility implements EyeAbility {
 
@@ -42,7 +43,7 @@ public final class ShinraTenseiAbility implements EyeAbility {
     private static final int POSE_TICKS = 14;
     private static final int SPOKES = 12;
     private static final ShellLook GREY = new ShellLook(0xDCE3E6, 0.30F, 0.05F, FADE_TICKS, 0);
-    private static final ProjectileAnimationSpec STILL = new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1);
+    static final ProjectileAnimationSpec STILL = new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1);
 
     private static final DustParticleOptions STREAK = EyeFx.dust(0xDCE3E6, 0.7F);
     private static final DustParticleOptions EARTH = EyeFx.dust(0xB79B6C, 2.0F);
@@ -91,7 +92,12 @@ public final class ShinraTenseiAbility implements EyeAbility {
         caster.swing(InteractionHand.MAIN_HAND, true);
         strike(level, caster, centre, force);
         ShinraDeflection.repel(level, caster, centre, force.radius());
-        drawPush(level, caster, centre, force);
+        if (force == ShinraForce.GREAT) {
+            GreatShinraFx.draw(level, caster, centre, force.radius());
+            Crater.open(level, caster, force.radius() / GreatShinraFx.WAVE_TICKS);
+        } else {
+            drawPush(level, caster, centre, force);
+        }
     }
 
     /** Golpea y empuja, de una vez, a todos los que alcanza. */
