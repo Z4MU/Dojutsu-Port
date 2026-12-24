@@ -115,7 +115,11 @@ public final class AreaEffect implements JutsuEffect {
             if (!target.isAlive() || target.level() != level) {
                 return;
             }
-            SkyBolts.strike(level, target, params.skyBolts(), caster);
+            if (params.vfxOn() == VfxOn.NEAREST && order == 0) {
+                SkyBolts.strikeUnseen(level, target, params.skyBolts(), caster); // el modelo ya es su rayo
+            } else {
+                SkyBolts.strike(level, target, params.skyBolts(), caster);
+            }
             if (params.vfxOn() == VfxOn.TARGETS || params.vfxOn() == VfxOn.NEAREST && order == 0) {
                 params.sfx().play(level, target.getX(), target.getY(), target.getZ());
             }
