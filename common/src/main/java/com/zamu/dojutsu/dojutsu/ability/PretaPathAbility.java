@@ -1,26 +1,22 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.InteractionHand;
 
 /**
- * Preta Path (Rinnegan): la barrera de <b>absorción</b> — envuelve al lanzador en una defensa que absorbe el
- * daño. Es la habilidad <b>defensiva</b> del catálogo (frente al daño/empuje/proyectil). Clona la plantilla de
- * {@link AmaterasuAbility}. {@code [S05]}, {@code rinnegan/six_paths/preta}.
+ * Camino Preta (Rinnegan): diez segundos tragandose los jutsus que se acerquen y robando chakra a golpes (DJT-504 y DJT-505).
+ * {@code [S05]}, {@code rinnegan/six_paths/preta}. Lo hace {@link PretaBarrier}; no para golpes, flechas ni explosiones.
  *
- * <p>Coste <b>150 chakra</b> (verificado: {@code preta/cast}; sin fatiga, como el resto del Rinnegan). El
- * datapack absorbe/drena chakra ajeno; aquí se reinterpreta como un buff de {@link MobEffects#ABSORPTION} +
- * {@link MobEffects#DAMAGE_RESISTANCE} sobre el lanzador (la barrera que absorbe). Ajuste → balance (F10).
+ * <p>Decidido por el usuario y distinto del datapack: cobra de verdad los 150 de chakra, que alli solo se pedian, y descansa diez
+ * segundos <b>despues</b> de acabar, porque alli la espera corria mientras estaba puesta y se podia tener siempre.
  */
 public final class PretaPathAbility implements EyeAbility {
 
+    static final String ID = "preta_path";
+    static final int DURATION_TICKS = 200;
+    static final int REST_TICKS = 200;
+
     private static final int CHAKRA_COST = 150;
     private static final int STRAIN_COST = 0; // el Rinnegan no añade eye_strain
-    private static final int DURATION_TICKS = 200; // 10 s de barrera
 
     @Override
     public int chakraCost() {
@@ -34,7 +30,7 @@ public final class PretaPathAbility implements EyeAbility {
 
     @Override
     public int cooldownTicks() {
-        return 200; // espera propia del datapack (DJT-351)
+        return DURATION_TICKS + REST_TICKS; // si acaba antes, PretaBarrier vuelve a contar el descanso
     }
 
     @Override
@@ -44,11 +40,7 @@ public final class PretaPathAbility implements EyeAbility {
 
     @Override
     public void execute(EyeAbilityContext context) {
-        ServerPlayer caster = context.caster();
-        ServerLevel level = context.level();
-        caster.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, DURATION_TICKS, 2));       // corazones extra
-        caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DURATION_TICKS, 1)); // absorbe daño
-        Vec3 pos = caster.position();
-        level.sendParticles(ParticleTypes.ENCHANT, pos.x, pos.y + 1, pos.z, 40, 0.6, 1, 0.6, 0.2);
+        context.caster().swing(InteractionHand.MAIN_HAND, true);
+        PretaBarrier.raise(context.caster());
     }
 }

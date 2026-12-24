@@ -46,15 +46,13 @@ def shell():
     return elements
 
 
-def neck():
-    """Tres tramos, cada vez mas finos; por fuera uno tenido y mas ancho, que coge el color del jutsu."""
+def neck(grow):
+    """Tres tramos, cada vez mas finos. Dos modelos: la luz de dentro y el borde, mas ancho, que coge el color del jutsu."""
     out = []
-    for kind, grow, uv in (("luz", 0.0, [0, 0, 8, 16]), ("halo", 1.6, [8, 0, 16, 16])):
-        for i, half in enumerate((6.0, 3.4, 1.6)):
-            h = half + grow
-            face = {"uv": uv, "texture": "#0"}
-            out.append({"name": "%s_%d" % (kind, i), "from": [8 - h, 8 - h, -16 + 16 * i], "to": [8 + h, 8 + h, 16 * i],
-                        "shade": False, "faces": {s: dict(face) for s in ("east", "west", "up", "down")}})
+    for i, half in enumerate((6.0, 3.4, 1.6)):
+        h = half + grow
+        out.append({"name": "tramo_%d" % i, "from": [8 - h, 8 - h, -16 + 16 * i], "to": [8 + h, 8 + h, 16 * i], "shade": False,
+                    "faces": {s: {"uv": [0, 0, 16, 16], "texture": "#0"} for s in ("east", "west", "up", "down")}})
     return out
 
 
@@ -70,8 +68,12 @@ def write(name, elements, texture):
 
 if __name__ == "__main__":
     write("gravity_shell", shell(), grain(16, 214, 1))
-    light = grain(16, 236, 2)
-    light[:, :8, 3], light[:, 8:, 3] = 215, 90
-    write("preta_neck", neck(), light)
-    subprocess.check_call([sys.executable, os.path.join(HERE, "a_bbmodel.py"), "beams_of_light",
-                           "gravity_shell", "preta_neck"])
+    for name, grow, alpha in (("preta_neck", 0.0, 215), ("preta_neck_1", 1.6, 90)):
+        light = grain(16, 236, 2)
+        light[..., 3] = alpha
+        write(name, neck(grow), light)
+    names = ["gravity_shell", "preta_neck", "preta_neck_1"]
+    for name in names:  # a_bbmodel.py no pisa los que ya existen
+        if os.path.exists(os.path.join(HERE, name + ".bbmodel")):
+            os.remove(os.path.join(HERE, name + ".bbmodel"))
+    subprocess.check_call([sys.executable, os.path.join(HERE, "a_bbmodel.py"), "beams_of_light"] + names)

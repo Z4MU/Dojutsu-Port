@@ -1,5 +1,6 @@
 { "id": "wind_torpedo", "chakraCost": 60, "cooldownTicks": 200,
   "affinity": { "nature": "wind", "amount": 50 }, "category": "wind", "effect": "projectile",
+  "absorbable": true,
   "effectParams": { "stopInWater": true, "speed": 0.36, "lifetimeTicks": 100, "lifetimeByAffinity": true, "damage": 6.0, "damageRadius": 5,
     "displayItem": "minecraft:phantom_membrane", "launchGust": true, "impactGust": true,
     "displayModel3d": true, "hitboxSize": 0.23, "growTo": 2.4, "growTicks": 15, "trail": "wind", "trailDensity": 0.15,

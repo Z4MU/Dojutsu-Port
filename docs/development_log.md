@@ -8959,3 +8959,15 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
   irrompible ni la obsidiana, ni lo que guarda algo ni lo de al lado, ni nada pegado a agua o lava. Deja siempre un bloque firme debajo, asi que no abre cuevas ni
   agujerea islas. Donde no hay suelo cerca (precipicio, muro, casa) no toca la columna. No levanta tierra donde haya alguien ni copia bloques valiosos.
 - Aprobado por el usuario y distinto del datapack: dano menor (alli, hasta unos 46) y crater propio en vez de 54 vagonetas de TNT.
+
+## 2026-12-24 · DJT-504 — Preta absorbe jutsus
+
+- Se quitan la Absorcion y la Resistencia inventadas. `PretaBarrier`: diez segundos, alcance de 5 bloques, 100 de chakra por jutsu sin pasar del maximo. El
+  jutsu lo mira el propio proyectil antes de moverse y de golpear, asi que tambien vale a quemarropa, y desaparece: con dos Preta cerca paga solo al mas proximo.
+  Se quita al morir, cambiar de dimension, desconectarse o quedarse sin el ojo.
+- **La marca**: `"absorbable": true` o `false` en el JSON del jutsu. `AbsorbableMarkTest` falla si uno que vuela no lo dice. En codigo, `NinjaProjectile.withAbsorbable`; por
+  defecto no, porque un kunai usa el mismo proyectil. Marcados: 19 jutsus y los ataques de Matatabi, Isobu, Son Goku y Saiken.
+- Red de rayos, asesinato por vapor y pua de acero son de zona en el mod: a quien tiene Preta no le hacen nada y pagan una vez, al mas cercano.
+- Se ve: burbuja quieta de 1,4 bloques que parpadea dos veces al acabar; el jutsu encoge y entra por un cuello de luz.
+- Aprobado por el usuario y distinto del datapack: cobra los 150 (alli solo se pedian), descansa 10 segundos despues de acabar (alli se encadenaba), no absorbe los
+  propios, y todo lo que se absorbe desaparece (alli, cinco seguian golpeando y pagaban en cada tick).

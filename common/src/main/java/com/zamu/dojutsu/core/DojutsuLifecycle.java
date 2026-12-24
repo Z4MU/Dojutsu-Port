@@ -284,6 +284,7 @@ public final class DojutsuLifecycle {
 
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.BlackFlameService::tick); // DJT-369
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.GenjutsuMark::tick); // DJT-395
+        TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.PretaBarrier::tick); // DJT-504
 
         // Cada mundo tiene su propio getGameTime: limpiar el registro de casts evita comparar ticks
         // de mundos distintos al cambiar de partida (DJT-079).
@@ -291,6 +292,7 @@ public final class DojutsuLifecycle {
             LastCastRegistry.clear();
             com.zamu.dojutsu.jutsu.effect.AttachedVisualService.clear(); // guarda ticks del mundo que se cierra (DJT-249)
             com.zamu.dojutsu.dojutsu.ability.GenjutsuMark.clear();
+            com.zamu.dojutsu.dojutsu.ability.PretaBarrier.clear();
             com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); // quien ardia, ardia en ese mundo (DJT-369)
             ChakraVisionService.clear(); // olvida los resaltados (los equipos viven en el scoreboard del mundo)
             DropCraftingService.reset(); // el contador del barrido tampoco cruza partidas (F9/DJT-206)
@@ -317,6 +319,7 @@ public final class DojutsuLifecycle {
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // nadie vuelve paralizado (DJT-389)
         com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         com.zamu.dojutsu.jutsu.effect.GroundedEffect.release(player); // DJT-500
+        com.zamu.dojutsu.dojutsu.ability.PretaBarrier.stop(player); // DJT-504
         com.zamu.dojutsu.dojutsu.EyeLookService.forget(player); // los demas olvidan su ojo (F11/DJT-248)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.stopAll(player); // y sus auras (F11/DJT-249)
         MenuActionHandler.forget(player.getUUID()); // libera el estado anti-spam del menu
@@ -349,6 +352,7 @@ public final class DojutsuLifecycle {
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // otra dimension corta el genjutsu (DJT-389)
         com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         com.zamu.dojutsu.jutsu.effect.GroundedEffect.release(player); // DJT-500
+        com.zamu.dojutsu.dojutsu.ability.PretaBarrier.stop(player); // DJT-504
         NinjaSync.sendFull(player); // re-sync completo tras cambiar de dimension
     }
 

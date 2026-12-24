@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.entity;
 
 import com.mojang.logging.LogUtils;
+import com.zamu.dojutsu.dojutsu.ability.PretaBarrier;
 import com.zamu.dojutsu.core.identity.PlayerRef;
 import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.util.ProjectileMath;
@@ -180,6 +181,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private boolean stopInWater;
     private boolean throughEntities;
     private boolean deflectable = true;
+    private boolean absorbable;
     private UUID ownerUuid;
 
     public NinjaProjectile(EntityType<? extends NinjaProjectile> type, Level level) {
@@ -271,6 +273,12 @@ public class NinjaProjectile extends ThrowableItemProjectile {
 
     public boolean deflectable() {
         return this.deflectable && !this.hidden();
+    }
+
+    /** Si Preta se lo traga (DJT-504). Hay que decirlo: un kunai usa este mismo proyectil. */
+    public NinjaProjectile withAbsorbable(boolean absorbable) {
+        this.absorbable = absorbable;
+        return this;
     }
 
     /** De quien es ahora: quien lo lanzo, o quien lo desvio con Shinra Tensei (DJT-502). */
@@ -473,6 +481,9 @@ public class NinjaProjectile extends ThrowableItemProjectile {
                 }
                 this.discard();
                 return;
+            }
+            if (this.absorbable && PretaBarrier.absorb(this)) {
+                return; // antes que su aura y que el golpe
             }
             if (this.flightTick != null) {
                 try {

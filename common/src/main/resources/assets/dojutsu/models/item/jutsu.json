@@ -306,6 +306,7 @@
     { "predicate": { "custom_model_data": 19084 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_4" },
     { "predicate": { "custom_model_data": 19085 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_5" },
     { "predicate": { "custom_model_data": 19086 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_6" },
-    { "predicate": { "custom_model_data": 19087 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_7" }
+    { "predicate": { "custom_model_data": 19087 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_7" },
+    { "predicate": { "custom_model_data": 19111 }, "model": "dojutsu:item/jutsu_3d/preta_neck_1" }
   ]
 }

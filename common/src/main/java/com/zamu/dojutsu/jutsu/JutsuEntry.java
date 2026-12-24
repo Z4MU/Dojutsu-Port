@@ -35,9 +35,15 @@ import net.minecraft.util.ExtraCodecs;
  * inventar un esquema antes de tiempo ni reescribir los archivos despues.
  *
  * @param definition   contrato de dominio de la tecnica (id, coste, cd, afinidad, categoria, efecto)
+ * @param absorbable   si Preta se lo traga (DJT-504, {@code d.j_absorbable} del datapack); todo el que vuela debe decirlo
  * @param effectParams parametros del efecto en crudo (objeto vacio si el JSON no los trae)
  */
-public record JutsuEntry(JutsuDefinition definition, JsonElement effectParams) {
+public record JutsuEntry(JutsuDefinition definition, boolean absorbable, JsonElement effectParams) {
+
+    /** Un jutsu que Preta no absorbe, que son casi todos. */
+    public JutsuEntry(JutsuDefinition definition, JsonElement effectParams) {
+        this(definition, false, effectParams);
+    }
 
     /** Codec del requisito de afinidad: naturaleza estricta por nombre + nivel minimo. */
     private static final Codec<AffinityRequirement> AFFINITY_CODEC =
@@ -84,13 +90,14 @@ public record JutsuEntry(JutsuDefinition definition, JsonElement effectParams) {
                     .forGetter(e -> e.definition().levelRequirement()),
             ExtraCodecs.NON_EMPTY_STRING.fieldOf("category").forGetter(e -> e.definition().category()),
             ExtraCodecs.NON_EMPTY_STRING.fieldOf("effect").forGetter(e -> e.definition().effectId()),
+            Codec.BOOL.optionalFieldOf("absorbable", false).forGetter(JutsuEntry::absorbable),
             // Optional + instancia fresca por decode: un default compartido seria un JsonObject
             // mutable envenenable para todas las entradas (la leccion de DJT-063 / regla 10b).
             ExtraCodecs.JSON.optionalFieldOf("effectParams")
                     .forGetter(e -> java.util.Optional.of(e.effectParams()))
-    ).apply(instance, (id, cost, cd, affinities, kekkeiGenkai, skill, level, category, effect, params) ->
+    ).apply(instance, (id, cost, cd, affinities, kekkeiGenkai, skill, level, category, effect, absorbable, params) ->
             new JutsuEntry(new JutsuDefinition(id, cost, cd, affinities, kekkeiGenkai, skill, level,
-                    category, effect), params.orElseGet(JsonObject::new))));
+                    category, effect), absorbable, params.orElseGet(JsonObject::new))));
 
     public JutsuEntry {
         Objects.requireNonNull(definition, "definition");

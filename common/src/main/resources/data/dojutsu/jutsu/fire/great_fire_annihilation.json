@@ -8,6 +8,7 @@
   },
   "category": "fire",
   "effect": "projectile",
+  "absorbable": true,
   "effectParams": {
     "speed": 1.0,
     "lifetimeTicks": 100,

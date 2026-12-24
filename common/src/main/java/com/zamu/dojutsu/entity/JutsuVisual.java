@@ -299,6 +299,37 @@ public class JutsuVisual extends Entity {
         return ShellLook.read(entityData.get(DATA_ANIMATION));
     }
 
+    /**
+     * Preta se lo traga (DJT-504): el modelo encoge y va hacia esa criatura por un cuello de luz.
+     *
+     * @param tint      color del borde del cuello
+     * @param showModel si no, solo se ve el cuello
+     */
+    public void swallowedBy(LivingEntity eater, int tint, boolean showModel) {
+        put(tag -> {
+            tag.putInt("eater", eater.getId());
+            tag.putInt("tint", tint);
+            tag.putBoolean("bare", !showModel);
+        });
+    }
+
+    public boolean isSwallowed() {
+        return entityData.get(DATA_ANIMATION).contains("eater");
+    }
+
+    /** Quien se lo traga, o {@code null} si ya no esta. */
+    public LivingEntity eater() {
+        return level().getEntity(entityData.get(DATA_ANIMATION).getInt("eater")) instanceof LivingEntity eater ? eater : null;
+    }
+
+    public int neckTint() {
+        return entityData.get(DATA_ANIMATION).getInt("tint");
+    }
+
+    public boolean isOnlyNeck() {
+        return entityData.get(DATA_ANIMATION).getBoolean("bare");
+    }
+
     /** Mientras se ve, quien lanza adopta esa postura durante esos ticks (DJT-501). */
     public void pose(LivingEntity caster, CasterPose pose, int ticks) {
         put(tag -> {

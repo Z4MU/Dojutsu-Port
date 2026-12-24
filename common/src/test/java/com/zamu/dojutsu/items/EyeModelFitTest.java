@@ -22,7 +22,7 @@ class EyeModelFitTest {
 
     /** Fotogramas que pide cada habilidad en su codigo. */
     private static final Map<String, Integer> FRAMES = Map.of("asura_path", 3, "beams_of_light", 3, "black_flame", 4, "hinokagutsuchi", 4,
-            "kamui_hole", 2, "kamui_ribbons", 8);
+            "kamui_hole", 2, "kamui_ribbons", 8, "preta_neck", 2);
 
     @Test
     void ningunNumeroPisaUnPergamino() {

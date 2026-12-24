@@ -132,6 +132,7 @@ public final class ProjectileEffect implements JutsuEffect {
         int lifetime = affinity.isPresent()
                 ? CasterAffinity.scaledTicks(params.lifetimeTicks(), affinity.getAsInt()) : params.lifetimeTicks();
         NinjaProjectile projectile = NinjaProjectile.create(level, caster)
+                .withAbsorbable(jutsu.absorbable())
                 .withGravity(params.gravity())
                 .withLifetime(lifetime)
                 .withDisplayItem(params.displayModel3d()

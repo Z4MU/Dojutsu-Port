@@ -70,6 +70,12 @@ public final class BeastSignatureTable {
         return (flightTicks(beast) - CHARGE_TICKS) * SPEED_BLOCKS_PER_TICK;
     }
 
+    /** Las cuatro que Preta se traga ({@code d.j_absorbable} del datapack, DJT-504). */
+    public static boolean isAbsorbable(TailedBeast beast) {
+        return beast == TailedBeast.TWO_TAILS || beast == TailedBeast.THREE_TAILS || beast == TailedBeast.FOUR_TAILS
+                || beast == TailedBeast.SIX_TAILS;
+    }
+
     /**
      * Indica si esa bestia tiene técnica insignia de esta familia. El Diez Colas <b>no</b>: su
      * {@code tenpenchii} es un área de rayos, no un proyectil.

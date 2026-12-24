@@ -213,6 +213,11 @@ public final class EyeAbilityService {
         return pay(player, data, abilityId, ability, data.eye().poweredEye().orElse(""));
     }
 
+    /** Vuelve a contar su espera desde ahora: para lo que descansa al acabar y no al lanzarse (DJT-504). */
+    static void rest(ServerPlayer player, String abilityId, int ticks) {
+        READY_AT_TICK.put(new CooldownKey(player.getUUID(), abilityId), player.serverLevel().getGameTime() + ticks);
+    }
+
     private static boolean pay(ServerPlayer player, PlayerNinjaData data, String abilityId, EyeAbility ability, String eyeId) {
         if (!ChakraService.consume(data, ability.chakraCost(eyeId))) {
             return false; // chakra insuficiente: no castea (el datapack tampoco)
