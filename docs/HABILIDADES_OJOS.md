@@ -5,9 +5,9 @@
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
 > **Norma del usuario: no se reutiliza arte de ProfTechnic** (autor del datapack y de su resource pack), porque quiere acabar
-> quitando todo lo suyo. Ni modelos, ni texturas, ni sonidos; tampoco como base para retocar ni para calcar siluetas.
+> quitando todo lo suyo. Ni modelos ni texturas; tampoco como base para retocar ni para calcar siluetas.
 > Todo el arte se hace desde cero, con el manga y el anime como referencia. Donde una ficha dice «el datapack dibuja…», es
-> solo para comparar.
+> solo para comparar. **Sus sonidos y la forma de jugar del datapack se quedan**; los sonidos se sustituirán en otra etapa.
 > Todo sale de **leer** el código y los `.mcfunction`: nada de esto se ha probado en partida.
 
 ## 1. Cómo leer las fichas
@@ -881,14 +881,14 @@ Une el orden del investigador con los fallos encontrados aquí.
 | **4. Remolino** | P2 | M4, M5, M11 | C1 | Media |
 | **5. Ojos propios** | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
-| **7. Susanoo, primera parte** | Costillas y esqueleto comunes, teñidos por personaje. Solo si el usuario reabre ese arte | M12 | C1, dibujo translúcido | Media |
-| **8. Burbuja** | P5 | R1, R5 | C1, absorción (dibujo translúcido, ya de la 7) | Media-alta |
-| **9. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
+| **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
+| **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
+| **9. Susanoo, primera parte** | Costillas y esqueleto comunes, teñidos por personaje. | M12 | C1, dibujo translúcido | Media |
 | **10. Susanoo, resto** | Humanoide y armadura de Itachi y Sasuke, después Madara y los demás; el completo, al final | M12 | C1, dibujo translúcido | **Alta, y mucha cantidad** |
 
-La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario. El Susanoo se parte en dos: las costillas y el
-esqueleto sirven para los ocho Mangekyō y salen a cuenta antes; el resto es lo más caro. Mientras tanto lleva solo su color (tanda 1).
-El investigador coincide en este orden; solo junta la 8, la 9 y la 10, y no incluía la 5 (ojos).
+La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario. El Susanoo va al final por
+decisión del usuario, partido en dos: primero las costillas y el esqueleto, que sirven para los ocho Mangekyō. Mientras tanto lleva solo
+su color (tanda 1). El investigador coincide en este orden; solo no incluía la 5 (ojos).
 
 ### Decisiones tomadas por el usuario (2026-12-23)
 
@@ -922,3 +922,4 @@ El investigador coincide en este orden; solo junta la 8, la 9 y la 10, y no incl
 | 2026-12-23 | Hub | F10, F11 | Descartadas a propuesta nuestra; falta que el usuario lo confirme |
 | 2026-12-23 | Investigador | M6, M10, M12, R4, R6, F4, F5, F7, orden | Envío 6: modelos desde cero, Susanoo reescrito y orden nuevo. Registrado y cotejado; sin decisión del usuario |
 | 2026-12-23 | Usuario, transmitido por el hub | todas | «sí a todo, solo quita el arte, los sonidos dejalos por el momento esos seran para otra etapa». Ver §9 |
+| 2026-12-24 | Investigador | M12, orden | Los sonidos se quedan por ahora y el Susanoo en 3D pasa al final. No copiar las estructuras de bloques es criterio suyo, no norma del usuario |
