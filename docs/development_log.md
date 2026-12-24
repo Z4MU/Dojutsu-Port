@@ -7538,3 +7538,80 @@ Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el 
 - **No incluido:** la silueta negra con la que aparece en Storm 4; pide código compartido.
 
 **Cerrado (2026-12-23):** el usuario lo probó en partida y lo aprueba. Escenas en `tools/pruebas/djt294.json`.
+
+## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
+
+`"vfxWorldLight": true`, opcional, en los modelos puestos en el mundo. Todos se dibujaban a plena luz, y de noche las losas de
+Earth Prison (DJT-274) se veian mas claras que la caja de granito que dejan. Cuando los bloques lo tapan conserva la ultima luz
+que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
+
+Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
+modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
+
+## 2026-12-23 · DJT-318 — Un proyectil puede atrapar y arrastrar
+
+Para Drilling Air Bullet (DJT-263), que el usuario quiere como en el datapack: lenta, sin dano y llevandose a quien alcanza.
+- `"dragRadius"` / `"dragReach"`: atrapa al primero a menos de 3 bloques y, cuando ya lleva a alguien, a los demas a menos de 5.
+  Los suelta al chocar o al agotarse, donde deja tambien su `impactModel3d`. No mete a nadie dentro de un bloque.
+- `"launchGust"`: soplo de aire a 2,5 bloques de quien lanza. `"impactFlash"` e `"impactSmoke"`: destello y humo que sube, con
+  `impactModel3d`.
+
+Visto en los dos loaders con un modelo prestado y atrapando a 5 (`tools/pruebas/djt318.json`): arrastra, suelta contra el muro y en
+el aire. El ajuste a 3 y 5 se comprueba con el modelo de verdad.
+
+## 2026-12-23 · DJT-319 — Efectos que se quedan en un sitio, y modelos que se repiten bajo el agua
+
+Para Hidden Mist (DJT-284) y Breathing Underwater (DJT-285).
+- Familia nueva `"field"`: `radius`, `durationTicks`, `effects` (a quien no es jugador ni quien lanza, mientras siga dentro) y
+  `veil` (a los jugadores, particulas `poof` en vez de la pocion; a quien lanza, menos). Es `hidden_mist/run`. El area de siempre
+  es un golpe instantaneo y no servia.
+- `"vfxOutroFrames": N`: los N ultimos fotogramas salen una vez al acabar, en vez de los de aparicion del reves.
+- En la familia `buff`: `"vfxRepeatUnderwater": ticks` suelta el modelo al lanzar y cada tantos ticks bajo el agua, sin que
+  quien lanza lo vea en primera persona; y `sound` y compania.
+
+Visto en los dos loaders con modelos prestados (`tools/pruebas/djt319.json`): la vaca de dentro queda ciega y la de fuera no, se
+le pasa al acabar, y las burbujas no salen fuera del agua. En Minecraft la ceguera apenas cambia lo que hace un mob.
+
+## 2026-12-23 · DJT-330 — Tres arreglos al ver los modelos en el juego
+
+- `"trailDensity"` (0 a 1, def. 1): cuantos copos suelta la estela de viento. Drilling Air Bullet es tan lenta que se amontonaban
+  delante de quien la lanza y le tapaban la burbuja.
+- `impactModel3d` contra un muro se quedaba a la altura del choque: la busqueda del suelo empezaba dentro de la pared.
+- Las burbujas de Breathing Underwater bajan con la cara al nadar o agacharse.
+
+## 2026-12-23 · DJT-331 — Proyectiles que hieren al pasar y llegan segun la afinidad
+
+Como en el datapack, a peticion del usuario, para Wind Torpedo, Rising Water Slicer, Water Severing Wave y Drilling Air Bullet.
+- `"damageRadius"`: atraviesa a la gente y hace `damage` a todos los que tenga a esos bloques mientras pasa, una vez cada medio
+  segundo y sin empujar. Sin el, golpea a uno y se para.
+- `"lifetimeByAffinity": true`: dura 1/5, 2/5... de `lifetimeTicks` segun la afinidad (tramos de 400; entera desde 1600). Un shinobi
+  de la IA no tiene afinidad y usa la duracion entera.
+- `"impactGust": true`: un aro de aire al chocar.
+
+## 2026-12-23 · DJT-332 — Muros que salen del suelo columna a columna
+
+Para Earth Wall (DJT-275). En la familia `structure`, `"rise"`: un modelo por columna que sube y se para en su altura; al llegar
+aparecen sus bloques. `tiers` da el ancho y las filas segun la afinidad (3, 5 y 7 de ancho en el datapack) y `delays` lo que espera
+cada columna. Empieza en la fila de los pies: el del datapack dejaba un hueco por debajo.
+
+`"needsGround": true`, en cualquier familia: hay que tener los pies en el suelo; si no, avisa y no cobra.
+
+## 2026-12-23 · DJT-333 — El golem de tierra es una criatura
+
+Para Earth Golem (DJT-273), que en el port era un cuadrado de piedra. Entidad `dojutsu:earth_golem`, heredera del golem de hierro
+que invoca el datapack: salvaje, sin dueno ni caducidad, y no suelta nada. Sale del suelo en un segundo (quieto e intocable
+mientras tanto) y al morir se desmorona en el sitio. Conserva los sonidos del golem de hierro, como en el datapack.
+
+Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas cerca.
+
+## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
+
+- `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
+  solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
+  proposito.**
+- Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
+
+## 2026-12-23 · DJT-335 — El golem de tierra no ataca a quien lo crea
+
+A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
+(se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**

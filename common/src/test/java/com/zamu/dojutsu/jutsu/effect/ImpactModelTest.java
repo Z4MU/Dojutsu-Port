@@ -39,6 +39,15 @@ class ImpactModelTest {
         assertThrows(IllegalArgumentException.class, () -> ProjectileSpin.parse(json("{\"animation\": {\"axis\": \"x\"}}")));
     }
 
+    @Test
+    void elArrastreEsOpcional() { // DJT-318
+        assertTrue(ProjectileEffect.Params.parse(json("{}")).drag().isEmpty());
+        assertEquals(new ProjectileDrag(3.0D, 5.0D),
+                ProjectileEffect.Params.parse(json("{\"dragRadius\": 3, \"dragReach\": 5}")).drag().orElseThrow());
+        assertEquals(new ProjectileDrag(3.0D, 3.0D),
+                ProjectileEffect.Params.parse(json("{\"dragRadius\": 3}")).drag().orElseThrow());
+    }
+
     private static JsonObject json(String text) {
         return JsonParser.parseString(text).getAsJsonObject();
     }

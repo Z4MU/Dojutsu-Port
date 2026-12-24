@@ -34,8 +34,13 @@ public class JutsuVisual extends Entity {
     private static final EntityDataAccessor<CompoundTag> DATA_ANIMATION =
             SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.COMPOUND_TAG);
 
+    /** Si se dibuja con la luz del sitio y no a plena luz (F11/DJT-317). */
+    private static final EntityDataAccessor<Boolean> DATA_WORLD_LIGHT =
+            SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.BOOLEAN);
+
     private static final double VISIBLE_BLOCKS = 160.0D;
 
+    private int openLight = -1; // lado cliente: la ultima luz con el sitio despejado
     private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
 
     public JutsuVisual(EntityType<?> type, Level level) {
@@ -54,7 +59,7 @@ public class JutsuVisual extends Entity {
      * @param firstFrame desde que fotograma cuenta: un teletransporte tiene otros al llegar (DJT-314)
      * @param hiddenFrom a quien no se le dibuja en primera persona porque aparece encima de el, o {@code null}
      */
-    public static void spawn(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
+    public static JutsuVisual spawn(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
             int lifetimeTicks, boolean grows, int intro, int firstFrame, Vec3 at, float yaw, Entity hiddenFrom) {
         JutsuVisual visual = new JutsuVisual(ModEntities.JUTSU_VISUAL.get(), level);
         visual.moveTo(at.x, at.y, at.z, yaw, 0.0F);
@@ -74,6 +79,41 @@ public class JutsuVisual extends Entity {
         tag.putInt("first", firstFrame);
         visual.entityData.set(DATA_ANIMATION, tag);
         level.addFreshEntity(visual);
+        return visual;
+    }
+
+    /**
+     * Con la luz del sitio (F11/DJT-317), para lo que imita bloques: a plena luz, de noche se ve mas claro que ellos. Lo que
+     * brilla (fuego, rayo, chakra) no lo pide.
+     */
+    public void useWorldLight() {
+        entityData.set(DATA_WORLD_LIGHT, true);
+    }
+
+    /** Cuantos de sus ultimos fotogramas son de salida (F11/DJT-319). */
+    public void endWith(int outroFrames) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
+        tag.putInt("outro", outroFrames);
+        entityData.set(DATA_ANIMATION, tag);
+    }
+
+    public int outroFrames() {
+        return entityData.get(DATA_ANIMATION).getInt("outro");
+    }
+
+    public boolean usesWorldLight() {
+        return entityData.get(DATA_WORLD_LIGHT);
+    }
+
+    /**
+     * Cliente: la luz con la que dibujarlo. Cuando aparecen los bloques queda enterrado en ellos, donde no hay luz, asi que
+     * se queda con la ultima de cuando estaba al aire.
+     */
+    public int visibleLight(int packedLight) {
+        if (openLight < 0 || !level().getBlockState(blockPosition()).isSolidRender(level(), blockPosition())) {
+            openLight = packedLight;
+        }
+        return openLight;
     }
 
     public ItemStack model() {
@@ -134,6 +174,7 @@ public class JutsuVisual extends Entity {
         builder.define(DATA_SCALE, 1.0F);
         builder.define(DATA_LIFETIME, 1);
         builder.define(DATA_HIDDEN_FROM, -1);
+        builder.define(DATA_WORLD_LIGHT, false);
         builder.define(DATA_ANIMATION, new CompoundTag());
     }
 

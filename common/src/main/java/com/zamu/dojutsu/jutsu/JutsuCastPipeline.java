@@ -201,7 +201,7 @@ public final class JutsuCastPipeline {
         Runnable effectRunner = effect == null ? null
                 : () -> effect.apply(player.serverLevel(), player, entry);
         java.util.function.BooleanSupplier applicable = effect == null ? () -> true
-                : () -> effect.canApply(player.serverLevel(), player, entry);
+                : () -> !GroundRule.isBroken(player, entry) && effect.canApply(player.serverLevel(), player, entry);
         Runnable cooldownApplier = () -> {
             for (String id : sharingCooldown(entry, JutsuRegistry.all().values())) {
                 data.setJutsu(data.jutsu().withCooldown(id, now, entry.definition().cooldownTicks()));
@@ -261,8 +261,9 @@ public final class JutsuCastPipeline {
             case EFFECT_UNAVAILABLE -> player.displayClientMessage(
                     Component.translatable("jutsu.dojutsu.effect_pending", jutsuName).withStyle(ChatFormatting.RED), true);
             case NO_TARGET -> player.displayClientMessage(
-                    Component.translatable(AreaEffect.lacksThunder(player.serverLevel(), entry)
-                            ? "jutsu.dojutsu.needs_thunder" : "jutsu.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
+                    Component.translatable(GroundRule.isBroken(player, entry) ? "jutsu.dojutsu.needs_ground"
+                            : AreaEffect.lacksThunder(player.serverLevel(), entry) ? "jutsu.dojutsu.needs_thunder"
+                            : "jutsu.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
             case UNKNOWN_JUTSU -> {
                 // Ya avisado en cast(player, jutsuId).
             }

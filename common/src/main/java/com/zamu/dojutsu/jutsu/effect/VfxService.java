@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -61,6 +62,19 @@ public final class VfxService {
         burst(level, jutsu, target.position(), target.getBbWidth());
         place(level, jutsu, target.position(), caster.getYRot(), target, 0,
                 fitScale(target.getBbWidth(), target.getBbHeight()));
+    }
+
+    /** El visual encima de quien lanza, que no lo ve en primera persona (F11/DJT-319). */
+    static void playOver(ServerLevel level, JutsuEntry jutsu, LivingEntity caster) {
+        burst(level, jutsu, caster.position(), 1.0D);
+        placeOver(level, jutsu, caster);
+    }
+
+    /** Lo mismo, solo el modelo: para repetirlo. */
+    static void placeOver(ServerLevel level, JutsuEntry jutsu, LivingEntity caster) {
+        // La altura esta pensada para alguien de pie: nadando o agachado, la cara queda mas abajo (DJT-330)
+        double lower = caster.getEyeHeight(Pose.STANDING) - caster.getEyeHeight();
+        place(level, jutsu, caster.position().subtract(0.0D, lower, 0.0D), caster.getYHeadRot(), caster);
     }
 
     /** Por cuanto agrandar un modelo hecho para un jugador; nunca lo encoge, y al dragon del End no lo cubre. */
@@ -115,9 +129,12 @@ public final class VfxService {
         EffectVfx vfx = EffectVfx.parse(json);
         ProjectileAnimationSpec animation = new ProjectileAnimationSpec(leaving.spinDegreesPerTick(),
                 leaving.pulseAmplitude(), leaving.pulseRate(), leaving.overshoot(), frames, leaving.frameTicks());
-        JutsuVisual.spawn(level, model, vfx.modelScale(), animation, frames * leaving.frameTicks(),
+        JutsuVisual visual = JutsuVisual.spawn(level, model, vfx.modelScale(), animation, frames * leaving.frameTicks(),
                 GsonHelper.getAsBoolean(json, "vfxGrow", true), 0, leaving.frames(),
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, arriving);
+        if (GsonHelper.getAsBoolean(json, "vfxWorldLight", false)) {
+            visual.useWorldLight();
+        }
     }
 
     private static void place(ServerLevel level, JutsuEntry jutsu, Vec3 at, float yaw, Entity hiddenFrom,
@@ -128,10 +145,17 @@ public final class VfxService {
         }
         EffectVfx vfx = EffectVfx.parse(jutsu.effectParams().getAsJsonObject());
         JsonObject json = jutsu.effectParams().getAsJsonObject();
-        JutsuVisual.spawn(level, model, vfx.modelScale() * scale, ProjectileAnimationSpec.parse(json),
+        JutsuVisual visual = JutsuVisual.spawn(level, model, vfx.modelScale() * scale, ProjectileAnimationSpec.parse(json),
                 durationTicks > 0 ? durationTicks : vfx.lifetimeTicks(),
                 GsonHelper.getAsBoolean(json, "vfxGrow", true), GsonHelper.getAsInt(json, "vfxIntroFrames", 0), 0,
                 at.add(0.0D, vfx.modelOffsetY(), 0.0D), yaw, hiddenFrom);
+        int outro = GsonHelper.getAsInt(json, "vfxOutroFrames", 0);
+        if (outro > 0) {
+            visual.endWith(outro);
+        }
+        if (GsonHelper.getAsBoolean(json, "vfxWorldLight", false)) {
+            visual.useWorldLight();
+        }
     }
 
     private static void burst(ServerLevel level, JutsuEntry jutsu, Vec3 at, double radius) {

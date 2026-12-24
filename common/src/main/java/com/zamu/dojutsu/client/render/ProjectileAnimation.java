@@ -120,6 +120,25 @@ public final class ProjectileAnimation {
         return opening + (step - opening) % (frames - opening);
     }
 
+    /**
+     * Lo mismo, con {@code outro} fotogramas propios al final (DJT-319): los ultimos salen una vez, hacia delante, en vez de
+     * los de aparicion del reves. La niebla se aclara, no se recoge.
+     */
+    public static int placedFrameIndex(int ageTicks, int lifetimeTicks, int frames, int frameTicks, int intro, int outro) {
+        int closing = Math.min(outro, frames - 1);
+        if (closing <= 0) {
+            return placedFrameIndex(ageTicks, lifetimeTicks, frames, frameTicks, intro);
+        }
+        int stay = frames - closing;
+        int left = Math.max(0, lifetimeTicks - 1 - ageTicks) / frameTicks;
+        if (left < closing) {
+            return frames - 1 - left;
+        }
+        int step = Math.max(0, ageTicks) / frameTicks;
+        int opening = Math.min(Math.max(0, intro), stay - 1);
+        return step < opening ? step : opening + (step - opening) % (stay - opening);
+    }
+
     /** Escala del latido, alrededor de 1. */
     public static float pulseScale(float ageTicks) {
         return pulseScale(ageTicks, PULSE_AMPLITUDE, PULSE_RATE);
