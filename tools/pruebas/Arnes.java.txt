@@ -19,8 +19,9 @@ public final class ArnesDePruebas {
 
     private static void tick(Minecraft mc) {
         mc.options.pauseOnLostFocus = false;
+        if (TESTIGO != null) { testigo(mc); return; }
         if (mc.player == null || mc.getSingleplayerServer() == null) { return; }
-        if (escenas == null) { escenas = leer(mc); }
+        if (escenas == null) { escenas = leer(mc.gameDirectory.toPath()); }
         if (mc.player.isDeadOrDying()) { mc.player.respawn(); return; } // si no, la pantalla de muerte tapa todo lo que sigue
         if (mc.screen != null && (actual < 0 || !escenas.get(actual).nombre().startsWith("pantalla"))) { mc.setScreen(null); }
         for (var e : mc.level.entitiesForRendering()) { // para medir tirones: una linea por proyectil y tick
@@ -30,8 +31,9 @@ public final class ArnesDePruebas {
             }
         }
         if (++espera < 60) { return; }
+        if (Boolean.getBoolean("dojutsu.dos") && !hayTestigo(mc)) { return; }
         if (actual < 0 || t > escenas.get(actual).fotos().get(escenas.get(actual).fotos().size() - 1)) {
-            if (++actual >= escenas.size()) { mc.stop(); return; }
+            if (++actual >= escenas.size()) { contar(mc, "fin"); mc.stop(); return; }
             t = 0; empezar(mc, escenas.get(actual));
         }
         Escena e = escenas.get(actual);
@@ -50,10 +52,89 @@ public final class ArnesDePruebas {
                             net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), mc.player.isSprinting());
         }
         t++;
+        contar(mc, actual + " " + (t - 1));
         if (e.fotos().contains(t - 1)) {
             Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), t - 1 - 12),
                     mc.getMainRenderTarget(), m -> { });
         }
+    }
+
+    // ---- Segundo jugador (probar.py --dos): otro Minecraft, conectado solo por dentro de este ordenador ----
+
+    /** Carpeta del anfitrion, si este proceso es el testigo. */
+    private static final String TESTIGO = System.getProperty("dojutsu.testigo");
+    private static final int PUERTO = 25599;
+    private static Process otro;
+    private static int hechas, quieto;
+    private static String ultimo = "";
+
+    /** Abre la puerta (solo a este ordenador) y el segundo juego; true cuando ya esta dentro y asentado. */
+    private static boolean hayTestigo(Minecraft mc) {
+        try {
+            if (otro == null) {
+                var server = mc.getSingleplayerServer();
+                server.setUsesAuthentication(false);
+                server.getConnection().startTcpServerListener(java.net.InetAddress.getLoopbackAddress(), PUERTO);
+                var aqui = mc.gameDirectory.toPath().toAbsolutePath().normalize();
+                List<String> args = new ArrayList<>(java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments());
+                args.removeIf(a -> a.startsWith("-Ddojutsu.") || a.startsWith("-agentlib"));
+                args.add("-Ddojutsu.testigo=" + aqui);
+                args.add("-cp"); // sin los jar temporales que Architectury anade al arrancar: con ellos el mod se carga dos veces
+                args.add(java.util.Arrays.stream(System.getProperty("java.class.path").split(java.io.File.pathSeparator))
+                        .filter(j -> !j.matches(".*[\\\\/]-?\\d+\\.jar")).collect(java.util.stream.Collectors.joining(java.io.File.pathSeparator)));
+                for (String a : System.getProperty("sun.java.command").split(" ")) {
+                    if (a.startsWith("--quickPlay")) { break; }
+                    args.add(a);
+                }
+                args.addAll(List.of("--username", "Testigo", "--quickPlayMultiplayer", "127.0.0.1:" + PUERTO));
+                var carpeta = java.nio.file.Path.of(System.getProperty("dojutsu.dos.carpeta"));
+                var fichero = carpeta.resolve("args.txt"); // la linea de ordenes de Windows no da para todo el classpath
+                Files.write(fichero, args.stream().map(a -> '"' + a.replace("\\", "\\\\").replace("\"", "\\\"") + '"').toList());
+                otro = new ProcessBuilder(java.nio.file.Path.of(System.getProperty("java.home"), "bin", "java").toString(), "@" + fichero)
+                        .directory(carpeta.toFile()).redirectErrorStream(true)
+                        .redirectOutput(carpeta.resolve("registro.txt").toFile()).start();
+                Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                    try { otro.waitFor(8, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { }
+                    otro.destroyForcibly();
+                }));
+            }
+            if (!otro.isAlive() || espera > 2400) { System.out.println("DATO el testigo no ha llegado a entrar: mira registro_testigo.txt"); mc.stop(); return false; }
+            return Files.exists(mc.gameDirectory.toPath().resolve("testigo_listo.txt"));
+        } catch (Exception ex) { throw new IllegalStateException(ex); }
+    }
+
+    /** Le dice al testigo por donde vamos. */
+    private static void contar(Minecraft mc, String donde) {
+        if (!Boolean.getBoolean("dojutsu.dos")) { return; }
+        try { Files.writeString(mc.gameDirectory.toPath().resolve("estado.txt"), donde + " ."); } catch (java.io.IOException ex) { }
+    }
+
+    /** El testigo no hace nada por su cuenta: mira hacia donde lo pongan y fotografia a la vez que el anfitrion. */
+    private static void testigo(Minecraft mc) {
+        if (++quieto > 1200 && mc.player == null || quieto > 400 && mc.player != null) { mc.stop(); return; } // se quedo solo
+        if (mc.player == null) { return; }
+        if (mc.screen != null) { mc.setScreen(null); }
+        if (mc.player.isDeadOrDying()) { mc.player.respawn(); return; }
+        try {
+            var anfitrion = java.nio.file.Path.of(TESTIGO);
+            if (escenas == null) { escenas = leer(anfitrion); quieto = 0; }
+            if (++espera == 60) { Files.writeString(anfitrion.resolve("testigo_listo.txt"), "si"); }
+            var estado = anfitrion.resolve("estado.txt");
+            if (!Files.exists(estado)) { return; }
+            String[] p = Files.readString(estado).split(" ");
+            if (p[p.length - 1].equals(".") && !String.join(" ", p).equals(ultimo)) { ultimo = String.join(" ", p); quieto = 0; }
+            if (p[0].equals("fin")) { mc.stop(); return; }
+            if (p.length < 3) { return; }
+            int cual = Integer.parseInt(p[0]), tick = Integer.parseInt(p[1]);
+            if (cual != actual) { actual = cual; hechas = 0; }
+            Escena e = escenas.get(actual);
+            mc.options.hideGui = !e.nombre().contains("hud");
+            mc.options.setCameraType(e.nombre().contains("victima_espalda") ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
+            if (hechas < e.fotos().size() && tick >= e.fotos().get(hechas)) {
+                Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), e.fotos().get(hechas++) - 12),
+                        mc.getMainRenderTarget(), m -> { });
+            }
+        } catch (java.io.IOException | NumberFormatException ex) { } // lo estaba escribiendo: al siguiente tick
     }
 
     private static void empezar(Minecraft mc, Escena e) {
@@ -80,10 +161,10 @@ public final class ArnesDePruebas {
         mc.player.yHeadRot = e.yaw(); mc.player.yBodyRot = e.yaw();
     }
 
-    private static List<Escena> leer(Minecraft mc) {
+    private static List<Escena> leer(java.nio.file.Path carpeta) {
         try {
             List<Escena> out = new ArrayList<>();
-            for (String linea : Files.readAllLines(mc.gameDirectory.toPath().resolve("pruebas.txt"))) {
+            for (String linea : Files.readAllLines(carpeta.resolve("pruebas.txt"))) {
                 String[] c = linea.split("\\|", -1);
                 List<Integer> fotos = new ArrayList<>();
                 for (String f : c[4].split(",")) { fotos.add(Integer.parseInt(f) + 12); }
