@@ -7825,3 +7825,22 @@ o que quien arde no se cure solo. El datapack no la frena, pero alli quemaba 6 p
 
 NeoForge y Fabric dan lo mismo en `djt369_dos.json`: 15 de dano, otro Sasuke la apaga, sigue en el agua y en el End, y ni al morir ni al
 desconectarse deja restos.
+
+## 2026-12-24 · DJT-373 — Quien arde con Amaterasu no se cura con la comida
+
+Anadido nuestro, por decision del usuario; el datapack no lo tiene. Cierra la duda de las medidas de arriba.
+
+- `FoodDataMixin`, uno igual en cada loader: para quien arde, y solo para el, es como si `naturalRegeneration` estuviera apagada. No se
+  toca la gamerule. El juego tampoco cobra el hambre de una curacion que no da. No hay estado que limpiar: se pregunta si arde.
+- Pociones, manzanas doradas y jutsus no pasan por ahi. En paz (dificultad Pacifico) el juego cura por otro camino, que no se ha tocado.
+
+Medido con dos jugadores, con la comida y la saturacion a 20; NeoForge y Fabric dan lo mismo (`djt373_dos.json`):
+
+| Caso | Resultado |
+|---|---|
+| Arde 15 segundos | de 20 a **5** (antes, 19); comida y saturacion siguen a 20; al apagarse vuelve a curarse |
+| Pocion de curacion ardiendo | de 18 a 20 |
+| Otro se la apaga | se cura otra vez |
+| Muere ardiendo y renace | se cura con normalidad |
+| Se desconecta, o va al End y vuelve | sigue ardiendo y sin curarse |
+| Con el Susanoo | de 20 a 17: la resistencia del Susanoo tambien frena la llama |

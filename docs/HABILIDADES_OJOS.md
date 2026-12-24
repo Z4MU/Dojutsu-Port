@@ -220,7 +220,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** pegar la llama a la víctima. Los 90 de daño matarían a casi cualquiera: el total lo decide el usuario. Va junto a M2, que es lo único que la quita.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_sasuke`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** que se juegue como en el datapack, con menos daño; «sí a todo, con 1 de daño por segundo» (24 de diciembre): 15 en total en vez de 90.
-- **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega); DJT-370 (cómo se ve)
+- **Añadido nuestro:** quien arde no se cura con la comida mientras dure la llama. El datapack no lo hace; lo pidió el usuario (24 de diciembre).
+- **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega) ✅; DJT-370 (cómo se ve) ✅; DJT-373 (sin curación por comida)
 
 ### M2 · Control de llama (`flame_control`) — Sasuke
 
@@ -376,7 +377,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
-- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo)
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -935,3 +936,5 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 2, M1, M3, M12, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `ebfec23`. Cierra DJT-361 a DJT-368 |
 | 2026-12-24 | Investigador | M1, M2, M7 | Respuesta para la tanda 3. Amaterasu, pegada y en manchas; al apagarse mengua en su sitio con vapor blanco; Hinokagutsuchi, esfera de trazos cortos. Corrige dos cosas suyas: que las llamas vuelvan al ojo era idea propia, y la bola del anime recubre la esfera de Asura. Comparten lengua Amaterasu, el apagado y el rastro; la bola lleva textura propia. Sin decisión del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | «sí a todo, con 1 de daño por segundo». Aprueba la propuesta de la tanda 3: DJT-369 a DJT-372. Los modelos son borradores hasta que los vea |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | «sí a todo, y ábreme el minecraft para probarlo»: quien arde no se cura con la comida (DJT-373) |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | Probado en partida, en NeoForge, sobre `aa2a4d6`: «se podria que el fuego que deje sea negro? […] fuera de eso todo me gusto». Cierra DJT-369 a DJT-372 y abre DJT-374 |

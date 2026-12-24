@@ -136,6 +136,9 @@ public final class ArnesDePruebas {
             if (cual != actual) { actual = cual; hechas = 0; }
             Escena e = escenas.get(actual);
             mc.options.hideGui = !e.nombre().contains("hud");
+            mc.options.keyShift.setDown(e.nombre().startsWith("agachado"));
+            boolean nada = e.nombre().startsWith("nadando") && tick > 110; // dentro del agua, correr es nadar
+            mc.options.keySprint.setDown(nada); mc.options.keyUp.setDown(nada);
             mc.options.setCameraType(e.nombre().contains("victima_espalda") ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
             if (hechas < e.fotos().size() && tick >= e.fotos().get(hechas)) {
                 Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), e.fotos().get(hechas++) - 12),
