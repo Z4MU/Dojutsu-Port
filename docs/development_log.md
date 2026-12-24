@@ -8301,3 +8301,8 @@ barra gris dentro de la columna. Se conservan su trueno y su destello.
 
 Rock Gun hiriendo al pasar y Tunnelling cavando (DJT-337). Cerrados. Se quedan los 3 bloques de fondo. El gólem de tierra suena a
 piedra (DJT-336). Tierra no tiene más modelos pendientes.
+
+## 2026-12-23 · DJT-340 — Un giro distinto para cada victima
+
+`"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
+estan juntas. Lo pide Tiger Scissors (DJT-296).
