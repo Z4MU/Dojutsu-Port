@@ -251,6 +251,28 @@
    ]
   },
   {
+   "nombre": "encadenado_4_vida",
+   "vista": "primera",
+   "fotos": [
+    260
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@24 dojutsujutsu cast propelling_winds",
+    "@46 dojutsujutsu cast propelling_winds",
+    "@68 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@26 data get entity @s Pos[1] 10",
+    "@48 data get entity @s Pos[1] 10",
+    "@70 data get entity @s Pos[1] 10",
+    "@1 data get entity @s Health",
+    "@258 data get entity @s Health"
+   ]
+  },
+  {
    "nombre": "fin",
    "vista": "primera",
    "fotos": [

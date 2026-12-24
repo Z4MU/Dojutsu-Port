@@ -13,13 +13,14 @@ PREPARACION
 
 Para lanzarlo:  /dojutsujutsu cast propelling_winds      (1 segundo entre usos)
 
-  [ ] 1  Subes 10 bloques de golpe y caes despacio 3 segundos.
+  [ ] 1  Subes 10 bloques de golpe y caes despacio hasta tocar el suelo.
   [ ] 2  En el suelo queda un soplo: un anillo de viento con el borde en jirones, aros finos y un chorro corto.
   [ ] 3  Al final el anillo se rompe en jirones que salen hacia fuera; no parece un aro.
   [ ] 4  El soplo se queda en el sitio, no te sigue.
   [ ] 5  Un solo impulso en campo abierto no te quita vida al caer.
   [ ] 6  Se puede encadenar en el aire cada segundo mientras quede chakra.
-  [ ] 7  OJO: la caida lenta dura 3 segundos. Si encadenas varios, el ultimo tramo cae a velocidad normal y puede doler.
+  [ ] 7  Encadenando 4 impulsos caes despacio hasta el suelo y no pierdes vida. Al tocar suelo o agua, el efecto se quita.
+         (En el datapack dura 3 segundos; hasta el suelo por decision del usuario.)
   [ ] 8  Con un techo a 5 bloques, paras justo debajo, sin meterte en los bloques ni asfixiarte.
   [ ] 9  Suena. Cuesta 30 de chakra y pide 30 de afinidad.
   [ ] 10 Se ve en la nieve, de noche y en primera persona mirando abajo.

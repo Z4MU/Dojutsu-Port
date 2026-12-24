@@ -1,7 +1,8 @@
 { "id": "propelling_winds", "chakraCost": 30, "cooldownTicks": 20,
   "affinity": { "nature": "wind", "amount": 30 }, "category": "wind", "effect": "buff",
   "effectParams": {
-    "riseBlocks": 10, "effects": [ { "id": "minecraft:slow_falling", "seconds": 3, "amplifier": 0 } ],
+    "riseBlocks": 10, "effectsUntilLanding": true,
+    "effects": [ { "id": "minecraft:slow_falling", "seconds": 3, "amplifier": 0 } ],
     "sound": "minecraft:block.redstone_torch.burnout", "soundSource": "player",
     "soundVolume": 0.8, "soundPitch": 0.0, "soundRange": 8.0,
     "vfxModel3d": true, "vfxAttach": "none", "vfxModelScale": 1.0, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 10, "vfxGrow": false,
