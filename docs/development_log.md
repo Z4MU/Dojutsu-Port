@@ -7671,3 +7671,8 @@ el usuario.
 - Nada en antebrazos ni espinillas: el modelo va con el torso y no sigue a cada brazo ni a cada pierna.
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt266.json`), sobre todo agachado y con armadura o élitros.
+
+## 2026-12-23 · DJT-340 — Un giro distinto para cada victima
+
+`"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
+estan juntas. Lo pide Tiger Scissors (DJT-296).
