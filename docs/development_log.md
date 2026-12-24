@@ -7551,3 +7551,8 @@ Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
 
 **Rayo oculto:** con `"vfxOn": "nearest"`, la victima que lleva el modelo no muestra ademas el rayo de Minecraft, que se veia como una
 barra gris dentro de la columna. Se conservan su trueno y su destello.
+
+## 2026-12-23 · DJT-340 — Un giro distinto para cada victima
+
+`"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
+estan juntas. Lo pide Tiger Scissors (DJT-296).
