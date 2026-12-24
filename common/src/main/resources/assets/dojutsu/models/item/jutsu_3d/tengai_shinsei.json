@@ -893,6 +893,7 @@
 	],
 	"display": {
 		"ground": {
+			"translation": [0, 0, -56],
 			"scale": [2.8, 2.8, 2.8]
 		}
 	},

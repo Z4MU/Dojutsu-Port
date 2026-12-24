@@ -114,7 +114,9 @@ def colour(p, n, _):
 
 if __name__ == "__main__":
     parts = boxes()
-    n = hornear.mount("tengai_shinsei", parts, colour, 512, 2, {"ground": {"scale": [SCALE] * 3}})
+    n = hornear.mount("tengai_shinsei", parts, colour, 512, 2, {"ground": {
+        "scale": [SCALE] * 3, "translation": [0, 0, -BLOCKS * 8]}}   # toca el suelo con la base, no con el centro
+    )
     montar.shots(sys.argv[1], [([p[0], p[1] + 8, p[2]], [0, 8, 0]) for p in
                                ((0, 0, 90), (60, 20, 60), (90, 0, 0), (0, 0, -90), (50, 40, -65), (-40, -30, 75))], crop=.42)
     print(n, "cubos; escala", SCALE)

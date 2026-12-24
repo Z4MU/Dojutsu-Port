@@ -7698,3 +7698,12 @@ Ninguna fina cae a menos de 2.5 bloques de quien lanza. **Borrador:** falta el v
 
 Espirales de 3 bloques al salir y al llegar y de 1.2 la que viaja, con el polvo casi el doble de grueso. Los dos primeros ticks no se
 dibuja, que tapaba la vista. Alcance y tiempos no cambian. **Limite:** de noche apenas se ve. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-361 a DJT-365 — Retoque de los borradores con las notas del investigador
+
+- Meteorito: toca el suelo con la base, no con el centro. Misil: ya no gira sobre si mismo.
+- Columnas finas de Beams of Light: entre 3 y 6.5 bloques de la victima, para que se entienda la zona del golpe.
+- Phase Shift: disco de 20 trazos finos, claro en el centro y oscuro en el borde. El de salida se cierra y el de llegada se abre, y cada
+  jugador los ve de frente. Con eso tambien se distingue de noche.
+
+Solo dibujo. **Siguen en borrador.**

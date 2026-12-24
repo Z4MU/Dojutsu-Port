@@ -2,6 +2,7 @@ package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import java.util.function.Predicate;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,11 +37,13 @@ public final class PhaseShiftAbility implements EyeAbility {
     private static final float PROJECTILE_SPEED = 2.0f;
     private static final int SLOW_FALLING_TICKS = 100; // slow_falling al reaparecer
 
-    private static final int SPIRAL_ARMS = 4;
+    private static final int SPIRAL_ARMS = 20;
+    private static final int DISC_TICKS = 8; // lo que tarda en cerrarse o abrirse
     private static final double DISC_RADIUS = 1.5D;
     private static final double TRAVEL_RADIUS = 0.6D;
-    private static final DustParticleOptions GRAY = EyeFx.dust(0x5E5E64, 1.1F);
-    private static final DustParticleOptions PALE = EyeFx.dust(0xB4B4BA, 1.1F);
+    private static final DustParticleOptions GRAY = EyeFx.dust(0x6E6E72, 0.9F);
+    private static final DustParticleOptions PALE = EyeFx.dust(0xD5D5D8, 0.8F);
+    private static final DustParticleOptions RIM = EyeFx.dust(0x2C2C30, 0.8F);
 
     @Override
     public int chakraCost() {
@@ -84,7 +87,7 @@ public final class PhaseShiftAbility implements EyeAbility {
         }
         Vec3 pos = rift.position();
         if (rift.tickCount > 2) { // recien salido taparia la vista de quien lanza
-            drawSpiral(level, rift.getBoundingBox().getCenter(), rift.getDeltaMovement(), TRAVEL_RADIUS);
+            drawSpiral(level, rift.getBoundingBox().getCenter(), rift.getDeltaMovement(), TRAVEL_RADIUS, viewer -> true);
         }
         if (rift.tickCount >= TRAVEL_TICKS - 1) {
             shiftOnce(caster, pos, shifted);
@@ -104,22 +107,37 @@ public final class PhaseShiftAbility implements EyeAbility {
         if (!(caster.level() instanceof ServerLevel level) || caster.isRemoved()) {
             return;
         }
-        Vec3 facing = caster.getLookAngle().multiply(1.0D, 0.0D, 1.0D);
-        drawSpiral(level, caster.position().add(0.0D, 1.0D, 0.0D), facing, DISC_RADIUS);
+        drawPortal(level, caster, caster.position().add(0.0D, 1.0D, 0.0D), true);
         caster.teleportTo(destination.x, destination.y, destination.z);
         caster.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SLOW_FALLING_TICKS, 1, true, false));
-        drawSpiral(level, destination.add(0.0D, 1.0D, 0.0D), facing, DISC_RADIUS);
+        drawPortal(level, caster, destination.add(0.0D, 1.0D, 0.0D), false);
         level.playSound(null, caster.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.2f);
     }
 
-    /** Disco plano de espiral gris (DJT-359): uno donde se va, uno pequeno viajando y otro donde llega. */
-    private static void drawSpiral(ServerLevel level, Vec3 center, Vec3 axis, double radius) {
-        int points = (int) (radius * 22.0D);
+    /** El disco de la salida se cierra y el de la llegada se abre. Cada cual lo ve de frente: de canto no se veria. */
+    private static void drawPortal(ServerLevel level, ServerPlayer caster, Vec3 center, boolean closing) {
+        EyeFx.overTicks(level, caster, DISC_TICKS, step -> {
+            if (step % 2 == 0) {
+                return; // son muchas particulas: un tick si y otro no
+            }
+            double radius = DISC_RADIUS * (closing ? DISC_TICKS + 1 - step : step) / DISC_TICKS;
+            for (ServerPlayer viewer : level.players()) {
+                drawSpiral(level, center, viewer.getEyePosition().subtract(center), radius, other -> other == viewer);
+            }
+        });
+    }
+
+    /** Disco casi lleno de trazos curvos y finos, claro en el centro y con el borde oscuro y rasgado (DJT-365). */
+    private static void drawSpiral(ServerLevel level, Vec3 center, Vec3 axis, double radius, Predicate<ServerPlayer> audience) {
+        int points = (int) Math.ceil(radius * 9.0D);
         for (int arm = 0; arm < SPIRAL_ARMS; arm++) {
             for (int i = 1; i <= points; i++) {
                 double out = (double) i / points;
-                double angle = Math.PI * 2.0D * arm / SPIRAL_ARMS + out * 4.0D;
-                EyeFx.show(level, arm % 2 == 0 ? GRAY : PALE, EyeFx.around(center, axis, angle, out * radius));
+                double angle = Math.PI * 2.0D * arm / SPIRAL_ARMS + out * 2.2D;
+                boolean rim = i == points;
+                double reach = rim ? radius * (0.95D + level.random.nextDouble() * 0.2D) : out * radius;
+                EyeFx.show(level, rim ? RIM : out < 0.3D || arm % 3 == 0 ? PALE : GRAY,
+                        EyeFx.around(center, axis, angle, reach), Vec3.ZERO, audience);
             }
         }
     }

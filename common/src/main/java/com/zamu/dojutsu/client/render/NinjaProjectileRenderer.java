@@ -48,7 +48,7 @@ import net.minecraft.world.item.ItemStack;
 public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProjectile> {
 
     /** Lo que puede sobresalir un modelo de su caja, en bloques. */
-    private static final double MODEL_REACH = 5.0D;
+    private static final double MODEL_REACH = 8.0D;
 
     private final ItemRenderer items;
 

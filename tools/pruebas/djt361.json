@@ -9,7 +9,7 @@
    "fotos": [
     34,
     38,
-    42
+    41
    ],
    "comandos": [
     "gamemode creative",
@@ -44,7 +44,7 @@
    "pitch": 6,
    "fotos": [
     38,
-    42
+    41
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -68,7 +68,7 @@
    "fotos": [
     34,
     38,
-    42
+    41
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -91,7 +91,7 @@
    "pitch": 6,
    "fotos": [
     38,
-    42
+    41
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -114,7 +114,7 @@
    "pitch": 6,
    "fotos": [
     38,
-    42
+    41
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -488,9 +488,9 @@
    "yaw": 0,
    "pitch": 0,
    "fotos": [
-    27,
     30,
-    34
+    36,
+    40
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -513,7 +513,7 @@
    "pitch": 0,
    "fotos": [
     30,
-    34
+    37
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -535,9 +535,9 @@
    "yaw": 0,
    "pitch": 0,
    "fotos": [
-    27,
     30,
-    34
+    36,
+    40
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -560,7 +560,7 @@
    "pitch": 0,
    "fotos": [
     30,
-    34
+    37
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -583,7 +583,7 @@
    "pitch": 0,
    "fotos": [
     30,
-    34
+    37
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",

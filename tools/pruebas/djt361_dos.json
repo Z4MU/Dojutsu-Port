@@ -55,7 +55,7 @@
    "pitch": 6,
    "fotos": [
     34,
-    40
+    41
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -148,7 +148,8 @@
    "pitch": 0,
    "fotos": [
     30,
-    34
+    35,
+    39
    ],
    "comandos": [
     "fill -14 200 -14 14 207 34 air",
@@ -156,7 +157,7 @@
     "effect clear @a",
     "kill @e[type=!player]",
     "tp @s 0.5 200 0.5 0 0",
-    "tp Testigo 9.5 200 7.5 90 0",
+    "tp Testigo 10.5 200 10.5 90 0",
     "dojutsudojutsu clearcd",
     "dojutsuchakra full",
     "dojutsudojutsu strain 0",

@@ -51,7 +51,7 @@ class EyeModelFitTest {
     }
 
     @Test
-    void losQueVuelanVanCentradosEnSuEntidad() throws IOException {
+    void elMisilVaCentradoYElMeteoritoSeApoyaEnSuBase() throws IOException {
         for (String id : List.of("tengai_shinsei", "asura_path")) {
             for (int frame = 0; frame < FRAMES.getOrDefault(id, 1); frame++) {
                 JsonObject model = model(id, frame);
@@ -68,8 +68,8 @@ class EyeModelFitTest {
                 JsonArray move = ground.getAsJsonArray("translation");
                 double centre = ((min + max) / 2.0D - 8.0D) * ground.getAsJsonArray("scale").get(2).getAsDouble()
                         + (move == null ? 0.0D : move.get(2).getAsDouble());
-                // la cima rota del meteorito deja su centro algo mas abajo: medio bloque de siete
-                assertEquals(0.0D, centre, id.equals("tengai_shinsei") ? 8.0D : 0.5D, id);
+                double base = centre + (max - min) / 2.0D * ground.getAsJsonArray("scale").get(2).getAsDouble();
+                assertEquals(0.0D, id.equals("tengai_shinsei") ? base : centre, 0.5D, id);
             }
         }
     }

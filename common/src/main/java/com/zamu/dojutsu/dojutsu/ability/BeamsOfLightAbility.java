@@ -132,7 +132,7 @@ public final class BeamsOfLightAbility implements EyeAbility {
             } else if (step > WIDE_AT && (step - WIDE_AT) % THIN_EVERY == 0) {
                 int i = (step - WIDE_AT) / THIN_EVERY;
                 double angle = turn + Math.PI * 2.0D * i * 2.0D / THIN_COLUMNS; // salteadas, no en corro
-                double radius = 1.8D + level.random.nextDouble() * 1.7D;
+                double radius = 3.0D + level.random.nextDouble() * 3.5D;
                 Vec3 at = center.add(Math.cos(angle) * radius, 0.0D, Math.sin(angle) * radius);
                 if (at.distanceTo(caster.position()) > VIEW_CLEARANCE) {
                     dropColumn(level, caster, at, false, ROOT_TICKS - step);

@@ -88,7 +88,7 @@ public final class TengaiShinseiAbility implements EyeAbility {
         BlockParticleOption stone = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
         for (int i = 0; i < 40; i++) {
             double angle = level.random.nextDouble() * Math.PI * 2.0D;
-            Vec3 at = EyeFx.ahead(level, meteor).add(Math.cos(angle) * ROCK_RADIUS, 1.0D, Math.sin(angle) * ROCK_RADIUS);
+            Vec3 at = EyeFx.ahead(level, meteor).add(Math.cos(angle) * ROCK_RADIUS, ROCK_RADIUS + 1.0D, Math.sin(angle) * ROCK_RADIUS);
             EyeFx.show(level, i % 3 == 0 ? DUST : stone, at);
         }
         EyeFx.show(level, ParticleTypes.LARGE_SMOKE, EyeFx.near(level, meteor.position().add(0.0D, 2.0D, 0.0D), 1.5D, 0.5D));

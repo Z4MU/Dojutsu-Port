@@ -59,7 +59,7 @@ public final class AsuraPathAbility implements EyeAbility {
         caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, RESISTANCE_TICKS, 0)); // como el datapack
         NinjaProjectile missile = NinjaProjectile.create(level, caster)
                 .withDisplayItem(EyeModels.of("asura_path"))
-                .withAnimation(new ProjectileAnimationSpec(6.0F, 0.0F, 0.0F, 0.0F, 3, 1))
+                .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 3, 1))
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(AsuraPathAbility::drawSmoke)
