@@ -7687,7 +7687,8 @@ Primer borrador, aprobado por el usuario; sale de la ficha 3.21. *Torabasami* si
 - **Distinto del datapack, por decisión del usuario:** allí era una trampa que se dejaba en el suelo y saltaba al acercarse alguien
   a 2 bloques, con 12 de daño. Aquí golpea al momento a todos los que haya a 4.
 
-**Falta en partida:** `tools/pruebas/djt296.json`.
+**Cerrado (2026-12-23):** visto en los dos loaders con `tools/pruebas/djt296.json`, y el usuario lo probó y lo aprueba. Queda para la
+prueba con dos jugadores cómo lo ve la víctima en primera persona.
 
 ## 2026-12-23 · DJT-340 — Un giro distinto para cada victima
 
