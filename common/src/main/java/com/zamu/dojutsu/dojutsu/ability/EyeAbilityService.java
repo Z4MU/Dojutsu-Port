@@ -192,7 +192,7 @@ public final class EyeAbilityService {
             return;
         }
         if (ability.paysOnHit()) {
-            if (ChakraService.has(data, ability.chakraCost())) {
+            if (ChakraService.has(data, ability.chakraCost(eyeId))) {
                 READY_AT_TICK.put(new CooldownKey(player.getUUID(), abilityId), now + EyeAbility.MISS_COOLDOWN_TICKS);
                 ability.execute(context);
             }
@@ -214,7 +214,7 @@ public final class EyeAbilityService {
     }
 
     private static boolean pay(ServerPlayer player, PlayerNinjaData data, String abilityId, EyeAbility ability, String eyeId) {
-        if (!ChakraService.consume(data, ability.chakraCost())) {
+        if (!ChakraService.consume(data, ability.chakraCost(eyeId))) {
             return false; // chakra insuficiente: no castea (el datapack tampoco)
         }
         int strain = data.eye().eternal() ? 0 : ability.strainCost(); // EMS exime de fatiga (sasuke/cost)

@@ -63,7 +63,7 @@ public final class AsuraPathAbility implements EyeAbility {
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(AsuraPathAbility::drawSmoke)
-                .withImpactCallback((projectile, hit) -> onImpact(caster, projectile, hit));
+                .withImpactCallback((projectile, hit) -> onImpact(projectile.shooter(caster), projectile, hit));
         missile.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(missile);
         for (int i = 0; i < 10; i++) { // fogonazo en la mano

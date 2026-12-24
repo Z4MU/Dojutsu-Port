@@ -63,7 +63,7 @@ public final class ChakraBladesAbility implements EyeAbility {
                 .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1))
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(projectile -> cut(caster, projectile));
+                .withFlightTick(projectile -> cut(projectile.shooter(caster), projectile));
         blades.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(blades);
     }

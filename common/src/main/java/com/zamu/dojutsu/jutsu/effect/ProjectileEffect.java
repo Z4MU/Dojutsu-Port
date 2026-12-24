@@ -155,14 +155,14 @@ public final class ProjectileEffect implements JutsuEffect {
                     }
                 })
                 .withFlightTick(p -> {
-                    flightAura(level, caster, p, params);
+                    flightAura(level, p.shooter(caster), p, params);
                     params.drag().ifPresent(drag -> drag.tick(level, caster, p));
-                    hurtAround(level, caster, p, params);
+                    hurtAround(level, p.shooter(caster), p, params);
                 })
                 .withImpactCallback((p, hit) -> {
                     if (params.damage() > 0
                             && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
-                        entityHit.getEntity().hurt(level.damageSources().indirectMagic(p, caster), params.damage());
+                        entityHit.getEntity().hurt(level.damageSources().indirectMagic(p, p.shooter(caster)), params.damage());
                     }
                     if (hit instanceof BlockHitResult blockHit
                             && level.getFluidState(blockHit.getBlockPos()).is(FluidTags.WATER)) {

@@ -74,7 +74,7 @@ class EyeAbilityServiceTest {
     @Test
     void lasHabilidadesDeDJT119TienenLosCostesDelDatapack() {
         assertEquals(40, new VacuumPalmAbility().chakraCost());   // vacuum_palm/cast: 40..
-        assertEquals(600, new ShinraTenseiAbility().chakraCost()); // shinra_tensei/cast: 600..
+        assertEquals(750, new ShinraTenseiAbility().chakraCost()); // six_paths/deva; la del Rinne Sharingan, 600 (DJT-502)
         assertEquals(360, new BanshoTeninAbility().chakraCost());  // bansho_tenin/cast: 360..
     }
 

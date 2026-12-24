@@ -8941,3 +8941,12 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - `preta_neck`: el cuello de luz por el que Preta se traga un jutsu.
 - `CasterPose`: palma al frente, o brazos en cruz y algo elevado. La trae el dibujo y solo existe en los clientes; elevar es del mixin `PlayerLiftMixin`.
 - Hechos con `tools/modelos/gravity_shell_modelo.py`, sin Blockbench.
+
+## 2026-12-24 · DJT-502 — Shinra Tensei del Rinnegan
+
+- Dos versiones segun el ojo (`ShinraForce`). La normal: 750 de chakra, 10 bloques en esfera, 10 de dano hasta 4 bloques y 6 hasta el borde, sin romper nada, y un
+  segundo sin dano para quien lanza. El golpe es inmediato; la burbuja gris crece 5 ticks hasta donde llega el golpe y se borra en otros 5.
+- Lanza hacia fuera flechas, kunais y jutsus (`ShinraDeflection`), sin apuntar. **Pasan a ser de quien los desvia**: no le dan a el y si pueden danar a quien los
+  lanzo. Para eso, `NinjaProjectile.shooter` sustituye al lanzador guardado en cada tecnica. El tridente, la perla y la marca del kunai de Minato siguen siendo de su
+  dueno. No se desvian el meteorito ni los proyectiles invisibles, que son guias de su habilidad.
+- Aprobado por el usuario y distinto del datapack: dano mucho menor de cerca (alli, hasta unos 35), no rompe terreno y desvia proyectiles.

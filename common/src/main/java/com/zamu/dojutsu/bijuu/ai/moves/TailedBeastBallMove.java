@@ -108,7 +108,7 @@ public final class TailedBeastBallMove implements BeastMove {
                     }
                     aura(projectile);
                 })
-                .withImpactCallback((projectile, hit) -> detonate(projectile.level(), projectile.position(), caster));
+                .withImpactCallback((projectile, hit) -> detonate(projectile.level(), projectile.position(), projectile.shooter(caster)));
         ball.setPos(spawn.x, spawn.y, spawn.z);
         level.addFreshEntity(ball);
         ball.launch(look, SPEED_BLOCKS_PER_TICK);

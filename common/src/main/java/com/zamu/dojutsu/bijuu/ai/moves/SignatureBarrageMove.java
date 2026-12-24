@@ -95,7 +95,7 @@ public final class SignatureBarrageMove implements BeastMove {
                     }
                     trailTick(projectile, beast);
                 })
-                .withImpactCallback((projectile, hit) -> burst(projectile.level(), projectile.position(), caster));
+                .withImpactCallback((projectile, hit) -> burst(projectile.level(), projectile.position(), projectile.shooter(caster)));
         shot.setPos(spawn.x, spawn.y, spawn.z);
         level.addFreshEntity(shot);
         shot.launch(look, BeastSignatureTable.SPEED_BLOCKS_PER_TICK);
