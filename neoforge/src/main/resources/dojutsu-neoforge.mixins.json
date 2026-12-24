@@ -4,6 +4,7 @@
   "package": "com.zamu.dojutsu.neoforge.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "FireBlockMixin",
     "FoodDataMixin"
   ],
   "client": [

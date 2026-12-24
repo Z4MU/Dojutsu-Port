@@ -8,12 +8,15 @@ import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.client.particle.CopiedSignParticle;
+import com.zamu.dojutsu.registry.ModBlocks;
 import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.registry.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import com.zamu.dojutsu.client.render.NinjaProjectileRenderer;
@@ -29,6 +32,7 @@ public final class DojutsuFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         DojutsuMod.initClient();
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLACK_FIRE.get(), RenderType.cutout()); // en NeoForge lo dice el modelo
         // Toda entidad registrada necesita un renderer (regla 5).
         // El proyectil ninja se dibuja como item lanzado (su display item, sin assets propios).
         EntityRendererRegistry.register(ModEntities.NINJA_PROJECTILE.get(), NinjaProjectileRenderer::new);

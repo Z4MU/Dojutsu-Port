@@ -368,7 +368,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 
 - **Se ve hoy:** esfera negra de 3.5 bloques, de trazos cortos que corren hacia atrás y con pelillos en el borde; en el suelo deja la lengua del Amaterasu, baja (DJT-372, borrador).
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
-- **Desvío en cómo se ve:** modelo 3D en vez de 120 partículas negras por tick.
+- **Desvío en cómo se ve:** modelo 3D en vez de 120 partículas negras por tick. El fuego de verdad que deja es negro, no naranja (DJT-374, borrador).
+- **Añadido del mod, que se queda:** el choque deja fuego; las vagonetas de TNT del datapack, no.
 - **Desvío en cómo se juega:** si no choca, se apaga sin explotar. Faltan destruir flechas cercanas y las flechas de fuego sobre jugadores.
 - **Piezas:** Existe + C1 + C2 (llama negra, la misma de Amaterasu).
 - **Propuesta del investigador — cómo se ve:** (ficha 3.46) bola de llama negra (P1) de 3 a 4 bloques, girando lento, con lenguas hacia atrás y rastro negro. Al acabar se aplasta y se abre en un anillo negro, sin explosión blanca. Media.
@@ -377,7 +378,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
-- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro)
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 

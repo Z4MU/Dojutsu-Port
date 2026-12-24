@@ -7844,3 +7844,23 @@ Medido con dos jugadores, con la comida y la saturacion a 20; NeoForge y Fabric 
 | Muere ardiendo y renace | se cura con normalidad |
 | Se desconecta, o va al End y vuelve | sigue ardiendo y sin curarse |
 | Con el Susanoo | de 20 a 17: la resistencia del Susanoo tambien frena la llama |
+
+## 2026-12-24 · DJT-374 — Fuego negro para Hinokagutsuchi (borrador)
+
+Bloque propio, `dojutsu:black_fire`. La textura del fuego de Minecraft no se toca: el fuego normal sigue naranja.
+
+- **Se porta igual porque es el mismo codigo:** `BlackFireBlock` hereda de `FireBlock`. Lo que el juego decide mirando a `Blocks.FIRE` lo
+  corrige `FireBlockMixin` (uno igual en cada loader): que arde y cuanto, y que lo que nace de el tambien sea negro.
+- Lo dejan el choque y el bloque por el que pasa la bola. La explosion es la misma: el fuego que nace en ella se cambia por negro, y el
+  naranja o de almas que ya hubiera cerca se respeta.
+- Esta en la etiqueta `minecraft:fire`: por eso lo apagan Control de llama y las botellas de agua. Sin objeto ni botin.
+- **No da luz**, pero se dibuja a plena luz y de noche se ve por su borde gris. Por no dar luz, no derrite hielo ni nieve.
+- Textura dibujada desde cero por `tools/modelos/black_fire_textura.py`: 32x32, ocho fotogramas, dos variantes, colores de la llama del Amaterasu.
+- El rastro dibujado no sale donde ya hay fuego negro, y el choque lo quita de donde lo pone.
+
+Medido (`djt374_dos.json`), negro contra naranja: 2 segundos encima, de 20 a 16 los dos; de 372 bloques quedan a los 30 segundos 59 y 59
+en NeoForge, 69 y 65 en Fabric; una casa de madera arde a un ritmo parecido (es al azar) y todo lo que nace es negro. Lo apagan el agua,
+un golpe, la lluvia y Control de llama.
+
+**Sin cambiar:** a quien arde, Minecraft le dibuja llamas naranjas encima y en su pantalla. Es viable ponerlas en negro con dos mixins de
+cliente, pero hay que avisar al cliente de que fuego lo prendio.

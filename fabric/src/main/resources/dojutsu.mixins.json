@@ -4,6 +4,7 @@
   "package": "com.zamu.dojutsu.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "FireBlockMixin",
     "FoodDataMixin",
     "LivingEntityMixin"
   ],

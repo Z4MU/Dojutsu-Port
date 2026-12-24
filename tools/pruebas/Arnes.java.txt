@@ -226,11 +226,25 @@ public final class ArnesDePruebas {
         System.out.println(s + " visuales=" + visuales);
     }
 
+    /** Cuantos bloques de cada fuego y cuantos tablones quedan en la zona de pruebas. */
+    private static String fuegos(net.minecraft.server.level.ServerLevel level) {
+        int naranja = 0, negro = 0, almas = 0, tablones = 0;
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(-14, 199, -14, 14, 212, 34)) {
+            var b = level.getBlockState(pos);
+            if (b.is(net.minecraft.world.level.block.Blocks.FIRE)) { naranja++; }
+            if (b.is(net.minecraft.world.level.block.Blocks.SOUL_FIRE)) { almas++; }
+            if (b.is(com.zamu.dojutsu.registry.ModBlocks.BLACK_FIRE.get())) { negro++; }
+            if (b.is(net.minecraft.world.level.block.Blocks.OAK_PLANKS)) { tablones++; }
+        }
+        return " naranja=" + naranja + " negro=" + negro + " almas=" + almas + " tablones=" + tablones;
+    }
+
     private static void ejecutar(Minecraft mc, String comando) {
         if (deCliente(mc, comando)) { return; }
         var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
             if (p != null && comando.startsWith("ESTADO")) { estado(server, p, comando); return; }
+            if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }
             if (comando.equals("ECHAR")) { server.getPlayerList().getPlayerByName("Testigo").connection.disconnect(
                     net.minecraft.network.chat.Component.literal("prueba")); return; }

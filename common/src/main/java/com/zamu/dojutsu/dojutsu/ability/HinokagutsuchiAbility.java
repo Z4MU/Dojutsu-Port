@@ -6,6 +6,8 @@ import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.registry.ModBlocks;
+import com.zamu.dojutsu.world.BlackFireBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -17,6 +19,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -48,6 +51,7 @@ public final class HinokagutsuchiAbility implements EyeAbility {
     private static final int HARM_AMPLIFIER = 1;        // instant_damage amp 1
     private static final int SELF_RESISTANCE_TICKS = 40;
     private static final float IMPACT_EXPLOSION = 3.0f;
+    private static final int IMPACT_REACH = 7; // hasta donde puede dejar fuego la explosion
 
     /** Los trazos corren un cuarto de su largo cada 2 ticks y la bola gira despacio sobre su vuelo (DJT-372). */
     private static final ProjectileAnimationSpec STROKES = new ProjectileAnimationSpec(2.0F, 0.0F, 0.0F, 0.0F, 4, 2);
@@ -102,15 +106,15 @@ public final class HinokagutsuchiAbility implements EyeAbility {
             target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), FIRE_TICKS));
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
-        drawTrail(level, flame);
         ignite(level, pos);
+        drawTrail(level, flame);
     }
 
-    /** Prende el bloque de aire bajo la llama, si el suelo lo sostiene ({@code setblock ~ ~ ~ fire}). */
+    /** Prende el bloque de aire bajo la llama, si el suelo lo sostiene ({@code setblock ~ ~ ~ fire}), con fuego negro (DJT-374). */
     private static void ignite(ServerLevel level, Vec3 pos) {
         BlockPos at = BlockPos.containing(pos.x, pos.y, pos.z);
         if (level.isEmptyBlock(at) && Blocks.FIRE.defaultBlockState().canSurvive(level, at)) {
-            level.setBlockAndUpdate(at, Blocks.FIRE.defaultBlockState());
+            level.setBlockAndUpdate(at, ModBlocks.BLACK_FIRE.get().defaultBlockState());
         }
     }
 
@@ -120,8 +124,18 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         }
         Vec3 pos = flame.position();
         // detonacion final (los tnt_minecart del run del datapack), con fuego
-        level.explode(caster, pos.x, pos.y, pos.z, IMPACT_EXPLOSION, true, Level.ExplosionInteraction.MOB);
+        BlockPos center = BlockPos.containing(pos);
+        BlackFireBlock.blackenNew(level, center, IMPACT_REACH,
+                () -> level.explode(caster, pos.x, pos.y, pos.z, IMPACT_EXPLOSION, true, Level.ExplosionInteraction.MOB));
+        // el rastro dibujado se quita de donde ahora hay fuego negro de verdad
+        level.getEntitiesOfClass(JutsuVisual.class, new AABB(center).inflate(IMPACT_REACH), JutsuVisual::stands).stream()
+                .filter(low -> !low.follows() && isBlackFire(level, low.blockPosition()))
+                .forEach(JutsuVisual::discard);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, pos.x, pos.y, pos.z, 1, 0, 0, 0, 0);
+    }
+
+    private static boolean isBlackFire(ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).is(ModBlocks.BLACK_FIRE.get());
     }
 
     /** El rastro (DJT-372): la lengua del Amaterasu, baja, en el suelo que sobrevuela. Solo es dibujo. */
@@ -134,7 +148,7 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         for (int down = 0; down <= TRAIL_DROP; down++) {
             BlockPos ground = pos.below(down);
             if (level.getBlockState(ground).isFaceSturdy(level, ground, Direction.UP)) {
-                if (down > 0) { // si no, va por dentro de algo
+                if (down > 0 && !isBlackFire(level, ground.above())) { // ni por dentro de algo ni encima del fuego
                     JutsuVisual low = JutsuVisual.create(level, EyeModels.of("black_flame"), 1.0F, FLICKER, TRAIL_TICKS, false, 0, 0,
                             new Vec3(flame.getX(), ground.getY() + 1.0D, flame.getZ()), level.random.nextFloat() * 360.0F, null);
                     low.stretch(LOW_FLAME);
