@@ -14,7 +14,7 @@ import numpy as np
 
 from llamas import FRAMES, save
 
-WHITE, PALE, GREY = (255, 255, 255), (232, 240, 240), (178, 194, 200)
+WHITE, PALE, GREY = (255, 255, 255), (232, 240, 240), (112, 136, 156)
 MINT, GREEN = (143, 235, 200), (0, 215, 137)
 SEGMENT, HIGH = 7, 40
 
@@ -33,8 +33,8 @@ def ribbon(f, segments, start, end, half=3.4, tip=0.18):
     alpha = np.where(on, 128, 0)
     img[on] = PALE + (0,)
     low = on & (d > thick * 0.62)
-    img[low], alpha[low] = GREY + (0,), 150
-    img[core], alpha[core] = WHITE + (0,), 205
+    img[low], alpha[low] = GREY + (0,), 217      # oscuro: es lo que se ve sobre la nieve
+    img[core], alpha[core] = WHITE + (0,), 235
     # todo corre a lo largo, hacia la punta; dos periodos por cinta, para que repita exacto
     period = wide / 2
     along = (x - wide * f / FRAMES) % period
