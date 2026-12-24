@@ -24,6 +24,7 @@ class FlameFitTest {
         FlameFit dragon = FlameFit.of(16.0F, 8.0F);
         assertEquals(8.0F, dragon.side());
         assertEquals(8.0F, dragon.front());
+        assertTrue(dragon.up() * 1.8F < 5.0F, "a la altura del cuerpo, no sobre el lomo");
         assertEquals(0.2F, FlameFit.of(0.05F, 0.05F).up());
     }
 }

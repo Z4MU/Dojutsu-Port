@@ -7864,3 +7864,10 @@ un golpe, la lluvia y Control de llama.
 
 **Sin cambiar:** a quien arde, Minecraft le dibuja llamas naranjas encima y en su pantalla. Es viable ponerlas en negro con dos mixins de
 cliente, pero hay que avisar al cliente de que fuego lo prendio.
+
+## 2026-12-24 · DJT-375 — Dos arreglos de la llama del Amaterasu
+
+Salieron al probar lo pendiente de DJT-370.
+
+- **Gateando, nadando o planeando,** los ojos quedaban dentro de la llama y tapaba la vista. Tumbado, uno ya no ve la suya; los demas, si.
+- **En el dragon** flotaba sobre el lomo: su caja es casi el doble de alta que el cuerpo. Ahora va a la altura del cuerpo.
