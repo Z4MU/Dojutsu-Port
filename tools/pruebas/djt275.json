@@ -46,7 +46,7 @@
        ]
       },
       {
-       "affinity": 400,
+       "affinity": 100,
        "width": 5,
        "rows": [
         {
@@ -60,7 +60,7 @@
        ]
       },
       {
-       "affinity": 800,
+       "affinity": 200,
        "width": 7,
        "rows": [
         {
@@ -206,7 +206,7 @@
     "kill @e[type=item]",
     "fill -12 200 -10 12 212 20 air",
     "fill -12 199 -10 12 199 20 grass_block",
-    "dojutsunatures aff earth 400",
+    "dojutsunatures aff earth 100",
     "@3 dojutsujutsu cast earth_wall"
    ]
   },
@@ -238,7 +238,7 @@
     "kill @e[type=item]",
     "fill -12 200 -10 12 212 20 air",
     "fill -12 199 -10 12 199 20 grass_block",
-    "dojutsunatures aff earth 800",
+    "dojutsunatures aff earth 200",
     "@3 dojutsujutsu cast earth_wall"
    ]
   },
@@ -270,7 +270,7 @@
     "kill @e[type=item]",
     "fill -12 200 -10 12 212 20 air",
     "fill -12 199 -10 12 199 20 grass_block",
-    "dojutsunatures aff earth 800",
+    "dojutsunatures aff earth 200",
     "@3 dojutsujutsu cast earth_wall"
    ]
   },
@@ -291,7 +291,7 @@
     "kill @e[type=item]",
     "fill -12 200 -10 12 212 20 air",
     "fill -12 199 -10 12 199 20 grass_block",
-    "dojutsunatures aff earth 800",
+    "dojutsunatures aff earth 200",
     "@3 dojutsujutsu cast earth_wall"
    ]
   },
@@ -312,7 +312,7 @@
     "kill @e[type=item]",
     "fill -12 200 -10 12 212 20 air",
     "fill -12 199 -10 12 199 20 grass_block",
-    "dojutsunatures aff earth 800",
+    "dojutsunatures aff earth 200",
     "tp @s 0.5 200 0.5 -90 0",
     "@3 dojutsujutsu cast earth_wall"
    ]
@@ -334,7 +334,7 @@
     "kill @e[type=item]",
     "fill -12 200 -10 12 212 20 air",
     "fill -12 199 -10 12 199 20 grass_block",
-    "dojutsunatures aff earth 800",
+    "dojutsunatures aff earth 200",
     "tp @s 0.5 200 0.5 0 0",
     "time set midnight",
     "@3 dojutsujutsu cast earth_wall"

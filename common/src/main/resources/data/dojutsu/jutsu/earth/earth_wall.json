@@ -14,8 +14,8 @@
     "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.6, "soundRange": 16.0,
     "rise": { "modelScale": 2.75, "frameTicks": 2, "delays": [4, 6, 2, 0, 4, 2, 6], "tiers": [
       { "affinity": 0, "width": 3, "rows": [ { "height": 5, "lastFrame": 5 } ] },
-      { "affinity": 400, "width": 5, "rows": [ { "height": 5, "lastFrame": 5 }, { "height": 5, "lastFrame": 5 } ] },
-      { "affinity": 800, "width": 7, "rows": [ { "height": 5, "lastFrame": 5 }, { "height": 8, "lastFrame": 9 } ] }
+      { "affinity": 100, "width": 5, "rows": [ { "height": 5, "lastFrame": 5 }, { "height": 5, "lastFrame": 5 } ] },
+      { "affinity": 200, "width": 7, "rows": [ { "height": 5, "lastFrame": 5 }, { "height": 8, "lastFrame": 9 } ] }
     ] }
   }
 }

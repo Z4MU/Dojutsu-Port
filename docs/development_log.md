@@ -7578,3 +7578,8 @@ Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas 
 - **Earth Golem:** pasa de `structure` a `summon`.
 - Los dos con el temblor de Earth Prison; en el datapack no sonaban.
 - Escenas `djt273.json` y `djt275.json`, y sus checklists. Falta verlos en el juego.
+
+## 2026-12-23 · DJT-275 — Tamaños de Earth Wall con 100 y 200 de afinidad (PENDIENTE de que el usuario lo confirme)
+
+El datapack pide 400 y 800, pero la afinidad normal tiene un tope de 500: el muro de 7 no saldría nunca. Se divide entre 4, igual
+que en los proyectiles. El usuario había aprobado 400 y 800; se lo explica el chat principal y puede pedir otra cosa.
