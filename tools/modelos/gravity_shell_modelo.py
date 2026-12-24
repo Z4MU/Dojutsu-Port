@@ -67,13 +67,13 @@ def write(name, elements, texture):
 
 
 if __name__ == "__main__":
+    # BORRADORES: el modelo bueno se monta en Blockbench (lo pidio el usuario). No pisar lo que haya.
+    if any(os.path.exists(os.path.join(HERE, n + ".bbmodel")) for n in ("gravity_shell", "preta_neck", "preta_neck_1")):
+        sys.exit("ya hay .bbmodel: se corrigen en Blockbench, no aqui")
     write("gravity_shell", shell(), grain(16, 214, 1))
     for name, grow, alpha in (("preta_neck", 0.0, 215), ("preta_neck_1", 1.6, 90)):
         light = grain(16, 236, 2)
         light[..., 3] = alpha
         write(name, neck(grow), light)
     names = ["gravity_shell", "preta_neck", "preta_neck_1"]
-    for name in names:  # a_bbmodel.py no pisa los que ya existen
-        if os.path.exists(os.path.join(HERE, name + ".bbmodel")):
-            os.remove(os.path.join(HERE, name + ".bbmodel"))
     subprocess.check_call([sys.executable, os.path.join(HERE, "a_bbmodel.py"), "beams_of_light"] + names)

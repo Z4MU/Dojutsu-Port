@@ -8978,3 +8978,8 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
   con golpes que no hacen dano (recien golpeado, creativo, sin PvP, soporte de armadura).
 - Se ve: cuatro hilos violeta con el centro blanco, de la victima al ninja, 15 ticks.
 - Aprobado por el usuario y distinto del datapack: roba a quien se golpea (alli, al jugador mas cercano) y nunca da mas de lo que la victima tenia.
+
+## 2026-12-24 · DJT-501 — los modelos hechos con script son borradores
+
+- `gravity_shell`, `preta_neck` y `preta_neck_1` salieron de un script. El usuario quiere que los modelos se monten en Blockbench, por partes, para verlos mientras se hacen.
+  Quedan como borradores hasta montarlos alli. El script ya no pisa los `.bbmodel`.
