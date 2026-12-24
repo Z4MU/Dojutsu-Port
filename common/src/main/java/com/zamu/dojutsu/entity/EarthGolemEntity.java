@@ -1,6 +1,5 @@
 package com.zamu.dojutsu.entity;
 
-import java.util.UUID;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -25,37 +24,32 @@ import net.minecraft.world.level.block.state.BlockState;
  * caducidad, y no suelta nada. Lo suyo es salir del suelo al invocarlo, desmoronarse al morir y no atacar nunca a quien lo creo,
  * aunque le pegue (DJT-335, a peticion del usuario: el del datapack se volvia contra el).
  */
-public class EarthGolemEntity extends IronGolem {
+public class EarthGolemEntity extends IronGolem implements SummonedGolem {
 
     private static final EntityDataAccessor<Boolean> DATA_RISING =
             SynchedEntityData.defineId(EarthGolemEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private static final String CREATOR_KEY = "Creator";
-
-    private UUID creator; // null: uno puesto con /summon, salvaje
-    private int risenTicks; // cada lado cuenta los suyos
+    private final GolemCreator creator = new GolemCreator();
+    private final GolemRise rise = new GolemRise(20, 45.0F / 16.0F);
 
     public EarthGolemEntity(EntityType<? extends EarthGolemEntity> type, Level level) {
         super(type, level);
     }
 
+    @Override
     public void setCreator(LivingEntity creator) {
-        this.creator = creator.getUUID();
-    }
-
-    private boolean isCreator(LivingEntity other) {
-        return creator != null && other != null && creator.equals(other.getUUID());
+        this.creator.set(creator);
     }
 
     /** Todos sus objetivos pasan por aqui: ni devuelve los golpes de quien lo creo ni lo elige por estar enfadado. */
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !isCreator(target) && super.canAttack(target);
+        return !creator.is(target) && super.canAttack(target);
     }
 
     @Override
     public void setTarget(LivingEntity target) {
-        if (!isCreator(target)) {
+        if (!creator.is(target)) {
             super.setTarget(target);
         }
     }
@@ -63,18 +57,16 @@ public class EarthGolemEntity extends IronGolem {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        if (creator != null) {
-            tag.putUUID(CREATOR_KEY, creator);
-        }
+        creator.save(tag);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        creator = tag.hasUUID(CREATOR_KEY) ? tag.getUUID(CREATOR_KEY) : null;
+        creator.load(tag);
     }
 
-    /** Empieza a salir del suelo. Es solo el dibujo: la entidad ya esta en su sitio. No se guarda con el mundo. */
+    @Override
     public void startRising() {
         this.entityData.set(DATA_RISING, true);
     }
@@ -85,7 +77,7 @@ public class EarthGolemEntity extends IronGolem {
 
     /** Cuanto por debajo de su sitio hay que dibujarlo: rapido al principio y frenando al llegar. */
     public float sunkBlocks(float partialTick) {
-        return isRising() ? GolemRise.sunkBlocks(risenTicks + partialTick) : 0.0F;
+        return isRising() ? rise.sunkBlocks(partialTick) : 0.0F;
     }
 
     @Override
@@ -94,22 +86,13 @@ public class EarthGolemEntity extends IronGolem {
         if (!isRising()) {
             return;
         }
-        risenTicks++;
+        boolean out = rise.advance();
         if (level() instanceof ServerLevel server) {
-            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, groundOr(Blocks.DIRT.defaultBlockState())),
-                    getX(), getY() + 0.1D, getZ(), 12, 0.7D, 0.1D, 0.7D, 0.1D);
-            if (risenTicks % 4 == 1) {
-                server.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.1D, getZ(), 4, 0.8D, 0.05D, 0.8D, 0.02D);
-            }
-            if (risenTicks >= GolemRise.TICKS) {
+            rise.dust(server, this, 0.7D);
+            if (out) {
                 this.entityData.set(DATA_RISING, false);
             }
         }
-    }
-
-    private BlockState groundOr(BlockState fallback) {
-        BlockState ground = getBlockStateOn();
-        return ground.isAir() ? fallback : ground;
     }
 
     /** Quieto mientras sale: ni anda ni pega. */

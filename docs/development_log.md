@@ -8975,3 +8975,13 @@ encima de un cofre ni donde haya alguien. `BlockFill` es lo que ya usaba la cupu
 lanza cuando acaba. Que no pueda saltar espera al arreglo compartido, y los picos son DJT-409.
 
 Escenas en `djt404`, sin pasar todavia por el juego.
+
+## 2026-12-24 · DJT-405 — El golem de hielo es una criatura
+
+Era un cuadrado de nieve. Entidad `dojutsu:ice_golem`, heredera del golem de nieve que invoca el datapack: 4 de vida, tira nieve a los
+monstruos, la deja al andar, se derrite con el calor y la lluvia, y no suelta nada. Sin calabaza. Pide suelo y sale de el en 10 ticks. Como
+el de tierra, no ataca a quien lo creo. Se ve como el del juego hasta el modelo propio (DJT-410).
+
+Los dos golems comparten `SummonedGolem`, `GolemRise` y `GolemCreator`; el de tierra se comporta igual.
+
+Escenas en `djt405`, sin pasar todavia por el juego.

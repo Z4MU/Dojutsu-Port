@@ -1,7 +1,7 @@
 package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
-import com.zamu.dojutsu.entity.EarthGolemEntity;
+import com.zamu.dojutsu.entity.SummonedGolem;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -48,7 +48,7 @@ public final class SummonEffect implements JutsuEffect {
         summoned.moveTo(at.x, at.y, at.z, caster.getYRot(), 0.0F);
         summoned.setYHeadRot(caster.getYRot());
         summoned.setYBodyRot(caster.getYRot());
-        if (summoned instanceof EarthGolemEntity golem) {
+        if (summoned instanceof SummonedGolem golem) {
             golem.setCreator(caster);
             golem.startRising();
         }

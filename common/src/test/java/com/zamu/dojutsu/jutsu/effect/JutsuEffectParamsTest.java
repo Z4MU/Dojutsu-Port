@@ -80,6 +80,16 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void losGolemsSalenADosBloquesYPidenSuelo() {
+        for (String id : List.of("earth/earth_golem", "ice/ice_golem")) {
+            SummonEffect.Params p = SummonEffect.Params.parse(effectParams(id));
+            assertEquals("dojutsu:" + id.substring(id.indexOf('/') + 1), p.entity());
+            assertEquals(2.0D, p.forward(), id);
+            assertTrue(effectParams(id).get("needsGround").getAsBoolean(), id);
+        }
+    }
+
+    @Test
     void losDemasProyectilesNoCambian() {
         for (String id : List.of("wind/wind_torpedo", "wind/drilling_air_bullet", "water/water_severing_wave",
                 "water/rising_water_slicer", "earth/rock_gun")) {
