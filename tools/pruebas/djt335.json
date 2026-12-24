@@ -1,0 +1,98 @@
+{
+ "libres": [
+  "earth/earth_golem"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "effect clear @s"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "fill -12 200 -10 12 212 24 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival",
+    "difficulty normal",
+    "attribute @s generic.max_health base set 200",
+    "effect give @s instant_health 1 10 true"
+   ]
+  },
+  {
+   "nombre": "leal",
+   "vista": "espalda",
+   "fotos": [
+    30,
+    60,
+    95
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast earth_golem",
+    "@30 execute if entity @s[nbt={Health:200f}] run say VIDA LLENA",
+    "@32 damage @e[type=dojutsu:earth_golem,limit=1] 5 minecraft:player_attack by @s",
+    "@46 damage @e[type=dojutsu:earth_golem,limit=1] 5 minecraft:player_attack by @s",
+    "@95 execute if entity @s[nbt={Health:200f}] run say LEAL"
+   ]
+  },
+  {
+   "nombre": "pelea",
+   "vista": "espalda",
+   "fotos": [
+    40,
+    80,
+    120
+   ],
+   "comandos": [
+    "execute at @e[type=dojutsu:earth_golem,limit=1] run summon husk ~ ~ ~6 {NoAI:1b}",
+    "@120 execute unless entity @e[type=husk] run say HUSK MUERTO"
+   ]
+  },
+  {
+   "nombre": "salvaje",
+   "vista": "espalda",
+   "fotos": [
+    30,
+    60,
+    95
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "summon dojutsu:earth_golem 0.5 200 3.5",
+    "@5 damage @e[type=dojutsu:earth_golem,limit=1] 5 minecraft:player_attack by @s",
+    "@95 execute unless entity @s[nbt={Health:200f}] run say EL SALVAJE SI PEGA"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "attribute @s generic.max_health base set 20",
+    "gamemode creative"
+   ]
+  }
+ ]
+}
