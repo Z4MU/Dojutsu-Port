@@ -7728,3 +7728,14 @@ del techo de bedrock. Ahora se busca suelo firme cerca (`SafeLanding`) y ahi van
 El End sigue en su punto fijo y la vuelta al Overworld, en tus coordenadas: ahi nadie ha pedido busqueda.
 Probado con uno y dos jugadores en NeoForge y Fabric (`tools/pruebas/djt366.json` y `djt366_dos.json`, que cubren DJT-366 a 368).
 **Sin medir:** cuanto tarda la primera busqueda en una zona del Nether sin generar.
+
+## 2026-12-24 · DJT-368 — El Susanoo se apaga sin su ojo
+
+Como `susanoo/check_deactivate`: cada tick, antes de cobrar, se mira si el ojo encendido tiene el Susanoo. Si no, se apaga. Decision del usuario.
+
+- **Se apaga** al quitarse el ojo, al apagarlo y al cambiar a uno sin Susanoo (Sharingan normal, Rinnegan, Byakugan...).
+- **Sigue** al pasar de un Mangekyo a otro o al Rinne-Sharingan, igual que en el datapack; toma el color del nuevo.
+- **Diferencia:** el datapack solo mira la etiqueta `Sharingan`, asi que un Sharingan normal puesto a mano lo mantenia. Es un hueco suyo:
+  apagar el Mangekyo, que es como se vuelve al normal, si apaga el Susanoo.
+
+Probado con uno y dos jugadores en NeoForge y Fabric.

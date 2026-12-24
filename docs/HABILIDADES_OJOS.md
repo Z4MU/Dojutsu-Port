@@ -494,7 +494,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Resistencia nivel 1 / 2 / 3 | 20 / 40 / 60 % | igual |
 | Nivel máximo | **6**: 80 % al 4 y **100 % al 5 y 6** | **3**; más arriba lo devuelve a 3 (`temp_cap`) |
 | Subir de nivel | 32000 ticks de uso | igual |
-| Apagar | otra pulsación al llegar al tope | opción propia |
+| Apagar | otra pulsación al llegar al tope, o quedarse sin el ojo (DJT-368) | opción propia, o quedarse sin el ojo |
 
 - **Se ve hoy:** dos anillos de partículas y llamas azules; el color depende del **nivel**.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
@@ -910,7 +910,7 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). Queda por decidir si esa espera frena también al
    resto del Mangekyō, como en el datapack: tras un Tsukuyomi no se puede lanzar casi ninguna otra en 30 segundos (Susanoo y Phase Shift van aparte).
 8. ~~Si Amenominaka busca un sitio seguro al llegar al Nether.~~ Sí (DJT-367). La vuelta al Overworld sigue usando tus coordenadas.
-9. Si el Susanoo se apaga al quitarse el ojo, como en el datapack: hoy sigue encendido.
+9. ~~Si el Susanoo se apaga al quitarse el ojo, como en el datapack.~~ Sí (DJT-368).
 
 ## 10. Registro de propuestas y decisiones
 
@@ -930,3 +930,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 0 | Probada en el juego: «ya lo probe me gusta». Paso a la tanda 1 |
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 1 | «vi las priebas asi que pasa al siguiente punto». Ha visto las fotos, no la ha probado en partida. Paso a los borradores de la tanda 2 |
 | 2026-12-24 | Investigador | M6, M9, M10, M11, R6 | Corrige las hojas de Shin (sin mango, dos puntas y agujeros) y propone las columnas fijas sobre la víctima. Aplicado en los borradores |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M3, M12, RS1 | «sí, haz las tres»: esperas de Amaterasu y Tsukuyomi (DJT-366), sitio seguro en el Nether (DJT-367) y Susanoo que se apaga sin su ojo (DJT-368) |
