@@ -1,3 +1,7 @@
 { "id": "wind_cloak", "chakraCost": 150, "cooldownTicks": 600,
   "affinity": { "nature": "wind", "amount": 250 }, "category": "wind", "effect": "buff",
-  "effectParams": { "effects": [ { "id": "minecraft:speed", "seconds": 30, "amplifier": 2 }, { "id": "minecraft:resistance", "seconds": 30, "amplifier": 0 } ] } }
+  "effectParams": {
+    "effects": [ { "id": "minecraft:speed", "seconds": 30, "amplifier": 0 }, { "id": "minecraft:resistance", "seconds": 30, "amplifier": 1 } ],
+    "vfxModel3d": true, "vfxModelScale": 1.0, "vfxParticle": "minecraft:small_gust", "vfxCount": 8,
+    "firstPersonDensity": 0.15, "firstPersonMoving": true,
+    "animation": { "spin": 0, "pulseAmplitude": 0.0 } } }

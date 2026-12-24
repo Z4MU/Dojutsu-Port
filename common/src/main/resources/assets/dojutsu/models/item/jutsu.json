@@ -148,6 +148,7 @@
     { "predicate": { "custom_model_data": 3356 }, "model": "dojutsu:item/jutsu_3d/fire_bullet" },
     { "predicate": { "custom_model_data": 3400 }, "model": "dojutsu:item/jutsu_3d/wind_mode" },
     { "predicate": { "custom_model_data": 3401 }, "model": "dojutsu:item/jutsu_3d/great_fire_annihilation" },
+    { "predicate": { "custom_model_data": 3438 }, "model": "dojutsu:item/jutsu_3d/wind_cloak" },
     { "predicate": { "custom_model_data": 3451 }, "model": "dojutsu:item/jutsu_3d/rasengan" },
     { "predicate": { "custom_model_data": 3452 }, "model": "dojutsu:item/jutsu_3d/chidori" },
     { "predicate": { "custom_model_data": 3453 }, "model": "dojutsu:item/jutsu_3d/rasenshuriken" },
