@@ -7556,3 +7556,8 @@ barra gris dentro de la columna. Se conservan su trueno y su destello.
 
 `"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
 estan juntas. Lo pide Tiger Scissors (DJT-296).
+
+## 2026-12-23 · DJT-341 — Un buff que sube de golpe
+
+`"riseBlocks": N` en la familia `buff`: sube N bloques al lanzar, como el `tp ~ ~10 ~` de Propelling Winds (DJT-269). Se aparta del
+datapack en una cosa, aprobada por el usuario: para bajo el primer techo en vez de meterse en los bloques (`Lift`).
