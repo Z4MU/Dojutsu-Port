@@ -4,6 +4,7 @@ import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.ai.ShinobiEntity;
 import com.zamu.dojutsu.bijuu.entity.TailedBeastEntity;
 import com.zamu.dojutsu.entity.AbilityAnchor;
+import com.zamu.dojutsu.entity.EarthGolemEntity;
 import com.zamu.dojutsu.entity.ExplosiveTagEntity;
 import com.zamu.dojutsu.entity.MarkerEntity;
 import com.zamu.dojutsu.entity.JutsuVisual;
@@ -15,6 +16,7 @@ import dev.architectury.registry.level.entity.EntityAttributeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.animal.IronGolem;
 
 /**
  * Registro de tipos de entidad del mod: las tres primitivas de EP-ENTITY (F4/DJT-070..072)
@@ -114,6 +116,14 @@ public final class ModEntities {
                             .updateInterval(20)
                             .build("explosive_tag"));
 
+    /** El golem de Earth Golem (F11/DJT-333), del tamano del de hierro. Se guarda con el mundo, como el del datapack. */
+    public static final RegistryEntry<EntityType<EarthGolemEntity>> EARTH_GOLEM =
+            ENTITIES.register(DojutsuMod.id("earth_golem"),
+                    () -> EntityType.Builder.of(EarthGolemEntity::new, MobCategory.MISC)
+                            .sized(1.4F, 2.7F)
+                            .clientTrackingRange(10)
+                            .build("earth_golem"));
+
     private ModEntities() {
     }
 
@@ -131,5 +141,6 @@ public final class ModEntities {
     private static void registerAttributes() {
         EntityAttributeRegistry.register(TAILED_BEAST, TailedBeastEntity::createAttributes);
         EntityAttributeRegistry.register(SHINOBI, ShinobiEntity::createAttributes);
+        EntityAttributeRegistry.register(EARTH_GOLEM, IronGolem::createAttributes);
     }
 }

@@ -11,6 +11,7 @@ import com.zamu.dojutsu.jutsu.JutsuEntry;
 import com.zamu.dojutsu.registry.ModItems;
 import com.zamu.dojutsu.items.JutsuModelData;
 import java.util.Optional;
+import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,7 +51,10 @@ import net.minecraft.world.phys.Vec3;
  * latido, estallido y fotogramas del modelo 3D; ver {@link ProjectileAnimationSpec}) · {@code followGround}
  * (F11/DJT-247, avanza a ras de suelo, como una ola; def. false) · {@code growTo}, {@code growTicks} y {@code growDelay} (F11/DJT-302,
  * crece al avanzar hasta multiplicar su tamano, modelo y hitbox; def. 1 = no crece, en 20 ticks) · {@code dragRadius}
- * ({@link ProjectileDrag}) · {@code launchGust} (F11/DJT-318, un soplo de aire al salir; def. false).
+ * ({@link ProjectileDrag}) · {@code launchGust} (F11/DJT-318, un soplo de aire al salir; def. false) ·
+ * {@code damageRadius} (F11/DJT-331, atraviesa a la gente y hace {@code damage} a todos los que tenga a esos bloques mientras
+ * pasa, cada medio segundo; def. 0 = golpea a uno y se para) · {@code lifetimeByAffinity} (DJT-331, dura mas cuanta mas
+ * afinidad, hasta {@code lifetimeTicks}; def. false) · {@code impactGust} (DJT-331, un aro de aire al chocar; def. false).
  *
  * <p><b>Sonidos y agua (DJT-242).</b> Con {@code trail} el proyectil suena al salir, crepita en vuelo y se apaga con
  * un "fsss" al chocar con agua o al agotarse en el aire (ver {@link ProjectileTrailFx}).
@@ -83,7 +87,8 @@ public final class ProjectileEffect implements JutsuEffect {
             boolean stopInWater, ProjectileAnimationSpec animation, boolean followGround,
             ProjectileGrowth growth, EffectSfx sfx,
             ProjectileSpin spin, Optional<ImpactModel> impactModel, float trailRadius, float trailDensity,
-            Optional<ProjectileDrag> drag, boolean launchGust) {
+            Optional<ProjectileDrag> drag, boolean launchGust,
+            double damageRadius, boolean lifetimeByAffinity, boolean impactGust) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -108,7 +113,10 @@ public final class ProjectileEffect implements JutsuEffect {
                     EffectSfx.parse(json), ProjectileSpin.parse(json), ImpactModel.parse(json),
                     GsonHelper.getAsFloat(json, "trailRadius", 0.0F),
                     GsonHelper.getAsFloat(json, "trailDensity", 1.0F),
-                    ProjectileDrag.parse(json), GsonHelper.getAsBoolean(json, "launchGust", false));
+                    ProjectileDrag.parse(json), GsonHelper.getAsBoolean(json, "launchGust", false),
+                    GsonHelper.getAsDouble(json, "damageRadius", 0.0D),
+                    GsonHelper.getAsBoolean(json, "lifetimeByAffinity", false),
+                    GsonHelper.getAsBoolean(json, "impactGust", false));
         }
     }
 
@@ -120,9 +128,12 @@ public final class ProjectileEffect implements JutsuEffect {
         params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
         // Antes de lanzar: el proyectil prende el suelo desde el primer tick, junto a quien lo lanza.
         params.casterEffects().forEach(effect -> effect.applyTo(caster));
+        OptionalInt affinity = params.lifetimeByAffinity() ? CasterAffinity.of(level, caster, jutsu) : OptionalInt.empty();
+        int lifetime = affinity.isPresent()
+                ? CasterAffinity.scaledTicks(params.lifetimeTicks(), affinity.getAsInt()) : params.lifetimeTicks();
         NinjaProjectile projectile = NinjaProjectile.create(level, caster)
                 .withGravity(params.gravity())
-                .withLifetime(params.lifetimeTicks())
+                .withLifetime(lifetime)
                 .withDisplayItem(params.displayModel3d()
                         ? worldModelStack(jutsu.id(), params.displayItem())
                         : displayStack(params.displayItem()))
@@ -133,7 +144,7 @@ public final class ProjectileEffect implements JutsuEffect {
                 .withSpin(params.spin())
                 .withGrowth(params.growth())
                 .withStopInWater(params.stopInWater())
-                .withThroughEntities(params.drag().isPresent())
+                .withThroughEntities(params.drag().isPresent() || params.damageRadius() > 0)
                 .withExpireCallback(p -> {
                     Vec3 at = p.getBoundingBox().getCenter();
                     if (params.drag().isPresent()) { // suelta a quien lleva: revienta tambien en el aire (DJT-318)
@@ -146,6 +157,7 @@ public final class ProjectileEffect implements JutsuEffect {
                 .withFlightTick(p -> {
                     flightAura(level, caster, p, params);
                     params.drag().ifPresent(drag -> drag.tick(level, caster, p));
+                    hurtAround(level, caster, p, params);
                 })
                 .withImpactCallback((p, hit) -> {
                     if (params.damage() > 0
@@ -161,6 +173,9 @@ public final class ProjectileEffect implements JutsuEffect {
                     Vec3 at = hit.getType() == HitResult.Type.ENTITY
                             ? p.getBoundingBox().getCenter() : hit.getLocation();
                     params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), at, p));
+                    if (params.impactGust()) {
+                        level.sendParticles(ParticleTypes.GUST, at.x, at.y, at.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                    }
                     if (params.followGround()) {
                         // Una ola es mucho mas ancha y alta que su caja, y va sobre su propio fuego: a ras de suelo y
                         // con el tamano del de una bala, el estallido quedaba tapado (DJT-301).
@@ -188,6 +203,26 @@ public final class ProjectileEffect implements JutsuEffect {
 
     /** A que distancia de los ojos sale el soplo de {@code launchGust}: mas cerca taparia la vista (DJT-318). */
     private static final double GUST_DISTANCE = 2.5D;
+
+    /**
+     * El {@code instant_damage} que el datapack daba en cada tick a cinco bloques (DJT-331). Quien acaba de recibir un golpe es
+     * inmune medio segundo, asi que se queda en uno cada diez ticks. Tampoco empujaba: se conserva el movimiento.
+     */
+    private static void hurtAround(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params) {
+        double radius = params.damageRadius();
+        if (radius <= 0 || params.damage() <= 0) {
+            return;
+        }
+        Vec3 center = projectile.getBoundingBox().getCenter();
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
+                AABB.ofSize(center, radius * 2.0D, radius * 2.0D, radius * 2.0D),
+                e -> e != caster && e.isAlive() && e.isAffectedByPotions()
+                        && e.getBoundingBox().getCenter().distanceToSqr(center) <= radius * radius)) {
+            Vec3 motion = target.getDeltaMovement();
+            target.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage());
+            target.setDeltaMovement(motion);
+        }
+    }
 
     /**
      * El aura de vuelo del datapack: entidades cercanas arden ({@code Fire set value N} cada

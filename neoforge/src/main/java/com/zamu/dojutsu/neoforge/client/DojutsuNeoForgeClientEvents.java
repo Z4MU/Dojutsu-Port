@@ -2,6 +2,7 @@ package com.zamu.dojutsu.neoforge.client;
 
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.client.render.AttachedVisualLayer;
+import com.zamu.dojutsu.client.render.EarthGolemRenderer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
@@ -40,6 +41,7 @@ public final class DojutsuNeoForgeClientEvents {
         event.registerEntityRenderer(ModEntities.TAILED_BEAST.get(), TailedBeastRenderer::new);
         // El shinobi toma prestado el humanoide del zombi; skins por aldea en F10 (F8/DJT-185).
         event.registerEntityRenderer(ModEntities.SHINOBI.get(), ShinobiRenderer::new);
+        event.registerEntityRenderer(ModEntities.EARTH_GOLEM.get(), EarthGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         event.registerEntityRenderer(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
     }
