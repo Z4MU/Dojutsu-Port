@@ -7507,3 +7507,10 @@ que invoca el datapack: salvaje, sin dueno ni caducidad, y no suelta nada. Sale 
 mientras tanto) y al morir se desmorona en el sitio. Conserva los sonidos del golem de hierro, como en el datapack.
 
 Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas cerca.
+
+## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
+
+- `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
+  solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
+  proposito.**
+- Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
