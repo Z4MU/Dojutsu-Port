@@ -1,0 +1,214 @@
+{
+ "libres": [
+  "lightning/tiger_scissors"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -16 -16 16 16",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant lightning",
+    "effect clear @s",
+    "dojutsudojutsu deactivate"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 grass_block",
+    "fill -14 200 -14 14 207 14 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "una",
+   "vista": "camara:-3,202.2,1.2,-53,24",
+   "fotos": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    19,
+    21,
+    23,
+    27
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon villager 0.5 200 3.8 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast tiger_scissors",
+    "@8 data get entity @e[tag=a,limit=1] Health",
+    "@14 data get entity @e[tag=a,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "de_lado",
+   "vista": "camara:4.5,201.2,3.8,90,8",
+   "fotos": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    19,
+    21,
+    23,
+    27
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon villager 0.5 200 3.8 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast tiger_scissors"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    19,
+    21,
+    23,
+    27
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon villager 0.5 200 3.8 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast tiger_scissors"
+   ]
+  },
+  {
+   "nombre": "juntas",
+   "vista": "camara:-5,203.5,-2,-45,28",
+   "fotos": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    19,
+    21,
+    23,
+    27
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon villager -0.8 200 3.6 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon villager 0.9 200 4.1 {NoAI:1b,Silent:1b,Tags:[\"v\",\"b\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 2.6 200 2.4 {NoAI:1b,Silent:1b,Tags:[\"v\",\"c\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon villager 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast tiger_scissors",
+    "@14 data get entity @e[tag=a,limit=1] Health",
+    "@15 data get entity @e[tag=b,limit=1] Health",
+    "@16 data get entity @e[tag=c,limit=1] Health",
+    "@17 data get entity @e[tag=lejos,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "grande",
+   "vista": "camara:-6,203,0,-55,14",
+   "fotos": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    19,
+    21,
+    23,
+    27
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon iron_golem 0.5 200 3.8 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast tiger_scissors"
+   ]
+  },
+  {
+   "nombre": "anochece",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "time set midnight",
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:-3,202.2,1.2,-53,24",
+   "fotos": [
+    5,
+    7,
+    9,
+    10,
+    11,
+    13,
+    16,
+    19,
+    21,
+    23,
+    27
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon villager 0.5 200 3.8 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast tiger_scissors"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "time set day"
+   ]
+  }
+ ]
+}

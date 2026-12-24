@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-296 (modelo de Tiger Scissors)
+========================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-rayo.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant lightning
+      /dojutsunatures aff lightning 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  Cuesta 100 de chakra y hay 10 segundos de espera. Pon varios mobs a menos de 4 bloques.
+
+  [ ] 1  /dojutsujutsu cast tiger_scissors : a los pies de cada mob sale un cepo de rayo abierto, se levanta y se cierra.
+  [ ] 2  Se entiende que es un cepo: dos mandibulas con dientes, que se cruzan a la altura del pecho.
+  [ ] 3  Se queda cerrado medio segundo soltando descargas y se deshace en trozos. No queda nada en el suelo.
+  [ ] 4  El dano llega al cerrarse, no antes.
+  [ ] 5  Con varios mobs juntos sale un cepo en cada uno, girados distinto, y se distinguen.
+  [ ] 6  En un golem de hierro o un ravager el cepo es mas grande y lo rodea.
+  [ ] 7  Un mob a mas de 4 bloques no recibe nada, y quien lanza tampoco.
+  [ ] 8  Si te lo lanzan a ti, en primera persona no te tapa la vista.
+  [ ] 9  De noche brilla. Sin cuadros alrededor ni piezas moradas.
