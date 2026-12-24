@@ -42,6 +42,12 @@ public final class StructureEffect implements JutsuEffect {
     }
 
     @Override
+    public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
+        return Params.parse(jutsu.effectParams().getAsJsonObject()).cells().filter(CellStructure::needsTarget)
+                .map(cells -> NearestTarget.of(level, caster, cells.targetRange()).isPresent()).orElse(true);
+    }
+
+    @Override
     public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         // El crujido de la madera al levantarse. Solo tres de las nueve estructuras de madera lo tocaban
@@ -58,9 +64,13 @@ public final class StructureEffect implements JutsuEffect {
             return;
         }
         if (params.cells().isPresent()) {
-            // +0.2: sobre tierra de cultivo o arena de almas, los pies quedan un poco por debajo del bloque.
-            BlockPos feet = BlockPos.containing(caster.getX(), caster.getY() + 0.2D, caster.getZ());
-            params.cells().get().raise(level, feet.relative(facing, params.forward()), block);
+            CellStructure cells = params.cells().get();
+            if (cells.needsTarget()) {
+                NearestTarget.of(level, caster, cells.targetRange())
+                        .ifPresent(victim -> cells.raiseUnder(level, victim, block));
+            } else {
+                cells.raise(level, CellStructure.feetOf(caster).relative(facing, params.forward()), block, null);
+            }
             return;
         }
         int half = params.width() / 2;

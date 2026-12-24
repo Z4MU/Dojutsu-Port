@@ -8935,3 +8935,17 @@ cupulas de madera y acero. Distinto del datapack, a peticion del usuario: no vac
 (las flores se sueltan), y deja libre la casilla de quien este en la pared, que se queda abierta. Donde el terreno cae, baja hasta 3 bloques.
 
 Escenas en `djt401`, sin pasar todavia por el juego.
+
+## 2026-12-24 · DJT-402 — Ice Spear sale bajo el enemigo
+
+Era un bloque de hielo delante. Ahora, como en el datapack, coge al ser vivo mas cercano a 10 bloques y lo deja dentro de un pincho de hielo
+compacto (37 bloques, 7 de alto, dibujo propio), donde se asfixia; picando se sale. Sin nadie no se lanza ni cobra. No pide pisar suelo.
+Sube en 4 ticks, y los pies y la cabeza quedan tapados en los dos primeros: hasta entonces se centra a la victima y se la frena.
+
+Distinto del datapack: no borra el bloque de debajo ni rompe nada, y deja libres las casillas de los demas. `"targetRange"` en `cells` es lo
+que lo pone bajo la victima; elegirla es ahora `NearestTarget`, comun con las prisiones, y ya no coge la
+montura de quien lanza. Falta el modelo del abanico (DJT-407).
+
+La cupula y el pincho paran en el techo que haya sobre su centro; antes seguian en el piso de encima.
+
+Escenas en `djt402` y, con dos jugadores, `djt402_dos` (picar desde dentro), sin pasar todavia por el juego.

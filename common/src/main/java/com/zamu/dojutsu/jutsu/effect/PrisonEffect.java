@@ -4,11 +4,9 @@ import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,7 +18,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -91,13 +88,13 @@ public final class PrisonEffect implements JutsuEffect {
 
     @Override
     public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
-        return target(level, caster, Params.parse(jutsu.effectParams().getAsJsonObject()).range()).isPresent();
+        return NearestTarget.of(level, caster, Params.parse(jutsu.effectParams().getAsJsonObject()).range()).isPresent();
     }
 
     @Override
     public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
-        LivingEntity target = target(level, caster, params.range()).orElse(null);
+        LivingEntity target = NearestTarget.of(level, caster, params.range()).orElse(null);
         if (target == null) {
             return;
         }
@@ -170,12 +167,5 @@ public final class PrisonEffect implements JutsuEffect {
     private static BlockState block(String id, Block fallback) {
         ResourceLocation key = ResourceLocation.tryParse(id);
         return (key == null ? fallback : BuiltInRegistries.BLOCK.getOptional(key).orElse(fallback)).defaultBlockState();
-    }
-
-    private static Optional<LivingEntity> target(ServerLevel level, LivingEntity caster, double range) {
-        return level.getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(range),
-                e -> e != caster && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand)
-                        && e.distanceToSqr(caster) <= range * range)
-                .stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(caster)));
     }
 }

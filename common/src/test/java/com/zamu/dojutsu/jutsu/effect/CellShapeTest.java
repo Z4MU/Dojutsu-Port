@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
-/** La cupula de Ice Rock Dome (DJT-401) y las formas por celdas. */
+/** La cupula de Ice Rock Dome (DJT-401), el pincho de Ice Spear (DJT-402) y las formas por celdas. */
 class CellShapeTest {
 
     private record Spot(int x, int y, int z) {
@@ -89,18 +89,40 @@ class CellShapeTest {
     }
 
     @Test
-    void seLeeDelJson() throws IOException {
-        try (InputStream in = CellShapeTest.class.getResourceAsStream("/data/dojutsu/jutsu/ice/ice_rock_dome.json")) {
-            JsonObject params = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject()
-                    .getAsJsonObject("effectParams");
-            StructureEffect.Params read = StructureEffect.Params.parse(params);
-            assertEquals("minecraft:packed_ice", read.block());
-            assertEquals(0, read.forward());
-            CellStructure cells = read.cells().orElseThrow();
-            assertEquals(DOME, cells.shape());
-            assertEquals(Optional.of("minecraft:glass"), cells.plate());
-            assertEquals(12, cells.riseTicks());
+    void elPinchoTieneTreintaYSieteBloquesYUnaColumnaDeSiete() {
+        CellShape spear = CellShape.spear();
+        assertEquals(37, spear.cells().size());
+        assertEquals(37, Set.copyOf(spear.cells()).size(), "celdas repetidas");
+        assertEquals(7, spear.layers());
+        assertTrue(IntStream.range(0, 7).allMatch(y -> spear.cells().contains(new CellShape.Cell(0, y, 0, false))));
+        assertTrue(spear.cells().stream().allMatch(c -> Math.abs(c.x()) <= 2 && Math.abs(c.z()) <= 2));
+        assertEquals(List.of(9, 9), List.of(spear.layer(0).size(), spear.layer(1).size()), "pies y cabeza rodeados");
+        assertEquals(List.of(1, 2, 2, 3, 3, 4, 4),
+                IntStream.range(0, 7).mapToObj(y -> spear.layerTick(y, 4)).toList());
+    }
+
+    private static StructureEffect.Params read(String jutsu) throws IOException {
+        try (InputStream in = CellShapeTest.class.getResourceAsStream("/data/dojutsu/jutsu/ice/" + jutsu + ".json")) {
+            return StructureEffect.Params.parse(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))
+                    .getAsJsonObject().getAsJsonObject("effectParams"));
         }
+    }
+
+    @Test
+    void laCupulaSeLeeDelJson() throws IOException {
+        StructureEffect.Params read = read("ice_rock_dome");
+        assertEquals("minecraft:packed_ice", read.block());
+        assertEquals(0, read.forward());
+        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D), read.cells().orElseThrow());
+        assertFalse(read.cells().orElseThrow().needsTarget());
+    }
+
+    @Test
+    void elPinchoSeLeeDelJson() throws IOException {
+        StructureEffect.Params read = read("ice_spear");
+        assertEquals("minecraft:packed_ice", read.block());
+        assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 4, 10.0D), read.cells().orElseThrow());
+        assertTrue(read.cells().orElseThrow().needsTarget());
     }
 
     @Test

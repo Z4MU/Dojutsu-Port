@@ -22,11 +22,38 @@ record CellShape(List<Cell> cells) {
     /** Cuanto se acercan dos placas para que entre ellas haya marco. */
     private static final double DOME_FRAME = 0.62D;
 
+    /** El pincho visto desde arriba, capa a capa: uno central de 7 y ocho puntas que se abren. Los dos de abajo son macizos. */
+    private static final String[][] SPEAR = {
+            {".....", ".###.", ".###.", ".###.", "....."},
+            {".....", ".###.", ".###.", ".###.", "....."},
+            {".##..", ".#.#.", "#.#.#", ".#.#.", "..##."},
+            {"..#..", ".....", "#.#.#", ".....", "..#.."},
+            {".....", ".....", "..#..", ".....", "....."},
+            {".....", ".....", "..#..", ".....", "....."},
+            {".....", ".....", "..#..", ".....", "....."}};
+
     static CellShape byName(String name) {
-        if ("dome".equals(name)) {
-            return dome();
+        return switch (name) {
+            case "dome" -> dome();
+            case "spear" -> spear();
+            default -> throw new IllegalArgumentException("forma desconocida: " + name);
+        };
+    }
+
+    /** El pincho de Ice Spear (DJT-402), de 5 x 7 x 5. */
+    static CellShape spear() {
+        List<Cell> cells = new ArrayList<>();
+        for (int y = 0; y < SPEAR.length; y++) {
+            int half = SPEAR[y].length / 2;
+            for (int z = -half; z <= half; z++) {
+                for (int x = -half; x <= half; x++) {
+                    if (SPEAR[y][z + half].charAt(x + half) == '#') {
+                        cells.add(new Cell(x, y, z, false));
+                    }
+                }
+            }
         }
-        throw new IllegalArgumentException("forma desconocida: " + name);
+        return new CellShape(List.copyOf(cells));
     }
 
     /** Media esfera hueca de 9 x 6 x 9, sin suelo. La capa de abajo es toda marco, para que asiente. */

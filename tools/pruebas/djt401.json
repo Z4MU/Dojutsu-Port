@@ -157,6 +157,32 @@
    "comandos": []
   },
   {
+   "nombre": "piso_de_arriba",
+   "vista": "camara:7.5,206,-7.5,45,20",
+   "fotos": [
+    7,
+    12,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 203 -9 9 203 11 oak_planks",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 packed_ice if block 4 201 0 glass if block 0 203 0 oak_planks if blocks -5 204 -5 5 207 5 -5 204 12 all run say ARRIBA NADA"
+   ]
+  },
+  {
+   "nombre": "piso_de_abajo",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
    "nombre": "agua_fuera",
    "vista": "camara:9.5,207,-9.5,45,30",
    "fotos": [

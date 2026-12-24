@@ -1,4 +1,5 @@
 { "id": "ice_spear", "chakraCost": 100, "cooldownTicks": 600,
   "affinity": [ { "nature": "water", "amount": 120 }, { "nature": "wind", "amount": 120 } ],
   "kekkeiGenkai": "ice", "category": "ice", "effect": "structure",
-  "effectParams": { "block": "minecraft:packed_ice", "width": 1, "height": 1, "forward": 5 } }
+  "effectParams": { "block": "minecraft:packed_ice",
+    "cells": { "shape": "spear", "riseTicks": 4, "targetRange": 10.0 } } }
