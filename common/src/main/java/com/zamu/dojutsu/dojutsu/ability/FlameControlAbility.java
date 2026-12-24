@@ -2,24 +2,31 @@ package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Amaterasu: Flame Control (Mangekyō de Sasuke): el <b>dominio de la llama negra</b> — la habilidad que define a
- * Sasuke frente a Itachi: no solo puede <b>encender</b> el Amaterasu, sino <b>apagarlo</b> a voluntad. Cierra el
- * roster de los 8 Mangekyō por personaje (lote 7). {@code [S05]},
- * {@code sharingan/mangekyo/sasuke/extinguish/cast} → {@code summon} → {@code run}.
+ * Control de llama (Mangekyo Sharingan de Sasuke): la llama negra le obedece y se apaga ({@code sasuke/extinguish}).
+ *
+ * <p>Al lanzarla se la quita a si mismo; luego una onda recorre la zona y, a 3 bloques, se la quita a cualquiera, la haya
+ * puesto quien la haya puesto. El mod apaga ademas el fuego normal, de criaturas y de bloques: el usuario quiso
+ * conservarlo (DJT-371).
+ *
+ * <p>20 de chakra y 10 de fatiga, <b>solo si apaga algo</b>, y una vez por lanzamiento; 100 ticks de espera entonces, 10 si no.
  */
 public final class FlameControlAbility implements EyeAbility {
+
+    static final String ID = "flame_control";
 
     private static final int CHAKRA_COST = 20;
     private static final int STRAIN_COST = 10;
@@ -47,50 +54,80 @@ public final class FlameControlAbility implements EyeAbility {
     }
 
     @Override
+    public boolean paysOnHit() {
+        return true;
+    }
+
+    @Override
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
-        NinjaProjectile wave = NinjaProjectile.create(level, caster)
+        Wave wave = new Wave(caster);
+        if (BlackFlameService.isBurning(caster) && wave.pay(level)) {
+            BlackFlameService.extinguish(caster); // extinguish/run: primero, a uno mismo
+        }
+        NinjaProjectile flight = NinjaProjectile.create(level, caster)
                 .withoutItem()
                 .withGravity(0.0)
+                .withThroughEntities(true) // el original no se para en las criaturas
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(projectile -> extinguish(caster, projectile));
-        wave.launch(caster.getLookAngle(), PROJECTILE_SPEED);
-        level.addFreshEntity(wave);
-        level.playSound(null, caster.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 0.6f);
+                .withFlightTick(wave::tick);
+        flight.launch(caster.getLookAngle(), PROJECTILE_SPEED);
+        level.addFreshEntity(flight);
     }
 
-    /** Cada tick de vuelo: apaga entidades ardiendo, anclas de Amaterasu y bloques de fuego alrededor. */
-    private static void extinguish(ServerPlayer caster, NinjaProjectile wave) {
-        if (!(wave.level() instanceof ServerLevel level)) {
-            return;
-        }
-        Vec3 pos = wave.position();
-        AABB area = new AABB(pos, pos).inflate(EXTINGUISH_RADIUS);
+    /** Una onda en vuelo: cobra la primera vez que apaga algo. */
+    private final class Wave {
 
-        // 1) entidades ardiendo (el d.amat_hit del datapack)
-        for (LivingEntity burning : level.getEntitiesOfClass(LivingEntity.class, area,
-                e -> e.getRemainingFireTicks() > 0)) {
-            burning.setRemainingFireTicks(0);
-        }
-        // 2) la llama negra, sea de quien sea
-        level.getEntitiesOfClass(LivingEntity.class, area, BlackFlameService::isBurning).forEach(BlackFlameService::extinguish);
-        // 3) el fuego del terreno
-        clearFireBlocks(level, pos);
+        private final ServerPlayer caster;
+        private boolean paid;
 
-        drawWave(level, wave);
+        private Wave(ServerPlayer caster) {
+            this.caster = caster;
+        }
+
+        private boolean pay(ServerLevel level) {
+            if (!paid && EyeAbilityService.charge(caster, ID, FlameControlAbility.this)) {
+                paid = true;
+                level.playSound(null, caster.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 0.6f);
+            }
+            return paid;
+        }
+
+        private void tick(NinjaProjectile flight) {
+            if (!(flight.level() instanceof ServerLevel level) || caster.isRemoved()) {
+                flight.discard();
+                return;
+            }
+            Vec3 pos = flight.position();
+            List<LivingEntity> burning = level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(EXTINGUISH_RADIUS),
+                    e -> e.getRemainingFireTicks() > 0 || BlackFlameService.isBurning(e));
+            List<BlockPos> fires = fireBlocks(level, pos);
+            if (!(burning.isEmpty() && fires.isEmpty())) {
+                if (!pay(level)) {
+                    flight.discard();
+                    return;
+                }
+                for (LivingEntity target : burning) {
+                    target.clearFire();
+                    BlackFlameService.extinguish(target);
+                }
+                fires.forEach(fire -> level.removeBlock(fire, false));
+            }
+            drawWave(level, flight);
+        }
     }
 
-    /** Retira los bloques de fuego en el cubo alrededor del proyectil. */
-    private static void clearFireBlocks(ServerLevel level, Vec3 center) {
+    private static List<BlockPos> fireBlocks(ServerLevel level, Vec3 center) {
         int radius = (int) EXTINGUISH_RADIUS;
-        BlockPos origin = BlockPos.containing(center.x, center.y, center.z);
-        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-radius, -radius, -radius),
-                origin.offset(radius, radius, radius))) {
-            if (level.getBlockState(pos).is(Blocks.FIRE) || level.getBlockState(pos).is(Blocks.SOUL_FIRE)) {
-                level.removeBlock(pos, false);
+        BlockPos origin = BlockPos.containing(center);
+        List<BlockPos> fires = new ArrayList<>();
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-radius, -radius, -radius), origin.offset(radius, radius, radius))) {
+            if (level.getBlockState(pos).is(BlockTags.FIRE)) {
+                fires.add(pos.immutable());
             }
         }
+        return fires;
     }
 
     /** Una onda negra y fina, curvada hacia atras (DJT-359): es la llama negra, no agua ni viento. */
