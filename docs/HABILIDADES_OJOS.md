@@ -292,7 +292,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Se ve hoy:** agujero negro en el ojo derecho y el cuerpo deshecho en cintas; al llegar, al revés. La marca, un agujero pequeño que ven ciertos ojos a 8 bloques.
 - **Se oye hoy:** Enderman muy grave, como el datapack.
 - **Desvío en cómo se ve:** el original no pone nada al viajar. La marca solo se ve con su dueño conectado, y falta el Jōgan, que el mod no tiene.
-- **Desvío en cómo se juega:** la llegada segura (**pendiente de confirmar**).
+- **Desvío en cómo se juega:** la llegada segura, decidida por el usuario. Kamui a otros no la tiene: va al punto exacto, aunque haya lava o piedra.
 - **Piezas:** Existe + C1 (remolino con `JutsuVisual`, que ya puede mirar a la cámara); C4 opcional.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.44) remolino gris oscuro con hilos claros junto al ojo derecho; el jugador gira y encoge dentro, 0.7 segundos. Al llegar, al revés, medio segundo. En la marca, una espiral tenue que solo ve el dueño. Media (P2).
   - **Cotejo:** remolino con C1. **Encoger al jugador** es dibujo nuevo y compartido. La marca visible solo para el dueño también está en el datapack (para portadores).
@@ -302,7 +302,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Respuesta del investigador (tanda 4), que cambia lo anterior:** no es un disco, es un **agujero negro pequeño** a la altura del ojo derecho (0.4 bloques), con unos 6 hilos oscuros de rayitas sueltas alrededor (2 bloques en total) y mucho aire. No encoger al jugador: 4 a 6 **cintas** oscuras que entran en el agujero en 8 a 10 ticks, donde estaba. La llegada, al revés. La marca, el mismo agujero en pequeño (0.3) y casi quieto; es cosa del datapack, en la obra no existe.
 - **Propuesta para la tanda 4 (aprobada):** dos modelos, agujero y cintas, que sirven también para M5 y la marca. El viaje sigue siendo instantáneo. «Marcar» y «volver» por separado, y que la marca no se gaste ni se pierda al salir o morir, como el datapack.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
-- **Decisión del usuario:** «sí a todo» a la propuesta de la tanda 4.
+- **Decisión del usuario:** «sí a todo» a la propuesta de la tanda 4; sobre el sitio tapado o con lava, «sí, déjalo así con la trampa incluida».
 - **Ticket:** DJT-377 (marcar y volver), DJT-378 (llegada), DJT-379 (cómo se ve), DJT-380 (ver la marca): borradores
 
 ### M5 · Kamui a otros (`kamui_others`) — Obito
@@ -949,3 +949,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M7 | «ya lo probé, me gusta el fuego negro». Probado en partida, en NeoForge, sobre `6946b7b`. Cierra DJT-374. DJT-373 y DJT-375 se cierran por las pruebas automáticas: **no consta** que el usuario los probara en persona. DJT-376 sigue abierto |
 | 2026-12-24 | Investigador | M4, M5, M11 | Respuesta para la tanda 4: Kamui es un agujero negro pequeño con pocos hilos y cintas, no un disco; Phase Shift se queda como está. Sin decisión del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | M4, M5, M11 | «sí a todo» a la propuesta de la tanda 4: aspecto de Kamui, marcar y volver por separado, marca que se guarda y ven ciertos ojos a 8 bloques, mandar a otra dimensión, Phase Shift en 20 bloques. Abre DJT-377 a DJT-380 |
+| 2026-12-24 | Usuario, transmitido por el hub | M4, M5 | «sí, déjalo así con la trampa incluida»: quien vuelve llega al sitio seguro más cercano (15 bloques) o no viaja ni paga, distinto del datapack; Kamui a otros va al punto exacto, aunque haya lava o piedra, como en el datapack |
