@@ -4,6 +4,10 @@
   "cooldownTicks": 100,
   "affinity": { "nature": "earth", "amount": 180 },
   "category": "earth",
-  "effect": "teleport",
-  "effectParams": { "vfxBlock": "minecraft:dirt", "minRange": 8.0, "maxRange": 16.0 }
+  "effect": "tunnel",
+  "effectParams": {
+    "needsGround": true,
+    "sound": "dojutsu:jutsu.earth", "soundSource": "player", "soundVolume": 1.0, "soundPitch": 0.6, "soundRange": 16.0,
+    "tiers": [ { "affinity": 0, "depth": 2 }, { "affinity": 200, "depth": 3 } ]
+  }
 }

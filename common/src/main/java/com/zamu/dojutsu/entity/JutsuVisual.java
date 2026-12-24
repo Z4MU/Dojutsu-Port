@@ -97,6 +97,32 @@ public class JutsuVisual extends Entity {
         entityData.set(DATA_ANIMATION, tag);
     }
 
+    /** Gira hacia quien lo mira, cada cual por su lado: es un dibujo plano y de perfil no se veria (F11/DJT-339). */
+    public void faceViewer() {
+        CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
+        tag.putBoolean("facing", true);
+        entityData.set(DATA_ANIMATION, tag);
+    }
+
+    public boolean facesViewer() {
+        return entityData.get(DATA_ANIMATION).getBoolean("facing");
+    }
+
+    /** Aparece tantos bloques mas arriba, espera quieto y cae hasta su sitio (F11/DJT-339). */
+    public void descendFrom(float height, int waitTicks, int ticks) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
+        tag.putFloat("fromHeight", height);
+        tag.putInt("fallWait", waitTicks);
+        tag.putInt("fallTicks", ticks);
+        entityData.set(DATA_ANIMATION, tag);
+    }
+
+    /** Cuanto le falta para llegar abajo, en bloques. */
+    public float heightLeft(float age) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        return Descent.heightLeft(age, tag.getFloat("fromHeight"), tag.getInt("fallWait"), tag.getInt("fallTicks"));
+    }
+
     public int outroFrames() {
         return entityData.get(DATA_ANIMATION).getInt("outro");
     }
