@@ -7499,3 +7499,11 @@ aparecen sus bloques. `tiers` da el ancho y las filas segun la afinidad (3, 5 y 
 cada columna. Empieza en la fila de los pies: el del datapack dejaba un hueco por debajo.
 
 `"needsGround": true`, en cualquier familia: hay que tener los pies en el suelo; si no, avisa y no cobra.
+
+## 2026-12-23 · DJT-333 — El golem de tierra es una criatura
+
+Para Earth Golem (DJT-273), que en el port era un cuadrado de piedra. Entidad `dojutsu:earth_golem`, heredera del golem de hierro
+que invoca el datapack: salvaje, sin dueno ni caducidad, y no suelta nada. Sale del suelo en un segundo (quieto e intocable
+mientras tanto) y al morir se desmorona en el sitio. Conserva los sonidos del golem de hierro, como en el datapack.
+
+Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas cerca.
