@@ -7637,7 +7637,7 @@ llega en su tick a las tres víctimas, también a la que se mueve.
 - **Asoma a 8 bloques y no a 16** (aprobado por el usuario): de cerca y mirando al frente solo se veían las garras.
 - El pico gris de la base de la columna era el rayo de Minecraft, no el dibujo. Lo arregla DJT-339.
 
-**Falta:** que el usuario pruebe estos cambios.
+**Cerrado (2026-12-23):** las dos mejoras, vistas en los dos loaders por el chat principal; el usuario lo probó y funciona bien.
 
 ## 2026-12-23 · DJT-336 — El golem de tierra suena a piedra
 
