@@ -27,7 +27,8 @@ package com.zamu.dojutsu.domain.waterwalk;
  * </ul>
  * Por eso el sostenimiento no se delega al efecto: la levitacion solo <b>apaga la gravedad</b>
  * ({@value #HOVER_AMPLIFIER}) y quien fija la altura es el servicio, anclando al jugador a la superficie. El
- * empujon hacia abajo de {@code hit} si es un amplificador alto de verdad ({@value #SINK_AMPLIFIER}).
+ * empujon hacia abajo de {@code hit} ({@code levitation 1 128}, que solo bajaba en las versiones antiguas) tampoco es un
+ * efecto: es una velocidad ({@value #SINK_SPEED}) y una pausa ({@value #SINK_TICKS} ticks) sin volver a sostenerse (DJT-500).
  *
  * <p><b>Correccion:</b> una version anterior de este fichero afirmaba que 255 se leia como -1 por
  * desbordamiento de byte y que eso congelaba la caida. Es falso —el clamp ocurre al construir el efecto— y
@@ -56,8 +57,11 @@ public final class WaterWalkTable {
      */
     public static final int HOVER_AMPLIFIER = 0;
 
-    /** Amplificador que <b>hunde</b> al recibir un golpe ({@code hit}: {@code levitation 1 128}). */
-    public static final int SINK_AMPLIFIER = 128;
+    /** Velocidad hacia abajo, en bloques por tick, al recibir un golpe ({@code hit}). */
+    public static final double SINK_SPEED = 0.5;
+
+    /** Lo que tarda en poder volver a sostenerse tras un golpe: sin esto, al tick siguiente ya estaria arriba. */
+    public static final int SINK_TICKS = 10;
 
     /**
      * Margen vertical, en bloques, dentro del cual se considera que el ninja sigue "sobre" la superficie y se le

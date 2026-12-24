@@ -3,6 +3,7 @@ package com.zamu.dojutsu.registry;
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.dojutsu.ability.GenjutsuEffect;
 import com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect;
+import com.zamu.dojutsu.jutsu.effect.GroundedEffect;
 import com.zamu.dojutsu.platform.PlatformServices;
 import com.zamu.dojutsu.platform.Registrar;
 import com.zamu.dojutsu.platform.RegistryEntry;
@@ -22,6 +23,9 @@ public final class ModEffects {
     private static final RegistryEntry<MobEffect> GENJUTSU =
             EFFECTS.register(DojutsuMod.id("genjutsu"), GenjutsuEffect::new);
 
+    private static final RegistryEntry<MobEffect> GROUNDED =
+            EFFECTS.register(DojutsuMod.id("grounded"), GroundedEffect::new);
+
     private ModEffects() {
     }
 
@@ -33,6 +37,11 @@ public final class ModEffects {
     /** Estar en el Genjutsu del Sharingan (DJT-394). */
     public static Holder<MobEffect> genjutsu() {
         return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(GENJUTSU.get());
+    }
+
+    /** No poder saltar (DJT-500). */
+    public static Holder<MobEffect> grounded() {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(GROUNDED.get());
     }
 
     /** Confirma el registro. Llamar durante la inicializacion del mod. */
