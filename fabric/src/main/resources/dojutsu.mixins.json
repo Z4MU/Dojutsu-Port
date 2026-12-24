@@ -13,6 +13,7 @@
   "client": [
     "client.BodyFlameMixin",
     "client.FieldOfViewMixin",
+    "client.GenjutsuViewMixin",
     "client.HandRendererMixin",
     "client.HeldItemLayerMixin",
     "client.HumanoidPoseMixin",

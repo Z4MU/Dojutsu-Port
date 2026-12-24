@@ -56,7 +56,7 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | **C1** | Números de modelo 3D para habilidades oculares | `JutsuModelData` y `VfxService` solo conocen jutsus; las oculares no tienen JSON propio |
 | **C2** | Estelas nuevas (llama negra, luz, gravedad…) | Solo hay fuego, dragón, tierra, agua y viento. Se añaden al final del enum |
 | **C3** | Efecto pegado a **cualquier criatura** | Hoy solo se pega a jugadores. Hace falta para la llama negra sobre la víctima y los genjutsus |
-| **C4** | Efecto en **toda la pantalla** de un jugador | No existe. Serviría para Tsukuyomi, Kamui o Amenominaka |
+| **C4** | Efecto en **toda la pantalla** de un jugador | Existe para Tsukuyomi: `TsukuyomiView` (DJT-390), con la opción `ScreenEffects` (DJT-388) |
 | **C5** | Espera común por ojo y cobro al acertar | `EyeAbilityService` cobra siempre antes de lanzar y guarda la espera por técnica |
 | **C6** | Estructura de bloques temporal que se retira sola | Para Chibaku Tensei e Inukai. Comprobar antes con el hub qué hay hecho en los jutsus de tierra |
 
@@ -138,7 +138,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** exigir que el lanzador **mire** a la víctima. No recomienda exigir que ella también mire.
   - **Cotejo:** cierto, hoy puede coger a alguien detrás (unos 5 bloques). Va en la línea del datapack, que lanza un proyectil recto. No necesita código compartido.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/genjutsu`.
-- **Decisión del usuario:** _pendiente_
+- **Decisión del usuario:** mirar a la víctima (ella no tiene que mirar), exigir 3 tomoe, bordes en su pantalla y tres tomoe rojos sobre ella, también en criaturas. Sin hacer
 - **Ticket:** _sin asignar_
 
 ### S2 · Copiar jutsu (`copy_jutsu`)
@@ -248,21 +248,22 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M3 · Tsukuyomi (`tsukuyomi`) — Itachi y Fugaku
 
 - **Ficheros:** `TsukuyomiAbility` · `fugaku/tsukuyomi/`
-- **Qué hace hoy:** ciega y frena al más cercano a 12 bloques, aunque no lo mires.
+- **Qué hace hoy:** atrapa 5 segundos a quien miras, hasta 12 bloques. No puede moverse, pero sí girar la cabeza, pegar y usar objetos.
 
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 100 / 30 | 100 / 30, **solo si acierta** |
 | Espera | 600, solo para Tsukuyomi (DJT-366) | 600, para **todo el Mangekyō** |
-| Duración | 60 ticks | 200 |
+| Duración | 100 ticks (DJT-389) | 200 |
 | Daño | 6, una vez | 6 cada 40 ticks: unos 30 |
-| Parálisis | lentitud V: aún se mueve | total |
-| Apuntado | automático, 12 bloques | sale recto, 1.2 bloques por tick, radio 3 |
+| Parálisis | total (DJT-389) | total |
+| Ceguera | solo a criaturas (DJT-389) | a todos |
+| Apuntado | hay que mirar a la víctima, sin pared en medio, 12 bloques (DJT-389) | sale recto, 1.2 bloques por tick, radio 3 |
 
-- **Se ve hoy:** 40 partículas moradas de bruja, una vez.
+- **Se ve hoy:** desde fuera, 40 partículas moradas de bruja, una vez. La víctima, si es jugador, ve el mundo gris con cielo y luna rojos (DJT-390); se reduce o se apaga en el menú (DJT-388).
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** el original echa tinta negra los 10 segundos.
-- **Desvío en cómo se juega:** mucho más débil, pero sin puntería. Faltan los golpes metálicos que oye la víctima. Cobra aunque no haya nadie.
+- **Desvío en cómo se juega:** un golpe de 6 en vez de unos 30, y la mitad de duración. Faltan los golpes metálicos que oye la víctima.
 - **Piezas:** C3 y **C4** (el mundo rojo y la luna, solo en la pantalla de la víctima); C5.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.43) desde fuera casi nada: la víctima quieta. Ella ve la pantalla gris con cielo y luna rojos (P3). La cruz y las copias, solo si gusta la primera versión. Al acabar, corte seco y un segundo borroso. Alta.
   - **Cotejo:** necesita C4. Contra criaturas no se vería nada: conviene dejar una señal pequeña fuera.
@@ -270,8 +271,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** los dos primeros acercan al datapack. Quitar la ceguera y los 5 segundos se desvían: el original ciega y dura 10. No habla de la espera: el original tiene 30 segundos y el mod ninguna.
 - **Ajuste del investigador (envío 5):** parálisis total y espera de 600 ticks, como el datapack. Mantiene unos 5 segundos de duración: 10 sin poder jugar es mucho.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** no cobrar sin objetivo, aprobado. Lo demás, pendiente.
-- **Ticket:** DJT-354 ✅
+- **Decisión del usuario:** no cobrar sin objetivo; mirar a la víctima; parálisis total de 5 segundos; tres tomoe rojos sobre ella, también en criaturas.
+  **Distinto del datapack, aprobado:** no ciega a los jugadores y dura la mitad. El daño se queda en 6: se le avisó y no pidió subirlo.
+- **Ticket:** DJT-354 ✅, DJT-389 y DJT-390 (falta que vea las fotos). Los tomoe, sin hacer
 
 ### M4 · Kamui (`kamui`) — Obito
 
@@ -403,7 +405,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** cambiar la ceguera por una confusión suave, porque en la obra la víctima no se entera.
   - **Cotejo:** se desvía del datapack, que ciega. Lo decide el usuario.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** _pendiente_
+- **Decisión del usuario:** nada en pantalla. **Distinto del datapack, aprobado:** no ciega a los jugadores; sigue frenando y dando la vuelta. Sin hacer
 - **Ticket:** _sin asignar_
 
 ### M9 · Beams of Light (`beams_of_light`) — Shisui
@@ -906,9 +908,9 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 ### Decisiones que faltan
 
 1. Cuánto daño hace Amaterasu (antes de aplicarlo).
-2. Si los genjutsus (S1, M3) exigen mirar a la víctima.
+2. ~~Si los genjutsus (S1, M3) exigen mirar a la víctima.~~ Sí; ella no tiene que mirar.
 3. Si Obito, Fugaku y Shin conservan el Susanoo, y si el humanoide va antes que la armadura.
-4. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
+4. ~~Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.~~ Sí: completo, reducido o apagado (DJT-388).
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
 6. Qué se porta de §8.
 7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). La de Tsukuyomi solo
@@ -950,3 +952,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | ojos | «sí a todo, con el estilo B el estilo del rinnegan me gusta asi». Aprueba la tanda 5: 24 ojos propios, con el Rinnegan tal como estaba en la muestra, y fuera el dibujo del Naka. DJT-381 a DJT-385, borradores hasta que los vea |
 | 2026-12-24 | Usuario | ojos | «sí a todo, no es necesario probarlos». Da por buenos los 24 dibujos, el arreglo del parpadeo (DJT-386) y las muescas más grandes (DJT-387). Cierra la tanda 5 sin prueba suya en partida |
 | 2026-12-24 | Investigador | S1, M3, M8, M9, RS1 | Respuesta para la tanda 6. Genjutsu, bordes azul verdoso y no rojos; Tsukuyomi, gris y no negativo; Kotoamatsukami, nada en pantalla; Beams of Light, luz desde arriba; Amenominaka, el ojo de la frente. Como mucho tres destellos por segundo (WCAG 2.3.1) y evitar el rojo muy vivo. Sin decisión del usuario |
+| 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «si a todo» a los seis puntos de la tanda 6: los efectos como en los bocetos; Genjutsu y Tsukuyomi exigen mirar a la víctima; Tsukuyomi paraliza del todo 5 segundos y no ciega a jugadores; Kotoamatsukami tampoco; tres tomoe sobre la víctima; el Genjutsu pide 3 tomoe. Que Tsukuyomi y Kotoamatsukami no cieguen a jugadores es **distinto del datapack** |

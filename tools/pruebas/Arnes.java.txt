@@ -46,6 +46,8 @@ public final class ArnesDePruebas {
         boolean corre = e.nombre().startsWith("corriendo");
         mc.options.keyUp.setDown(t > 12 && (corre || e.nombre().startsWith("andando")));
         mc.options.keySprint.setDown(corre);
+        mc.options.keyJump.setDown(t > 12 && e.nombre().contains("salta"));
+        traza(mc, e.nombre(), t - 12);
         if (corre || e.nombre().startsWith("andando")) {
             System.out.printf(java.util.Locale.ROOT, "PASO %s %d %.3f atributo %.4f sprint %b%n", e.nombre(), t - 12,
                     mc.player.getZ() - mc.player.zo, mc.player.getAttributeValue(
@@ -162,6 +164,26 @@ public final class ArnesDePruebas {
         llama = escena + ve;
     }
 
+    /** En las escenas con "tsuku", cada tick: donde esta cada jugador y criatura con la etiqueta v, y si esta atrapado. */
+    private static void traza(Minecraft mc, String escena, int tick) {
+        if (!escena.contains("tsuku")) { return; }
+        StringBuilder s = new StringBuilder("TRAZA " + escena + " " + tick);
+        for (var nivel : mc.getSingleplayerServer().getAllLevels()) {
+            for (var e : List.copyOf(nivel.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.LivingEntity.class),
+                    v -> v instanceof net.minecraft.world.entity.player.Player || v.getTags().contains("v")))) {
+                var estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.tsukuyomi());
+                s.append(String.format(java.util.Locale.ROOT, " | %s %s %.3f %.3f %.3f vida %.1f atrapado %d", e.getType().toShortString().equals("player")
+                        ? e.getScoreboardName() : e.getType().toShortString(), nivel.dimension().location().getPath(), e.getX(), e.getY(), e.getZ(),
+                        e.getHealth(), estado == null ? 0 : estado.getDuration()));
+                if (e instanceof net.minecraft.server.level.ServerPlayer j) {
+                    var d = com.zamu.dojutsu.data.NinjaData.get(j);
+                    s.append(" chakra " + d.chakra().chakra() + " fatiga " + d.eye().eyeStrain());
+                }
+            }
+        }
+        System.out.println(s);
+    }
+
     /** Cuantas marcas de Kamui conoce este cliente (son entidades solo suyas, con numero negativo). */
     private static void marcas(Minecraft mc, String escena, int tick) {
         int n = 0;
@@ -214,6 +236,10 @@ public final class ArnesDePruebas {
             case "MENU" -> mc.setScreen(new com.zamu.dojutsu.client.screen.NinjaMenuScreen(Integer.parseInt(p[1])));
             case "OJO" -> mc.setScreen(new com.zamu.dojutsu.client.screen.EyeAlignScreen(null));
             case "CERRAR" -> mc.screen.onClose();
+            case "PANTALLA" -> { while (!ScreenEffects.current().name().equalsIgnoreCase(p[1])) { ScreenEffects.cycle(); } }
+            case "CHAT" -> { // el servidor tampoco manda mensajes a quien lo tiene oculto: hay que avisarle
+                mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.valueOf(p[1])); mc.options.broadcastOptions();
+            }
             case "RUEDA" -> mc.screen.mouseScrolled(0, 0, 0, Double.parseDouble(p[1]));
             case "ARRASTRA" -> { // en fraccion de pantalla: x0 y0 x1 y1
                 double[] n = new double[4];

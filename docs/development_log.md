@@ -8000,3 +8000,11 @@ desconectarse. La victima no anda, salta, nada, vuela ni conduce; si gira la cab
 agua se hunde, y si monta un animal se paraliza tambien el animal. Como cualquier estado, la leche lo cura.
 
 Distinto del datapack, aprobado por el usuario: no ciega a los jugadores y dura la mitad. El dano sigue en un golpe de 6.
+
+## 2026-12-24 · DJT-390 — La pantalla de Tsukuyomi (falta que el usuario vea las fotos)
+
+La victima ve el mundo gris con el cielo y una luna rojos; nadie mas lo ve. Entra en medio segundo y sale en uno, una sola vez aunque la
+vuelvan a golpear. Se pinta despues del mundo y antes de la interfaz, con un sombreador propio (`TsukuyomiView`).
+
+Medido tick a tick en la prueba `djt390_dos`: una bajada y una subida de brillo, sin parpadeo. Con sombreadores de otros mods (Iris) no se
+ha probado: cambian como se dibuja el mundo, y el cielo o la mano podrian salir mal.
