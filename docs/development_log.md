@@ -8181,6 +8181,8 @@ A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien 
 (se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
 
 
+
+
 ## 2026-12-23 · DJT-273 y DJT-275 — Aprobados por el usuario en partida
 
 Earth Golem y Earth Wall. Cerrados. Su única observación, que el gólem no se vuelva contra quien lo creó, está en DJT-335. Se
@@ -8224,6 +8226,18 @@ del modo de rayo del Raikage sale la idea de las cintas y de Mitsuki el trazo (f
 - **Arcos de 225 y 157 grados, a distinto radio:** iguales y con las aberturas enfrentadas parecían un hula-hop.
 - **Velo, núcleo fino y rendijas que corren a lo largo:** macizas, las cintas parecían una bufanda.
 - **Primera persona:** el modelo no se dibuja; `firstPersonDensity` y `firstPersonMoving` (DJT-338) sueltan unas pocas partículas.
+
+- **Sin modelo 3D:** cava en cualquier material y una textura nuestra no casaría con los bloques de alrededor. Grietas de
+  Minecraft, trozos de cada bloque y polvo claro en la boca.
+- **Aspecto** (investigador, ficha 3.32): del centro hacia fuera y todo hacia dentro. En el anime solo se ha visto en el suelo; en
+  una pared es adaptación nuestra.
+- **Tiempos en ticks:** grieta central desde el 0 y las de alrededor desde el 2; la primera capa cae en el 9 y el 11, y cada una de
+  las siguientes 4 después. Con 3 de fondo acaba en el 19.
+- **Se aparta del datapack a propósito:** empieza a ras de los pies (allí deja un escalón), respeta lo irrompible y cualquier bloque
+  con contenido, y mide 2 de fondo desde 180 de afinidad y 3 desde 200 (allí 400 y 800, con un tope de 500).
+- Pies en el suelo, como en el datapack. `CHECKLIST_PRUEBAS_DJT276.txt`. Falta verlo en el juego.
+
+## 2026-12-23 · DJT-336 — El golem de tierra suena a piedra
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
 opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensancharlo.
@@ -8269,3 +8283,9 @@ Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
 
 **Rayo oculto:** con `"vfxOn": "nearest"`, la victima que lleva el modelo no muestra ademas el rayo de Minecraft, que se veia como una
 barra gris dentro de la columna. Se conservan su trueno y su destello.
+
+
+## 2026-12-23 · DJT-270 y DJT-276 — Aprobados por el usuario en partida
+
+Rock Gun hiriendo al pasar y Tunnelling cavando (DJT-337). Cerrados. Se quedan los 3 bloques de fondo. El gólem de tierra suena a
+piedra (DJT-336). Tierra no tiene más modelos pendientes.
