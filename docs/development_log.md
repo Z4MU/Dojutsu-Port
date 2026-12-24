@@ -8250,6 +8250,10 @@ del modo de rayo del Raikage sale la idea de las cintas y de Mitsuki el trazo (f
 **Pendiente:** verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
 opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensancharlo.
 
+Visto en los dos loaders (`tools/pruebas/djt265.json`), probado y aprobado por el usuario con la velocidad del datapack. **Cerrado.**
+En la nieve casi se pierde y de lejos sobre hierba queda fino; sin cambiar hasta que el usuario decida. La idea: en
+`wind_mode_textura.py`, núcleo (`core`) de 205 a 235 y borde de abajo (`GREY`) más oscuro y opaco, sin ensanchar las cintas.
+
 ## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
 
 En el porte teletransportaba. Familia nueva `tunnel`: hueco de 3x3 hacia donde se mira, 2 bloques de fondo y 3 desde 200 de
