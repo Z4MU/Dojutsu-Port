@@ -2,6 +2,10 @@
 
 > Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389. **Ningún cambio está aprobado.**
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
+> **Norma del usuario: no se reutiliza arte de ProfTechnic** (autor del datapack y de su resource pack), porque quiere acabar
+> quitando todo lo suyo. Ni modelos, ni texturas, ni sonidos; tampoco como base para retocar ni para calcar siluetas.
+> Todo el arte se hace desde cero, con el manga y el anime como referencia. Donde una ficha dice «el datapack dibuja…», es
+> solo para comparar.
 > Todo sale de **leer** el código y los `.mcfunction`: nada de esto se ha probado en partida.
 
 ## 1. Cómo leer las fichas
@@ -20,24 +24,24 @@
 1. **Siete habilidades vuelan con forma de bola de nieve.** `NinjaProjectile` usa ese dibujo si nadie le da otro, y estas
    no se lo dan: Tengai Shinsei, Hinokagutsuchi, Chakra Blades, Beams of Light, Phase Shift, Control de llama y Asura Path.
 2. **Ninguna tiene modelo 3D.** Todo son partículas de Minecraft.
-3. **El resource pack original ya trae modelos aprovechables**: el meteorito (`meteor`, 480 cubos), el misil de Asura
-   (`weapons/missile`), el receptor negro (`weapons/black_receiver`), las grullas (`orizuru`), la estatua
-   (`demonic_statue_*`) y los Susanoo. El datapack no usa `meteor` para el Tengai Shinsei: allí solo hay partículas.
+3. **No hay arte aprovechable.** El resource pack original trae modelos, pero son de ProfTechnic: cada modelo se hace desde cero.
+4. **El mod ya usa arte suyo.** Los 26 ojos de `textures/eye` y los 15 sonidos de `sounds/dojutsu` son copias exactas de los
+   suyos (comparados byte a byte). De este chat son 23 ojos y 9 sonidos. Hay que sustituirlos: ver §3.
 
 ### Cómo se juega
 
-4. **Ninguna técnica del Rinnegan tiene espera** en el mod. En el datapack todas la tienen, y además comparten una pausa.
-5. **El Mangekyō comparte una sola espera** entre sus técnicas en el datapack. En el mod cada una lleva la suya (solo las
+5. **Ninguna técnica del Rinnegan tiene espera** en el mod. En el datapack todas la tienen, y además comparten una pausa.
+6. **El Mangekyō comparte una sola espera** entre sus técnicas en el datapack. En el mod cada una lleva la suya (solo las
    dos de Kamui comparten).
-6. **Varias son otra técnica distinta**: Amaterasu, Beams of Light, Bansho Ten'in, Chibaku Tensei, Preta y Asura.
-7. **Amaterasu, Tsukuyomi, Bansho Ten'in, Chibaku Tensei y Control de llama cobran aunque fallen.** En el datapack solo
+7. **Varias son otra técnica distinta**: Amaterasu, Beams of Light, Bansho Ten'in, Chibaku Tensei, Preta y Asura.
+8. **Amaterasu, Tsukuyomi, Bansho Ten'in, Chibaku Tensei y Control de llama cobran aunque fallen.** En el datapack solo
    cobran si aciertan.
-8. **Susanoo de nivel 5 y 6 hace invulnerable**: Resistencia V quita el 100 % del daño normal. El datapack lo limita al nivel 3 (60 %).
-9. **Amenominaka al End usa tus coordenadas.** El datapack te lleva siempre a (0, 68, 0). En el mod, lejos del centro,
+9. **Susanoo de nivel 5 y 6 hace invulnerable**: Resistencia V quita el 100 % del daño normal. El datapack lo limita al nivel 3 (60 %).
+10. **Amenominaka al End usa tus coordenadas.** El datapack te lleva siempre a (0, 68, 0). En el mod, lejos del centro,
    caerías al vacío. Parece un **fallo**, no una decisión.
-10. **Control de llama borra cosas que no debe.** Quita toda ancla propia a 3 bloques, sea o no Amaterasu: también el avatar
+11. **Control de llama borra cosas que no debe.** Quita toda ancla propia a 3 bloques, sea o no Amaterasu: también el avatar
     de tu Susanoo y tu Kotoamatsukami. Es un **fallo**. Lo encontró el investigador; confirmado en el código.
-11. **Faltan por portar 11 técnicas** (§8) y la página de Mangekyō del Rinne-Sharingan.
+12. **Faltan por portar 11 técnicas** (§8), dos de ellas descartadas por confirmar, y la página de Mangekyō del Rinne-Sharingan.
 
 ## 3. Piezas compartidas
 
@@ -65,6 +69,25 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | **P5** | Onda y burbuja translúcidas | R1, R2, R5 | Media | C1; la onda ya crece con `WaveGrowth` |
 | **P6** | Destello del ojo al usar la técnica; lágrima de sangre con el Mangekyō | Todas | Baja o media | Nueva: ampliar `EyeOverlayLayer` y avisar a los clientes |
 
+### Arte de ProfTechnic que el mod usa hoy, por sustituir
+
+| Qué | Ficheros | Quién lo usa |
+|---|---|---|
+| Ojos del Sharingan (3) | `textures/eye/sharingan_1`, `_2`, `_3` | S1-S3 |
+| Ojos del Mangekyō (16) | `textures/eye/mangekyo_<personaje>` y `_eternal`, de 8 personajes | M1-M12 |
+| Ojo Naka (2) | `textures/eye/naka`, `naka_eternal` | sin técnicas |
+| Rinnegan y Rinne-Sharingan (2) | `textures/eye/rinnegan`, `rinne_sharingan` | R1-R6, RS1 |
+| Sonido del Mangekyō | `sounds/dojutsu/sharingan/mangekyo/activate` | M2, M3, M6-M11 y despertar (también del Sharingan) |
+| Sonido del Susanoo | `sounds/dojutsu/sharingan/mangekyo/susanoo/activate_1` | M12 |
+| Sonido de genjutsu | `sounds/dojutsu/sharingan/genjutsu` | S1 |
+| Sonido de ceguera | `sounds/dojutsu/sharingan/blind` | ninguna ficha |
+| Sonidos del Rinnegan | `sounds/dojutsu/rinnegan/activate`, `bansho_tenin`, `amenotejikara` | R1, R4, R5, R6; R2; R3 |
+| Sonidos del Rinne-Sharingan | `sounds/dojutsu/rinne_sharingan/activate`, `amenominaka` | despertar; RS1 |
+
+Cada ojo se vuelve a dibujar a partir del manga y el anime. Para los sonidos hace falta que el usuario decida de dónde salen:
+hechos por nosotros, de licencia libre o de Minecraft. **Fuera de este chat** hay más copias exactas: los ojos y sonidos de
+las otras familias, 11 sonidos de jutsus y los iconos de `textures/item` y `textures/gui/clan`.
+
 ## 4. Qué ojo tiene cada habilidad
 
 | Ojo | Hoy en el mod | En el datapack |
@@ -78,7 +101,7 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | Shisui | Kotoamatsukami, Beams of Light, Susanoo | Igual |
 | Fugaku | Tsukuyomi, Susanoo | Igual (Susanoo de Itachi) |
 | Shin | Chakra Blades, Phase Shift, Susanoo | Igual (Susanoo rojo, el del autor) |
-| ProfTechnic | No existe | Bakuhatsu, Yatagarasu, Susanoo. Es el ojo personal del autor |
+| ProfTechnic | No existe | Bakuhatsu, Yatagarasu, Susanoo. Es el ojo personal del autor: descartado, por confirmar |
 | Naka | Vacío (`implemented: false`) | También es un hueco sin técnicas propias |
 | Rinnegan | Shinra Tensei, Bansho Ten'in, Amenotejikara, Chibaku Tensei, Preta, Asura | Los **seis** caminos, estatua, receptor negro, Chibaku y Bansho; Amenotejikara solo con 6 tomoe |
 | Rinnegan variantes 2, 3 y 4 | No existen | Una técnica extra: origami, Gyokko o Inukai |
@@ -116,6 +139,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** necesita C1, C3 y C4 (código compartido). El destello P6 es ampliar `EyeOverlayLayer`, también compartido.
 - **Propuesta del investigador — cómo se juega:** exigir que el lanzador **mire** a la víctima. No recomienda exigir que ella también mire.
   - **Cotejo:** cierto, hoy puede coger a alguien detrás (unos 5 bloques). Va en la línea del datapack, que lanza un proyectil recto. No necesita código compartido.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_1`, `_2`, `_3`. Sonido: `sharingan/genjutsu`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -138,6 +162,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** (ficha 3.41) las letras viajan en rojo **desde el ninja copiado** hasta los ojos de quien copia, medio segundo, con destello al llegar (P6). El copiado no recibe aviso. Dificultad baja.
   - **Cotejo:** se puede con lo que existe, salvo P6. El registro guarda quién lanzó el jutsu y dónde: las letras pueden salir del ninja o, si ya no está, del sitio.
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_1`, `_2`, `_3`; el pergamino que recibes también lleva un icono suyo (`textures/item`). Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -159,6 +184,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** un contorno que solo vea el dueño, con el color del chakra en vez de amigo o enemigo; es idea suya. Si no, volver a las partículas privadas del datapack (baja).
   - **Cotejo:** el contorno privado es código compartido nuevo. Las partículas se pueden hacer ya, pero deshacen la mejora de rendimiento por la que se cambió: hay que medirlo.
 - **Propuesta del investigador — cómo se juega:** añadir la visión nocturna del datapack. Lo importante es dejar de delatar a los demás.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_3` y los del Mangekyō. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -190,6 +216,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** apuntar también a criaturas; que el agua no la apague.
   - **Cotejo:** cierto, hoy la mira atraviesa a las criaturas. Las dos cosas acercan al datapack. Falta decidir si se recupera su efecto: 15 segundos pegada y 6 de daño por segundo.
 - **Ajuste del investigador (envío 5):** pegar la llama a la víctima. Los 90 de daño matarían a casi cualquiera: el total lo decide el usuario. Va junto a M2, que es lo único que la quita.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_sasuke`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -214,6 +241,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** necesita C1 o C2; hacerla junto a M1.
 - **Propuesta del investigador — cómo se juega:** arreglar que borra el Susanoo. Aparte, levantar una **barrera de picos negros** con la llama ya puesta (media).
   - **Cotejo:** el arreglo es local. La barrera es una habilidad nueva que no está en el datapack: la decide el usuario.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_sasuke`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -241,6 +269,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** no cobrar sin objetivo; exigir mirar a la víctima; quitar la ceguera, que tapa el efecto; durar unos 5 segundos.
   - **Cotejo:** los dos primeros acercan al datapack. Quitar la ceguera y los 5 segundos se desvían: el original ciega y dura 10. No habla de la espera: el original tiene 30 segundos y el mod ninguna.
 - **Ajuste del investigador (envío 5):** parálisis total y espera de 600 ticks, como el datapack. Mantiene unos 5 segundos de duración: 10 sin poder jugar es mucho.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_fugaku`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -265,6 +294,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** esperar a que se cierre el remolino para viajar. Idea aparte: volverse intangible.
   - **Cotejo:** el datapack viaja al instante. La intangibilidad es una habilidad nueva. No menciona que la marca se gaste, que es otro desvío por decidir.
 - **Ajuste del investigador (envío 5):** que la marca no se gaste. La espiral tenue, para los portadores a 8 bloques, como la mancha del datapack.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -287,6 +317,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** (ficha 3.44) un remolino sobre **cada** víctima. En primera persona, la vista gira y se cierra a negro un instante (P3).
   - **Cotejo:** remolinos con C1; la pantalla, C4.
 - **Propuesta del investigador — cómo se juega:** igual que M4: el traslado espera al remolino.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -305,14 +336,15 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 
 - **Se ve hoy:** **bola de nieve** con humo y llamas.
 - **Se oye hoy:** Trueno y el sonido del Mangekyō.
-- **Desvío en cómo se ve:** el original dibuja una masa de piedra con 200 partículas por tick. Ya hay modelo `meteor` en el resource pack.
+- **Desvío en cómo se ve:** el original dibuja una masa de piedra con 200 partículas por tick.
 - **Desvío en cómo se juega:** cae más rápido, no daña al caer y añade fuego.
 - **Piezas:** Existe: `JutsuVisual` ya cae del cielo y `NinjaProjectile` acepta modelo. Falta C1.
-- **Propuesta del investigador — cómo se ve:** (ficha 3.49) roca gris enorme y casi redonda, sin fuego. Usar el modelo `meteor`, de 5 a 8 bloques, girando muy lento, con piedras y polvo. Sombra en el suelo que crece como aviso (media). Al acabar, cráter y columna de polvo. Baja con el modelo existente.
-  - **Cotejo:** se puede con lo que hay más C1. El modelo tiene 480 cubos: comprobar rendimiento.
+- **Propuesta del investigador — cómo se ve:** (ficha 3.49) roca gris enorme y casi redonda, sin fuego. **Modelo propio** de 5 a 8 bloques, girando muy lento, con piedras y polvo. Sombra en el suelo que crece como aviso (media). Al acabar, cráter y columna de polvo. Media: hay que modelarlo.
+  - **Cotejo:** se puede con lo que hay más C1. Al hacerlo desde cero, usar pocas cajas grandes para que no pese.
 - **Propuesta del investigador — cómo se juega:** que caiga más despacio; bajo techo, avisar o no dejar lanzarlo.
   - **Cotejo:** caer despacio acerca al datapack (2.5 segundos). Lo del techo es cierto por el código: nace 30 bloques arriba sin mirar si hay roca.
-- **Ajuste del investigador (envío 5):** mantiene la idea del modelo `meteor`, sabiendo que el datapack usaba partículas.
+- **Ajuste del investigador (envío 5):** proponía el modelo `meteor`. **Retirado** por la norma del usuario: modelo propio.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -339,6 +371,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** C1 y C2; el anillo, con `WaveGrowth`. Un rastro negro **que queme** necesitaría un bloque propio.
 - **Propuesta del investigador — cómo se juega:** que el daño (8 bloques) y el tamaño se parezcan: agrandar el modelo o bajar el radio.
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -363,6 +396,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el aro, con C1; la pantalla, con C4.
 - **Propuesta del investigador — cómo se juega:** cambiar la ceguera por una confusión suave, porque en la obra la víctima no se entera.
   - **Cotejo:** se desvía del datapack, que ciega. Lo decide el usuario.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -391,6 +425,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** el daño cae del cielo en vez de viajar desde quien lanza.
   - **Cotejo:** coincide con el datapack. Falta decidir si alcanza a todos los que estén a 10 bloques, como el original.
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -414,6 +449,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** (ficha 3.50) un solo modelo con 6 a 8 hojas de **metal**, unos 3 bloques, que salen de detrás del lanzador y giran. Al acabar se clavan un momento. Baja o media.
   - **Cotejo:** se puede con lo que existe más C1. El datapack también usa metal.
 - **Propuesta del investigador — cómo se juega:** ningún cambio. **Cotejo:** queda por decidir la velocidad, 4 veces mayor que la original.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -437,6 +473,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** (ficha 3.51) disco de espiral gris y plano (P2): uno al salir, uno pequeño viajando y otro al llegar. Baja si P2 existe.
   - **Cotejo:** se puede con lo que existe más C1.
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -457,19 +494,22 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 
 - **Se ve hoy:** dos anillos de partículas y llamas azules; el color depende del **nivel**.
 - **Se oye hoy:** Sonido propio al encender y apagar.
-- **Desvío en cómo se ve:** el original pone modelos 3D (costillas, esqueleto, armadura) y el color depende del **personaje**. El resource pack trae 7 personajes, 8 ficheros cada uno, con etapas aún no usadas.
+- **Desvío en cómo se ve:** el original pone modelos 3D (costillas, esqueleto, armadura) y el color depende del **personaje**.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
-- **Propuesta del investigador — cómo se ve:** (ficha 3.52) usar los modelos del resource pack, translúcidos y con llamas. Para el investigador es la mejor inversión.
+- **Propuesta del investigador — cómo se ve:** (ficha 3.52) modelos **propios**, hechos desde cero, translúcidos y con llamas. El investigador lo veía como la mejor inversión cuando contaba con los modelos originales; **ya no vale**.
   - Etapas: 1 costillas, 2 esqueleto, 3 y 4 armadura (la 4 más grande), 5 y 6 cuerpo completo (la 5 sin alas).
   - Color por ojo: Itachi y Fugaku naranja, Sasuke e Indra morado, Madara azul, Shisui verde, Obito azul claro. Shin, por decidir: el datapack le da el rojo del autor.
   - Al activar sube del suelo en medio segundo; al apagar se deshace hacia arriba.
   - En primera persona, solo contornos tenues en los bordes.
-  - Media las etapas 1 a 4; alta el cuerpo completo. Los brazos no se mueven.
+  - **Dificultad nueva: muy alta**, el trabajo más caro del documento. Para abaratarlo: costillas y esqueleto comunes a todos,
+    cambiando solo el color (2 modelos); armadura distinta por personaje (hasta 8); cuerpo completo solo si se mantienen los niveles 5 y 6.
+    Empezar por las costillas y enseñarlas antes de seguir. Los brazos no se mueven.
   - **Cotejo:** el color por ojo coincide con el datapack y se puede hacer ya, sin modelos. Los modelos necesitan C1 y dibujo translúcido compartido. El usuario había dejado este arte para más adelante: hay que preguntarle. Si se recupera el tope de nivel 3 del datapack, el cuerpo completo **no hace falta**.
 - **Propuesta del investigador — cómo se juega:** ningún cambio de entrada. Atacar con brazo o espada sería otra tanda.
   - **Cotejo:** antes hay que decidir el nivel máximo (§2).
 - **Ajuste del investigador (envío 5):** quitar la invulnerabilidad. Mientras el usuario no reabra el arte del Susanoo, hacer solo el color por personaje.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_*` de los 8 personajes, normal y eterno. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -501,6 +541,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** desviar proyectiles; 5 segundos de espera; la versión grande con cráter, solo como carga larga.
   - **Cotejo:** el datapack espera **10** segundos en el Rinnegan y 15 en el Rinne-Sharingan. Desviar y cargar son añadidos. El medio segundo de calma retrasaría el golpe.
 - **Ajuste del investigador (envío 5):** dos versiones, como el datapack: onda de polvo en el Rinnegan; la grande, con destello blanco y cráter, en el Rinne-Sharingan. No romper terreno por defecto. Recuperar la espera.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -527,6 +568,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** **apuntar** a uno y arrastrarlo hasta 2 bloques. Muy recomendable.
   - **Cotejo:** acerca al datapack, que apunta a unos 40 bloques, pero allí arrastra a **todos** los que estén a 5 de ese punto, no solo a uno.
 - **Ajuste del investigador (envío 5):** recuperar la espera. No cobrar sin objetivo.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/bansho_tenin`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -554,6 +596,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** cambiarse también con objetos o proyectiles, en una segunda tanda.
   - **Cotejo:** no está en el datapack, como tampoco el intercambio actual. Faltan la espera y la caída lenta.
 - **Ajuste del investigador (envío 5):** mantener el intercambio, que en la obra es la técnica en sí, y añadir la caída lenta y la espera.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/amenotejikara`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -572,7 +615,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 
 - **Se ve hoy:** 60 partículas de portal.
 - **Se oye hoy:** El sonido del Rinnegan (0.5, 10 bloques), igual que el datapack.
-- **Desvío en cómo se ve:** **falta la bola de roca**, que es la técnica. Existe como estructura en el datapack (`chibaku_tensei.nbt`).
+- **Desvío en cómo se ve:** **falta la bola de roca**, que es la técnica. La estructura del datapack es de ProfTechnic: no se usa.
 - **Desvío en cómo se juega:** es otra técnica: ni se apunta ni encierra.
 - **Piezas:** C1 para una bola modelada (con ancla, sin tocar el mundo) o **C6** si debe ser de bloques.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.56) una bola negra mate con halo blanco sale de las manos y sube a unos 12 bloques sobre el objetivo; 6 a 8 trozos de roca se pegan y en 2 segundos forman una esfera de 7 bloques con la víctima dentro. Al acabar se agrieta y revienta. Alta: la más vistosa del Rinnegan.
@@ -580,6 +623,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** apuntar al objetivo en vez de centrarse en uno mismo. No poner bloques de verdad.
   - **Cotejo:** apuntar y encerrar acercan al datapack. No usar bloques es más seguro y evita romper el mundo.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -605,6 +649,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** recuperar la absorción de jutsus y quitar la resistencia a golpes. Media o alta.
   - **Cotejo:** es lo que hace el datapack: +100 de chakra por jutsu a 5 bloques. Marcar qué jutsus se absorben es código compartido. Falta decidir si también roba chakra al golpear.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -624,14 +669,15 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 
 - **Se ve hoy:** **bola de nieve** y una nube al chocar.
 - **Se oye hoy:** El sonido del Rinnegan (0.5, 10 bloques), igual que el datapack. Faltan los sonidos mecánicos de cada arma.
-- **Desvío en cómo se ve:** el misil ya tiene modelo (`weapons/missile`); el cañón echa llamas y lava; la energía, un rayo azul.
+- **Desvío en cómo se ve:** el misil original es un modelo 3D; el cañón echa llamas y lava; la energía, un rayo azul.
 - **Desvío en cómo se juega:** faltan dos armas de tres y las explosiones.
 - **Piezas:** Existe + C1.
-- **Propuesta del investigador — cómo se ve:** (ficha 3.58) el modelo `weapons/missile`, que ya trae su llama, con estela de humo gris; fogonazo naranja en la mano y explosión pequeña. Baja.
+- **Propuesta del investigador — cómo se ve:** (ficha 3.58) un misil **propio**, hecho desde cero, con llama en la cola y estela de humo gris; fogonazo naranja en la mano y explosión pequeña. Baja o media: es un modelo pequeño.
   - **Cotejo:** se puede con lo que existe más C1.
 - **Propuesta del investigador — cómo se juega:** 3 a 5 misiles en abanico con el mismo daño total, sin el azar entre tres armas.
-  - **Cotejo:** se desvía del datapack, que lanza un disparo y elige arma al azar. Lo decide el usuario. Un solo misil con su modelo no cambia el juego.
+  - **Cotejo:** se desvía del datapack, que lanza un disparo y elige arma al azar. Lo decide el usuario. Un solo misil con modelo propio no cambia el juego.
 - **Ajuste del investigador (envío 5):** recuperar la espera. Si se quieren las tres armas, mejor elegirla que al azar; la energía azul claro coincide con el anime.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -657,6 +703,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** que cada uno conserve su posición respecto a los demás; buscar suelo seguro. El segundo de aviso permite escapar.
   - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
 - **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
+- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinne_sharingan`. Sonido: `rinne_sharingan/amenominaka`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -701,9 +748,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 
 - **Ficheros del datapack:** `rinnegan/black_receiver/`, `throwing/move`
 - **Qué hace y números:** 90 de chakra, espera 90 + 20 común. Lanza una barra a 0.8 por tick, 120 ticks como mucho, 6 de daño a los que estén a 3 bloques.
-- **Qué se ve y se oye en el datapack:** modelo `weapons/black_receiver`; tridente grave que solo oye quien lanza.
-- **Piezas:** Existe: parecido a los kunais. Modelo ya hecho.
-- **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo hecho (3 cubos). Baja: **la portaría la primera**.
+- **Qué se ve y se oye en el datapack:** una barra negra en 3D; tridente grave que solo oye quien lanza.
+- **Piezas:** Existe: parecido a los kunais. Falta el modelo, propio.
+- **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo **propio** y muy sencillo. Baja: el investigador la portaría la primera.
 - **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -723,7 +770,7 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 
 - **Ficheros del datapack:** `jinchuriki/ten_tails/statue/`
 - **Qué hace y números:** exige 1000 de chakra y te deja en 1 (o en la mitad, según el clan). Es el camino para revivir al Diez Colas.
-- **Qué se ve y se oye en el datapack:** estatua en 3D (`demonic_statue_*`), nubes y rugido de dragón.
+- **Qué se ve y se oye en el datapack:** estatua en 3D, nubes y rugido de dragón.
 - **Piezas:** Es del sistema de bestias, cuyo arte está pendiente. Propongo dejarla fuera de este chat.
 - **Propuesta del investigador — cómo se ve:** no la ha investigado. De acuerdo en dejarla fuera de este chat.
 - **Propuesta del investigador — cómo se juega:** ninguna.
@@ -734,9 +781,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 
 - **Ficheros del datapack:** `rinnegan/origami_replacement/`
 - **Qué hace y números:** 30 de chakra, espera 600. Te lleva a tu cama, o a un sitio al azar entre 50 y 100 bloques.
-- **Qué se ve y se oye en el datapack:** 10 grullas de papel que caen (modelo `orizuru`); sonido del Rinnegan.
+- **Qué se ve y se oye en el datapack:** 10 grullas de papel que caen en 3D; sonido del Rinnegan.
 - **Piezas:** C1. Exige antes la variante del ojo.
-- **Propuesta del investigador — cómo se ve:** diez grullas **rojas** brillantes que bajan flotando. Modelo hecho. Baja. Es de Urashiki.
+- **Propuesta del investigador — cómo se ve:** diez grullas **rojas** brillantes que bajan flotando. Modelo **propio**. Media. Es de Urashiki.
 - **Propuesta del investigador — cómo se juega:** que salte al **recibir un golpe**. **Cotejo:** en el datapack se lanza a mano y te lleva a la cama o a un sitio al azar.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
@@ -768,22 +815,22 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Ficheros del datapack:** `sharingan/mangekyo/custom/proftechnic/bakuhatsu`
 - **Qué hace y números:** 100 de chakra al acertar, 14 de fatiga, espera 120. Explosión donde miras, a 10 bloques por tick.
 - **Qué se ve y se oye en el datapack:** solo la explosión; sonido del Mangekyō.
-- **Piezas:** Existe. Es un personaje propio del autor del datapack, no de Naruto.
+- **Piezas:** Ninguna: descartada. Es un personaje propio del autor del datapack, no de Naruto.
 - **Propuesta del investigador — cómo se ve:** invención del autor del datapack: la dejaría fuera.
 - **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Decisión del usuario:** **descartada a propuesta nuestra**; falta que el usuario lo confirme
+- **Ticket:** ninguno
 
 ### F11 · Yatagarasu (ojo del autor)
 
 - **Ficheros del datapack:** `sharingan/mangekyo/custom/proftechnic/yatagarasu`
 - **Qué hace y números:** 400 de chakra, 35 de fatiga, espera 300 y 1200 propia. Sol lento que explota a su paso, quema y daña 6 repetido a 8 bloques.
 - **Qué se ve y se oye en el datapack:** nube naranja grande; sonido del Mangekyō.
-- **Piezas:** Existe + C1. Mismo comentario que F10.
+- **Piezas:** Ninguna: descartada.
 - **Propuesta del investigador — cómo se ve:** invención del autor del datapack: la dejaría fuera.
 - **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Decisión del usuario:** **descartada a propuesta nuestra**; falta que el usuario lo confirme
+- **Ticket:** ninguno
 
 También falta la **página de Mangekyō del Rinne-Sharingan** (`rinne_sharingan/ms_abilities`): permite usar las técnicas del
 Mangekyō que tú despertaste. No necesita arte propio.
@@ -792,17 +839,21 @@ Mangekyō que tú despertaste. No necesita arte propio.
 
 Une el orden del investigador con los fallos encontrados aquí.
 
-| Tanda | Qué | Fichas | Código compartido |
-|---|---|---|---|
-| **0. Fallos** | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi y Bansho Ten'in cobran sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No |
-| **1. Arte que ya existe** | Meteorito, misil, quitar las otras cinco bolas de nieve; polvo y destellos | M6, R6, M2, M7, M9, M10, M11, R1, R2, R3 | C1; P6 para el destello |
-| **2. Susanoo** | Etapas con los modelos del resource pack y color por ojo | M12 | C1, dibujo translúcido |
-| **3. Llama negra** | P1 | M1, M7, M2 | C1, C2, C3 |
-| **4. Remolino** | P2 | M4, M5, M11 | C1 |
-| **5. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 |
-| **6. Burbuja y sueltos** | P5 | R1, R5, M10 | C1, dibujo translúcido, absorción |
-| **7. Lo más caro** | Chibaku, Susanoo completo; receptor negro | R4, M12, F4 | C1 |
-| Cuando sobre un rato | Copiar jutsu | S2 | P6 |
+| Tanda | Qué | Fichas | Código compartido | Dificultad |
+|---|---|---|---|---|
+| **0. Fallos** | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi y Bansho Ten'in cobran sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No | Baja |
+| **1. Mejoras sin modelos** | Polvo, líneas y parpadeos con partículas; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 | P6 solo para el destello | Baja |
+| **2. Modelos propios pequeños** | Misil, hojas de metal, meteorito y columna de luz: quitan 4 de las 7 bolas de nieve. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
+| **3. Llama negra** | P1. Quita otras 2 bolas de nieve | M1, M2, M7 | C1, C2, C3 | Media-alta |
+| **4. Remolino** | P2. Quita la última bola de nieve | M4, M5, M11 | C1 | Media |
+| **5. Ojos y sonidos propios** | Redibujar 23 ojos y sustituir 9 sonidos. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
+| **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
+| **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
+| **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
+| **9. Susanoo en 3D** | Desde cero y por etapas: costillas, esqueleto, armaduras, cuerpo completo | M12 | C1, dibujo translúcido | **Muy alta** |
+
+La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario. El Susanoo pasa de la 2 a la última: era
+barato solo porque se contaba con los modelos de ProfTechnic. Mientras tanto se queda con su color por personaje (tanda 1).
 
 ### Decisiones que faltan
 
@@ -810,10 +861,11 @@ Une el orden del investigador con los fallos encontrados aquí.
 2. Si se recupera cómo se juega el datapack en lo que más se aleja: apuntar en R2 y R4, absorber en R5, la llama pegada en M1.
 3. Si los genjutsus (S1, M3) exigen mirar a la víctima.
 4. Nivel máximo del Susanoo: 3 como el datapack, o 6 sin llegar a ser invulnerable.
-5. Si se retoma el arte del Susanoo, que estaba pendiente, y qué forma llevan Obito, Fugaku y Shin.
+5. Si se hace el Susanoo en 3D desde cero, sabiendo que es lo más caro, y qué forma llevan Obito, Fugaku y Shin.
 6. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
 7. Si Control de llama gana la barrera de picos (habilidad nueva).
-8. Qué se porta de §8.
+8. Qué se porta de §8, y confirmar que Bakuhatsu y Yatagarasu se descartan.
+9. De dónde salen los sonidos nuevos: hechos por nosotros, de licencia libre o de Minecraft.
 
 ## 10. Registro de propuestas y decisiones
 
@@ -825,3 +877,5 @@ Une el orden del investigador con los fallos encontrados aquí.
 | 2026-12-23 | Investigador | R1-R6, F1-F11 | Envío 3 de 4: Rinnegan y lo no portado. Registrado y cotejado |
 | 2026-12-23 | Investigador | RS1, orden | Envío 4 de 4: Rinne-Sharingan y orden. Registrado y cotejado. Todo sin decisión del usuario |
 | 2026-12-23 | Investigador | M1-M12, R1-R6, RS1, S3, F5, F6 | Envío 5: correcciones y ajustes. Registrado; sin decisión del usuario |
+| 2026-12-23 | Usuario, transmitido por el hub | todas | **Norma: no se reutiliza arte de ProfTechnic.** Retirados sus modelos de las propuestas, marcado lo suyo que ya usa el mod y rehecho el orden de §9 |
+| 2026-12-23 | Hub | F10, F11 | Descartadas a propuesta nuestra; falta que el usuario lo confirme |
