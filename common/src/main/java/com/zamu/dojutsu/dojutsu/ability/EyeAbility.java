@@ -35,11 +35,16 @@ public interface EyeAbility {
     }
 
     /**
-     * Pausa comun del Rinnegan ({@code d.rin_timer}, DJT-351): ticks que esta habilidad deja sin poder lanzar
-     * <b>ninguna</b> de las que tambien declaran pausa. 0 = no participa: ni la provoca ni la respeta.
+     * Pausa comun, como la del Rinnegan ({@code d.rin_timer}, DJT-351): ticks que esta habilidad deja sin poder lanzar
+     * <b>ninguna</b> de las que declaran pausa en su mismo {@link #sharedCooldownGroup() grupo}. 0 = no participa: ni la provoca ni la respeta.
      */
     default int sharedCooldownTicks(String eyeId) {
         return 0;
+    }
+
+    /** Entre quienes se reparte esa pausa. Por defecto, las del Rinnegan; los dos Kamui tienen la suya (DJT-377). */
+    default String sharedCooldownGroup() {
+        return "#rinnegan";
     }
 
     /**

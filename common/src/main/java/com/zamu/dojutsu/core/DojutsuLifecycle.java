@@ -315,7 +315,6 @@ public final class DojutsuLifecycle {
         EyeMenuHandler.forget(player.getUUID()); // libera el estado anti-spam del menu ocular (DJT-117)
         EyeAbilityService.forget(player.getUUID()); // libera el estado anti-spam del uso de habilidad (DJT-118)
         NinjaSfx.forget(player.getUUID()); // libera la puerta de sonido compartida (F10/DJT-227)
-        com.zamu.dojutsu.dojutsu.ability.KamuiAbility.forget(player.getUUID()); // olvida el punto de Kamui (roster)
         SusanooService.forget(player.getUUID()); // el Susanoo no sobrevive a la sesion (DJT-120)
         TenseiganChakraModeService.forget(player); // retira el vuelo del chakra mode al desconectar (fleco F5)
         EyeStrainService.forgetWarnings(player.getUUID()); // olvida el "ya avisado" de fatiga (fleco F5)

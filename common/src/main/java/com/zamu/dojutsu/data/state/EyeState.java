@@ -65,16 +65,17 @@ import java.util.TreeMap;
  *                          datapack lo guarda como un {@code marker} + {@code forceload} de su chunk; aqui son
  *                          coordenadas en el estado, igual que la marca del Dios del Trueno (DJT-180), asi que
  *                          <b>no se mantiene ningun chunk cargado</b> por tener un regreso pendiente
+ * @param kamuiMark        el sitio marcado con Kamui, o vacio (DJT-377). No se gasta al usarlo
  */
 public record EyeState(Optional<String> activeEye, boolean enabled, boolean eternal,
         Map<EyeFamily, Integer> useLevels, Set<EyeFamily> awakened, Map<String, Integer> timers, int eyeStrain,
         Optional<String> selectedAbility, Optional<GlobalPos> amenominakaOrigin,
-        Map<EyeFamily, String> awakenedEyes) {
+        Map<EyeFamily, String> awakenedEyes, Optional<KamuiMark> kamuiMark) {
 
     /** Ninja nuevo: sin ojo, sin uso, sin despertares, sin fatiga. */
     public static final EyeState DEFAULT =
             new EyeState(Optional.empty(), true, false, Map.of(), Set.of(), Map.of(), 0, Optional.empty(),
-                    Optional.empty(), Map.of());
+                    Optional.empty(), Map.of(), Optional.empty());
 
     /**
      * Codec del sub-estado. {@code useLevels}/{@code awakened} viajan por <b>nombre</b> (minusculas, ordenado)
@@ -94,13 +95,16 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             Codec.STRING.optionalFieldOf("selectedAbility").forGetter(EyeState::selectedAbility),
             GlobalPos.CODEC.optionalFieldOf("amenominakaOrigin").forGetter(EyeState::amenominakaOrigin),
             Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("awakenedEyes", Map.of())
-                    .forGetter(s -> awakenedEyeNames(s.awakenedEyes()))
+                    .forGetter(s -> awakenedEyeNames(s.awakenedEyes())),
+            // tolerante: una marca ilegible se pierde sola, sin llevarse por delante el resto del ojo
+            KamuiMark.CODEC.lenientOptionalFieldOf("kamuiMark").forGetter(EyeState::kamuiMark)
     ).apply(instance, EyeState::fromCodec));
 
     /** Normaliza: colecciones inmutables, clamp del strain. */
     public EyeState {
         Objects.requireNonNull(activeEye, "activeEye");
         Objects.requireNonNull(selectedAbility, "selectedAbility");
+        Objects.requireNonNull(kamuiMark, "kamuiMark");
         useLevels = immutableUseLevels(useLevels);
         awakened = immutableFamilies(awakened);
         timers = Collections.unmodifiableMap(new TreeMap<>(timers));
@@ -168,7 +172,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
         }
         Optional<String> ability = value ? selectedAbility : Optional.empty();
         return new EyeState(activeEye, value, eternal, useLevels, awakened, timers, eyeStrain, ability,
-                amenominakaOrigin, awakenedEyes);
+                amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia con otro ojo activo (idempotente). Equipar/despertar un ojo lo deja <b>encendido</b>. */
@@ -178,7 +182,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             return this;
         }
         return new EyeState(Optional.of(eyeId), true, eternal, useLevels, awakened, timers, eyeStrain,
-                selectedAbility, amenominakaOrigin, awakenedEyes);
+                selectedAbility, amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia sin ojo activo (desactiva; tambien limpia el flag eterno y la seleccion del menu). */
@@ -187,7 +191,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             return this;
         }
         return new EyeState(Optional.empty(), true, false, useLevels, awakened, timers, eyeStrain,
-                Optional.empty(), amenominakaOrigin, awakenedEyes);
+                Optional.empty(), amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia con el flag de forma eterna (EMS). */
@@ -196,7 +200,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             return this;
         }
         return new EyeState(activeEye, enabled, value, useLevels, awakened, timers, eyeStrain, selectedAbility,
-                amenominakaOrigin, awakenedEyes);
+                amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia fijando (absoluto) el uso de una familia ({@code d.<eye>_use = N}). */
@@ -206,7 +210,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
         next.putAll(useLevels);
         next.put(family, level);
         return new EyeState(activeEye, enabled, eternal, next, awakened, timers, eyeStrain, selectedAbility,
-                amenominakaOrigin, awakenedEyes);
+                amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia marcando una familia como despertada (idempotente). */
@@ -230,7 +234,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
         eyes.putAll(awakenedEyes);
         eyes.put(family, eyeId);
         return new EyeState(activeEye, enabled, eternal, useLevels, families, timers, eyeStrain,
-                selectedAbility, amenominakaOrigin, eyes);
+                selectedAbility, amenominakaOrigin, eyes, kamuiMark);
     }
 
     public EyeState withAwakened(EyeFamily family) {
@@ -242,7 +246,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
         next.addAll(awakened);
         next.add(family);
         return new EyeState(activeEye, enabled, eternal, useLevels, next, timers, eyeStrain, selectedAbility,
-                amenominakaOrigin, awakenedEyes);
+                amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia fijando (absoluto) un temporizador por clave. */
@@ -251,7 +255,7 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
         Map<String, Integer> next = new HashMap<>(timers);
         next.put(key, value);
         return new EyeState(activeEye, enabled, eternal, useLevels, awakened, next, eyeStrain, selectedAbility,
-                amenominakaOrigin, awakenedEyes);
+                amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia con otra fatiga ocular (clampada a 0..100 por el constructor). */
@@ -260,14 +264,14 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             return this;
         }
         return new EyeState(activeEye, enabled, eternal, useLevels, awakened, timers, value, selectedAbility,
-                amenominakaOrigin, awakenedEyes);
+                amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia con otra habilidad seleccionada en el menu ocular. */
     public EyeState withSelectedAbility(String abilityId) {
         Objects.requireNonNull(abilityId, "abilityId");
         return new EyeState(activeEye, enabled, eternal, useLevels, awakened, timers, eyeStrain,
-                Optional.of(abilityId), amenominakaOrigin, awakenedEyes);
+                Optional.of(abilityId), amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia sin habilidad seleccionada. */
@@ -276,14 +280,14 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             return this;
         }
         return new EyeState(activeEye, enabled, eternal, useLevels, awakened, timers, eyeStrain,
-                Optional.empty(), amenominakaOrigin, awakenedEyes);
+                Optional.empty(), amenominakaOrigin, awakenedEyes, kamuiMark);
     }
 
     /** Copia recordando desde donde se salio del Overworld con el Amenominaka ({@code set_original_pos}). */
     public EyeState withAmenominakaOrigin(GlobalPos origin) {
         Objects.requireNonNull(origin, "origin");
         return new EyeState(activeEye, enabled, eternal, useLevels, awakened, timers, eyeStrain, selectedAbility,
-                Optional.of(origin), awakenedEyes);
+                Optional.of(origin), awakenedEyes, kamuiMark);
     }
 
     /** Copia olvidando la posicion original ({@code remove_pos}: al volver, la marca se consume). */
@@ -292,15 +296,21 @@ public record EyeState(Optional<String> activeEye, boolean enabled, boolean eter
             return this;
         }
         return new EyeState(activeEye, enabled, eternal, useLevels, awakened, timers, eyeStrain, selectedAbility,
-                Optional.empty(), awakenedEyes);
+                Optional.empty(), awakenedEyes, kamuiMark);
+    }
+
+    /** Copia con otro sitio marcado con Kamui ({@code kamui_set}: la marca nueva sustituye a la vieja). */
+    public EyeState withKamuiMark(KamuiMark mark) {
+        return new EyeState(activeEye, enabled, eternal, useLevels, awakened, timers, eyeStrain, selectedAbility,
+                amenominakaOrigin, awakenedEyes, Optional.of(mark));
     }
 
     private static EyeState fromCodec(Optional<String> activeEye, boolean enabled, boolean eternal,
             Map<String, Integer> useLevels, List<String> awakened, Map<String, Integer> timers, int eyeStrain,
             Optional<String> selectedAbility, Optional<GlobalPos> amenominakaOrigin,
-            Map<String, String> awakenedEyes) {
+            Map<String, String> awakenedEyes, Optional<KamuiMark> kamuiMark) {
         return new EyeState(activeEye, enabled, eternal, parseUseLevels(useLevels), parseFamilies(awakened),
-                timers, eyeStrain, selectedAbility, amenominakaOrigin, parseAwakenedEyes(awakenedEyes));
+                timers, eyeStrain, selectedAbility, amenominakaOrigin, parseAwakenedEyes(awakenedEyes), kamuiMark);
     }
 
     /** Serializa el mapa de uso con claves por nombre en minusculas, ordenadas (salida determinista). */

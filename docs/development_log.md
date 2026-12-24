@@ -7887,3 +7887,11 @@ Salieron al probar lo pendiente de DJT-370.
 **Se quedan naranjas:** quien arde por una flecha encendida en fuego negro o por el golpe de un zombi en llamas; y un no-muerto al sol.
 
 Pruebas: `BlackBurnTest` y `tools/pruebas/djt376_dos.json`, iguales en NeoForge y Fabric.
+
+## 2026-12-24 · DJT-377 — Kamui: marcar y volver por separado, y la marca se queda (borrador)
+
+`kamui_mark` (gratis, en silencio) y `kamui` (20 de chakra, 2 de fatiga) son dos opciones, como en el datapack. La marca no se gasta y
+se guarda en `EyeState.kamuiMark`: sobrevive a salir y a morir. Las partidas viejas cargan sin marca; una marca ilegible se pierde
+sola, sin tocar el resto del ojo; si su mundo ya no existe se avisa y no se cobra, pero la marca se conserva.
+
+Los dos Kamui pasan al pipeline comun (coste, espera y avisos); `EyeAbility.sharedCooldownGroup` separa su espera de la del Rinnegan.

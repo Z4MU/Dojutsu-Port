@@ -277,4 +277,55 @@ class EyeStateTest {
         assertFalse(apagado.withAwakened(EyeFamily.RINNEGAN).enabled());
         assertFalse(apagado.withoutSelectedAbility().enabled());
     }
+
+    private static KamuiMark mark(String dimension) {
+        return new KamuiMark(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
+                net.minecraft.resources.ResourceLocation.parse(dimension)), new net.minecraft.world.phys.Vec3(1.5, 64, -7.25), 90, 10);
+    }
+
+    @Test
+    void laMarcaDeKamuiSeGuardaYLaNuevaSustituyeALaVieja() {
+        EyeState dos = EyeState.DEFAULT.withKamuiMark(mark("minecraft:overworld")).withKamuiMark(mark("minecraft:the_nether"));
+
+        assertEquals(Optional.of(mark("minecraft:the_nether")), roundTrip(dos).kamuiMark());
+    }
+
+    @Test
+    void unaPartidaSinMarcaDeKamuiCargaIgual() {
+        CompoundTag viejo = new CompoundTag();
+        viejo.putString("activeEye", "mangekyo_obito");
+        viejo.putString("selectedAbility", "kamui");
+
+        assertTrue(decode(viejo).kamuiMark().isEmpty());
+        assertEquals(Optional.of("kamui"), decode(viejo).selectedAbility());
+    }
+
+    @Test
+    void unaMarcaEnUnMundoQueYaNoExisteSeConserva() {
+        assertEquals(Optional.of(mark("otromod:sitio")), roundTrip(EyeState.DEFAULT.withKamuiMark(mark("otromod:sitio"))).kamuiMark());
+    }
+
+    @Test
+    void unaMarcaRotaNoSeLlevaElOjoPorDelante() {
+        CompoundTag tag = (CompoundTag) encode(EyeState.DEFAULT.withActiveEye("mangekyo_obito").withKamuiMark(mark("minecraft:overworld")));
+        tag.getCompound("kamuiMark").putString("pos", "nada");
+
+        assertTrue(decode(tag).kamuiMark().isEmpty());
+        assertEquals(Optional.of("mangekyo_obito"), decode(tag).activeEye());
+    }
+
+    @Test
+    void losWithersConservanLaMarcaDeKamui() {
+        EyeState marcado = EyeState.DEFAULT.withKamuiMark(mark("minecraft:overworld"));
+        GlobalPos origen = GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO);
+
+        for (EyeState otro : new EyeState[] {marcado.withActiveEye("rinnegan"), marcado.withActiveEye("rinnegan").withoutActiveEye(),
+                marcado.withEnabled(false), marcado.withEternal(true), marcado.withUseLevel(EyeFamily.RINNEGAN, 1),
+                marcado.withAwakened(EyeFamily.RINNEGAN), marcado.withAwakenedEye(EyeFamily.RINNEGAN, "rinnegan"),
+                marcado.withTimer("t", 1), marcado.withEyeStrain(5), marcado.withSelectedAbility("kamui"),
+                marcado.withSelectedAbility("kamui").withoutSelectedAbility(), marcado.withAmenominakaOrigin(origen),
+                marcado.withAmenominakaOrigin(origen).withoutAmenominakaOrigin()}) {
+            assertEquals(marcado.kamuiMark(), otro.kamuiMark());
+        }
+    }
 }

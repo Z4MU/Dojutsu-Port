@@ -47,9 +47,6 @@ public final class EyeAbilityService {
     /** Tick de mundo en el que cada (jugador, habilidad) vuelve a estar disponible. */
     private static final Map<CooldownKey, Long> READY_AT_TICK = new ConcurrentHashMap<>();
 
-    /** "Habilidad" ficticia bajo la que se guarda la pausa comun del Rinnegan ({@code d.rin_timer}). */
-    private static final String SHARED = "#rinnegan";
-
     /** Por debajo de esto no se avisa: seria un parpadeo (el Susanoo espera 14 ticks entre pulsaciones). */
     private static final int NOTICE_TICKS = 20;
 
@@ -79,7 +76,8 @@ public final class EyeAbilityService {
         EyeAbilityRegistry.register("kinrin_tensei_baku", new KinrinTenseiBakuAbility()); // Tenseigan: canalizada
         EyeAbilityRegistry.register("susanoo", new SusanooAbility()); // Mangekyo: modo activable (DJT-120)
         EyeAbilityRegistry.register("tenseigan_chakra_mode", new TenseiganChakraModeAbility()); // Tenseigan: modo (fleco F5)
-        EyeAbilityRegistry.register("kamui", new KamuiAbility()); // Mangekyo Obito: marca-y-vuelve (roster lote 2)
+        EyeAbilityRegistry.register("kamui_mark", new KamuiMarkAbility()); // Mangekyo Obito: marcar el sitio (DJT-377)
+        EyeAbilityRegistry.register("kamui", new KamuiAbility()); // Obito: volver al sitio marcado (roster lote 2)
         EyeAbilityRegistry.register("kamui_others", new KamuiOthersAbility()); // Obito: manda a otros al punto marcado
         EyeAbilityRegistry.register("tengai_shinsei", new TengaiShinseiAbility()); // Mangekyo Madara: meteorito (roster lote 3)
         EyeAbilityRegistry.register("hinokagutsuchi", new HinokagutsuchiAbility()); // Mangekyo Indra: llama negra (lote 4)
@@ -114,7 +112,7 @@ public final class EyeAbilityService {
         if (ability.sharedCooldownTicks(eyeId) <= 0) {
             return own;
         }
-        return Math.max(own, READY_AT_TICK.getOrDefault(new CooldownKey(player, SHARED), Long.MIN_VALUE));
+        return Math.max(own, READY_AT_TICK.getOrDefault(new CooldownKey(player, ability.sharedCooldownGroup()), Long.MIN_VALUE));
     }
 
     /** Arranca las esperas de una habilidad recien lanzada. */
@@ -123,7 +121,7 @@ public final class EyeAbilityService {
             READY_AT_TICK.put(new CooldownKey(player, abilityId), now + ability.cooldownTicks(eyeId));
         }
         if (ability.sharedCooldownTicks(eyeId) > 0) {
-            READY_AT_TICK.put(new CooldownKey(player, SHARED), now + ability.sharedCooldownTicks(eyeId));
+            READY_AT_TICK.put(new CooldownKey(player, ability.sharedCooldownGroup()), now + ability.sharedCooldownTicks(eyeId));
         }
     }
 
