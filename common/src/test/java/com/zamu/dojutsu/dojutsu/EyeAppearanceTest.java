@@ -3,6 +3,7 @@ package com.zamu.dojutsu.dojutsu;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
@@ -10,10 +11,15 @@ import com.google.gson.JsonParser;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
 import com.zamu.dojutsu.domain.eye.EyeFamily;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
+import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 
 /** Que ojo se ve en la cara (F11/DJT-248). */
@@ -91,6 +97,9 @@ class EyeAppearanceTest {
         try (Stream<Path> files = Files.list(dir)) {
             for (Path file : files.toList()) {
                 JsonObject json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                if (json.get("id").getAsString().equals("naka")) {
+                    continue; // hueco sin dibujo a proposito: ver elNakaNoTieneDibujo
+                }
                 EyeState state = EyeState.DEFAULT.withActiveEye(json.get("id").getAsString());
                 assertTexture(state);
                 if (json.has("eternalRequirements")) {
@@ -99,9 +108,34 @@ class EyeAppearanceTest {
                 checked++;
             }
         }
-        assertTrue(checked >= 15, "solo se han mirado " + checked + " ojos");
+        assertTrue(checked >= 14, "solo se han mirado " + checked + " ojos");
         assertTexture(sharingan(150000));
         assertTexture(sharingan(300000));
+    }
+
+    /** Los ojos son dibujos propios de {@code tools/modelos/ojos.py}: 24, de 32x32 y ninguno repetido. */
+    @Test
+    void losOjosSonVeinticuatroDibujosPropiosYDistintos() throws Exception {
+        Path dir = Path.of(EyeAppearanceTest.class.getResource("/assets/dojutsu/textures/eye").toURI());
+        Map<String, String> seen = new HashMap<>();
+        try (Stream<Path> files = Files.list(dir)) {
+            for (Path file : files.toList()) {
+                String name = file.getFileName().toString();
+                BufferedImage image = ImageIO.read(file.toFile());
+                assertEquals(32, image.getWidth(), name);
+                assertEquals(32, image.getHeight(), name);
+                String pixels = Arrays.toString(image.getRGB(0, 0, 32, 32, null, 0, 32));
+                assertNull(seen.put(pixels, name), name + " repite otro ojo");
+            }
+        }
+        assertEquals(24, seen.size());
+    }
+
+    /** El Naka es un hueco sin tecnicas ni dibujo: con el comando se enciende y la cara se queda como esta. */
+    @Test
+    void elNakaNoTieneDibujo() {
+        assertNull(EyeAppearanceTest.class.getResource("/assets/dojutsu/textures/eye/naka.png"));
+        assertNull(EyeAppearanceTest.class.getResource("/assets/dojutsu/textures/eye/naka_eternal.png"));
     }
 
     private static void assertTexture(EyeState state) {

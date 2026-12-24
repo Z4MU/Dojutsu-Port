@@ -7965,3 +7965,10 @@ El Rinnegan, con todos sus aros, como lo eligio el usuario. El Rinne-Sharingan s
 Parpadeo al moverse: lo hay, sobre todo en el Rinnegan. De un fotograma al siguiente cambia mucho el 27 % del ojo a 4 bloques y el 38 % a 8
 (NeoForge, 1080p); con el dibujo antiguo, el 23 y el 25 %. El brillo medio oscila menos que antes. Causa: el juego coge un solo punto del
 dibujo por pixel. Sin tocar.
+
+## 2026-12-24 · DJT-385 — Ojos propios: Byakugan, Tenseigan y Ketsuryugan; se retira el dibujo del Naka (borrador)
+
+Con esto no queda ningun ojo de ProfTechnic. El Naka era un hueco sin tecnicas: se queda, pero sin dibujo. Encendido con el comando, normal o
+eterno, la cara y el editor de posicion ensenan la skin tal cual, sin errores (NeoForge y Fabric).
+
+Un test comprueba que son 24, de 32x32 y ninguno repetido. Pruebas: `djt381_caras` y `djt384_parpadeo`.

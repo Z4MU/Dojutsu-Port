@@ -1,0 +1,1843 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "execute in overworld run tp @a 0.5 201 0.5 0 0",
+    "gamemode creative @a",
+    "time set day",
+    "weather clear",
+    "gamerule doDaylightCycle false",
+    "gamerule doMobSpawning false",
+    "effect clear @a",
+    "clear @a",
+    "kill @e[type=!player]",
+    "fill -6 199 -6 6 199 24 grass_block",
+    "fill -6 200 -6 6 206 24 air"
+   ]
+  },
+  {
+   "nombre": "dia",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  },
+  {
+   "nombre": "sharingan_1-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 0",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 0",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_1-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 0",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 0",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_1-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 0",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 0",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_2-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 150000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 150000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_2-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 150000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 150000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_2-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 150000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 150000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_3-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 216000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 216000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_3-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 216000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 216000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_3-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 216000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 216000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "rinnegan-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinnegan-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinnegan-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinne_sharingan-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinne_sharingan-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinne_sharingan-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "byakugan-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate byakugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate byakugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "byakugan-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate byakugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate byakugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "byakugan-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate byakugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate byakugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "tenseigan-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate tenseigan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate tenseigan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "tenseigan-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate tenseigan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate tenseigan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "tenseigan-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate tenseigan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate tenseigan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "ketsuryugan-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate ketsuryugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate ketsuryugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "ketsuryugan-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate ketsuryugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate ketsuryugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "ketsuryugan-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate ketsuryugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate ketsuryugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "naka-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "naka-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "naka-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "naka_eternal-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "naka_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "naka_eternal-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "sharingan_1-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 0",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 0",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_2-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 150000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 150000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "sharingan_3-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 216000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 216000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_sasuke_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_obito_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_obito",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_madara_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_madara",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_fugaku_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_fugaku",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_fugaku",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "rinnegan-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinne_sharingan-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinne_sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "byakugan-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate byakugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate byakugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "tenseigan-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate tenseigan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate tenseigan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "ketsuryugan-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate ketsuryugan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate ketsuryugan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "naka-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "naka_eternal-n2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate naka",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate naka",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  }
+ ]
+}

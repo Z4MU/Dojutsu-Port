@@ -9,7 +9,7 @@ reemplace entera por arte propio, márcala; cuando estén todas, el proyecto pas
 
 Origen: `D:\Projectos claude\Dojutsu reverse\resource pack\assets\minecraft\`.
 
-## Texturas (203 PNG)
+## Texturas (203 PNG por sustituir)
 
 | ☐ | Destino en el mod | Nº | Origen en el resource pack | Ticket |
 |---|---|---:|---|---|
@@ -17,7 +17,7 @@ Origen: `D:\Projectos claude\Dojutsu reverse\resource pack\assets\minecraft\`.
 | ☐ | `textures/item/learner/` | 24 | `textures/jutsu/learner/` | DJT-085c |
 | ☐ | `textures/item/weapon/` | 3 | `textures/weapons/` | DJT-085d |
 | ☐ | `textures/gui/clan/` | 14 | `textures/icon/clans/` | DJT-224 |
-| ☐ | `textures/eye/` | 26 | `textures/eyes/` + `textures/eyes/ms/` | DJT-248 |
+| ☑ | `textures/eye/` | 0 | Eran 26. Sustituida entera: 24 dibujos propios (`tools/modelos/ojos.py`) y los dos del Naka, retirados | DJT-248 → DJT-381 a DJT-385 |
 | ☐ | `textures/item/mask/` | 8 | `textures/masks/` | DJT-224 |
 | ☐ | `textures/item/ration_pills/` | 6 | `textures/food/military_rations_pills_*` | DJT-224 |
 | ☐ | `textures/item/throwable/` | 4 | `textures/weapons/` + `textures/item/weapons/` | DJT-224 |
