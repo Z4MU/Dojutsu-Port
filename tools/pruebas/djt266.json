@@ -91,6 +91,47 @@
    ]
   },
   {
+   "nombre": "parado",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0"
+   ]
+  },
+  {
+   "nombre": "agachado_espalda",
+   "vista": "espalda",
+   "fotos": [
+    16,
+    24
+   ],
+   "comandos": [
+    "setblock 0 201 0 smooth_stone_slab[type=top]",
+    "@4 dojutsujutsu cast wind_cloak",
+    "@20 data get entity @s Pose"
+   ]
+  },
+  {
+   "nombre": "agachado_frente",
+   "vista": "frente",
+   "fotos": [
+    8
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "de_pie",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "setblock 0 201 0 air"
+   ]
+  },
+  {
    "nombre": "corriendo_primera",
    "vista": "primera",
    "fotos": [
@@ -115,38 +156,6 @@
    "comandos": [
     "tp @s 0.5 200 0.5 0 0",
     "@2 dojutsujutsu cast wind_cloak"
-   ]
-  },
-  {
-   "nombre": "agachado_lado",
-   "vista": "camara:3.5,201,0.5,90,5",
-   "fotos": [
-    14
-   ],
-   "comandos": [
-    "tp @s 0.5 200 0.5 0 0",
-    "setblock 0 201 0 smooth_stone_slab[type=top]",
-    "@2 dojutsujutsu cast wind_cloak"
-   ]
-  },
-  {
-   "nombre": "agachado_atras",
-   "vista": "camara:2.6,201.2,-1.9,41,8",
-   "fotos": [
-    8
-   ],
-   "comandos": [
-    "@2 dojutsujutsu cast wind_cloak"
-   ]
-  },
-  {
-   "nombre": "de_pie",
-   "vista": "primera",
-   "fotos": [
-    6
-   ],
-   "comandos": [
-    "setblock 0 201 0 air"
    ]
   },
   {
@@ -215,13 +224,22 @@
    ]
   },
   {
+   "nombre": "anochecer",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
    "nombre": "noche",
    "vista": "espalda",
    "fotos": [
     10
    ],
    "comandos": [
-    "time set midnight",
     "fill -8 199 -6 8 199 30 grass_block",
     "@2 dojutsujutsu cast wind_cloak"
    ]

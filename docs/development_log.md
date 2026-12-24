@@ -7670,7 +7670,11 @@ el usuario.
   es la de correr. Chakra 150, afinidad 250 y 600 ticks entre usos, como estaba.
 - Nada en antebrazos ni espinillas: el modelo va con el torso y no sigue a cada brazo ni a cada pierna.
 
-**Pendiente:** verlo en partida (`tools/pruebas/djt266.json`), sobre todo agachado y con armadura o élitros.
+- **Alturas:** en un modelo pegado al cuerpo los pies están en Y -8, no en -4. La primera versión salió 4 píxeles alta en el juego, y
+  las previsualizaciones de Wind Mode también lo colocaban mal: en partida sus arcos van 4 píxeles más arriba que en el borrador, y
+  así los aprobó el usuario.
+
+**Pendiente:** volver a verlo en partida con la altura corregida (`tools/pruebas/djt266.json`), sobre todo agachado.
 
 ## 2026-12-23 · DJT-340 — Un giro distinto para cada victima
 
