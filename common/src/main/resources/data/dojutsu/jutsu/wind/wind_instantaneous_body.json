@@ -1,5 +1,8 @@
 { "id": "wind_instantaneous_body", "chakraCost": 80, "cooldownTicks": 600,
   "affinity": { "nature": "wind", "amount": 60 }, "category": "wind", "effect": "teleport",
   "effectParams": { "minRange": 5.0, "maxRange": 60.0, "cooldownGroup": "body_flicker", "arrivalDensity": 1,
+    "vfxParticle": "minecraft:small_gust",
     "sound": "minecraft:block.redstone_torch.burnout", "soundSource": "player",
-    "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0 } }
+    "soundVolume": 0.8, "soundPitch": 2.0, "soundRange": 8.0,
+    "vfxModel3d": true, "vfxModelScale": 2.0, "vfxModelOffsetY": 0, "vfxLifetimeTicks": 10, "vfxGrow": false, "arrivalFrames": 4,
+    "animation": { "spin": -14, "pulseAmplitude": 0, "frames": 5, "frameTicks": 2 } } }

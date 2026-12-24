@@ -7681,3 +7681,15 @@ agacharse, ni con media losa sobre la cabeza. **Cerrado.**
 
 `"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
 estan juntas. Lo pide Tiger Scissors (DJT-296).
+
+## 2026-12-23 · DJT-268 — Wind Instantaneous Body, un remolino que te lleva
+
+Tres cintas en cono con puntas verdes finas. Al salir se estrechan y suben (5 fotogramas, 10 ticks); al llegar bajan, se abren contra
+el suelo y se rompen en tres trozos (`arrivalFrames` 4, 8 ticks). Modelos 3316 y 13161 a 13168, una sola textura. No hay versión de
+viento en el canon: es propuesta del investigador (ficha 3.10). Segundo borrador, aprobado por el usuario.
+
+- **El primero parecía un barril:** ahora baja de 0,75 a 0,25 bloques de radio, con huecos entre las cintas. Sin hojas, que son de la aldea.
+- **Cómo se juega, sin cambios.** `vfxParticle` pasa de nube a `small_gust`: 140 nubes opacas habrían tapado el modelo.
+- `tools/modelos/viento.py`: piezas comunes de DJT-267, 268 y 269.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt268.json`), sobre todo en la nieve, donde las cintas son finas.

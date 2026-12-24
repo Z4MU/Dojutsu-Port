@@ -128,6 +128,7 @@
     { "predicate": { "custom_model_data": 3301 }, "model": "dojutsu:item/jutsu_3d/great_fireball" },
     { "predicate": { "custom_model_data": 3309 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body" },
     { "predicate": { "custom_model_data": 3314 }, "model": "dojutsu:item/jutsu_3d/fireproof" },
+    { "predicate": { "custom_model_data": 3316 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body" },
     { "predicate": { "custom_model_data": 3317 }, "model": "dojutsu:item/jutsu_3d/wind_torpedo" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },
     { "predicate": { "custom_model_data": 3346 }, "model": "dojutsu:item/jutsu_3d/drilling_air_bullet" },
@@ -145,6 +146,14 @@
     { "predicate": { "custom_model_data": 13091 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13092 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13093 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body_3" },
+    { "predicate": { "custom_model_data": 13161 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_1" },
+    { "predicate": { "custom_model_data": 13162 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_2" },
+    { "predicate": { "custom_model_data": 13163 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_3" },
+    { "predicate": { "custom_model_data": 13164 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_4" },
+    { "predicate": { "custom_model_data": 13165 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_5" },
+    { "predicate": { "custom_model_data": 13166 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_6" },
+    { "predicate": { "custom_model_data": 13167 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_7" },
+    { "predicate": { "custom_model_data": 13168 }, "model": "dojutsu:item/jutsu_3d/wind_instantaneous_body_8" },
     { "predicate": { "custom_model_data": 13461 }, "model": "dojutsu:item/jutsu_3d/drilling_air_bullet_humo" },
     { "predicate": { "custom_model_data": 14531 }, "model": "dojutsu:item/jutsu_3d/rasenshuriken_cupula" }
   ]

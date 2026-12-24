@@ -1,0 +1,235 @@
+{
+ "datapack": {
+  "jutsu/wind/wind_instantaneous_body.json": {
+   "id": "wind_instantaneous_body",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "wind",
+    "amount": 0
+   },
+   "category": "wind",
+   "effect": "teleport",
+   "effectParams": {
+    "minRange": 5.0,
+    "maxRange": 6.0,
+    "cooldownGroup": "body_flicker",
+    "arrivalDensity": 1,
+    "vfxParticle": "minecraft:small_gust",
+    "sound": "minecraft:block.redstone_torch.burnout",
+    "soundSource": "player",
+    "soundVolume": 0.8,
+    "soundPitch": 2.0,
+    "soundRange": 8.0,
+    "vfxModel3d": true,
+    "vfxModelScale": 2.0,
+    "vfxModelOffsetY": 0,
+    "vfxLifetimeTicks": 10,
+    "vfxGrow": false,
+    "arrivalFrames": 4,
+    "animation": {
+     "spin": -14,
+     "pulseAmplitude": 0,
+     "frames": 5,
+     "frameTicks": 2
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "gamerule doMobSpawning false",
+    "forceload add -30 -30 30 30",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures aff wind 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 grass_block",
+    "fill -14 200 -14 14 208 14 air",
+    "fill -14 209 -14 14 217 14 air",
+    "fill -14 218 -14 14 226 14 air",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "salida",
+   "vista": "camara:-3.5,202,4.5,-139,18",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "salida_de_lejos",
+   "vista": "camara:0.5,204,-11,0,15",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "llegada_espalda",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "llegada_frente",
+   "vista": "frente",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "llegada_primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "nieve",
+   "vista": "primera",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 snow_block"
+   ]
+  },
+  {
+   "nombre": "nieve_salida",
+   "vista": "camara:-3.5,202,4.5,-139,18",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "nieve_llegada",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "anochecer",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 grass_block",
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "noche_salida",
+   "vista": "camara:-3.5,202,4.5,-139,18",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}
