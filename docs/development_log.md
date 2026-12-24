@@ -7544,3 +7544,7 @@ Para las tecnicas de area: `"vfxOn": "nearest"` (un solo modelo, en la victima m
 frente), `vfxDescend` {`height`, `waitTicks`, `ticks`} (aparece arriba, espera y cae acelerando) y `boltStagger` (ticks entre una
 victima y la siguiente, de cerca a lejos y nunca mas de 20 en total). Los `skyBolts` caen ahora a la vez que el dano, tambien con
 `damageDelayTicks`.
+
+**Arreglo (lo vio el usuario en su video):** al lanzar el Kirin, el dragon salia un tick en el suelo y de espaldas antes de aparecer
+arriba. El modelo se ponia en el mundo y despues se le decia la altura y hacia donde mirar, que llegaban al cliente un tick tarde.
+Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
