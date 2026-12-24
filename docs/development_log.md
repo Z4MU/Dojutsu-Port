@@ -8201,7 +8201,15 @@ Tercer borrador, aprobado por el usuario; sale de la ficha 3.24 y de lo que cont
   (el datapack pide 600). Los rayos no queman, a diferencia del datapack, y es uno por víctima en vez de cinco. Las víctimas
   ya no brillan: el datapack no lo hacía.
 
-**Falta en partida:** `tools/pruebas/djt295.json`.
+### DJT-295: en partida, en los dos loaders (2026-12-23)
+
+Tanda del chat principal con `djt295.json`; fotos revisadas. Mira siempre de frente, el relleno translúcido se ve bien y el daño
+llega en su tick a las tres víctimas, también a la que se mueve.
+
+- **Asoma a 8 bloques y no a 16** (aprobado por el usuario): de cerca y mirando al frente solo se veían las garras.
+- El pico gris de la base de la columna era el rayo de Minecraft, no el dibujo. Lo arregla DJT-339.
+
+**Cerrado (2026-12-23):** las dos mejoras, vistas en los dos loaders por el chat principal; el usuario lo probó y funciona bien.
 
 ## 2026-12-23 · DJT-336 — El golem de tierra suena a piedra
 
