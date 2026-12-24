@@ -7957,3 +7957,11 @@ Itachi, Sasuke, Obito, Madara, Shisui, Fugaku, Indra (con la espiral del manga) 
 
 Sasuke y Madara, los de la obra. Los otros seis no existen en ella: el dibujo normal con tres muescas negras en el borde. Las de Shisui no
 van repartidas por igual: ocupan tres de los cuatro huecos entre sus puntas, para no pisarlas.
+
+## 2026-12-24 · DJT-384 — Ojos propios: Rinnegan y Rinne-Sharingan (borrador)
+
+El Rinnegan, con todos sus aros, como lo eligio el usuario. El Rinne-Sharingan sigue en los dos ojos.
+
+Parpadeo al moverse: lo hay, sobre todo en el Rinnegan. De un fotograma al siguiente cambia mucho el 27 % del ojo a 4 bloques y el 38 % a 8
+(NeoForge, 1080p); con el dibujo antiguo, el 23 y el 25 %. El brillo medio oscila menos que antes. Causa: el juego coge un solo punto del
+dibujo por pixel. Sin tocar.
