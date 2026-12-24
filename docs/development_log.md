@@ -7571,3 +7571,9 @@ Para Vacuum Wave (DJT-267), en la familia `area`:
 - **`"vfxTarget": {"frames", "frameTicks", "scale"}`:** otro modelo a los pies de cada víctima, con los fotogramas que siguen a los del
   primero.
 - **`launchY` también para bajo los techos** (`Lift`, DJT-341): metida en los bloques, la víctima se asfixiaba en una técnica sin daño.
+
+## 2026-12-23 · DJT-343 — Menos nubes en el teletransporte de viento
+
+- **`"flashCount"`** (def. 140) en la familia `teleport`: las partículas que ven los demás. Las nubes de viento son grandes y tapaban
+  el remolino de Wind Instantaneous Body (DJT-268).
+- **El arnés de pruebas revive al jugador si muere:** la pantalla de muerte tapaba las escenas siguientes, y el mundo se guardaba así.
