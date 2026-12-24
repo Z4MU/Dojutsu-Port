@@ -14,7 +14,11 @@ import net.minecraft.world.entity.LivingEntity;
  */
 final class CasterAffinity {
 
-    private static final int STEP = 400;
+    /**
+     * El datapack usa 400, pero su afinidad se queda en 500 (solo una trampa la pone en 2000) y nadie pasaria del segundo
+     * tramo. Entre cuatro, el ultimo se alcanza (DJT-334).
+     */
+    private static final int STEP = 100;
     private static final int STEPS = 5;
 
     private CasterAffinity() {
@@ -31,7 +35,7 @@ final class CasterAffinity {
                 .orElseGet(OptionalInt::empty);
     }
 
-    /** Duracion segun la afinidad: un quinto por cada 400, entera desde 1600. Con 100 ticks, los 20/40/60/80/100 del datapack. */
+    /** Duracion segun la afinidad: un quinto por cada 100, entera desde 400. Con 100 ticks, los 20/40/60/80/100 del datapack. */
     static int scaledTicks(int fullTicks, int affinity) {
         int step = Math.clamp(affinity / STEP + 1, 1, STEPS);
         return Math.max(1, fullTicks * step / STEPS);

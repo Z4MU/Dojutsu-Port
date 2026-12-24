@@ -7575,3 +7575,15 @@ bloques, cada medio segundo, y de 20 a 100 ticks según la afinidad. Antes golpe
 el `radius` de Water Severing Wave, que sin fuego no hacía nada.
 
 Build y tests en verde. **Falta:** verlo en partida.
+
+## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
+
+- `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
+  solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
+  proposito.**
+- Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
+
+## 2026-12-23 · DJT-335 — El golem de tierra no ataca a quien lo crea
+
+A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
+(se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
