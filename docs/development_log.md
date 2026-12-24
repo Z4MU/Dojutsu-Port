@@ -7658,3 +7658,8 @@ y el radio no cambian, y no rompe terreno.
 - Tengai Shinsei: masa de cascotes de unos 7 bloques, sin fuego. **Límite:** de lejos parece una nube; la roca necesita su modelo.
 
 Velocidad, daño y alcance no cambian.
+
+## 2026-12-24 · DJT-360 — Al copiar un jutsu, letras rojas salen del ninja copiado
+
+Van de él a los ojos de quien copia, en algo más de medio segundo. Las ven todos menos el copiado: nadie le avisa. Partícula propia
+(`copied_sign`) con las letras de Minecraft, registrada en los dos loaders.

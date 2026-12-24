@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.neoforge.client;
 
 import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.client.particle.CopiedSignParticle;
 import com.zamu.dojutsu.client.render.AttachedVisualLayer;
 import com.zamu.dojutsu.client.render.EarthGolemRenderer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
@@ -8,6 +9,7 @@ import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.registry.ModEntities;
+import com.zamu.dojutsu.registry.ModParticles;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
@@ -17,6 +19,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 /**
  * Eventos de cliente de NeoForge. Anotada con {@code value = Dist.CLIENT}, por lo que
@@ -44,6 +47,11 @@ public final class DojutsuNeoForgeClientEvents {
         event.registerEntityRenderer(ModEntities.EARTH_GOLEM.get(), EarthGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         event.registerEntityRenderer(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void onRegisterParticles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.COPIED_SIGN.get(), CopiedSignParticle::provider); // DJT-360
     }
 
     /** El dojutsu sobre la cara (F11/DJT-248), en los dos modelos de jugador: brazos anchos y finos. */
