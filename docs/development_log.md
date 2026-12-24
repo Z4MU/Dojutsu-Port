@@ -7567,3 +7567,11 @@ que invoca el datapack: salvaje, sin dueno ni caducidad, y no suelta nada. Sale 
 mientras tanto) y al morir se desmorona en el sitio. Conserva los sonidos del golem de hierro, como en el datapack.
 
 Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas cerca.
+
+## 2026-12-23 · DJT-331 — Rising Water Slicer y Water Severing Wave hieren al pasar
+
+Conectados con `damageRadius` y `lifetimeByAffinity`, aprobado por el usuario: 6 de daño a todos los que tengan a menos de 5
+bloques, cada medio segundo, y de 20 a 100 ticks según la afinidad. Antes golpeaban a uno (8 y 12 de daño) y se paraban. Fuera
+el `radius` de Water Severing Wave, que sin fuego no hacía nada.
+
+Build y tests en verde. **Falta:** verlo en partida.
