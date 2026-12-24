@@ -181,8 +181,13 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** la llama debería envolver a la víctima y crecer con su tamaño (`hit_particles` tiene varios tamaños).
 - **Desvío en cómo se juega:** es otra técnica: hoy basta con salir de la zona; en el original te persigue 15 segundos y solo la quita Control de llama. El mod añade fuego normal.
 - **Piezas:** C1, C2 y **C3** (es la que más la necesita); C5 para cobrar al acertar.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.42) masa negra de lenguas rasgadas que **aparece sobre el objetivo**, sin proyectil. Media (P1 + P4).
+  - Lanza: destello y lágrima de sangre (P6).
+  - Durante: brota de abajo arriba en medio segundo; sobre el cuerpo si hay víctima, en el suelo si no. La víctima ve llamas negras en el borde inferior, no el fuego naranja.
+  - Al acabar: baja y deja ceniza gris.
+  - **Cotejo:** necesita C1, C2 y C3; las llamas en su pantalla, C4.
+- **Propuesta del investigador — cómo se juega:** apuntar también a criaturas; que el agua no la apague.
+  - **Cotejo:** cierto, hoy la mira atraviesa a las criaturas. Las dos cosas acercan al datapack. Falta decidir si se recupera su efecto: 15 segundos pegada y 6 de daño por segundo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -203,8 +208,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el datapack no dibuja nada.
 - **Desvío en cómo se juega:** el original solo quita Amaterasu, incluso a uno mismo; el mod apaga cualquier fuego y las zonas de Amaterasu **propias**. Si se cambia Amaterasu, hay que cambiar esta a la vez.
 - **Piezas:** Existe + C1/C2.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.45) mínimo: quitar la bola; una onda negra fina recoge las llamas, que vuelven encogiendo hacia el ojo. Baja.
+  - **Cotejo:** necesita C1 o C2; hacerla junto a M1.
+- **Propuesta del investigador — cómo se juega:** arreglar que borra el Susanoo. Aparte, levantar una **barrera de picos negros** con la llama ya puesta (media).
+  - **Cotejo:** el arreglo es local. La barrera es una habilidad nueva que no está en el datapack: la decide el usuario.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -227,8 +234,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el original echa tinta negra los 10 segundos.
 - **Desvío en cómo se juega:** mucho más débil, pero sin espera ni puntería. Faltan los golpes metálicos que oye la víctima. Cobra aunque no haya nadie.
 - **Piezas:** C3 y **C4** (el mundo rojo y la luna, solo en la pantalla de la víctima); C5.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.43) desde fuera casi nada: la víctima quieta. Ella ve la pantalla gris con cielo y luna rojos (P3). La cruz y las copias, solo si gusta la primera versión. Al acabar, corte seco y un segundo borroso. Alta.
+  - **Cotejo:** necesita C4. Contra criaturas no se vería nada: conviene dejar una señal pequeña fuera.
+- **Propuesta del investigador — cómo se juega:** no cobrar sin objetivo; exigir mirar a la víctima; quitar la ceguera, que tapa el efecto; durar unos 5 segundos.
+  - **Cotejo:** los dos primeros acercan al datapack. Quitar la ceguera y los 5 segundos se desvían: el original ciega y dura 10. No habla de la espera: el original tiene 30 segundos y el mod ninguna.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -248,8 +257,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el original no pone nada al viajar, pero deja una mancha negra pequeña en la marca, que solo ven los portadores a 8 bloques. Falta en el mod.
 - **Desvío en cómo se juega:** marcar y volver son dos opciones separadas en el original, y la marca no se gasta.
 - **Piezas:** Existe + C1 (remolino con `JutsuVisual`, que ya puede mirar a la cámara); C4 opcional.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.44) remolino gris oscuro con hilos claros junto al ojo derecho; el jugador gira y encoge dentro, 0.7 segundos. Al llegar, al revés, medio segundo. En la marca, una espiral tenue que solo ve el dueño. Media (P2).
+  - **Cotejo:** remolino con C1. **Encoger al jugador** es dibujo nuevo y compartido. La marca visible solo para el dueño también está en el datapack (para portadores).
+- **Propuesta del investigador — cómo se juega:** esperar a que se cierre el remolino para viajar. Idea aparte: volverse intangible.
+  - **Cotejo:** el datapack viaja al instante. La intangibilidad es una habilidad nueva. No menciona que la marca se gaste, que es otro desvío por decidir.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -269,8 +280,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** quien desaparece no muestra nada. El original tampoco.
 - **Desvío en cómo se juega:** el mod no deja mandar a otra dimensión; el original no lo comprueba. El mod avisa y no cobra si no hay nadie.
 - **Piezas:** Existe + C1: un remolino en cada víctima.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.44) un remolino sobre **cada** víctima. En primera persona, la vista gira y se cierra a negro un instante (P3).
+  - **Cotejo:** remolinos con C1; la pantalla, C4.
+- **Propuesta del investigador — cómo se juega:** igual que M4: el traslado espera al remolino.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -292,8 +304,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el original dibuja una masa de piedra con 200 partículas por tick. Ya hay modelo `meteor` en el resource pack.
 - **Desvío en cómo se juega:** cae más rápido, no daña al caer y añade fuego.
 - **Piezas:** Existe: `JutsuVisual` ya cae del cielo y `NinjaProjectile` acepta modelo. Falta C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.49) roca gris enorme y casi redonda, sin fuego. Usar el modelo `meteor`, de 5 a 8 bloques, girando muy lento, con piedras y polvo. Sombra en el suelo que crece como aviso (media). Al acabar, cráter y columna de polvo. Baja con el modelo existente.
+  - **Cotejo:** se puede con lo que hay más C1. El modelo tiene 480 cubos: comprobar rendimiento.
+- **Propuesta del investigador — cómo se juega:** que caiga más despacio; bajo techo, avisar o no dejar lanzarlo.
+  - **Cotejo:** caer despacio acerca al datapack (2.5 segundos). Lo del techo es cierto por el código: nace 30 bloques arriba sin mirar si hay roca.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -316,8 +330,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** debería ser **negra**: 120 partículas negras por tick. El azul no es suyo.
 - **Desvío en cómo se juega:** si no choca, se apaga sin explotar. Faltan destruir flechas cercanas y las flechas de fuego sobre jugadores.
 - **Piezas:** Existe + C1 + C2 (llama negra, la misma de Amaterasu).
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.46) bola de llama negra (P1) de 3 a 4 bloques, girando lento, con lenguas hacia atrás y rastro negro. Al acabar se aplasta y se abre en un anillo negro, sin explosión blanca. Media.
+  - **Cotejo:** C1 y C2; el anillo, con `WaveGrowth`. Un rastro negro **que queme** necesitaría un bloque propio.
+- **Propuesta del investigador — cómo se juega:** que el daño (8 bloques) y el tamaño se parezcan: agrandar el modelo o bajar el radio.
+  - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -338,8 +354,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** casi ninguno: es la más fiel al datapack.
 - **Desvío en cómo se juega:** ninguno apreciable.
 - **Piezas:** C3 para algo mejor sobre la víctima; C4 opcional.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.47) un aro de iris naranja y amarillo detrás de Shisui, 1 segundo. Después, nada desde fuera; la víctima, bordes algo ondulados (P3). Media.
+  - **Cotejo:** el aro, con C1; la pantalla, con C4.
+- **Propuesta del investigador — cómo se juega:** cambiar la ceguera por una confusión suave, porque en la obra la víctima no se entera.
+  - **Cotejo:** se desvía del datapack, que ciega. Lo decide el usuario.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -363,8 +381,10 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** debería ser una columna de luz amarilla que baja del cielo.
 - **Desvío en cómo se juega:** la dirección y el número de objetivos son otros. En el original, las criaturas no jugadoras se quedan clavadas para siempre: es un fallo suyo que no conviene copiar.
 - **Piezas:** Existe: `JutsuVisual` con caída + C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.48) un iris tenue a unos 10 bloques sobre la víctima, un hilo de luz de aviso medio segundo, y cae una columna blanca y dorada con 4 a 6 finas alrededor. La víctima ve un fogonazo cálido. Media.
+  - **Cotejo:** C1 y `JutsuVisual`, que ya cae del cielo; el fogonazo, C4.
+- **Propuesta del investigador — cómo se juega:** el daño cae del cielo en vez de viajar desde quien lanza.
+  - **Cotejo:** coincide con el datapack. Falta decidir si alcanza a todos los que estén a 10 bloques, como el original.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -385,8 +405,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el original usa trozos de netherita: metal oscuro.
 - **Desvío en cómo se juega:** vuela unas 4 veces más rápido y más lejos, así que pega menos veces a cada uno.
 - **Piezas:** Existe + C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.50) un solo modelo con 6 a 8 hojas de **metal**, unos 3 bloques, que salen de detrás del lanzador y giran. Al acabar se clavan un momento. Baja o media.
+  - **Cotejo:** se puede con lo que existe más C1. El datapack también usa metal.
+- **Propuesta del investigador — cómo se juega:** ningún cambio. **Cotejo:** queda por decidir la velocidad, 4 veces mayor que la original.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -407,8 +428,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el original no dibuja nada.
 - **Desvío en cómo se juega:** el original toca el sonido del Mangekyō **al llegar**; el Enderman es del mod. La distancia de 20 bloques es una interpretación.
 - **Piezas:** Existe + C1.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.51) disco de espiral gris y plano (P2): uno al salir, uno pequeño viajando y otro al llegar. Baja si P2 existe.
+  - **Cotejo:** se puede con lo que existe más C1.
+- **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -432,8 +454,15 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Desvío en cómo se ve:** el original pone modelos 3D (costillas, esqueleto, armadura) y el color depende del **personaje**. El resource pack trae 7 personajes, 8 ficheros cada uno, con etapas aún no usadas.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
-- **Propuesta del investigador — cómo se ve:** _pendiente_
-- **Propuesta del investigador — cómo se juega:** _pendiente_
+- **Propuesta del investigador — cómo se ve:** (ficha 3.52) usar los modelos del resource pack, translúcidos y con llamas. Para el investigador es la mejor inversión.
+  - Etapas: 1 costillas, 2 esqueleto, 3 y 4 armadura (la 4 más grande), 5 y 6 cuerpo completo (la 5 sin alas).
+  - Color por ojo: Itachi y Fugaku naranja, Sasuke e Indra morado, Madara azul, Shisui verde, Obito azul claro. Shin, por decidir: el datapack le da el rojo del autor.
+  - Al activar sube del suelo en medio segundo; al apagar se deshace hacia arriba.
+  - En primera persona, solo contornos tenues en los bordes.
+  - Media las etapas 1 a 4; alta el cuerpo completo. Los brazos no se mueven.
+  - **Cotejo:** el color por ojo coincide con el datapack y se puede hacer ya, sin modelos. Los modelos necesitan C1 y dibujo translúcido compartido. El usuario había dejado este arte para más adelante: hay que preguntarle. Si se recupera el tope de nivel 3 del datapack, el cuerpo completo **no hace falta**.
+- **Propuesta del investigador — cómo se juega:** ningún cambio de entrada. Atacar con brazo o espada sería otra tanda.
+  - **Cotejo:** antes hay que decidir el nivel máximo (§2).
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -748,3 +777,4 @@ Es una sugerencia para hablarla con el usuario; las propuestas del investigador 
 |---|---|---|---|
 | 2026-12-23 | — | todas | Inventario inicial |
 | 2026-12-23 | Investigador | S1, S2, P1-P6 | Envío 1 de 4: hallazgos comunes, piezas y Sharingan. Registrado y cotejado; sin decisión del usuario |
+| 2026-12-23 | Investigador | M1-M12 | Envío 2 de 4: Mangekyō. Registrado y cotejado; sin decisión del usuario |
