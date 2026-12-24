@@ -7609,3 +7609,8 @@ Escenas en `tools/pruebas/djt350.json` y, con dos jugadores, `djt350_dos.json`; 
   Preta 200 + 60, Asura 200 + 40.
 - **Aviso nuevo:** lanzar antes de tiempo dice cuántos segundos faltan. El datapack tachaba el nombre; el mod no decía nada. Vale para
   las habilidades oculares que llevan espera en el servicio común; con menos de un segundo no sale.
+
+## 2026-12-24 · DJT-352 — El Susanoo ya no hace invulnerable
+
+Los niveles 5 y 6 quitaban el 100 % del daño. Ahora el tope es el 80 %, el del nivel 4. **Decisión del usuario:** el datapack no pasa del
+nivel 3 (60 %); aquí se conservan los seis.
