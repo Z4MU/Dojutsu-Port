@@ -7721,3 +7721,18 @@ final el anillo se rompe y sale hacia fuera. Se queda en el punto de salida. Mod
 - La caída lenta dura 3 s: si se encadenan varios, el final de la caída es normal y puede quitar vida. El datapack hace lo mismo.
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt269.json`).
+
+## 2026-12-23 · DJT-267 — Vacuum Wave, un corte de aire que da la vuelta
+
+Una sola cuchilla desigual que gira una vuelta mientras crece hasta los 10 bloques: cabeza ancha y blanca, cola que se apaga y 140
+grados vacíos. En cada víctima, cinco rayas desiguales que suben tras ella. Modelos 3345 y 13451 a 13455 (cuchilla), 13456 a 13458
+(víctima). Sale de Danzō en Shippūden 199 (ficha 3.11). Segundo borrador, aprobado por el usuario.
+
+- **Con la vuelta entera visible parecía un aro.** Vacía en parte se lee como barrido.
+- **Vista por dentro era una barra plana:** debería ir inclinada, pero cada pieza solo gira en un eje. Lo imitan dos cantos
+  escalonados, el de dentro más bajo y gris azulado, que también la hace visible en la nieve.
+- **Cómo se juega, a elección del usuario:** sin daño, como el datapack, pero cada víctima sube cuando le llega el filo (`vfxWave` y
+  `vfxTarget`, DJT-342). En el datapack subían todas a la vez. Con el sonido que faltaba.
+- Un test comprueba que el filo acaba en el borde del área: si se cambia la escala o el radio, dejarían de coincidir.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt267.json`), sobre todo que el giro vaya suave.
