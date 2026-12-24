@@ -7871,3 +7871,19 @@ Salieron al probar lo pendiente de DJT-370.
 
 - **Gateando, nadando o planeando,** los ojos quedaban dentro de la llama y tapaba la vista. Tumbado, uno ya no ve la suya; los demas, si.
 - **En el dragon** flotaba sobre el lomo: su caja es casi el doble de alta que el cuerpo. Ahora va a la altura del cuerpo.
+
+## 2026-12-24 · DJT-376 — Llamas negras sobre quien se quema con el fuego negro (borrador)
+
+- **Regla (`BlackBurn`):** manda el ultimo fuego que toca; si toca los dos a la vez, el negro. Minecraft no dice quien prende, solo cuanto
+  queda: si ese tiempo sube y no ha sido el fuego negro, ha sido otra cosa y vuelve a verse naranja.
+- La bola de Hinokagutsuchi, que prende a 8 bloques, cuenta como fuego negro.
+- **Lo ven todos:** `EntityFireMixin` lo guarda en el bit 2 de las marcas que Minecraft ya sincroniza, que esta sin usar. No hay paquete
+  propio y quien llega despues lo recibe. Riesgo: otro mod que usara ese mismo bit.
+- Se guarda con la entidad: al volver de una desconexion o de otra dimension, lo que quede de fuego sigue negro. Al apagarse o morir, nada.
+- **Dibujo:** `BodyFlameMixin` y `ScreenFlameMixin` cambian solo la textura, por la del bloque. En la pantalla tapa menos que la normal:
+  el 43 % del dibujo frente al 58 %.
+- Dano y duracion no cambian: pisando 30 ticks, de 20 a 9 los dos.
+
+**Se quedan naranjas:** quien arde por una flecha encendida en fuego negro o por el golpe de un zombi en llamas; y un no-muerto al sol.
+
+Pruebas: `BlackBurnTest` y `tools/pruebas/djt376_dos.json`, iguales en NeoForge y Fabric.

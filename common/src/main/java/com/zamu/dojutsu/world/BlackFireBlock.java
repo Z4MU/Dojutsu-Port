@@ -3,6 +3,7 @@ package com.zamu.dojutsu.world;
 import com.mojang.serialization.MapCodec;
 import com.zamu.dojutsu.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
@@ -31,6 +32,13 @@ public final class BlackFireBlock extends FireBlock {
     @Override
     public MapCodec<FireBlock> codec() {
         return CODEC;
+    }
+
+    /** Quema como el normal, y ademas deja dicho que las llamas de quien lo toca son negras (DJT-376). */
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        super.entityInside(state, level, pos, entity);
+        BlackBurning.touch(entity);
     }
 
     /** El fuego negro que iria en ese sitio, con las caras que le tocan. */

@@ -4,13 +4,16 @@
   "package": "com.zamu.dojutsu.neoforge.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityFireMixin",
     "FireBlockMixin",
     "FoodDataMixin"
   ],
   "client": [
+    "client.BodyFlameMixin",
     "client.HandRendererMixin",
     "client.HeldItemLayerMixin",
-    "client.HumanoidPoseMixin"
+    "client.HumanoidPoseMixin",
+    "client.ScreenFlameMixin"
   ],
   "injectors": {
     "defaultRequire": 1
