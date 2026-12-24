@@ -8051,3 +8051,8 @@ los lleva, para no delatarlo. Dibujo propio: `tools/modelos/genjutsu_dibujos.py`
 
 Segundo y medio de luz dorada desde arriba en la pantalla de la victima. El servidor se lo dice solo a ella (`VictimViewPayload`). Los estados que la clavan ya no
 sueltan volutas, que le tapaban la cara.
+
+## 2026-12-24 · DJT-397 — Amenominaka: el ojo de la frente al viajar
+
+Llena un segundo la pantalla de todos los arrastrados, tambien la de quien lanza. Empieza ya puesto, porque el paisaje ha cambiado de golpe, y
+no cuenta el tiempo de la pantalla de carga.
