@@ -8597,3 +8597,76 @@ delante ocupa casi media hoja, el filo es claro y ancho y varias van de canto, c
 alguna de cara. No tapan la vista al lanzarlas. Dano, velocidad, radio y golpe no cambian.
 
 Visto bueno del usuario **por fotos** a DJT-361, 362, 364 y 365. **Los cinco siguen abiertos** hasta que los pruebe en partida.
+
+## 2026-12-24 · Cierre de DJT-361 a DJT-368
+
+El usuario los ha probado en partida, en NeoForge, sobre `ebfec23`: «ya los probé, sí a todo». Quedan cerrados los cinco modelos de la
+tanda 2, las esperas, el salto al Nether y el apagado del Susanoo.
+
+Dos decisiones suyas que se apartan del datapack:
+
+- La espera de Tsukuyomi solo bloquea Tsukuyomi. En el datapack bloquea casi todo el Mangekyo.
+- El Susanoo se apaga tambien al pasar a un Sharingan normal. En el datapack, puesto a mano, lo mantenia.
+
+## 2026-12-24 · DJT-369 — Amaterasu se pega a la victima
+
+«Sí a todo, con 1 de daño por segundo». Como `sharingan/mangekyo/sasuke`, menos el dano:
+
+- **La mirada** (`BlackFlameGaze`): sale a un bloque de los ojos, espera 3 ticks y avanza 1.2 por tick hasta unos 8 bloques. Prende a
+  **todos** los que tenga a 3, no solo al primero que miras. La paran los bloques y **el agua**. No se ve.
+- **La llama** (`BlackFlame`, `BlackFlameService`): 300 ticks pegada, un golpe a los 10 y luego cada 20. **1 por golpe, 15 en total**;
+  el datapack, 6 y 90. Ni el agua ni la leche la quitan. Sin fuego naranja.
+- **Cobro:** 40 de chakra y 10 de fatiga solo si prende a alguien, una vez por lanzamiento. En el datapack, si prende a dos en ticks
+  distintos, cobra dos veces. Al fallar, 10 ticks de espera; al acertar, 100. `EyeAbility.paysOnHit` sirve para cualquier otra.
+- **Dano propio** `dojutsu:black_flame`: se salta la armadura, no empuja, la muerte se apunta a quien la lanzo, y no cuenta como golpe con
+  la mano (no descarga un Chidori armado).
+- **Al morir** se acaba. **Al desconectarse** queda en pausa y sigue al volver, como en el datapack. Si se cierra el mundo, se olvida.
+- **Suena** el Mangekyo al acertar: lo hace `sasuke/cost`, y el mod la tenia por muda.
+- No prende a jugadores a los que no puedas herir (PvP apagado o mismo equipo).
+
+**Medido** con dos jugadores: de 20 a 5 de vida justos en 15 segundos, sin regeneracion. Con regeneracion natural se pierde menos.
+Prueba: `tools/pruebas/djt369_dos.json`.
+
+## 2026-12-24 · DJT-370 — La lengua negra (borrador)
+
+Modelo propio, desde cero, con la ficha 3.42 y las respuestas del investigador: 16 lenguas recortadas alrededor del cuerpo, interior casi
+negro y borde ceniza a trozos; cuatro fotogramas de 3 ticks. La cabeza queda libre para reconocer a quien arde.
+
+- **C3 hecha:** un `JutsuVisual` puede ir pegado a cualquier criatura (`follow`). El cliente lo dibuja sobre ella y con su giro, no donde
+  este la entidad, asi que no se queda atras al correr. Se estira a su caja (`FlameFit`); si no va de pie, tambien a lo largo.
+- Brota en 10 ticks; mengua en los 2 ultimos segundos con ceniza gris; al morir la victima, en 10 ticks. Al desconectarse, se quita.
+- **En primera persona** quien arde la ve algo mas baja: mirando al frente no le tapa nada; mirando abajo, si se ve arder.
+
+## 2026-12-24 · DJT-371 — Control de llama apaga la de cualquiera
+
+- Quita la llama negra a uno mismo al lanzarla y a cualquiera a 3 bloques de la onda, sea de quien sea.
+- **Cobra solo si apaga algo**, una vez por lanzamiento. Sigue apagando el fuego normal, que tambien cuenta. Si no apaga nada, espera 10 ticks.
+- **Fallo antiguo, arreglado:** la onda se paraba en la primera criatura; el original las atraviesa.
+- Al apagarse, la llama mengua en su sitio en 18 ticks y suelta un poco de vapor blanco. El siseo suena solo si apaga algo.
+
+## 2026-12-24 · DJT-372 — La bola de Hinokagutsuchi (borrador)
+
+Solo dibujo: dano, radio, fuego y explosion no cambian.
+
+- Modelo propio, desde cero, con la ficha 3.46: esfera cerrada de 3.5 bloques, trazos negros cortos con huecos gris azulado y pelillos
+  que cuelgan hacia atras. Cuatro fotogramas de 2 ticks: los trazos corren hacia la cola. Con la misma lengua se confundiria con Amaterasu.
+- **Rastro:** cada 3 ticks deja en el suelo la lengua de DJT-370, aplastada, que dura 2.5 segundos. No quema; el fuego de verdad es el de antes.
+- El dano llega a 8 bloques y la bola mide 3.5: quema bastante mas alla de lo que se ve, como en el datapack.
+- `hornear.py` recarga la textura en Blockbench antes de exportar: se quedaba con la de la pasada anterior.
+
+### Medidas de DJT-369 a DJT-372, con dos jugadores
+
+Un jugador con 20 de vida que arde los 15 segundos enteros (`djt369_armadura_dos.json`, NeoForge):
+
+| Caso | Acaba con |
+|---|---|
+| Sin armadura, sin regeneracion | 5 |
+| Diamante completo, sin regeneracion | 5 |
+| Diamante con Proteccion IV completa, sin regeneracion | 14.6 |
+| Sin armadura, **con regeneracion natural y la barriga y la saturacion llenas** | **19** |
+
+La regeneracion de vanilla cura mas deprisa de lo que quema 1 por segundo mientras quede saturacion. **Pendiente del usuario:** dejarlo asi
+o que quien arde no se cure solo. El datapack no la frena, pero alli quemaba 6 por segundo.
+
+NeoForge y Fabric dan lo mismo en `djt369_dos.json`: 15 de dano, otro Sasuke la apaga, sigue en el agua y en el End, y ni al morir ni al
+desconectarse deja restos.

@@ -1,0 +1,142 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "time set day",
+    "weather clear",
+    "difficulty easy",
+    "gamerule naturalRegeneration false",
+    "gamerule keepInventory true",
+    "gamerule mobGriefing false",
+    "gamerule doMobSpawning false",
+    "gamerule doFireTick false",
+    "forceload add -30 -30 30 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "tp Testigo 0.5 205 6.5 180 0",
+    "dojutsuchakra setmax 90000"
+   ]
+  },
+  {
+   "nombre": "con_diamante",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    345
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@15 item replace entity Testigo armor.head with diamond_helmet",
+    "@15 item replace entity Testigo armor.chest with diamond_chestplate",
+    "@15 item replace entity Testigo armor.legs with diamond_leggings",
+    "@15 item replace entity Testigo armor.feet with diamond_boots",
+    "@24 ESTADO antes",
+    "@344 ESTADO fin"
+   ]
+  },
+  {
+   "nombre": "con_proteccion",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    345
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@15 item replace entity Testigo armor.head with diamond_helmet[enchantments={levels:{'minecraft:protection':4}}]",
+    "@15 item replace entity Testigo armor.chest with diamond_chestplate[enchantments={levels:{'minecraft:protection':4}}]",
+    "@15 item replace entity Testigo armor.legs with diamond_leggings[enchantments={levels:{'minecraft:protection':4}}]",
+    "@15 item replace entity Testigo armor.feet with diamond_boots[enchantments={levels:{'minecraft:protection':4}}]",
+    "@24 ESTADO antes",
+    "@344 ESTADO fin"
+   ]
+  },
+  {
+   "nombre": "con_regeneracion",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    345
+   ],
+   "comandos": [
+    "gamerule naturalRegeneration true",
+    "clear Testigo",
+    "kill Testigo",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "tp @s 0.5 200 0.5 0 0",
+    "@4 tp Testigo 0.5 200 8.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@24 ESTADO antes",
+    "@344 ESTADO fin",
+    "@8 gamemode survival Testigo",
+    "@9 effect give Testigo saturation 1 20 true"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "clear Testigo",
+    "gamemode creative Testigo",
+    "gamerule naturalRegeneration true",
+    "gamerule doFireTick true",
+    "gamerule mobGriefing true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

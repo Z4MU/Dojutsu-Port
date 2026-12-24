@@ -190,15 +190,38 @@ public final class EyeAbilityService {
                     Component.translatable(ability.cannotApplyKey(context)).withStyle(ChatFormatting.RED), true);
             return;
         }
+        if (ability.paysOnHit()) {
+            if (ChakraService.has(data, ability.chakraCost())) {
+                READY_AT_TICK.put(new CooldownKey(player.getUUID(), abilityId), now + EyeAbility.MISS_COOLDOWN_TICKS);
+                ability.execute(context);
+            }
+            return;
+        }
+        if (pay(player, data, abilityId, ability, eyeId)) {
+            ability.execute(context);
+        }
+    }
+
+    /**
+     * Cobra una habilidad que {@link EyeAbility#paysOnHit() paga al acertar}: chakra, fatiga, sonido y espera entera.
+     *
+     * @return {@code false} si entre tanto se ha quedado sin chakra: entonces no debe hacer efecto
+     */
+    static boolean charge(ServerPlayer player, String abilityId, EyeAbility ability) {
+        PlayerNinjaData data = NinjaData.get(player);
+        return pay(player, data, abilityId, ability, data.eye().poweredEye().orElse(""));
+    }
+
+    private static boolean pay(ServerPlayer player, PlayerNinjaData data, String abilityId, EyeAbility ability, String eyeId) {
         if (!ChakraService.consume(data, ability.chakraCost())) {
-            return; // chakra insuficiente: no castea (el datapack tampoco)
+            return false; // chakra insuficiente: no castea (el datapack tampoco)
         }
         int strain = data.eye().eternal() ? 0 : ability.strainCost(); // EMS exime de fatiga (sasuke/cost)
         EyeStrainService.addStrain(data, strain);
-        ability.execute(context);
         EyeAbilitySfx.play(player, abilityId); // el playsound del coste de cada tecnica (F10/DJT-227)
-        startCooldowns(player.getUUID(), abilityId, ability, eyeId, now);
+        startCooldowns(player.getUUID(), abilityId, ability, eyeId, player.serverLevel().getGameTime());
         NinjaSync.sendDelta(player); // empuja el chakra consumido al HUD
+        return true;
     }
 
     private static void onUse(UseEyeAbilityPayload payload, NetworkService.Context context) {

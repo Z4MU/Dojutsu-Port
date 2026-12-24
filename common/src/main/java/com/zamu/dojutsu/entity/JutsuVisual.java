@@ -1,6 +1,8 @@
 package com.zamu.dojutsu.entity;
 
+import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.registry.ModEntities;
+import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -8,6 +10,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -41,6 +44,7 @@ public class JutsuVisual extends Entity {
     private static final double VISIBLE_BLOCKS = 160.0D;
 
     private int openLight = -1; // lado cliente: la ultima luz con el sitio despejado
+    private int witherStart = -1; // edad a la que empezo a menguar
     private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
 
     public JutsuVisual(EntityType<?> type, Level level) {
@@ -143,6 +147,86 @@ public class JutsuVisual extends Entity {
         return Descent.heightLeft(age, tag.getFloat("fromHeight"), tag.getInt("fallWait"), tag.getInt("fallTicks"));
     }
 
+    /** Pegado a una criatura (F11/DJT-370): el cliente lo dibuja sobre ella, con su giro y estirado a su tamano. */
+    public void follow(LivingEntity host) {
+        put(tag -> tag.putInt("host", host.getId()));
+    }
+
+    /** A quien va pegado, si el cliente la conoce; {@code null} si no va con nadie o no esta. */
+    public LivingEntity host() {
+        return follows() && level().getEntity(entityData.get(DATA_ANIMATION).getInt("host")) instanceof LivingEntity host ? host : null;
+    }
+
+    public boolean follows() {
+        return entityData.get(DATA_ANIMATION).contains("host");
+    }
+
+    /** Estirado: ancho, alto y largo (F11/DJT-370). */
+    public void stretch(FlameFit fit) {
+        put(tag -> {
+            tag.putFloat("side", fit.side());
+            tag.putFloat("up", fit.up());
+            tag.putFloat("front", fit.front());
+        });
+    }
+
+    /** Como va estirado: a la medida de quien lo lleva, o la que se le dio. */
+    public FlameFit fit(LivingEntity host) {
+        if (host != null) {
+            return FlameFit.of(host.getBbWidth(), host.getBbHeight());
+        }
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        return tag.contains("up") ? new FlameFit(tag.getFloat("side"), tag.getFloat("up"), tag.getFloat("front"))
+                : new FlameFit(1.0F, 1.0F, 1.0F);
+    }
+
+    /** Brota de abajo arriba en esos ticks (F11/DJT-370). */
+    public void sprout(int ticks) {
+        put(tag -> tag.putInt("sprout", ticks));
+    }
+
+    /** Mengua hacia el suelo en esos ticks y desaparece (F11/DJT-370). */
+    public void wither(int ticks) {
+        if (!entityData.get(DATA_ANIMATION).contains("wither")) {
+            put(tag -> tag.putInt("wither", ticks));
+            entityData.set(DATA_LIFETIME, tickCount + ticks);
+        }
+    }
+
+    /** Mengua sola en sus ultimos ticks (F11/DJT-372). */
+    public void witherAtEnd(int ticks) {
+        put(tag -> tag.putInt("last", ticks));
+    }
+
+    /** Si se dibuja apoyado en el suelo y estirado. */
+    public boolean stands() {
+        return entityData.get(DATA_ANIMATION).contains("up");
+    }
+
+    /** Que parte de su altura tiene, entre brotar y menguar; 1 si no hace nada de eso. */
+    public float standing(float partialTick) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        float age = tickCount + partialTick;
+        float size = 1.0F;
+        if (tag.getInt("sprout") > 0) {
+            float left = 1.0F - Math.min(1.0F, age / tag.getInt("sprout"));
+            size = 1.0F - left * left;
+        }
+        if (tag.getInt("last") > 0) {
+            size *= Math.clamp((lifetime() - age) / tag.getInt("last"), 0.0F, 1.0F);
+        }
+        if (tag.getInt("wither") > 0) {
+            size *= Math.clamp(1.0F - (age - Math.max(0, witherStart)) / tag.getInt("wither"), 0.0F, 1.0F);
+        }
+        return size;
+    }
+
+    private void put(Consumer<CompoundTag> change) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
+        change.accept(tag);
+        entityData.set(DATA_ANIMATION, tag);
+    }
+
     public int outroFrames() {
         return entityData.get(DATA_ANIMATION).getInt("outro");
     }
@@ -229,6 +313,9 @@ public class JutsuVisual extends Entity {
         super.onSyncedDataUpdated(key);
         if (DATA_ANIMATION.equals(key)) {
             animation = null;
+            if (witherStart < 0 && entityData.get(DATA_ANIMATION).contains("wither")) {
+                witherStart = tickCount;
+            }
         }
     }
 

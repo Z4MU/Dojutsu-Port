@@ -1,6 +1,6 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
-> **Tandas 0 y 1 hechas (DJT-350 a DJT-360); tanda 2 en borrador (DJT-361 a DJT-365).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
+> **Tandas 0, 1 y 2 hechas (DJT-350 a DJT-365), y tres decisiones más (DJT-366 a DJT-368).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
 > Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389.
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
@@ -195,20 +195,20 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M1 · Amaterasu (`amaterasu`) — Itachi y Sasuke
 
 - **Ficheros:** `AmaterasuAbility` · `sharingan/mangekyo/sasuke/amaterasu`, `run`, `hit_run`
-- **Qué hace hoy:** deja una zona de llama negra donde miras.
+- **Qué hace hoy:** la mirada avanza sin verse y prende a todos los que tenga a 3 bloques; la llama se les queda pegada.
 
 | | Mod | Datapack |
 |---|---|---|
-| Chakra / fatiga | 40 / 10 | 40 / 10, **solo si acierta** |
-| Espera | 100 propia (DJT-366) | 100 propia + 20 común |
-| Alcance | 20 bloques | llama que avanza 1.2 bloques por tick; prende a quien pase a 3 bloques |
-| Duración | 200 ticks, en el suelo | 300 ticks, **pegada a la víctima** |
-| Daño | 2 por golpe, unos 20 golpes si no sales | 6 cada 20 ticks: hasta unos 90 |
+| Chakra / fatiga | 40 / 10, solo si acierta (una vez por lanzamiento) | 40 / 10, **solo si acierta** |
+| Espera | 100 propia si acierta, 10 si falla | 100 propia + 20 común |
+| Alcance | igual que el datapack | unos 8, más 3 alrededor: avanza 1.2 por tick y prende a **todos** los que roce; el agua la para |
+| Duración | 300 ticks, pegada | 300 ticks, **pegada a la víctima** |
+| Daño | **1 por segundo, 15 en total: decisión del usuario** | 6 cada 20 ticks: 15 golpes, 90. La armadura no lo frena |
 
-- **Se ve hoy:** 10 partículas negras por tick en un punto fijo.
-- **Se oye hoy:** Nada. El código dice que el original es mudo, pero **es un error**: el sonido del Mangekyō está en `sasuke/cost`.
-- **Desvío en cómo se ve:** la llama debería envolver a la víctima y crecer con su tamaño (`hit_particles` tiene varios tamaños).
-- **Desvío en cómo se juega:** es otra técnica: hoy basta con salir de la zona; en el original te persigue 15 segundos y solo la quita Control de llama. El mod añade fuego normal.
+- **Se ve hoy:** lenguas negras con borde ceniza pegadas al cuerpo, con la cabeza libre, estiradas al tamaño de cada criatura. Brotan en medio segundo y menguan en los dos últimos, soltando ceniza (DJT-370, borrador).
+- **Se oye hoy:** el sonido del Mangekyō al acertar, como en `sasuke/cost` (el código decía que era muda, por error).
+- **Desvío en cómo se ve:** modelo 3D en vez de partículas; el tamaño sale de la caja de la criatura.
+- **Desvío en cómo se juega:** solo el daño. Hasta DJT-369 era una zona en el suelo con fuego normal.
 - **Piezas:** C1, C2 y **C3** (es la que más la necesita); C5 para cobrar al acertar.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.42) masa negra de lenguas rasgadas que **aparece sobre el objetivo**, sin proyectil. Media (P1 + P4).
   - Lanza: destello y lágrima de sangre (P6).
@@ -219,33 +219,33 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** cierto, hoy la mira atraviesa a las criaturas. Las dos cosas acercan al datapack. Falta decidir si se recupera su efecto: 15 segundos pegada y 6 de daño por segundo.
 - **Ajuste del investigador (envío 5):** pegar la llama a la víctima. Los 90 de daño matarían a casi cualquiera: el total lo decide el usuario. Va junto a M2, que es lo único que la quita.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_sasuke`, normal y eterno. Sonido: ninguno suyo.
-- **Decisión del usuario:** que se juegue como en el datapack, con menos daño; la cifra se le propone antes de aplicarla. Apuntar a criaturas, aprobado.
-- **Ticket:** DJT-355 (apuntar) ✅
+- **Decisión del usuario:** que se juegue como en el datapack, con menos daño; «sí a todo, con 1 de daño por segundo» (24 de diciembre): 15 en total en vez de 90.
+- **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega); DJT-370 (cómo se ve)
 
 ### M2 · Control de llama (`flame_control`) — Sasuke
 
 - **Ficheros:** `FlameControlAbility` · `sasuke/extinguish/`
-- **Qué hace hoy:** onda que apaga fuego a su paso.
+- **Qué hace hoy:** apaga la llama negra de cualquiera, incluida la propia, y el fuego normal.
 
 | | Mod | Datapack |
 |---|---|---|
-| Chakra / fatiga | 20 / 10 | 20 / 10, **solo si apaga algo** |
-| Espera | 100 ticks | 100 |
-| Alcance | 60 bloques, radio 3 | 1 bloque por tick, radio 3 |
+| Chakra / fatiga | 20 / 10, solo si apaga algo | 20 / 10, **solo si apaga algo** |
+| Espera | 100 ticks si apaga algo, 10 si no | igual |
+| Alcance | 60 bloques, radio 3 | 12 bloques por tick, unos 70 en total, radio 3 al final de cada tick |
 | Daño | 0 | 0 |
 
 - **Se ve hoy:** **bola de nieve** y nubes blancas.
 - **Se oye hoy:** Fuego apagándose (añadido del mod) y el sonido del Mangekyō.
 - **Desvío en cómo se ve:** el datapack no dibuja nada.
-- **Desvío en cómo se juega:** el original solo quita Amaterasu, incluso a uno mismo; el mod apaga cualquier fuego y las zonas de Amaterasu **propias**. Si se cambia Amaterasu, hay que cambiar esta a la vez.
+- **Desvío en cómo se juega:** el original solo quita Amaterasu; el mod apaga además el fuego normal, y eso también cuenta como acertar: **lo conserva el usuario**. La onda va más despacio (1.5 bloques por tick).
 - **Piezas:** Existe + C1/C2.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.45) mínimo: quitar la bola; una onda negra fina recoge las llamas, que vuelven encogiendo hacia el ojo. Baja.
   - **Cotejo:** necesita C1 o C2; hacerla junto a M1.
 - **Propuesta del investigador — cómo se juega:** arreglar que borra el Susanoo. Aparte, levantar una **barrera de picos negros** con la llama ya puesta (media).
   - **Cotejo:** el arreglo es local. La barrera es una habilidad nueva que no está en el datapack: la decide el usuario.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_sasuke`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** arreglar lo que borraba de más, aprobado.
-- **Ticket:** DJT-353 ✅; DJT-359 (onda negra) ✅
+- **Decisión del usuario:** arreglar lo que borraba de más, aprobado. Que apague el Amaterasu de cualquiera y cobre solo si apaga algo: «sí a todo» (24 de diciembre).
+- **Ticket:** DJT-353 ✅; DJT-359 (onda negra) ✅; DJT-371 (de cualquiera, cobro y cómo se apaga)
 
 ### M3 · Tsukuyomi (`tsukuyomi`) — Itachi y Fugaku
 
@@ -349,7 +349,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** modelo desde cero: bola de 7 capas con la cima rota, unas 22 cajas. La cara de abajo es la que se ve: cuencos casi negros separados por aristas claras. Media.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (cascotes) ✅; DJT-361 (visto bueno por fotos; falta probarlo en partida)
+- **Ticket:** DJT-359 (cascotes) ✅; DJT-361 ✅
 
 ### M7 · Hinokagutsuchi (`hinokagutsuchi`) — Indra
 
@@ -365,9 +365,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Final | explosión 3 con fuego | 3 vagonetas de TNT |
 | Protección propia | 40 ticks | 20 |
 
-- **Se ve hoy:** **bola de nieve** con humo gris y llamas **azules** de alma.
+- **Se ve hoy:** esfera negra de 3.5 bloques, de trazos cortos que corren hacia atrás y con pelillos en el borde; en el suelo deja la lengua del Amaterasu, baja (DJT-372, borrador).
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
-- **Desvío en cómo se ve:** debería ser **negra**: 120 partículas negras por tick. El azul no es suyo.
+- **Desvío en cómo se ve:** modelo 3D en vez de 120 partículas negras por tick.
 - **Desvío en cómo se juega:** si no choca, se apaga sin explotar. Faltan destruir flechas cercanas y las flechas de fuego sobre jugadores.
 - **Piezas:** Existe + C1 + C2 (llama negra, la misma de Amaterasu).
 - **Propuesta del investigador — cómo se ve:** (ficha 3.46) bola de llama negra (P1) de 3 a 4 bloques, girando lento, con lenguas hacia atrás y rastro negro. Al acabar se aplasta y se abre en un anillo negro, sin explosión blanca. Media.
@@ -375,8 +375,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** que el daño (8 bloques) y el tamaño se parezcan: agrandar el modelo o bajar el radio.
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (bola negra) ✅
+- **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo)
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -430,7 +430,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 (visto bueno por fotos; falta probarlo en partida)
+- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 ✅
 
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
@@ -455,7 +455,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (metal) ✅; DJT-363 (retocado a petición del usuario; falta que lo vea y lo pruebe)
+- **Ticket:** DJT-359 (metal) ✅; DJT-363 ✅
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
@@ -479,7 +479,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (espiral) ✅; DJT-365 (visto bueno por fotos; falta probarlo en partida)
+- **Ticket:** DJT-359 (espiral) ✅; DJT-365 ✅
 
 ### M12 · Susanoo (`susanoo`) — todos los Mangekyō
 
@@ -709,7 +709,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 (visto bueno por fotos; falta probarlo en partida)
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -876,7 +876,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 |---|---|---|---|---|
 | **0. Fallos** ✅ | Salto al End; esperas del Rinnegan; límite del Susanoo; Control de llama borra lo que no debe; Tsukuyomi y Bansho Ten'in cobran sin objetivo; Amaterasu atraviesa al enemigo | RS1, R1-R6, M12, M2, M3, M1 | No | Baja |
 | **1. Mejoras sin modelos** ✅ | Polvo, líneas y parpadeos con partículas; cambiar las bolas de nieve por partículas de Minecraft hasta que haya modelo; color del Susanoo por personaje; letras rojas al copiar | R1, R2, R3, M12, S2 y las 7 bolas de nieve | P6 solo para el destello | Baja |
-| **2. Modelos propios pequeños** | Misil, hojas de metal, meteorito y columna de luz. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
+| **2. Modelos propios pequeños** ✅ | Misil, hojas de metal, meteorito y columna de luz. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
 | **3. Llama negra** | P1 | M1, M2, M7 | C1, C2, C3 | Media-alta |
 | **4. Remolino** | P2 | M4, M5, M11 | C1 | Media |
 | **5. Ojos propios** | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
@@ -907,10 +907,10 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 4. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
 6. Qué se porta de §8.
-7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). Queda por decidir si esa espera frena también al
-   resto del Mangekyō, como en el datapack: tras un Tsukuyomi no se puede lanzar casi ninguna otra en 30 segundos (Susanoo y Phase Shift van aparte).
+7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). La de Tsukuyomi solo
+   frena a Tsukuyomi: **decisión del usuario, distinta del datapack**, donde frena a casi todo el Mangekyō.
 8. ~~Si Amenominaka busca un sitio seguro al llegar al Nether.~~ Sí (DJT-367). La vuelta al Overworld sigue usando tus coordenadas.
-9. ~~Si el Susanoo se apaga al quitarse el ojo, como en el datapack.~~ Sí (DJT-368).
+9. ~~Si el Susanoo se apaga al quitarse el ojo, como en el datapack.~~ Sí (DJT-368). También con un Sharingan normal: **decisión del usuario, distinta del datapack**.
 
 ## 10. Registro de propuestas y decisiones
 
@@ -932,3 +932,6 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Investigador | M6, M9, M10, M11, R6 | Corrige las hojas de Shin (sin mango, dos puntas y agujeros) y propone las columnas fijas sobre la víctima. Aplicado en los borradores |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M3, M12, RS1 | «sí, haz las tres»: esperas de Amaterasu y Tsukuyomi (DJT-366), sitio seguro en el Nether (DJT-367) y Susanoo que se apaga sin su ojo (DJT-368) |
 | 2026-12-24 | Usuario, transmitido por el hub | M6, M9, M10, M11, R6 | «sí a todo, retoca las hojas de Shin». Visto bueno **por fotos** al meteorito, al misil, a las columnas y a Phase Shift. Falta probarlos en partida: siguen sin cerrar |
+| 2026-12-24 | Usuario, transmitido por el hub | tanda 2, M1, M3, M12, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `ebfec23`. Cierra DJT-361 a DJT-368 |
+| 2026-12-24 | Investigador | M1, M2, M7 | Respuesta para la tanda 3. Amaterasu, pegada y en manchas; al apagarse mengua en su sitio con vapor blanco; Hinokagutsuchi, esfera de trazos cortos. Corrige dos cosas suyas: que las llamas vuelvan al ojo era idea propia, y la bola del anime recubre la esfera de Asura. Comparten lengua Amaterasu, el apagado y el rastro; la bola lleva textura propia. Sin decisión del usuario |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M2, M7 | «sí a todo, con 1 de daño por segundo». Aprueba la propuesta de la tanda 3: DJT-369 a DJT-372. Los modelos son borradores hasta que los vea |

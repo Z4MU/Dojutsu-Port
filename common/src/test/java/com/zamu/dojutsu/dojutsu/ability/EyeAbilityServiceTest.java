@@ -67,6 +67,8 @@ class EyeAbilityServiceTest {
         AmaterasuAbility amaterasu = new AmaterasuAbility();
         assertEquals(40, amaterasu.chakraCost());
         assertEquals(10, amaterasu.strainCost());
+        assertTrue(amaterasu.paysOnHit()); // sasuke/run: cost solo si hay a quien prender (DJT-369)
+        assertFalse(new TsukuyomiAbility().paysOnHit());
     }
 
     @Test

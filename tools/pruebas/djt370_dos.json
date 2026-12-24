@@ -1,0 +1,302 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "time set day",
+    "weather clear",
+    "difficulty easy",
+    "gamerule naturalRegeneration false",
+    "gamerule keepInventory true",
+    "gamerule mobGriefing false",
+    "gamerule doMobSpawning false",
+    "gamerule doFireTick false",
+    "gamerule doDaylightCycle false",
+    "forceload add -30 -30 30 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "tp Testigo 0.5 205 6.5 180 0",
+    "dojutsuchakra setmax 90000",
+    "execute as Testigo at @s run dojutsuchakra setmax 90000"
+   ]
+  },
+  {
+   "nombre": "brota",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    33,
+    37,
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "tp @s 0.5 200 2.5 0 0",
+    "tp Testigo 0.5 200 7.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu"
+   ]
+  },
+  {
+   "nombre": "de_lado_victima_espalda",
+   "vista": "camara:4.5,201.2,7.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "tp Testigo 0.5 200 7.5 180 0"
+   ]
+  },
+  {
+   "nombre": "desde_arriba",
+   "vista": "camara:0.5,204.5,5.2,0,55",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "tp Testigo 0.5 200 7.5 180 0"
+   ]
+  },
+  {
+   "nombre": "victima_mira_abajo",
+   "vista": "camara:3.2,201.6,4.8,45,5",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "tp Testigo 0.5 200 7.5 180 55"
+   ]
+  },
+  {
+   "nombre": "mengua",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20,
+    62,
+    72,
+    82,
+    90,
+    98
+   ],
+   "comandos": [
+    "tp @s 0.5 200 3.5 0 0",
+    "tp Testigo 0.5 200 7.5 180 0"
+   ]
+  },
+  {
+   "nombre": "nieve",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 5,
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 snow_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "tp @s 0.5 200 2.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 5,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 deepslate",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "tp @s 0.5 200 2.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "time set midnight",
+    "@25 dojutsudojutsu cast amaterasu"
+   ]
+  },
+  {
+   "nombre": "se_la_apagan",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    50,
+    56,
+    60,
+    66,
+    72
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "tp @s 0.5 200 2.5 0 0",
+    "tp Testigo 0.5 200 7.5 180 0",
+    "@25 dojutsudojutsu cast amaterasu",
+    "@50 dojutsudojutsu cast flame_control"
+   ]
+  },
+  {
+   "nombre": "criaturas",
+   "vista": "camara:0.5,203.6,-0.5,0,22",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    28,
+    60
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "tp @s 0.5 200 -3.5 0 0",
+    "tp Testigo 12.5 200 30.5 180 0",
+    "@15 summon cow -2.5 200 5.5 {NoAI:1b}",
+    "@15 summon chicken 0.5 200 4.5 {NoAI:1b}",
+    "@15 summon iron_golem 3 200 7.5 {NoAI:1b}",
+    "@15 summon spider -2.5 200 9.5 {NoAI:1b}",
+    "@15 summon horse 0.5 200 7.5 {NoAI:1b,Rotation:[90f,0f]}",
+    "@15 summon enderman 1.5 200 10.5 {NoAI:1b}",
+    "@18 tp @s 0.5 200 1.5 0 0",
+    "@25 dojutsudojutsu cast amaterasu"
+   ]
+  },
+  {
+   "nombre": "criaturas_de_lado",
+   "vista": "camara:-7.5,201.5,8,-90,5",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "corriendo_ardiendo",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 10,
+   "fotos": [
+    35,
+    50,
+    51,
+    52
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "APAGAR",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_sasuke",
+    "gamemode creative",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 5 true",
+    "time set day",
+    "gamemode survival",
+    "tp @s 0.5 200 -9.5 0 0",
+    "tp Testigo 0.5 200 -13.5 0 0",
+    "@1 tp @s 0.5 200 -9.5",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_sasuke",
+    "execute as Testigo at @s run dojutsudojutsu clearcd",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "@2 execute as Testigo at @s run dojutsudojutsu cast amaterasu"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "APAGAR",
+    "time set day",
+    "gamemode creative Testigo",
+    "gamerule naturalRegeneration true",
+    "gamerule doFireTick true",
+    "gamerule mobGriefing true",
+    "gamerule doDaylightCycle true",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

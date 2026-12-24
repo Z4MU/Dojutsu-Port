@@ -47,32 +47,13 @@ def solid_cells():
     return solid
 
 
-def merge(solid):
-    """Junta los cubos en cajas grandes."""
-    left, boxes = solid.copy(), []
-    for x, y, z in np.argwhere(solid):
-        if not left[x, y, z]:
-            continue
-        end = [x + 1, y + 1, z + 1]
-        for axis in (0, 1, 2):
-            while end[axis] < CELLS:
-                grown = [slice(x, end[0]), slice(y, end[1]), slice(z, end[2])]
-                grown[axis] = slice(end[axis], end[axis] + 1)
-                if not left[tuple(grown)].all():
-                    break
-                end[axis] += 1
-        left[x:end[0], y:end[1], z:end[2]] = False
-        boxes.append(((x, y, z), tuple(end)))
-    return boxes
-
-
 SOLID = solid_cells()
 PAD = np.pad(SOLID, 1)
 
 
 def boxes():
     out = []
-    for a, b in merge(SOLID):
+    for a, b in hornear.merge(SOLID):
         shown = []
         for side, (axis, end, _, _) in hornear.FACES.items():
             cut = [slice(p + 1, q + 1) for p, q in zip(a, b)]

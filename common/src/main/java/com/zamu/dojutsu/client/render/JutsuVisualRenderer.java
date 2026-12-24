@@ -2,6 +2,7 @@ package com.zamu.dojutsu.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.client.Camera;
@@ -13,11 +14,16 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /** Dibuja los modelos de jutsu colocados en el mundo (F11/DJT-303). <b>Solo cliente.</b> */
 public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
+
+    /** Quien arde la ve en primera persona mas baja, para que no le tape la vista. */
+    private static final float OWN_EYES_HEIGHT = 0.88F;
 
     private final ItemRenderer items;
     private final JutsuModelFrames frames = new JutsuModelFrames();
@@ -33,6 +39,17 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         Minecraft minecraft = Minecraft.getInstance();
         if (visual.model().isEmpty() || minecraft.options.getCameraType().isFirstPerson()
                 && visual.isHiddenFrom(minecraft.getCameraEntity())) {
+            return;
+        }
+        if (visual.follows()) {
+            renderOnHost(visual, partialTick, poseStack, buffers);
+            return;
+        }
+        if (visual.stands()) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(-visual.getYRot()));
+            drawStanding(visual, visual.fit(null), 1.0F, partialTick, poseStack, buffers);
+            poseStack.popPose();
             return;
         }
         ProjectileAnimationSpec anim = visual.animation();
@@ -56,6 +73,42 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
                         : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());
         poseStack.popPose();
+    }
+
+    /**
+     * Pegado a una criatura (DJT-370): sobre ella y no donde este la entidad, que llega con retraso; girado con su cuerpo,
+     * no con su mirada. El modelo tiene los pies en Y -8.
+     */
+    private void renderOnHost(JutsuVisual visual, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
+        LivingEntity host = visual.host();
+        if (host == null || host.isSpectator()) {
+            return;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        boolean ownEyes = host == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson();
+        poseStack.pushPose();
+        poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
+                Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),
+                Mth.lerp(partialTick, host.zOld, host.getZ()) - Mth.lerp(partialTick, visual.zOld, visual.getZ()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partialTick, host.yBodyRotO, host.yBodyRot)));
+        drawStanding(visual, visual.fit(host), ownEyes ? OWN_EYES_HEIGHT : 1.0F, partialTick, poseStack, buffers);
+        poseStack.popPose();
+    }
+
+    /** El modelo apoyado en el suelo, estirado y con la altura que le toque. */
+    private void drawStanding(JutsuVisual visual, FlameFit fit, float height, float partialTick, PoseStack poseStack,
+            MultiBufferSource buffers) {
+        float standing = visual.standing(partialTick);
+        if (standing <= 0.02F) {
+            return;
+        }
+        float thick = 0.6F + 0.4F * standing; // al menguar tambien se estrecha
+        poseStack.scale(fit.side() * thick, fit.up() * standing * height, fit.front() * thick);
+        poseStack.translate(0.0F, 1.0F, 0.0F);
+        ProjectileAnimationSpec anim = visual.animation();
+        items.renderStatic(frames.frame(visual.model(), ProjectileAnimation.frameIndex(visual.tickCount, anim.frames(), anim.frameTicks())),
+                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                new UnshadedBuffers(buffers), visual.level(), visual.getId());
     }
 
     private float yawToViewer(JutsuVisual visual) {

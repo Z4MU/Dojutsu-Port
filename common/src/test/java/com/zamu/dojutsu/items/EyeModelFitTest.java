@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 class EyeModelFitTest {
 
     /** Fotogramas que pide cada habilidad en su codigo. */
-    private static final Map<String, Integer> FRAMES = Map.of("asura_path", 3, "beams_of_light", 3);
+    private static final Map<String, Integer> FRAMES = Map.of("asura_path", 3, "beams_of_light", 3, "black_flame", 4, "hinokagutsuchi", 4);
 
     @Test
     void ningunNumeroPisaUnPergamino() {
@@ -42,6 +42,9 @@ class EyeModelFitTest {
                             assertTrue(c.getAsDouble() >= -16.0D && c.getAsDouble() <= 32.0D, id + ": " + c);
                         }
                     }
+                }
+                if (!model.getAsJsonObject("display").has("ground")) {
+                    continue; // Blockbench no escribe la escala 1
                 }
                 for (JsonElement s : model.getAsJsonObject("display").getAsJsonObject("ground").getAsJsonArray("scale")) {
                     assertTrue(s.getAsDouble() <= 4.0D, id + ": vanilla recorta la escala a 4");

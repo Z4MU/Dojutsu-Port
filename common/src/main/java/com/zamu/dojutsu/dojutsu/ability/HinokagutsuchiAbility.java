@@ -1,8 +1,13 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
+import com.zamu.dojutsu.dojutsu.EyeModels;
+import com.zamu.dojutsu.domain.eye.FlameFit;
+import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -44,9 +49,15 @@ public final class HinokagutsuchiAbility implements EyeAbility {
     private static final int SELF_RESISTANCE_TICKS = 40;
     private static final float IMPACT_EXPLOSION = 3.0f;
 
-    private static final int CLEAR_TICKS = 4;
-    private static final DustParticleOptions CORE = EyeFx.dust(0x0D0D0D, 1.3F);
-    private static final DustParticleOptions HALO = EyeFx.dust(0x050808, 0.9F);
+    /** Los trazos corren un cuarto de su largo cada 2 ticks y la bola gira despacio sobre su vuelo (DJT-372). */
+    private static final ProjectileAnimationSpec STROKES = new ProjectileAnimationSpec(2.0F, 0.0F, 0.0F, 0.0F, 4, 2);
+
+    private static final ProjectileAnimationSpec FLICKER = new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 4, 3);
+    private static final FlameFit LOW_FLAME = new FlameFit(1.7F, 0.45F, 1.7F);
+    private static final int TRAIL_EVERY = 3;
+    private static final int TRAIL_TICKS = 50;
+    private static final int TRAIL_DROP = 4;
+    private static final DustParticleOptions ASH = EyeFx.dust(0x8A918C, 0.8F);
 
     @Override
     public int chakraCost() {
@@ -71,7 +82,8 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SELF_RESISTANCE_TICKS, 255, true, false));
 
         NinjaProjectile flame = NinjaProjectile.create(level, caster)
-                .withoutItem()
+                .withDisplayItem(EyeModels.of("hinokagutsuchi"))
+                .withAnimation(STROKES)
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(projectile -> scorch(caster, projectile))
@@ -90,7 +102,7 @@ public final class HinokagutsuchiAbility implements EyeAbility {
             target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), FIRE_TICKS));
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
-        drawFlame(level, flame);
+        drawTrail(level, flame);
         ignite(level, pos);
     }
 
@@ -112,18 +124,26 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, pos.x, pos.y, pos.z, 1, 0, 0, 0, 0);
     }
 
-    /** Bola de llama negra con lenguas hacia arriba (DJT-359). El datapack la hacia negra; el azul era nuestro. */
-    private static void drawFlame(ServerLevel level, NinjaProjectile flame) {
-        if (flame.tickCount < CLEAR_TICKS) {
-            return; // aun esta encima de quien la lanza y le taparia la vista
+    /** El rastro (DJT-372): la lengua del Amaterasu, baja, en el suelo que sobrevuela. Solo es dibujo. */
+    private static void drawTrail(ServerLevel level, NinjaProjectile flame) {
+        EyeFx.show(level, ASH, EyeFx.near(level, EyeFx.ahead(level, flame).subtract(flame.getLookAngle()), 1.6D, 1.6D));
+        if (flame.tickCount % TRAIL_EVERY != 0) {
+            return;
         }
-        for (int i = 0; i < 36; i++) {
-            Vec3 out = new Vec3(level.random.nextGaussian(), level.random.nextGaussian(), level.random.nextGaussian());
-            EyeFx.show(level, CORE, EyeFx.ahead(level, flame).add(out.normalize().scale(1.2D)));
-        }
-        for (int i = 0; i < 12; i++) {
-            EyeFx.show(level, HALO, EyeFx.near(level, EyeFx.ahead(level, flame).add(0.0D, 1.2D, 0.0D), 1.0D, 0.7D),
-                    new Vec3(0.0D, 1.0D, 0.0D));
+        BlockPos pos = flame.blockPosition();
+        for (int down = 0; down <= TRAIL_DROP; down++) {
+            BlockPos ground = pos.below(down);
+            if (level.getBlockState(ground).isFaceSturdy(level, ground, Direction.UP)) {
+                if (down > 0) { // si no, va por dentro de algo
+                    JutsuVisual low = JutsuVisual.create(level, EyeModels.of("black_flame"), 1.0F, FLICKER, TRAIL_TICKS, false, 0, 0,
+                            new Vec3(flame.getX(), ground.getY() + 1.0D, flame.getZ()), level.random.nextFloat() * 360.0F, null);
+                    low.stretch(LOW_FLAME);
+                    low.sprout(6);
+                    low.witherAtEnd(20);
+                    low.show();
+                }
+                return;
+            }
         }
     }
 }

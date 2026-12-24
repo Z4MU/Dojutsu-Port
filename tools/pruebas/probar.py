@@ -15,7 +15,9 @@ ademas construye un escenario con escalon y muro.
 vista: primera | espalda | frente | camara:x,y,z,yaw,pitch (coordenadas del mundo). "fotos": ticks tras los comandos.
 "@20 comando" se ejecuta 20 ticks despues. Una escena cuyo nombre empieza por "andando" o "corriendo" avanza.
 Para moverse o chocar usa espalda, frente o primera: con "camara:" Minecraft no mueve al jugador ni manda su posicion.
-"data get ..." escribe el numero en la salida (DATO).
+"data get ..." escribe el numero en la salida (DATO). "ESTADO nota" escribe chakra, fatiga y la vida de todos.
+"APAGAR" quita la llama negra a todos.
+Con --dos, "ECHAR" desconecta al testigo y a los 3 segundos vuelve a entrar.
 Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 
 Con --dos se abre ademas un segundo Minecraft ("Testigo") que entra en la partida del primero, y se guardan las fotos de
@@ -34,7 +36,7 @@ ARNES = os.path.join(JAVA, "client/ArnesDePruebas.java")
 MUNDO = "dojutsu-qa"
 GANCHO = "        HudOverlays.register();"
 SALIDA = os.path.join(RAIZ, "build/pruebas")
-LIMITE = 240
+LIMITE = 420
 
 
 class Monitor(ctypes.Structure):

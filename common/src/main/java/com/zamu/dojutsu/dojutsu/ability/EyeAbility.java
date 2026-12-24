@@ -54,6 +54,18 @@ public interface EyeAbility {
         return true;
     }
 
+    /**
+     * Si se paga <b>al acertar</b> y no al lanzarla (DJT-369): el pipeline solo comprueba que haya chakra, y es la propia
+     * habilidad la que llama a {@link EyeAbilityService#charge} cuando da en algo. Si falla, sale gratis y solo espera
+     * {@link #MISS_COOLDOWN_TICKS}.
+     */
+    default boolean paysOnHit() {
+        return false;
+    }
+
+    /** {@code d.mangekyo_time 10} de los {@code summon} del datapack. */
+    int MISS_COOLDOWN_TICKS = 10;
+
     /** Texto que explica por que {@link #canApply} dijo que no. Casi siempre, que no hay nadie cerca. */
     default String cannotApplyKey(EyeAbilityContext context) {
         return "ability.dojutsu.no_target";
