@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.jutsu.effect;
 
+import com.zamu.dojutsu.world.waterwalk.WaterWalkService;
 import java.util.function.DoublePredicate;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -32,9 +33,11 @@ final class Lift {
     /**
      * Ha dejado de caer. No basta con {@code onGround()}: en un jugador lo dice su cliente, y recien subido sigue diciendo
      * que si hasta que le llega el salto; por eso se mira tambien que haya algo debajo.
+     * Quien camina sobre el agua ni esta en ella ni pisa suelo, y tambien cuenta.
      */
     static boolean landed(LivingEntity entity) {
         return entity.isInWater() || entity.isPassenger() || entity.isFallFlying() || entity.onClimbable()
+                || WaterWalkService.isWalking(entity.getUUID())
                 || entity.onGround() && !entity.level().noCollision(entity,
                         entity.getBoundingBox().deflate(SKIN).move(0.0D, -SKIN * 10.0D, 0.0D));
     }

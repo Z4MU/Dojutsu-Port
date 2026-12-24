@@ -7583,3 +7583,4 @@ Para Vacuum Wave (DJT-267), en la familia `area`:
 - **`"effectsUntilLanding": true`** en la familia `buff`: los efectos se renuevan en el aire y se quitan al tocar suelo, agua, montura o
   élitros. **Desvío del datapack por decisión del usuario:** Propelling Winds (DJT-269) daba 3 s, y con cuatro impulsos seguidos morías.
 - No basta con `onGround()`: lo dice el cliente y recién subido aún vale `true`; se comprueba además que haya algo debajo.
+- Caminar sobre el agua también cuenta como aterrizar: ni estás en el agua ni pisas suelo, y el efecto se quedaba puesto.

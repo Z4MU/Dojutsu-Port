@@ -28,6 +28,9 @@ public final class BuffEffect implements JutsuEffect {
     /** Cada cuanto se renuevan; menos que cualquier duracion, que va en segundos enteros. */
     private static final int RENEW_TICKS = 10;
 
+    /** Recien subido desde el agua, el juego aun lo da por mojado (o caminando sobre ella): se espera a que se entere. */
+    private static final int TAKEOFF_TICKS = 5;
+
     /** Parametros de la familia (puro y testeable). */
     public record Params(List<MobEffectSpec> effects, int repeatUnderwater, double riseBlocks,
             boolean untilLanding, EffectSfx sfx) {
@@ -97,7 +100,7 @@ public final class BuffEffect implements JutsuEffect {
         if (!follow(level, anchor, caster)) {
             return;
         }
-        if (Lift.landed(caster)) {
+        if (anchor.tickCount > TAKEOFF_TICKS && Lift.landed(caster)) {
             caster.resetFallDistance();
             effects.forEach(spec -> spec.removeFrom(caster));
             anchor.discard();
