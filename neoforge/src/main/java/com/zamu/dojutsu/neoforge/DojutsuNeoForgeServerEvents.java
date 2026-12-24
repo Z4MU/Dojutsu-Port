@@ -2,9 +2,12 @@ package com.zamu.dojutsu.neoforge;
 
 import com.zamu.dojutsu.chakra.FoodChakraHandler;
 import com.zamu.dojutsu.chakra.SleepChakraHandler;
+import com.zamu.dojutsu.registry.ModEffects;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.EffectCures;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 
 /**
@@ -31,6 +34,12 @@ public final class DojutsuNeoForgeServerEvents {
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish event) -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 FoodChakraHandler.onFinishEating(player, event.getItem());
+            }
+        });
+        // la leche quita todo menos Tsukuyomi (DJT-392). En Fabric, MilkBucketMixin
+        NeoForge.EVENT_BUS.addListener((MobEffectEvent.Remove event) -> {
+            if (event.getCure() == EffectCures.MILK && event.getEffect().is(ModEffects.tsukuyomi())) {
+                event.setCanceled(true);
             }
         });
     }

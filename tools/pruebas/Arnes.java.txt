@@ -46,6 +46,8 @@ public final class ArnesDePruebas {
         boolean corre = e.nombre().startsWith("corriendo");
         mc.options.keyUp.setDown(t > 12 && (corre || e.nombre().startsWith("andando")));
         mc.options.keySprint.setDown(corre);
+        mc.options.keyJump.setDown(t > 12 && e.nombre().contains("salta"));
+        traza(mc, e.nombre(), t - 12);
         if (corre || e.nombre().startsWith("andando")) {
             System.out.printf(java.util.Locale.ROOT, "PASO %s %d %.3f atributo %.4f sprint %b%n", e.nombre(), t - 12,
                     mc.player.getZ() - mc.player.zo, mc.player.getAttributeValue(
@@ -162,6 +164,27 @@ public final class ArnesDePruebas {
         llama = escena + ve;
     }
 
+    /** En las escenas con "tsuku", cada tick: donde esta cada jugador y criatura con la etiqueta v, y si esta atrapado. */
+    private static void traza(Minecraft mc, String escena, int tick) {
+        if (!escena.contains("tsuku") && !escena.contains("vict_")) { return; }
+        StringBuilder s = new StringBuilder("TRAZA " + escena + " " + tick);
+        for (var nivel : mc.getSingleplayerServer().getAllLevels()) {
+            for (var e : List.copyOf(nivel.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.LivingEntity.class),
+                    v -> v instanceof net.minecraft.world.entity.player.Player || v.getTags().contains("v")))) {
+                var estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.tsukuyomi());
+                if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.genjutsu()); }
+                s.append(String.format(java.util.Locale.ROOT, " | %s %s %.3f %.3f %.3f vida %.1f atrapado %d", e.getType().toShortString().equals("player")
+                        ? e.getScoreboardName() : e.getType().toShortString(), nivel.dimension().location().getPath(), e.getX(), e.getY(), e.getZ(),
+                        e.getHealth(), estado == null ? 0 : estado.getDuration()));
+                if (e instanceof net.minecraft.server.level.ServerPlayer j) {
+                    var d = com.zamu.dojutsu.data.NinjaData.get(j);
+                    s.append(" chakra " + d.chakra().chakra() + " fatiga " + d.eye().eyeStrain());
+                }
+            }
+        }
+        System.out.println(s);
+    }
+
     /** Cuantas marcas de Kamui conoce este cliente (son entidades solo suyas, con numero negativo). */
     private static void marcas(Minecraft mc, String escena, int tick) {
         int n = 0;
@@ -214,6 +237,15 @@ public final class ArnesDePruebas {
             case "MENU" -> mc.setScreen(new com.zamu.dojutsu.client.screen.NinjaMenuScreen(Integer.parseInt(p[1])));
             case "OJO" -> mc.setScreen(new com.zamu.dojutsu.client.screen.EyeAlignScreen(null));
             case "CERRAR" -> mc.screen.onClose();
+            case "PANTALLA" -> { while (!ScreenEffects.current().name().equalsIgnoreCase(p[1])) { ScreenEffects.cycle(); } }
+            case "CHAT" -> { // el servidor tampoco manda mensajes a quien lo tiene oculto: hay que avisarle
+                mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.valueOf(p[1])); mc.options.broadcastOptions();
+            }
+            case "VENTANA" -> { // ancho alto escala: el tamano de la ventana y el de la interfaz
+                mc.getWindow().setWindowed(Integer.parseInt(p[1]), Integer.parseInt(p[2]));
+                mc.options.guiScale().set(Integer.parseInt(p[3])); mc.resizeDisplay();
+            }
+            case "HAZ" -> haz(mc, p);
             case "RUEDA" -> mc.screen.mouseScrolled(0, 0, 0, Double.parseDouble(p[1]));
             case "ARRASTRA" -> { // en fraccion de pantalla: x0 y0 x1 y1
                 double[] n = new double[4];
@@ -228,6 +260,52 @@ public final class ArnesDePruebas {
             default -> { return false; }
         }
         return true;
+    }
+
+    /** "HAZ algo": lo que haria una mano, mandado al servidor tal cual (salvo CLIC, que pasa por el cliente). */
+    private static void haz(Minecraft mc, String[] p) {
+        var red = mc.player.connection; var mano = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var pos = p.length > 4 ? new net.minecraft.core.BlockPos(Integer.parseInt(p[2]), Integer.parseInt(p[3]), Integer.parseInt(p[4])) : null;
+        var arriba = net.minecraft.core.Direction.UP;
+        switch (p[1]) {
+            case "HUECO" -> { mc.player.getInventory().selected = Integer.parseInt(p[2]); red.send(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(Integer.parseInt(p[2]))); }
+            case "GOLPEA" -> { for (var e : mc.level.entitiesForRendering()) { if (e != mc.player && e instanceof net.minecraft.world.entity.LivingEntity && e.distanceTo(mc.player) < 2.9) {
+                red.send(net.minecraft.network.protocol.game.ServerboundInteractPacket.createAttackPacket(e, false)); break; } } }
+            case "USA" -> red.send(new net.minecraft.network.protocol.game.ServerboundUseItemPacket(mano, 1, mc.player.getYRot(), mc.player.getXRot()));
+            case "SUELTA" -> red.send(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.RELEASE_USE_ITEM, net.minecraft.core.BlockPos.ZERO, arriba));
+            case "PON" -> red.send(new net.minecraft.network.protocol.game.ServerboundUseItemOnPacket(net.minecraft.world.InteractionHand.OFF_HAND, new net.minecraft.world.phys.BlockHitResult(pos.getCenter().add(0, 0.5, 0), arriba, pos, false), 1));
+            case "EMPIEZA" -> red.send(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK, pos, arriba, 1));
+            case "ACABA" -> red.send(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK, pos, arriba, 1));
+            case "OJO" -> com.zamu.dojutsu.platform.PlatformServices.NETWORK.sendToServer(new com.zamu.dojutsu.network.UseEyeAbilityPayload());
+            case "INTERRUPTOR" -> com.zamu.dojutsu.platform.PlatformServices.NETWORK.sendToServer(new com.zamu.dojutsu.network.ToggleEyePayload());
+            case "MANTEN" -> mc.options.keyUse.setDown(true); // el clic derecho, sin soltar
+            case "DEJA" -> mc.options.keyUse.setDown(false);
+            case "CLIC" -> net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.mouse." + p[2]));
+            default -> throw new IllegalArgumentException(p[1]);
+        }
+    }
+
+    private static boolean armado(net.minecraft.server.level.ServerPlayer p) {
+        try {
+            var campo = com.zamu.dojutsu.jutsu.effect.PrimedStrikeManager.class.getDeclaredField("PRIMED"); campo.setAccessible(true);
+            return ((java.util.Map<?, ?>) campo.get(null)).containsKey(p.getUUID());
+        } catch (ReflectiveOperationException ex) { throw new IllegalStateException(ex); }
+    }
+
+    /** "MANOS nota": lo que ha conseguido hacer quien juega, segun el servidor. */
+    private static void manos(net.minecraft.server.level.ServerPlayer p, String nota) {
+        var nivel = p.serverLevel(); var inv = p.getInventory();
+        StringBuilder s = new StringBuilder("DATO " + escenas.get(actual).nombre() + " " + nota + " atrapado=" + p.hasEffect(com.zamu.dojutsu.registry.ModEffects.tsukuyomi()));
+        s.append(" bolas=" + inv.countItem(net.minecraft.world.item.Items.SNOWBALL) + " tierra=" + inv.countItem(net.minecraft.world.item.Items.DIRT)
+                + " flechas=" + inv.countItem(net.minecraft.world.item.Items.ARROW) + " usando=" + p.isUsingItem() + " armado=" + armado(p) + " chakra=" + com.zamu.dojutsu.data.NinjaData.get(p).chakra().chakra()
+                + " ojo=" + com.zamu.dojutsu.data.NinjaData.get(p).eye().enabled() + " susanoo=" + com.zamu.dojutsu.dojutsu.susanoo.SusanooService.isActive(p.getUUID()));
+        for (int[] b : new int[][] {{-1, 200, 2}, {0, 200, 2}, {1, 201, 3}}) { s.append(" " + nivel.getBlockState(new net.minecraft.core.BlockPos(b[0], b[1], b[2])).getBlock().getDescriptionId().replace("block.minecraft.", "")); }
+        for (var e : nivel.getEntities(p, p.getBoundingBox().inflate(30), e -> !(e instanceof net.minecraft.world.entity.player.Player))) {
+            s.append(" " + e.getType().toShortString() + (e instanceof net.minecraft.world.entity.LivingEntity v ? String.format(java.util.Locale.ROOT, "=%.1f", v.getHealth()) : ""));
+        }
+        s.append(String.format(java.util.Locale.ROOT, " yo=%.1f", p.getHealth()));
+        for (var e : p.getActiveEffects()) { s.append(" [" + e.getDescriptionId().replaceAll(".*\\.", "") + " " + e.getDuration() + "]"); }
+        System.out.println(s);
     }
 
     /** "ESTADO nota": chakra y fatiga de quien lanza, y vida exacta de cada criatura y jugador a 60 bloques. */
@@ -298,6 +376,8 @@ public final class ArnesDePruebas {
         var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
             if (p != null && comando.startsWith("ESTADO")) { estado(server, p, comando); return; }
+            if (p != null && comando.startsWith("MANOS")) { var otro = server.getPlayerList().getPlayerByName("Testigo"); manos(comando.startsWith("MANOS Testigo") && otro != null ? otro : p, comando); return; }
+            if (p != null && comando.equals("LECHE")) { net.minecraft.world.item.Items.MILK_BUCKET.finishUsingItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MILK_BUCKET), p.serverLevel(), p); return; }
             if (p != null && comando.startsWith("SITIO")) { sitio(server, p, comando); return; }
             if (p != null && comando.startsWith("MARCA ")) { marca(p, comando.split(" ")); return; }
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }

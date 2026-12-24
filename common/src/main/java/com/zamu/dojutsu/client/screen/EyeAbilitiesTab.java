@@ -30,6 +30,9 @@ final class EyeAbilitiesTab implements MenuTab {
     private static final int ROW_GAP = 24;
 
     private NinjaMenuScreen screen;
+    private int total;
+    private int visible = 1;
+    private int scroll; // primera fila que se ve, si no caben todas (DJT-393)
 
     @Override
     public Component title() {
@@ -50,19 +53,40 @@ final class EyeAbilitiesTab implements MenuTab {
     public void init(NinjaMenuScreen screen) {
         this.screen = screen;
         // Tambien sin ojo activo: se puede dejar colocado antes de despertarlo (DJT-237).
-        screen.addTabWidget(Button.builder(Component.translatable("screen.dojutsu.eye_align.open"),
+        screen.addFooterButton(Button.builder(Component.translatable("screen.dojutsu.eye_align.open"),
                         b -> Minecraft.getInstance().setScreen(new EyeAlignScreen(screen)))
-                .bounds(screen.width / 2 + 54, screen.height - 28, 100, 20)
-                .build());
+                .build(), MenuLayout.RIGHT);
+        total = 0;
         if (!ClientEyeMenu.hasActiveEye()) {
             return; // sin ojo activo no hay nada que elegir; render() lo explica
         }
         List<String> abilities = ClientEyeMenu.abilities();
         String selected = ClientEyeMenu.selectedAbility();
-        for (int i = 0; i < abilities.size(); i++) {
+        total = abilities.size() + (canBecomeEternal() ? 1 : 0);
+        visible = MenuLayout.rowsThatFit(screen.contentTop(), screen.contentBottom(), ROW_GAP);
+        scroll = MenuLayout.clampScroll(scroll, total, visible);
+        for (int i = scroll; i < Math.min(abilities.size(), scroll + visible); i++) {
             addAbilityButton(abilities.get(i), abilities.get(i).equals(selected), i);
         }
-        addAwakenEternalButton(abilities.size());
+        if (total > abilities.size() && scroll + visible >= total) {
+            addAwakenEternalButton(abilities.size());
+        }
+    }
+
+    /** Si este ojo puede ser eterno y todavia no lo es. */
+    private static boolean canBecomeEternal() {
+        String status = ClientEyeMenu.eternalStatus();
+        return !"NO_ETERNAL_EYE".equals(status) && !"ALREADY_ETERNAL".equals(status);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+        int moved = MenuLayout.clampScroll(scroll - (int) Math.signum(deltaY), total, visible);
+        if (moved != scroll) {
+            scroll = moved;
+            screen.rebuild();
+        }
+        return true;
     }
 
     /**
@@ -79,16 +103,13 @@ final class EyeAbilitiesTab implements MenuTab {
      */
     private void addAwakenEternalButton(int row) {
         String status = ClientEyeMenu.eternalStatus();
-        if ("NO_ETERNAL_EYE".equals(status) || "ALREADY_ETERNAL".equals(status)) {
-            return; // este ojo no puede ser eterno, o ya lo es
-        }
         boolean ready = "AWAKENED".equals(status);
         Component label = ready
                 ? Component.translatable("screen.dojutsu.awaken_eternal")
                 : Component.translatable("screen.dojutsu.awaken_eternal.blocked",
                         Component.translatable("eternal.dojutsu.hint." + status.toLowerCase(Locale.ROOT)));
         Button button = Button.builder(label, b -> awakenEternal())
-                .bounds(screen.width / 2 - BUTTON_WIDTH / 2, rowY(row) + 8, BUTTON_WIDTH, BUTTON_HEIGHT)
+                .bounds(screen.width / 2 - BUTTON_WIDTH / 2, rowY(row), BUTTON_WIDTH, BUTTON_HEIGHT)
                 .build();
         button.active = ready;
         screen.addTabWidget(button);
@@ -113,7 +134,7 @@ final class EyeAbilitiesTab implements MenuTab {
     }
 
     private int rowY(int row) {
-        return screen.contentTop() + row * ROW_GAP;
+        return screen.contentTop() + (row - scroll) * ROW_GAP;
     }
 
     /** Envia la intencion; la vista refrescada llegara por S2C y el contenedor reconstruira la pestaña. */
@@ -128,5 +149,7 @@ final class EyeAbilitiesTab implements MenuTab {
                     Component.translatable("screen.dojutsu.eye_abilities.none"),
                     screen.width / 2, screen.contentTop() + 20, 0xAAAAAA);
         }
+        screen.drawScrollBar(graphics, screen.width / 2 + BUTTON_WIDTH / 2 + 6, screen.contentTop(), visible * ROW_GAP - 4,
+                scroll, visible, total);
     }
 }

@@ -20,6 +20,12 @@ Para moverse o chocar usa espalda, frente o primera: con "camara:" Minecraft no 
 "SITIO nota" escribe donde esta cada jugador y cada criatura con la etiqueta v, en cualquier dimension, y el peor tick
 reciente del servidor. "MARCA dimension x y z" pone la marca de Kamui a mano.
 Con --dos, "ECHAR" desconecta al testigo; en una escena que empiece por "agachado" o "nadando" lo hace y a los 3 segundos vuelve a entrar.
+En una escena con "tsuku" o "vict_" en el nombre, registro.txt lleva una linea TRAZA por tick: posicion, vida, chakra y ticks atrapado.
+Con "salta" en el nombre se mantiene pulsado saltar. "PANTALLA full|reduced|off" cambia los efectos de pantalla del
+anfitrion y "CHAT FULL|HIDDEN" ensena su chat.
+"HAZ GOLPEA|USA|SUELTA|HUECO n|PON x y z|EMPIEZA x y z|ACABA x y z|OJO|INTERRUPTOR" manda esa accion al servidor sin pasar por
+el cliente, y "HAZ CLIC left|right", "HAZ MANTEN" y "HAZ DEJA" (clic derecho sin soltar) pasan por el. "MANOS nota" escribe que ha conseguido. "LECHE" es beberse una.
+"VENTANA ancho alto escala" cambia el tamano de la ventana y de la interfaz.
 Con "@8 tick freeze" se puede fotografiar un proyectil desde varios angulos en las escenas siguientes.
 
 Con --dos se abre ademas un segundo Minecraft ("Testigo") que entra en la partida del primero, y se guardan las fotos de
@@ -126,7 +132,7 @@ def main():
             texto = open(opciones, encoding="utf-8").read() if os.path.exists(opciones) else ""
             copias[opciones] = texto
             for k, v in {"soundCategory_master": "0.0", "fullscreen": "false", "fov": "0.0",
-                         "pauseOnLostFocus": "false", "guiScale": "2", "chatVisibility": "2"}.items():
+                         "pauseOnLostFocus": "false", "guiScale": "2", "tutorialStep": "none", "chatVisibility": "2"}.items():
                 texto = re.sub(r"(?m)^%s:.*\n?" % k, "", texto) + "%s:%s\n" % (k, v)
             open(opciones, "w", encoding="utf-8").write(texto)
             for ruta in plan.get("libres", []):  # el jutsu de verdad, pero sin coste, enfriamiento ni nivel de afinidad

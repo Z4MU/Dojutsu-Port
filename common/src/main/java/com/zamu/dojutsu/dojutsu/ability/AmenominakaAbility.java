@@ -5,6 +5,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
 import com.zamu.dojutsu.network.NinjaSync;
+import com.zamu.dojutsu.network.VictimViewPayload;
 import com.zamu.dojutsu.registry.ModSounds;
 import java.util.List;
 import java.util.Optional;
@@ -196,7 +197,7 @@ public final class AmenominakaAbility implements EyeAbility {
      * Arrastra al lanzador y a todos los jugadores en {@value #PULL_RADIUS} bloques al mismo punto de la
      * dimensión destino.
      */
-    private static void shift(ServerLevel from, ServerPlayer caster, ServerLevel target, Vec3 to) {
+    static void shift(ServerLevel from, ServerPlayer caster, ServerLevel target, Vec3 to) {
         // de la lista de jugadores, como @a: la busqueda por zona no ve a nadie en chunks a medio cargar (DJT-367)
         AABB area = new AABB(caster.position(), caster.position()).inflate(PULL_RADIUS);
         List<ServerPlayer> pulled = from.getPlayers(player -> player == caster
@@ -208,6 +209,7 @@ public final class AmenominakaAbility implements EyeAbility {
             if (target.dimension() == Level.NETHER) {
                 player.resetFallDistance(); // si no, quien iba cayendo se mata al pisar el suelo seguro
             }
+            VictimViewPayload.send(player, VictimViewPayload.Kind.TRAVEL); // el ojo de la frente llena la pantalla (DJT-397)
             // playsound dojutsu.rinne_sharingan.amenominaka player @s ~ ~ ~ 0.5 1 — el sonido propio ya estaba
             // registrado desde DJT-224 y era uno de los que nadie tocaba
             player.level().playSound(null, player.blockPosition(), ModSounds.AMENOMINAKA.get(),

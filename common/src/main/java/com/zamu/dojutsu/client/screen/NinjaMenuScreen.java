@@ -37,7 +37,7 @@ public final class NinjaMenuScreen extends Screen {
     private static final int TAB_BAR_HEIGHT = 22;
     private static final int TAB_TOP = 30;
     private static final int TAB_WIDTH = 90;
-    private static final int TAB_GAP = 2;
+    private static final int FOOTER_WIDTH = 100;
 
     private final List<MenuTab> tabs = List.of(new NinjaStatsTab(), new JutsuBookTab(), new EyeAbilitiesTab());
 
@@ -102,18 +102,34 @@ public final class NinjaMenuScreen extends Screen {
         }
         builtVersion = current().observedVersion();
         current().init(this);
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(this.width / 2 - 50, this.height - 28, 100, 20)
-                .build());
+        addFooterButton(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).build(), MenuLayout.CENTER);
+    }
+
+    /** Pone un boton en el pie, junto al de cerrar: {@link MenuLayout#LEFT} o {@link MenuLayout#RIGHT}. */
+    void addFooterButton(AbstractWidget button, int place) {
+        button.setX(MenuLayout.threeLeft(this.width, FOOTER_WIDTH, place));
+        button.setY(this.height - 28);
+        button.setWidth(MenuLayout.threeWide(this.width, FOOTER_WIDTH));
+        addRenderableWidget(button);
+    }
+
+    /** Barra a la derecha de una lista que no cabe entera: dice que hay mas y por donde se va. */
+    void drawScrollBar(GuiGraphics graphics, int x, int top, int height, int scroll, int visible, int total) {
+        if (total <= visible) {
+            return;
+        }
+        graphics.fill(x, top, x + 4, top + height, 0x80000000);
+        int thumb = Math.max(8, height * visible / total);
+        int y = top + (height - thumb) * scroll / (total - visible);
+        graphics.fill(x, y, x + 4, y + thumb, 0xFFC0C0C0);
     }
 
     private void buildTabBar() {
-        int total = tabs.size() * TAB_WIDTH + (tabs.size() - 1) * TAB_GAP;
-        int left = this.width / 2 - total / 2;
         for (int i = 0; i < tabs.size(); i++) {
             int index = i;
             Button button = Button.builder(tabs.get(i).title(), b -> switchTo(index))
-                    .bounds(left + i * (TAB_WIDTH + TAB_GAP), TAB_TOP, TAB_WIDTH, TAB_BAR_HEIGHT - 2)
+                    .bounds(MenuLayout.threeLeft(this.width, TAB_WIDTH, i), TAB_TOP, MenuLayout.threeWide(this.width, TAB_WIDTH),
+                            TAB_BAR_HEIGHT - 2)
                     .build();
             // La pestaña abierta queda inactiva: se ve cual es sin pintar un marco aparte, y de paso no se
             // puede reconstruir la pantalla pulsandola una y otra vez.

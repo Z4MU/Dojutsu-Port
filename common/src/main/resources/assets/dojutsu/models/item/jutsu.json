@@ -168,6 +168,7 @@
     { "predicate": { "custom_model_data": 3906 }, "model": "dojutsu:item/jutsu_3d/hinokagutsuchi" },
     { "predicate": { "custom_model_data": 3907 }, "model": "dojutsu:item/jutsu_3d/kamui_hole" },
     { "predicate": { "custom_model_data": 3908 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons" },
+    { "predicate": { "custom_model_data": 3909 }, "model": "dojutsu:item/jutsu_3d/genjutsu_tomoe" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },

@@ -11,6 +11,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EmpowermentState;
 import com.zamu.dojutsu.data.state.Skill;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock;
 import com.zamu.dojutsu.domain.event.SkillLevelChangedEvent;
 import com.zamu.dojutsu.domain.nature.NatureType;
 import com.zamu.dojutsu.domain.soah.SoahMode;
@@ -150,7 +151,7 @@ public final class SoahSealService implements PlayerTickSystem {
                 com.zamu.dojutsu.network.SoahSealPayload.TYPE,
                 com.zamu.dojutsu.network.SoahSealPayload.CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
-                    if (context.player() instanceof ServerPlayer player) {
+                    if (context.player() instanceof ServerPlayer player && TsukuyomiLock.canUseTechniques(player)) {
                         toggle(player, payload.sneaking());
                     }
                 }));

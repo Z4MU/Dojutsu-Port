@@ -6,13 +6,18 @@
   "mixins": [
     "EntityFireMixin",
     "FireBlockMixin",
-    "FoodDataMixin"
+    "FoodDataMixin",
+    "LivingEntityStillMixin"
   ],
   "client": [
     "client.BodyFlameMixin",
+    "client.FieldOfViewMixin",
+    "client.GenjutsuViewMixin",
     "client.HandRendererMixin",
+    "client.HandsMixin",
     "client.HeldItemLayerMixin",
     "client.HumanoidPoseMixin",
+    "client.KeyboardInputMixin",
     "client.ScreenFlameMixin"
   ],
   "injectors": {
