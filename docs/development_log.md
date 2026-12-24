@@ -9003,3 +9003,16 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - `JumpAmplifierTest` no deja usar Salto ni levitacion con 128 o mas en codigo ni en datos; falla con el codigo de antes.
 - Pruebas: `djt500_dos`, dos jugadores, NeoForge y Fabric, con el salto pulsado: suelo, borde, agua honda, charco, con Salto IV, slime, muerte,
   dimension y desconexion.
+
+## 2026-12-24 · DJT-407 — El abanico de Ice Spear
+
+El modelo sube en 4 ticks: un pincho de 7 bloques y ocho en abanico, hacia donde quedan los bloques. En el tick 6 se rompe en trozos y salen
+los 37 bloques a la vez; antes subian por capas entre el 1 y el 4, asi que la asfixia empieza unos ticks despues. La victima queda clavada desde el
+primer tick con `GroundedEffect.root` y, si algo la empuja, vuelve al centro al salir los bloques. A mas de 3 bloques no: se ha teletransportado.
+
+`"model"` en `cells` (`CellModel`) es la pieza, y vale para otras formas. Con techo bajo se para en el fotograma que cabe y se encoge lo que falte.
+`JutsuVisual.playOnce` pasa los fotogramas una vez y se queda en el ultimo. La cupula no cambia.
+
+Un cubo solo gira en un eje: las cuatro puas de las esquinas son lonchas escalonadas. `hornear.py` ya se puede usar sin Blockbench abierto.
+
+Escenas en `djt407`, vistas en los dos loaders.

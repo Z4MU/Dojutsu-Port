@@ -90,8 +90,9 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         poseStack.scale(scale, scale, scale);
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
-                frames.frame(visual.model(),
-                        visual.firstFrame() + visual.ordered(ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(),
+                frames.frame(visual.model(), visual.firstFrame() + visual.ordered(visual.playsOnce()
+                        ? ProjectileAnimation.onceFrameIndex(visual.tickCount, anim.frames(), anim.frameTicks())
+                        : ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(),
                                 anim.frames(), anim.frameTicks(), visual.introFrames(), visual.outroFrames()))),
                 ItemDisplayContext.GROUND, visual.usesWorldLight() ? visual.visibleLight(packedLight)
                         : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,

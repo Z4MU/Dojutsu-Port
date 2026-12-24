@@ -67,9 +67,9 @@ public final class StructureEffect implements JutsuEffect {
             CellStructure cells = params.cells().get();
             if (cells.needsTarget()) {
                 NearestTarget.of(level, caster, cells.targetRange())
-                        .ifPresent(victim -> cells.raiseUnder(level, victim, block));
+                        .ifPresent(victim -> cells.raiseUnder(level, jutsu.id(), victim, block));
             } else {
-                cells.raise(level, CellStructure.feetOf(caster).relative(facing, params.forward()), block, null);
+                cells.raise(level, jutsu.id(), CellStructure.feetOf(caster).relative(facing, params.forward()), block, null);
             }
             return;
         }

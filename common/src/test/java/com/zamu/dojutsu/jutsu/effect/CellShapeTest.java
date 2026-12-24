@@ -97,8 +97,6 @@ class CellShapeTest {
         assertTrue(IntStream.range(0, 7).allMatch(y -> spear.cells().contains(new CellShape.Cell(0, y, 0, false))));
         assertTrue(spear.cells().stream().allMatch(c -> Math.abs(c.x()) <= 2 && Math.abs(c.z()) <= 2));
         assertEquals(List.of(9, 9), List.of(spear.layer(0).size(), spear.layer(1).size()), "pies y cabeza rodeados");
-        assertEquals(List.of(1, 2, 2, 3, 3, 4, 4),
-                IntStream.range(0, 7).mapToObj(y -> spear.layerTick(y, 4)).toList());
     }
 
     private static StructureEffect.Params read(String jutsu) throws IOException {
@@ -113,7 +111,7 @@ class CellShapeTest {
         StructureEffect.Params read = read("ice_rock_dome");
         assertEquals("minecraft:packed_ice", read.block());
         assertEquals(0, read.forward());
-        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D), read.cells().orElseThrow());
+        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D, Optional.empty()), read.cells().orElseThrow());
         assertFalse(read.cells().orElseThrow().needsTarget());
     }
 
@@ -121,7 +119,8 @@ class CellShapeTest {
     void elPinchoSeLeeDelJson() throws IOException {
         StructureEffect.Params read = read("ice_spear");
         assertEquals("minecraft:packed_ice", read.block());
-        assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 4, 10.0D), read.cells().orElseThrow());
+        assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 6, 10.0D,
+                Optional.of(new CellModel(2.4F, 11.5F, List.of(2, 4, 6, 7), 3))), read.cells().orElseThrow());
         assertTrue(read.cells().orElseThrow().needsTarget());
     }
 

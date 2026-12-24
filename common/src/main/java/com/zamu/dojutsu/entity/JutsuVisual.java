@@ -155,6 +155,15 @@ public class JutsuVisual extends Entity {
         }
     }
 
+    /** Sus fotogramas salen una vez y se queda en el ultimo lo que le quede de vida (DJT-407). */
+    public void playOnce() {
+        put(tag -> tag.putBoolean("once", true));
+    }
+
+    public boolean playsOnce() {
+        return entityData.get(DATA_ANIMATION).getBoolean("once");
+    }
+
     /** Sus fotogramas salen del ultimo al primero: la misma tecnica, deshaciendose (DJT-379). */
     public void playBackwards() {
         put(tag -> tag.putBoolean("backwards", true));
