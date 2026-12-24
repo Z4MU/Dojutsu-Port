@@ -7990,3 +7990,13 @@ normal. Itachi, Obito, Shisui, Fugaku, Indra y Shin. Cierra DJT-381 a DJT-387 po
 
 Boton "Effects" en la pestana Ninja del menu: completo, reducido (35 %) o apagado. Se guarda en `config/dojutsu-screen.properties`. Solo
 cambia lo que se pinta en la pantalla de uno: la paralisis y el dano los lleva el servidor.
+
+## 2026-12-24 · DJT-389 — Tsukuyomi paraliza del todo y exige mirar (falta que el usuario vea las fotos)
+
+Coge a quien se mira, hasta 12 bloques, con medio bloque de margen y sin pared en medio. Sin objetivo no cobra ni gasta la espera, como antes.
+
+La paralisis es un estado nuevo, `dojutsu:tsukuyomi`, de 5 segundos: caduca solo, se va al morir y se quita al cambiar de dimension o
+desconectarse. La victima no anda, salta, nada, vuela ni conduce; si gira la cabeza, pega y usa objetos. En el aire cae en vertical, en el
+agua se hunde, y si monta un animal se paraliza tambien el animal. Como cualquier estado, la leche lo cura.
+
+Distinto del datapack, aprobado por el usuario: no ciega a los jugadores y dura la mitad. El dano sigue en un golpe de 6.

@@ -91,6 +91,7 @@ public final class DojutsuMod {
         ModItems.register();
         ModEntities.register();
         ModAttributes.register();
+        com.zamu.dojutsu.registry.ModEffects.register();
         ModSounds.register();
         ModParticles.register();
         ModDataComponents.register();

@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -17,13 +18,16 @@ import net.minecraft.world.phys.Vec3;
  */
 final class EyeAbilityEffects {
 
+    /** Bloques que se perdona al apuntar con la mirada. */
+    private static final double AIM_MARGIN = 0.5D;
+
     private EyeAbilityEffects() {
     }
 
     /** Entidades vivas alrededor de {@code center} (radio {@code radius}), excluyendo al dueno y armor stands. */
     static List<LivingEntity> livingAround(ServerLevel level, ServerPlayer owner, Vec3 center, double radius) {
         return level.getEntitiesOfClass(LivingEntity.class,
-                new net.minecraft.world.phys.AABB(center, center).inflate(radius),
+                new AABB(center, center).inflate(radius),
                 e -> e != owner && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand));
     }
 
@@ -40,6 +44,25 @@ final class EyeAbilityEffects {
     static Optional<LivingEntity> nearestLiving(ServerLevel level, ServerPlayer owner, Vec3 center, double radius) {
         return livingAround(level, owner, center, radius).stream()
                 .min(Comparator.comparingDouble(e -> e.position().distanceToSqr(center)));
+    }
+
+    /**
+     * A quien esta mirando quien lanza (DJT-389): dentro del alcance, casi en el centro de su vista y sin pared por medio.
+     * Si hay varios, el mas centrado.
+     */
+    static Optional<LivingEntity> lookedAt(ServerLevel level, ServerPlayer caster, double range) {
+        Vec3 eyes = caster.getEyePosition();
+        Vec3 look = caster.getLookAngle();
+        return livingAround(level, caster, eyes, range).stream()
+                .filter(e -> isAimedAt(eyes, look, e.getBoundingBox(), range) && caster.hasLineOfSight(e))
+                .min(Comparator.comparingDouble(e -> -look.dot(e.getBoundingBox().getCenter().subtract(eyes).normalize())));
+    }
+
+    /** Si la mirada pasa por la caja, con medio bloque de margen, y la caja esta delante. */
+    static boolean isAimedAt(Vec3 eyes, Vec3 look, AABB box, double range) {
+        AABB target = box.inflate(AIM_MARGIN);
+        return look.dot(box.getCenter().subtract(eyes)) > 0.0D
+                && (target.contains(eyes) || target.clip(eyes, eyes.add(look.scale(range))).isPresent());
     }
 
     /** Vector unitario horizontal (con una componente vertical fija) de {@code from} hacia {@code to}. */

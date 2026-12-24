@@ -311,6 +311,7 @@ public final class DojutsuLifecycle {
     }
 
     private static void onQuit(ServerPlayer player) {
+        com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // nadie vuelve paralizado (DJT-389)
         com.zamu.dojutsu.dojutsu.EyeLookService.forget(player); // los demas olvidan su ojo (F11/DJT-248)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.stopAll(player); // y sus auras (F11/DJT-249)
         MenuActionHandler.forget(player.getUUID()); // libera el estado anti-spam del menu
@@ -340,6 +341,7 @@ public final class DojutsuLifecycle {
     }
 
     private static void onChangeDimension(ServerPlayer player, ResourceKey<Level> from, ResourceKey<Level> to) {
+        com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // otra dimension corta el genjutsu (DJT-389)
         NinjaSync.sendFull(player); // re-sync completo tras cambiar de dimension
     }
 

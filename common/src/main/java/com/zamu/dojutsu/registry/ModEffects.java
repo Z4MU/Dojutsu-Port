@@ -1,0 +1,33 @@
+package com.zamu.dojutsu.registry;
+
+import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect;
+import com.zamu.dojutsu.platform.PlatformServices;
+import com.zamu.dojutsu.platform.Registrar;
+import com.zamu.dojutsu.platform.RegistryEntry;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffect;
+
+/** Registro de estados del mod (los "efectos" de Minecraft). */
+public final class ModEffects {
+
+    private static final Registrar<MobEffect> EFFECTS = PlatformServices.REGISTRAR.create(Registries.MOB_EFFECT);
+
+    private static final RegistryEntry<MobEffect> TSUKUYOMI =
+            EFFECTS.register(DojutsuMod.id("tsukuyomi"), TsukuyomiEffect::new);
+
+    private ModEffects() {
+    }
+
+    /** Estar atrapado en Tsukuyomi (DJT-389). */
+    public static Holder<MobEffect> tsukuyomi() {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(TSUKUYOMI.get());
+    }
+
+    /** Confirma el registro. Llamar durante la inicializacion del mod. */
+    public static void register() {
+        EFFECTS.commit();
+    }
+}
