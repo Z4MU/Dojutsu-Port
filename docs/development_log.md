@@ -7637,3 +7637,8 @@ consta, el de Sasuke.
 
 `EyeFx` manda las partículas jugador a jugador y se calla las que caerían pegadas a sus ojos; lo usan DJT-356 a DJT-360.
 Escenas: `tools/pruebas/djt356.json` y, con dos jugadores, `djt356_dos.json`.
+
+## 2026-12-24 · DJT-357 — Shinra Tensei levanta el suelo en vez de estallar
+
+Un anillo de trozos del bloque pisado y rayas de aire, de dentro afuera en 0.3 segundos. Sustituye a ocho explosiones. El empuje, el daño
+y el radio no cambian, y no rompe terreno.
