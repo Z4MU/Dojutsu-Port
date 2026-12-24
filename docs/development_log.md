@@ -7722,7 +7722,8 @@ final el anillo se rompe y sale hacia fuera. Se queda en el punto de salida. Mod
 - **Desvío del datapack, decidido por el usuario:** la caída lenta dura hasta tocar el suelo (`effectsUntilLanding`, DJT-344), no 3 s.
   Con 3 s, tres impulsos seguidos quitaban 11 de vida y cuatro mataban.
 
-El dibujo, visto y aprobado por el usuario. **Pendiente:** ver en partida la caída hasta el suelo (`tools/pruebas/djt269.json`).
+Probado y aprobado por el usuario. La caída hasta el suelo, medida en los dos loaders (`tools/pruebas/djt269.json`): de 1 a 5 impulsos
+se aterriza con la vida entera y sin el efecto. **Cerrado.**
 
 ## 2026-12-23 · DJT-267 — Vacuum Wave, un corte de aire que da la vuelta
 

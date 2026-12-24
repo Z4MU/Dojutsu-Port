@@ -1,6 +1,8 @@
 CHECKLIST DE PRUEBAS - DJT-269 (Propelling Winds)
 ===========================================
 
+ESTADO: CERRADO. Aprobado por el usuario; la caida (puntos 5 y 7), medida en los dos loaders con 1 a 5 impulsos.
+
 Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
 
 PREPARACION
