@@ -8192,6 +8192,22 @@ A petición del usuario. Comprobado en `rock_gun/run` y `summon`: 6 de daño (`i
 mientras vuela, sin pararse en ellos. Antes hacía 7 a uno solo y se paraba. Su duración también sale de la afinidad
 (`earth_check`), así que lleva `lifetimeByAffinity`: con poca afinidad de tierra llega a una quinta parte de antes.
 
+## 2026-12-23 · DJT-265 — Wind Mode, viento en las piernas
+
+Dos arcos abiertos que giran alrededor de las piernas, blancos con las puntas verdes. 17 planos, modelo 3400. No existe en el anime;
+del modo de rayo del Raikage sale la idea de las cintas y de Mitsuki el trazo (ficha 3.13). Aspecto aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario:** como el datapack. Velocidad 11 y salto 6 durante 7 s (antes 2 y 2 durante 30 s),
+  140 ticks entre usos (antes 400) y 120 de chakra (antes 100). Si cuesta controlarlo, se bajará la velocidad.
+- **Nada por encima de la cadera:** es de velocidad. El torso y el verde dominante se guardan para Wind Cloak (DJT-266), que no
+  debe llevar cintas en las piernas.
+- **Arcos de 225 y 157 grados, a distinto radio:** iguales y con las aberturas enfrentadas parecían un hula-hop.
+- **Velo, núcleo fino y rendijas que corren a lo largo:** macizas, las cintas parecían una bufanda.
+- **Primera persona:** el modelo no se dibuja; `firstPersonDensity` y `firstPersonMoving` (DJT-338) sueltan unas pocas partículas.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
+opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensancharlo.
+
 ## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
 
 En el porte teletransportaba. Familia nueva `tunnel`: hueco de 3x3 hacia donde se mira, 2 bloques de fondo y 3 desde 200 de

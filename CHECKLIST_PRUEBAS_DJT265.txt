@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-265 (Wind Mode)
+==========================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast wind_mode      (7 segundos entre usos)
+
+  [ ] 1  Con F5: dos arcos de viento giran alrededor de las piernas, blancos con las puntas verdes. Nada sobre la cadera.
+  [ ] 2  Se ven las piernas a traves. Parecen viento, no una cuerda ni un aro.
+  [ ] 3  De lejos (12 bloques) se siguen viendo sobre hierba y sobre nieve.
+  [ ] 4  Corres y saltas muchisimo mas. Di si cuesta controlarlo: se puede bajar.
+  [ ] 5  Dura 7 segundos: los arcos, la velocidad y el salto se acaban a la vez.
+  [ ] 6  Cuesta 120 de chakra y no deja relanzar hasta pasados 7 segundos.
+  [ ] 7  En primera persona no se ven los arcos. Al moverte salen unas pocas particulas bajo la vista; quieto, no.
+  [ ] 8  Anda, salta, gira y agachate: los arcos te siguen.
+  [ ] 9  Con una armadura puesta: se ven las dos cosas sin parpadeos.
+  [ ] 10 Con otro jugador: ve los arcos en ti, y no en el.
