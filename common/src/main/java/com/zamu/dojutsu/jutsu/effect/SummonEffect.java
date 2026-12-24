@@ -49,6 +49,7 @@ public final class SummonEffect implements JutsuEffect {
         summoned.setYHeadRot(caster.getYRot());
         summoned.setYBodyRot(caster.getYRot());
         if (summoned instanceof EarthGolemEntity golem) {
+            golem.setCreator(caster);
             golem.startRising();
         }
         level.addFreshEntity(summoned);

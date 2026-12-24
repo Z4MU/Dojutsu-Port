@@ -7514,3 +7514,8 @@ Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas 
   solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
   proposito.**
 - Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
+
+## 2026-12-23 · DJT-335 — El golem de tierra no ataca a quien lo crea
+
+A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
+(se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
