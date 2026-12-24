@@ -8076,3 +8076,5 @@ investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, mano
   giro de `IronGolemModel` para usar sus animaciones. Textura de 256 x 256 en `textures/entity/earth_golem.png`.
 - La textura va sin luz pintada: a las entidades las ilumina el juego.
 - Falta el código: la entidad, su renderer y la salida del suelo.
+
+**Cerrado (2026-12-23):** el usuario lo probó en partida y lo aprueba. Escenas en `tools/pruebas/djt294.json`.
