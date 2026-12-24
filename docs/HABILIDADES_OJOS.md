@@ -1,6 +1,6 @@
 # Habilidades oculares: Sharingan, Mangekyō, Rinnegan y Rinne-Sharingan
 
-> **Tandas 0 y 1 hechas (DJT-350 a DJT-360).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
+> **Tandas 0 y 1 hechas (DJT-350 a DJT-360); tanda 2 en borrador (DJT-361 a DJT-365).** Las fichas y §2 describen el mod **antes** de ellas; lo ya arreglado está en «Ticket».
 > Inventario del 2026-12-23, rama `arte-ojos`. Tickets reservados: DJT-350 a DJT-389.
 > **Aprobado el 2026-12-23:** las tandas 0 y 1, y el resto de decisiones de §9.
 > El datapack es la fuente de verdad del comportamiento. Las propuestas del investigador se apoyan en cómo es en Naruto.
@@ -349,7 +349,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** modelo desde cero: bola de 7 capas con la cima rota, unas 22 cajas. La cara de abajo es la que se ve: cuencos casi negros separados por aristas claras. Media.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (cascotes) ✅
+- **Ticket:** DJT-359 (cascotes) ✅; DJT-361 (borrador, sin aprobar)
 
 ### M7 · Hinokagutsuchi (`hinokagutsuchi`) — Indra
 
@@ -430,7 +430,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (haz dorado) ✅
+- **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 (borrador, sin aprobar)
 
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
@@ -455,7 +455,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (metal) ✅
+- **Ticket:** DJT-359 (metal) ✅; DJT-363 (borrador, sin aprobar)
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
@@ -479,7 +479,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (espiral) ✅
+- **Ticket:** DJT-359 (espiral) ✅; DJT-365 (borrador, sin aprobar)
 
 ### M12 · Susanoo (`susanoo`) — todos los Mangekyō
 
@@ -709,7 +709,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 (borrador, sin aprobar)
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -927,3 +927,5 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-23 | Usuario, transmitido por el hub | todas | «sí a todo, solo quita el arte, los sonidos dejalos por el momento esos seran para otra etapa». Ver §9 |
 | 2026-12-24 | Investigador | M12, orden | Los sonidos se quedan por ahora y el Susanoo en 3D pasa al final. No copiar las estructuras de bloques es criterio suyo, no norma del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 0 | Probada en el juego: «ya lo probe me gusta». Paso a la tanda 1 |
+| 2026-12-24 | Usuario, transmitido por el hub | tanda 1 | «vi las priebas asi que pasa al siguiente punto». Ha visto las fotos, no la ha probado en partida. Paso a los borradores de la tanda 2 |
+| 2026-12-24 | Investigador | M6, M9, M10, M11, R6 | Corrige las hojas de Shin (sin mango, dos puntas y agujeros) y propone las columnas fijas sobre la víctima. Aplicado en los borradores |
