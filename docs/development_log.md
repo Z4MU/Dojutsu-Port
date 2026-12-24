@@ -7524,3 +7524,10 @@ A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien 
 
 A peticion del usuario. Pasos, golpes, danos y muerte usan sonidos de piedra, mas graves; los del datapack eran los del golem de
 hierro. Falta que el usuario los oiga.
+
+## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
+
+En el porte teletransportaba. Familia nueva `tunnel`: hueco de 3x3 hacia donde se mira, 2 bloques de fondo y 3 desde 200 de
+afinidad (los 400 y 800 del datapack, entre cuatro). Sin modelo: grietas de Minecraft, trozos de cada bloque y polvo en la boca.
+Se aparta del datapack, por decision del usuario, en tres cosas: empieza a ras de los pies, no rompe lo irrompible y respeta los
+bloques que guardan cosas. Tambien respeta la zona protegida del punto de aparicion.
