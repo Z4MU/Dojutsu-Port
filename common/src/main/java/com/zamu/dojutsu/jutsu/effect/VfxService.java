@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -71,7 +72,9 @@ public final class VfxService {
 
     /** Lo mismo, solo el modelo: para repetirlo. */
     static void placeOver(ServerLevel level, JutsuEntry jutsu, LivingEntity caster) {
-        place(level, jutsu, caster.position(), caster.getYHeadRot(), caster);
+        // La altura esta pensada para alguien de pie: nadando o agachado, la cara queda mas abajo (DJT-330)
+        double lower = caster.getEyeHeight(Pose.STANDING) - caster.getEyeHeight();
+        place(level, jutsu, caster.position().subtract(0.0D, lower, 0.0D), caster.getYHeadRot(), caster);
     }
 
     /** Por cuanto agrandar un modelo hecho para un jugador; nunca lo encoge, y al dragon del End no lo cubre. */
