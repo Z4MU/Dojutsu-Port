@@ -8346,6 +8346,18 @@ prueba con dos jugadores cómo lo ve la víctima en primera persona.
 `"vfxRandomYaw": true`, con `"vfxOn": "targets"`: el modelo de cada victima sale girado a su manera, para que no se confundan cuando
 estan juntas. Lo pide Tiger Scissors (DJT-296).
 
+## 2026-12-23 · DJT-268 — Wind Instantaneous Body, un remolino que te lleva
+
+Tres cintas en cono con puntas verdes finas. Al salir se estrechan y suben (5 fotogramas, 10 ticks); al llegar bajan, se abren contra
+el suelo y se rompen en tres trozos (`arrivalFrames` 4, 8 ticks). Modelos 3316 y 13161 a 13168, una sola textura. No hay versión de
+viento en el canon: es propuesta del investigador (ficha 3.10). Segundo borrador, aprobado por el usuario.
+
+- **El primero parecía un barril:** ahora baja de 0,75 a 0,25 bloques de radio, con huecos entre las cintas. Sin hojas, que son de la aldea.
+- **Cómo se juega, sin cambios.** `vfxParticle` pasa de nube a `small_gust`: 140 nubes opacas habrían tapado el modelo.
+- `tools/modelos/viento.py`: piezas comunes de DJT-267, 268 y 269.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt268.json`), sobre todo en la nieve, donde las cintas son finas.
+
 ## 2026-12-23 · DJT-341 — Un buff que sube de golpe
 
 `"riseBlocks": N` en la familia `buff`: sube N bloques al lanzar, como el `tp ~ ~10 ~` de Propelling Winds (DJT-269). Se aparta del
@@ -8360,3 +8372,31 @@ Para Vacuum Wave (DJT-267), en la familia `area`:
 - **`"vfxTarget": {"frames", "frameTicks", "scale"}`:** otro modelo a los pies de cada víctima, con los fotogramas que siguen a los del
   primero.
 - **`launchY` también para bajo los techos** (`Lift`, DJT-341): metida en los bloques, la víctima se asfixiaba en una técnica sin daño.
+
+## 2026-12-23 · DJT-269 — Propelling Winds, un impulso hacia arriba
+
+Un anillo denso a ras de suelo con el borde en jirones, dos aros finos a trozos y un chorro corto. Cinco fotogramas en 10 ticks: al
+final el anillo se rompe y sale hacia fuera. Se queda en el punto de salida. Modelos 3307 y 13071 a 13074. La guía es Boruto Stream
+(ficha 3.8). Segundo borrador, aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario: como el datapack.** Sube 10 bloques de golpe (`riseBlocks`, DJT-341), caída lenta 3 s y 20
+  ticks entre usos. Antes: salto 4 y caída lenta 6 s, 100 ticks. Con el sonido que faltaba.
+- **Se aparta del datapack** en que para bajo los techos. Se puede encadenar en el aire, como allí.
+- La caída lenta dura 3 s: si se encadenan varios, el final de la caída es normal y puede quitar vida. El datapack hace lo mismo.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt269.json`).
+
+## 2026-12-23 · DJT-267 — Vacuum Wave, un corte de aire que da la vuelta
+
+Una sola cuchilla desigual que gira una vuelta mientras crece hasta los 10 bloques: cabeza ancha y blanca, cola que se apaga y 140
+grados vacíos. En cada víctima, cinco rayas desiguales que suben tras ella. Modelos 3345 y 13451 a 13455 (cuchilla), 13456 a 13458
+(víctima). Sale de Danzō en Shippūden 199 (ficha 3.11). Segundo borrador, aprobado por el usuario.
+
+- **Con la vuelta entera visible parecía un aro.** Vacía en parte se lee como barrido.
+- **Vista por dentro era una barra plana:** debería ir inclinada, pero cada pieza solo gira en un eje. Lo imitan dos cantos
+  escalonados, el de dentro más bajo y gris azulado, que también la hace visible en la nieve.
+- **Cómo se juega, a elección del usuario:** sin daño, como el datapack, pero cada víctima sube cuando le llega el filo (`vfxWave` y
+  `vfxTarget`, DJT-342). En el datapack subían todas a la vez. Con el sonido que faltaba.
+- Un test comprueba que el filo acaba en el borde del área: si se cambia la escala o el radio, dejarían de coincidir.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt267.json`), sobre todo que el giro vaya suave.

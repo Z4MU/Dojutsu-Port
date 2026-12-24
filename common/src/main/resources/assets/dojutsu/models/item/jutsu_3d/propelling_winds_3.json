@@ -1,0 +1,81 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/propelling_winds",
+		"particle": "dojutsu:item/jutsu_3d/propelling_winds"
+	},
+	"elements": [
+		{
+			"name": "anillo_0",
+			"from": [-12.75, 9.4, -12.75],
+			"to": [28.75, 9.4, 28.75],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [4, 0, 8.75, 4.75], "texture": "#0"},
+				"down": {"uv": [4, 4.75, 8.75, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chorro_0",
+			"from": [4, 8, 8],
+			"to": [12, 32, 8],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [12.875, 8.125, 11.875, 11.125], "texture": "#0"},
+				"south": {"uv": [11.875, 8.125, 12.875, 11.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chorro_90",
+			"from": [8, 8, 4],
+			"to": [8, 32, 12],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [11.875, 8.125, 12.875, 11.125], "texture": "#0"},
+				"west": {"uv": [12.875, 8.125, 11.875, 11.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chorro_45",
+			"from": [4, 8, 8],
+			"to": [12, 32, 8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [12.875, 8.125, 11.875, 11.125], "texture": "#0"},
+				"south": {"uv": [11.875, 8.125, 12.875, 11.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "chorro_135",
+			"from": [8, 8, 4],
+			"to": [8, 32, 12],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [11.875, 8.125, 12.875, 11.125], "texture": "#0"},
+				"west": {"uv": [12.875, 8.125, 11.875, 11.125], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "anillo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "chorro",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1, 2, 3, 4]
+		}
+	]
+}

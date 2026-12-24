@@ -1,0 +1,24 @@
+CHECKLIST DE PRUEBAS - DJT-268 (Wind Instantaneous Body)
+===========================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast wind_instantaneous_body      (30 segundos entre usos)
+
+  [ ] 1  Al irte (que lo mire otro jugador): tres cintas de viento que giran, se estrechan y se van hacia arriba.
+  [ ] 2  Al llegar, con F5: el remolino baja, se abre contra el suelo y se deshace en tres trozos.
+  [ ] 3  La salida se lee como un cono, no como un barril.
+  [ ] 4  Las particulas no tapan el remolino.
+  [ ] 5  Se distingue de Wind Mode y de los teletransportes de tierra, agua, rayo y fuego.
+  [ ] 6  En primera persona, al llegar, el modelo no te tapa la vista.
+  [ ] 7  Se ve en la nieve, de noche y de dia.
+  [ ] 8  Como siempre: saltas hasta 60 bloques, cuesta 80 de chakra y suena.
+  [ ] 9  No deja usar ninguno de los cinco teletransportes hasta pasados 30 segundos.

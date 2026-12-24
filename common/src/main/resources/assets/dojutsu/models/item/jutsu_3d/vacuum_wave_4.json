@@ -1,0 +1,41 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/vacuum_wave",
+		"particle": "dojutsu:item/jutsu_3d/vacuum_wave"
+	},
+	"elements": [
+		{
+			"name": "raya_0",
+			"from": [5.5, 8, 8],
+			"to": [10.5, 30, 8],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [9.875, 9.375, 9.375, 12.125], "texture": "#0"},
+				"south": {"uv": [9.375, 9.375, 9.875, 12.125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "raya_1",
+			"from": [5.5, 8, 8],
+			"to": [10.5, 30, 8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [10.375, 9.375, 9.875, 12.125], "texture": "#0"},
+				"south": {"uv": [9.875, 9.375, 10.375, 12.125], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "raya",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		}
+	]
+}

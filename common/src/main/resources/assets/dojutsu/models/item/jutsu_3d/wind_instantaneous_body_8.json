@@ -1,0 +1,165 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/wind_instantaneous_body",
+		"particle": "dojutsu:item/jutsu_3d/wind_instantaneous_body"
+	},
+	"elements": [
+		{
+			"name": "cinta0_00",
+			"from": [5.81196, 8, 19],
+			"to": [10.18804, 9.5, 19],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0.5, 12.75, 0, 13.75], "texture": "#0"},
+				"south": {"uv": [0, 12.75, 0.5, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta0_01",
+			"from": [5.81196, 8, 19],
+			"to": [10.18804, 9.5, 19],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [1, 12.75, 0.5, 13.75], "texture": "#0"},
+				"south": {"uv": [0.5, 12.75, 1, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta0_02",
+			"from": [19, 8, 5.81196],
+			"to": [19, 9.5, 10.18804],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [1, 12.75, 1.5, 13.75], "texture": "#0"},
+				"west": {"uv": [1.5, 12.75, 1, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta0_03",
+			"from": [19, 8, 5.81196],
+			"to": [19, 9.5, 10.18804],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [1.5, 12.75, 2, 13.75], "texture": "#0"},
+				"west": {"uv": [2, 12.75, 1.5, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta1_00",
+			"from": [19, 8, 5.81196],
+			"to": [19, 9.5, 10.18804],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [8, 12.75, 8.5, 13.75], "texture": "#0"},
+				"west": {"uv": [8.5, 12.75, 8, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta1_01",
+			"from": [5.81196, 8, -3],
+			"to": [10.18804, 9.5, -3],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [8.5, 12.75, 9, 13.75], "texture": "#0"},
+				"south": {"uv": [9, 12.75, 8.5, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta1_02",
+			"from": [5.81196, 8, -3],
+			"to": [10.18804, 9.5, -3],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [9, 12.75, 9.5, 13.75], "texture": "#0"},
+				"south": {"uv": [9.5, 12.75, 9, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta1_03",
+			"from": [5.81196, 8, -3],
+			"to": [10.18804, 9.5, -3],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [9.5, 12.75, 10, 13.75], "texture": "#0"},
+				"south": {"uv": [10, 12.75, 9.5, 13.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta2_00",
+			"from": [-3, 8, 5.81196],
+			"to": [-3, 9.5, 10.18804],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [0.5, 13.8125, 0, 14.8125], "texture": "#0"},
+				"west": {"uv": [0, 13.8125, 0.5, 14.8125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta2_01",
+			"from": [-3, 8, 5.81196],
+			"to": [-3, 9.5, 10.18804],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [1, 13.8125, 0.5, 14.8125], "texture": "#0"},
+				"west": {"uv": [0.5, 13.8125, 1, 14.8125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta2_02",
+			"from": [-3, 8, 5.81196],
+			"to": [-3, 9.5, 10.18804],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [1.5, 13.8125, 1, 14.8125], "texture": "#0"},
+				"west": {"uv": [1, 13.8125, 1.5, 14.8125], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cinta2_03",
+			"from": [5.81196, 8, 19],
+			"to": [10.18804, 9.5, 19],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [2, 13.8125, 1.5, 14.8125], "texture": "#0"},
+				"south": {"uv": [1.5, 13.8125, 2, 14.8125], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "cinta0",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		},
+		{
+			"name": "cinta1",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [4, 5, 6, 7]
+		},
+		{
+			"name": "cinta2",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [8, 9, 10, 11]
+		}
+	]
+}

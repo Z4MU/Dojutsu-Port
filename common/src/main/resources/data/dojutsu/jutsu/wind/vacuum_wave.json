@@ -8,6 +8,13 @@
   "effectParams": {
     "radius": 10.0,
     "launchY": 8.0,
-    "effects": [ { "id": "minecraft:slow_falling", "seconds": 6, "amplifier": 8 } ]
+    "effects": [ { "id": "minecraft:slow_falling", "seconds": 6, "amplifier": 8 } ],
+    "sound": "minecraft:block.redstone_torch.burnout", "soundSource": "player",
+    "soundVolume": 0.8, "soundPitch": 0.0, "soundRange": 8.0,
+    "vfxCount": 0,
+    "vfxModel3d": true, "vfxModelScale": 6.81, "vfxModelOffsetY": 1.15, "vfxLifetimeTicks": 12, "vfxGrow": false,
+    "vfxWave": { "from": 0.15, "ticks": 9 },
+    "vfxTarget": { "frames": 3, "frameTicks": 2, "scale": 4.0 },
+    "animation": { "spin": -40, "pulseAmplitude": 0, "frames": 6, "frameTicks": 2 }
   }
 }

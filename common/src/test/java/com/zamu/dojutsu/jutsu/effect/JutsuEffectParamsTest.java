@@ -6,7 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -136,6 +139,32 @@ class JutsuEffectParamsTest {
         assertEquals("minecraft:slow_falling", p.effects().get(0).id());
         assertEquals(6, p.effects().get(0).seconds());
         assertEquals(8, p.effects().get(0).amplifier());
+    }
+
+    @Test
+    void propellingWindsCoincideConElDatapack() {
+        BuffEffect.Params p = BuffEffect.Params.parse(effectParams("wind/propelling_winds"));
+        assertEquals(10.0D, p.riseBlocks());   // tp @s ~ ~10 ~
+        assertEquals(List.of(new MobEffectSpec("minecraft:slow_falling", 3, 0)), p.effects());
+    }
+
+    /** La onda golpea cuando el filo llega: dibujo y radio tienen que acabar en el mismo sitio (DJT-267). */
+    @Test
+    void elFiloDeVacuumWaveAcabaEnElBordeDelArea() throws IOException {
+        JsonObject json = effectParams("wind/vacuum_wave");
+        try (InputStream in = getClass().getResourceAsStream("/assets/dojutsu/models/item/jutsu_3d/vacuum_wave.json")) {
+            double reach = 0.0D;
+            for (JsonElement piece : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))
+                    .getAsJsonObject().getAsJsonArray("elements")) {
+                if (piece.getAsJsonObject().get("name").getAsString().startsWith("canto")) {
+                    reach = Math.max(reach, piece.getAsJsonObject().getAsJsonArray("to").get(2).getAsDouble() - 8.0D);
+                }
+            }
+            assertEquals(json.get("radius").getAsDouble(), reach / 16.0D * json.get("vfxModelScale").getAsDouble(), 0.25D);
+        }
+        int own = json.getAsJsonObject("animation").get("frames").getAsInt();
+        int onTarget = json.getAsJsonObject("vfxTarget").get("frames").getAsInt();
+        assertTrue(own + onTarget <= com.zamu.dojutsu.entity.ProjectileAnimationSpec.MAX_FRAMES);
     }
 
     @Test

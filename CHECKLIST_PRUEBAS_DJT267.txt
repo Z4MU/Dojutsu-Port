@@ -1,0 +1,26 @@
+CHECKLIST DE PRUEBAS - DJT-267 (Vacuum Wave)
+===========================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast vacuum_wave      (15 segundos entre usos)
+
+  [ ] 1  Hace falta alguien a menos de 10 bloques; si no, no gasta chakra.
+  [ ] 2  Una cuchilla de viento da una vuelta a tu alrededor mientras crece hasta 10 bloques.
+  [ ] 3  Parece un corte que barre, con la cabeza brillante: ni un aro cerrado ni una onda de sonido.
+  [ ] 4  El giro y el crecimiento van suaves, sin saltos.
+  [ ] 5  En primera persona ves pasar el filo de izquierda a derecha y alejarse, sin taparte la vista.
+  [ ] 6  Cada victima sale por los aires cuando le llega el filo: primero las de cerca, luego las de lejos.
+  [ ] 7  A sus pies quedan unas pocas rayas que suben detras de ella.
+  [ ] 8  Suben 8 bloques, caen despacio 6 segundos y no pierden vida.
+  [ ] 9  Bajo un techo, la victima para justo debajo y no se asfixia.
+  [ ] 10 Suena en cada victima. Cuesta 70 de chakra y pide 70 de afinidad.
+  [ ] 11 Se ve en la nieve, de noche y de lejos.
