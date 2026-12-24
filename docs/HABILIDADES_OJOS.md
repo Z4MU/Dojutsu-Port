@@ -201,9 +201,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 |---|---|---|
 | Chakra / fatiga | 40 / 10 | 40 / 10, **solo si acierta** |
 | Espera | 100 propia (DJT-366) | 100 propia + 20 común |
-| Alcance | 20 bloques | llama que avanza 1.2 bloques por tick; prende a quien pase a 3 bloques |
+| Alcance | 20 bloques | unos 8, más 3 alrededor: avanza 1.2 por tick y prende a **todos** los que roce; el agua la para |
 | Duración | 200 ticks, en el suelo | 300 ticks, **pegada a la víctima** |
-| Daño | 2 por golpe, unos 20 golpes si no sales | 6 cada 20 ticks: hasta unos 90 |
+| Daño | 2 por golpe, unos 20 golpes si no sales | 6 cada 20 ticks: 15 golpes, 90. La armadura no lo frena |
 
 - **Se ve hoy:** 10 partículas negras por tick en un punto fijo.
 - **Se oye hoy:** Nada. El código dice que el original es mudo, pero **es un error**: el sonido del Mangekyō está en `sasuke/cost`.
@@ -231,7 +231,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 |---|---|---|
 | Chakra / fatiga | 20 / 10 | 20 / 10, **solo si apaga algo** |
 | Espera | 100 ticks | 100 |
-| Alcance | 60 bloques, radio 3 | 1 bloque por tick, radio 3 |
+| Alcance | 60 bloques, radio 3 | 12 bloques por tick, unos 70 en total, radio 3 al final de cada tick |
 | Daño | 0 | 0 |
 
 - **Se ve hoy:** **bola de nieve** y nubes blancas.
@@ -933,3 +933,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M3, M12, RS1 | «sí, haz las tres»: esperas de Amaterasu y Tsukuyomi (DJT-366), sitio seguro en el Nether (DJT-367) y Susanoo que se apaga sin su ojo (DJT-368) |
 | 2026-12-24 | Usuario, transmitido por el hub | M6, M9, M10, M11, R6 | «sí a todo, retoca las hojas de Shin». Visto bueno **por fotos** al meteorito, al misil, a las columnas y a Phase Shift. Falta probarlos en partida: siguen sin cerrar |
 | 2026-12-24 | Usuario, transmitido por el hub | tanda 2, M1, M3, M12, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `ebfec23`. Cierra DJT-361 a DJT-368 |
+| 2026-12-24 | Investigador | M1, M2, M7 | Respuesta para la tanda 3. Amaterasu, pegada y en manchas; al apagarse mengua en su sitio con vapor blanco; Hinokagutsuchi, esfera de trazos cortos. Corrige dos cosas suyas: que las llamas vuelvan al ojo era idea propia, y la bola del anime recubre la esfera de Asura. Comparten lengua Amaterasu, el apagado y el rastro; la bola lleva textura propia. Sin decisión del usuario |
