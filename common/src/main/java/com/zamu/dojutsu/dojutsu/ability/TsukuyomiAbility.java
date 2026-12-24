@@ -23,6 +23,7 @@ public final class TsukuyomiAbility implements EyeAbility {
 
     private static final int CHAKRA_COST = 100;
     private static final int STRAIN_COST = 30;
+    private static final int COOLDOWN_TICKS = 600; // tsukuyomi/cost: d.mangekyo_time 600 (DJT-366)
     private static final double RANGE = 12.0;
     private static final int DURATION_TICKS = 60; // 3 s de genjutsu
 
@@ -34,6 +35,12 @@ public final class TsukuyomiAbility implements EyeAbility {
     @Override
     public int strainCost() {
         return STRAIN_COST;
+    }
+
+    /** Solo empieza si habia a quien atrapar: sin objetivo, {@link #canApply} corta antes. */
+    @Override
+    public int cooldownTicks() {
+        return COOLDOWN_TICKS;
     }
 
     /** Sin nadie a quien atrapar no se cobra: en el datapack el coste sale al acertar (DJT-354). */

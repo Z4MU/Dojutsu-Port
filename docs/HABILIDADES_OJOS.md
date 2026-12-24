@@ -200,7 +200,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 40 / 10 | 40 / 10, **solo si acierta** |
-| Espera | **ninguna** | 100 propia + 20 común |
+| Espera | 100 propia (DJT-366) | 100 propia + 20 común |
 | Alcance | 20 bloques | llama que avanza 1.2 bloques por tick; prende a quien pase a 3 bloques |
 | Duración | 200 ticks, en el suelo | 300 ticks, **pegada a la víctima** |
 | Daño | 2 por golpe, unos 20 golpes si no sales | 6 cada 20 ticks: hasta unos 90 |
@@ -255,7 +255,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 100 / 30 | 100 / 30, **solo si acierta** |
-| Espera | **ninguna** | 600 ticks |
+| Espera | 600, solo para Tsukuyomi (DJT-366) | 600, para **todo el Mangekyō** |
 | Duración | 60 ticks | 200 |
 | Daño | 6, una vez | 6 cada 40 ticks: unos 30 |
 | Parálisis | lentitud V: aún se mueve | total |
@@ -264,7 +264,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Se ve hoy:** 40 partículas moradas de bruja, una vez.
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** el original echa tinta negra los 10 segundos.
-- **Desvío en cómo se juega:** mucho más débil, pero sin espera ni puntería. Faltan los golpes metálicos que oye la víctima. Cobra aunque no haya nadie.
+- **Desvío en cómo se juega:** mucho más débil, pero sin puntería. Faltan los golpes metálicos que oye la víctima. Cobra aunque no haya nadie.
 - **Piezas:** C3 y **C4** (el mundo rojo y la luna, solo en la pantalla de la víctima); C5.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.43) desde fuera casi nada: la víctima quieta. Ella ve la pantalla gris con cielo y luna rojos (P3). La cruz y las copias, solo si gusta la primera versión. Al acabar, corte seco y un segundo borroso. Alta.
   - **Cotejo:** necesita C4. Contra criaturas no se vería nada: conviene dejar una señal pequeña fuera.
@@ -907,7 +907,8 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 4. Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
 6. Qué se porta de §8.
-7. Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).
+7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). Queda por decidir si esa espera frena también al
+   resto del Mangekyō, como en el datapack: tras un Tsukuyomi no se puede lanzar casi ninguna otra en 30 segundos (Susanoo y Phase Shift van aparte).
 8. Si Amenominaka busca un sitio seguro al llegar al Nether.
 9. Si el Susanoo se apaga al quitarse el ojo, como en el datapack: hoy sigue encendido.
 

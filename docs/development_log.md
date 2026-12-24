@@ -7707,3 +7707,10 @@ dibuja, que tapaba la vista. Alcance y tiempos no cambian. **Limite:** de noche 
   jugador los ve de frente. Con eso tambien se distingue de noche.
 
 Solo dibujo. **Siguen en borrador.**
+
+## 2026-12-24 · DJT-366 — Amaterasu y Tsukuyomi recuperan su espera
+
+Amaterasu, 100 ticks (`sasuke/cost`: `d.amat_cd 100`). Tsukuyomi, 600 (`tsukuyomi/cost`: `d.mangekyo_time 600`). Decision del usuario.
+Tsukuyomi sin objetivo sigue sin cobrar ni empezar la espera. Amaterasu cobra y espera siempre, porque aqui la llama se queda en el sitio.
+
+**Diferencia que queda:** en el datapack esos 600 ticks son del Mangekyo entero; aqui cada tecnica lleva la suya. Falta que lo decida el usuario.
