@@ -8135,3 +8135,8 @@ Drilling Air Bullet usa ya `lifetimeByAffinity`.
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt264.json`). La afinidad del mod tiene tope 500, así que con los tramos de 400 de
 DJT-331 nunca se pasa de 40 de los 100 ticks; está avisado para corregirlo en `CasterAffinity`.
+
+## 2026-12-23 · DJT-275 — Tamaños de Earth Wall con 100 y 200 de afinidad (PENDIENTE de que el usuario lo confirme)
+
+El datapack pide 400 y 800, pero la afinidad normal tiene un tope de 500: el muro de 7 no saldría nunca. Se divide entre 4, igual
+que en los proyectiles. El usuario había aprobado 400 y 800; se lo explica el chat principal y puede pedir otra cosa.

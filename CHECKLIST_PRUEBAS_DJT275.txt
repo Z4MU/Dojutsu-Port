@@ -7,7 +7,7 @@ PREPARACION
 -----------
       /gamemode survival
       /dojutsunatures grant earth
-      /dojutsunatures aff earth 100
+      /dojutsunatures aff earth 50
       /dojutsuchakra setmax 1000
       /dojutsuchakra full
 
@@ -17,8 +17,8 @@ El jutsu tiene 30 segundos de espera.
   [ ] 2  Suben con el borde roto y trozos sueltos, y acaban rectas.
   [ ] 3  Queda un muro de tierra normal de 3 de ancho y 5 de alto, sin hueco por debajo.
   [ ] 4  Cuando aparecen los bloques no hay parpadeo ni cambio de color.
-  [ ] 5  Con /dojutsunatures aff earth 400: 5 de ancho, 5 de alto y 2 de grueso.
-  [ ] 6  Con /dojutsunatures aff earth 800: 7 de ancho, y la fila de atras sube a 8.
+  [ ] 5  Con /dojutsunatures aff earth 100: 5 de ancho, 5 de alto y 2 de grueso.
+  [ ] 6  Con /dojutsunatures aff earth 200: 7 de ancho, y la fila de atras sube a 8.
   [ ] 7  Mirando al norte, sur, este y oeste sale siempre delante de ti y con buen color.
   [ ] 8  Suena un temblor al lanzarlo.
   [ ] 9  Saltando no sale: avisa y no gasta chakra.
