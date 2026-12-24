@@ -10,8 +10,8 @@ def file_name(name, frame):
     return name + ("_%d" % frame if frame else "")
 
 
-def write(name, frames, display, folder):
-    """Los escribe tal como los exportaria Blockbench, para verlos sin abrirlo."""
+def write(name, frames, display, folder, first=0):
+    """Los escribe tal como los exportaria Blockbench, para verlos sin abrirlo. first: el numero del primero."""
     t = "dojutsu:item/jutsu_3d/" + name
     for i, els in enumerate(frames):
         out = []
@@ -21,7 +21,7 @@ def write(name, frames, display, folder):
             if e["rot"]:
                 el["rotation"] = {"axis": e["rot"][0], "angle": e["rot"][1], "origin": e["rot"][2]}
             out.append(el)
-        with open(os.path.join(folder, file_name(name, i) + ".json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(folder, file_name(name, first + i) + ".json"), "w", encoding="utf-8") as f:
             json.dump({"textures": {"0": t, "particle": t}, "elements": out, "display": display}, f)
 
 

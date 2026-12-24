@@ -10,6 +10,7 @@ import com.zamu.dojutsu.entity.ProjectileTrailFx;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import com.zamu.dojutsu.registry.ModItems;
 import com.zamu.dojutsu.items.JutsuModelData;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -27,6 +28,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -177,6 +179,9 @@ public final class ProjectileEffect implements JutsuEffect {
                         params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), at, p));
                         ProjectileTrailFx.burst(level, params.trail(), at, 1.0D);
                     } else {
+                        if (params.damageOnce()) {
+                            params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), at, p));
+                        }
                         ProjectileTrailFx.fizzle(level, params.trail(), at, false);
                     }
                 })
@@ -187,9 +192,13 @@ public final class ProjectileEffect implements JutsuEffect {
                     if (params.freezeWater()) {
                         freezeBelow(level, BlockPos.containing(p.getBoundingBox().getCenter()).below());
                     }
-                    if (hurtAround(level, caster, p, params) && params.damageOnce()) {
+                    List<LivingEntity> hurt = hurtAround(level, caster, p, params);
+                    if (!hurt.isEmpty() && params.damageOnce()) {
                         end.run();
-                        ProjectileTrailFx.burst(level, params.trail(), p.getBoundingBox().getCenter(), 1.0D);
+                        Vec3 at = openingSpot(level, p, hurt);
+                        params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), at, p));
+                        ProjectileTrailFx.burst(level, params.trail(), at, 1.0D);
+                        hurt.forEach(target -> ProjectileTrailFx.frost(level, params.trail(), at, target));
                         p.discard();
                     }
                 })
@@ -201,6 +210,9 @@ public final class ProjectileEffect implements JutsuEffect {
                     }
                     if (hit instanceof BlockHitResult blockHit
                             && level.getFluidState(blockHit.getBlockPos()).is(FluidTags.WATER)) {
+                        if (params.damageOnce()) {
+                            params.impactModel().ifPresent(model -> model.spawn(level, jutsu.id(), hit.getLocation(), p));
+                        }
                         ProjectileTrailFx.fizzle(level, params.trail(), hit.getLocation(), true); // apagado, no estalla
                         return;
                     }
@@ -243,12 +255,12 @@ public final class ProjectileEffect implements JutsuEffect {
      * El {@code instant_damage} que el datapack daba en cada tick a cinco bloques (DJT-331). Quien acaba de recibir un golpe es
      * inmune medio segundo, asi que se queda en uno cada diez ticks. Tampoco empujaba: se conserva el movimiento.
      *
-     * @return si ha alcanzado a alguien
+     * @return a quienes ha alcanzado
      */
-    private static boolean hurtAround(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params) {
+    private static List<LivingEntity> hurtAround(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params) {
         double radius = params.damageRadius();
         if (radius <= 0 || params.damage() <= 0) {
-            return false;
+            return List.of();
         }
         Vec3 center = projectile.getBoundingBox().getCenter();
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
@@ -266,7 +278,22 @@ public final class ProjectileEffect implements JutsuEffect {
                 target.kill();
             }
         }
-        return !targets.isEmpty();
+        return targets;
+    }
+
+    /** Cuanto se acerca a la victima mas cercana el dibujo de {@code damageOnce}. */
+    private static final double OPENING_REACH = 2.5D;
+
+    /**
+     * Donde se abre al alcanzar a alguien (DJT-408): hacia la victima mas cercana y sin cruzar muros. Con ella a menos de cinco
+     * bloques golpea nada mas salir, y alli mismo taparia la vista a quien lanza.
+     */
+    private static Vec3 openingSpot(ServerLevel level, NinjaProjectile projectile, List<LivingEntity> hurt) {
+        Vec3 from = projectile.getBoundingBox().getCenter();
+        Vec3 way = hurt.stream().map(target -> target.getBoundingBox().getCenter().subtract(from))
+                .min(Comparator.comparingDouble(Vec3::lengthSqr)).orElse(Vec3.ZERO);
+        Vec3 to = from.add(way.normalize().scale(Math.min(OPENING_REACH, way.length())));
+        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile)).getLocation();
     }
 
     /** El bloque y sus cuatro vecinos, como el datapack. Solo agua suelta y quieta, y nunca encima de nadie. */

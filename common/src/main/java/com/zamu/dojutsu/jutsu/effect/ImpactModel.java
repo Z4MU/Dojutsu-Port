@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.WaveGrowth;
 import com.zamu.dojutsu.items.JutsuModelData;
 import com.zamu.dojutsu.registry.ModItems;
 import java.util.Optional;
@@ -23,11 +24,13 @@ import net.minecraft.world.phys.Vec3;
  * El modelo que deja un proyectil donde choca (F11/DJT-312): la cupula del Rasenshuriken. Solo se ve; no hace dano.
  *
  * <p>{@code "impactModel3d": true} · {@code impactScale} (def. 1) · {@code impactLifetimeTicks} (def. 30) ·
- * {@code impactAnimation} (como {@code animation}; sin ella, quieto). Usa el numero de modelo del segundo fotograma del
- * proyectil. {@code impactFlash}: un destello blanco al chocar · {@code impactSmoke}: volutas de humo que suben (DJT-318).
- * Un jutsu no puede llevar esto y fotogramas a la vez.
+ * {@code impactAnimation} (como {@code animation}; sin ella, quieto). Sus fotogramas van detras de los del vuelo; entre los dos,
+ * diez como mucho. {@code impactFlash}: un destello blanco al chocar · {@code impactSmoke}: volutas de humo que suben (DJT-318) ·
+ * {@code impactOpensFrom} (DJT-408): no se apoya en el suelo ni se encoge; se abre donde acaba el proyectil, desde esa parte de su
+ * tamano, y pasa sus fotogramas una vez.
  */
-public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpec animation, boolean flash, int smoke) {
+public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpec animation, boolean flash, int smoke, int firstFrame,
+        Optional<WaveGrowth> opening) {
 
     private static final ProjectileAnimationSpec STILL = new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 2);
 
@@ -43,19 +46,22 @@ public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpe
         if (!GsonHelper.getAsBoolean(json, "impactModel3d", false)) {
             return Optional.empty();
         }
-        if (ProjectileAnimationSpec.parse(json).frames() > 1) {
-            throw new IllegalArgumentException("impactModel3d usa el numero del segundo fotograma: animation.frames debe ser 1");
-        }
         ProjectileAnimationSpec animation = STILL;
         if (json.has("impactAnimation")) {
             JsonObject wrapped = new JsonObject();
             wrapped.add("animation", json.get("impactAnimation"));
             animation = ProjectileAnimationSpec.parse(wrapped);
         }
-        return Optional.of(new ImpactModel(GsonHelper.getAsFloat(json, "impactScale", 1.0F),
-                Math.max(1, GsonHelper.getAsInt(json, "impactLifetimeTicks", 30)), animation,
+        int firstFrame = ProjectileAnimationSpec.parse(json).frames();
+        if (firstFrame + animation.frames() > ProjectileAnimationSpec.MAX_FRAMES) {
+            throw new IllegalArgumentException("entre el vuelo y el choque hay mas de " + ProjectileAnimationSpec.MAX_FRAMES + " fotogramas");
+        }
+        int lifetime = Math.max(1, GsonHelper.getAsInt(json, "impactLifetimeTicks", 30));
+        Optional<WaveGrowth> opening = json.has("impactOpensFrom")
+                ? Optional.of(new WaveGrowth(GsonHelper.getAsFloat(json, "impactOpensFrom"), lifetime)) : Optional.empty();
+        return Optional.of(new ImpactModel(GsonHelper.getAsFloat(json, "impactScale", 1.0F), lifetime, animation,
                 GsonHelper.getAsBoolean(json, "impactFlash", false),
-                Math.clamp(GsonHelper.getAsInt(json, "impactSmoke", 0), 0, MAX_SMOKE)));
+                Math.clamp(GsonHelper.getAsInt(json, "impactSmoke", 0), 0, MAX_SMOKE), firstFrame, opening));
     }
 
     private static final int MAX_SMOKE = 60;
@@ -80,13 +86,21 @@ public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpe
             return;
         }
         ItemStack model = new ItemStack(ModItems.JUTSU.get());
-        model.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(JutsuModelData.frameModelOf(base, 1)));
+        model.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(base));
+        if (opening.isPresent()) {
+            JutsuVisual visual = JutsuVisual.create(level, model, scale, animation, lifetimeTicks, false, 0, firstFrame, at, 0.0F, null);
+            visual.growAs(opening.get());
+            visual.playOnce();
+            visual.clearNearCamera();
+            visual.show();
+            return;
+        }
         // Un poco hacia atras: contra un muro, el punto del choque esta en su cara y la busqueda chocaria con el (DJT-330)
         Vec3 clear = at.subtract(projectile.getDeltaMovement().normalize().scale(WALL_CLEARANCE));
         BlockHitResult ground = level.clip(new ClipContext(clear.add(0.0D, 0.1D, 0.0D), clear.subtract(0.0D, GROUND_SEARCH, 0.0D),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
         Vec3 center = ground.getType() == HitResult.Type.MISS ? at : ground.getLocation();
-        JutsuVisual.create(level, model, scale, animation, lifetimeTicks, true, 0, 0, center, 0.0F, null).show();
+        JutsuVisual.create(level, model, scale, animation, lifetimeTicks, true, 0, firstFrame, center, 0.0F, null).show();
         puff(level, center);
         ServerTickDispatcher.get().scheduler().schedule(Math.max(1, lifetimeTicks - FADE_TICKS),
                 () -> level.sendParticles(ParticleTypes.POOF, center.x, center.y + scale * 0.5D, center.z,

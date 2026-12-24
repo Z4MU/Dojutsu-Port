@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.zamu.dojutsu.entity.ProjectileSpin;
+import com.zamu.dojutsu.entity.WaveGrowth;
 import org.junit.jupiter.api.Test;
 
 /** El disco y la cupula del Rasenshuriken (F11/DJT-312). */
@@ -27,9 +28,18 @@ class ImpactModelTest {
     }
 
     @Test
-    void noConviveConFotogramasPorqueUsaSuNumero() {
-        assertThrows(IllegalArgumentException.class,
-                () -> ImpactModel.parse(json("{\"impactModel3d\": true, \"animation\": {\"frames\": 2}}")));
+    void susFotogramasVanDetrasDeLosDelVuelo() {
+        assertEquals(1, ImpactModel.parse(json("{\"impactModel3d\": true}")).orElseThrow().firstFrame());
+        assertEquals(6, ImpactModel.parse(json("{\"impactModel3d\": true, \"animation\": {\"frames\": 6}}")).orElseThrow().firstFrame());
+        assertThrows(IllegalArgumentException.class, () -> ImpactModel.parse(
+                json("{\"impactModel3d\": true, \"animation\": {\"frames\": 7}, \"impactAnimation\": {\"frames\": 4}}")));
+    }
+
+    @Test
+    void seAbreSoloSiLoPide() { // DJT-408
+        assertTrue(ImpactModel.parse(json("{\"impactModel3d\": true}")).orElseThrow().opening().isEmpty());
+        assertEquals(new WaveGrowth(0.7F, 12), ImpactModel.parse(
+                json("{\"impactModel3d\": true, \"impactLifetimeTicks\": 12, \"impactOpensFrom\": 0.7}")).orElseThrow().opening().orElseThrow());
     }
 
     @Test

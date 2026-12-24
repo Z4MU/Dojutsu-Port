@@ -9016,3 +9016,15 @@ primer tick con `GroundedEffect.root` y, si algo la empuja, vuelve al centro al 
 Un cubo solo gira en un eje: las cuatro puas de las esquinas son lonchas escalonadas. `hornear.py` ya se puede usar sin Blockbench abierto.
 
 Escenas en `djt407`, vistas en los dos loaders.
+
+## 2026-12-24 · DJT-408 — La rafaga de Blizzard
+
+Sustituye a la bola de nieve: trazos en espiral alrededor de un centro vacio, de 2,6 x 2,4 x 3,5 bloques, para que se vea a traves de ella. Seis
+fotogramas en bucle; cada trazo tiene un gemelo medio recorrido por detras, asi que no salta al repetir. El modelo mide la cuarta parte y crece
+hasta 4 al alejarse. La caja vuelve a sus 0,25 de siempre y no cambia los choques: atraviesa a la gente y contra bloques cuenta el centro.
+
+Al alcanzar a alguien, chocar o agotarse se abre en jirones que caen. `ImpactModel` admite ahora fotogramas en el vuelo (los suyos van detras) e
+`"impactOpensFrom"`, que lo abre en el aire en vez de apoyarlo en el suelo. En `damageOnce` se abre hasta 2,5 bloques hacia la victima, sin cruzar
+muros: con ella a menos de cinco golpea al salir y le taparia la vista a quien lanza. La escarcha de los pies son particulas.
+
+La estela `snow` respeta `trailDensity`. Frozen Waste sigue igual. Escenas en `djt408`, vistas en los dos loaders.

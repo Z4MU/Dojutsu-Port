@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -87,7 +88,7 @@ public final class ProjectileTrailFx {
      * @param from centro del proyectil al empezar el tick
      * @param to   centro al acabarlo
      * @param radius medio lado de su caja ahora mismo: hay proyectiles que crecen (DJT-302)
-     * @param density de 0 a 1, cuanta suelta; hoy solo la mira {@link ProjectileTrail#WIND} (DJT-330)
+     * @param density de 0 a 1, cuanta suelta; la miran {@link ProjectileTrail#WIND} (DJT-330) y {@link ProjectileTrail#SNOW}
      */
     public static void emitTrail(Level level, ProjectileTrail trail, Vec3 from, Vec3 to, double radius,
             float density, RandomSource random) {
@@ -158,8 +159,8 @@ public final class ProjectileTrailFx {
             if (nearAnyEye(level, from, SNOW_EYE_CLEARANCE)) {
                 return;
             }
-            scatter(level, ParticleTypes.SNOWFLAKE, from, to, 5, radius, random);
-            scatter(level, ParticleTypes.ITEM_SNOWBALL, from, to, 12, radius, random);
+            scatter(level, ParticleTypes.SNOWFLAKE, from, to, Math.round(5 * density), radius, random);
+            scatter(level, ParticleTypes.ITEM_SNOWBALL, from, to, Math.round(12 * density), radius, random);
         }
     }
 
@@ -234,6 +235,25 @@ public final class ProjectileTrailFx {
         level.sendParticles(ParticleTypes.ITEM_SNOWBALL,
                 at.x, at.y + 0.5D, at.z, (int) (60 * size), 1.2D * size, 0.5D * size, 1.2D * size, 0.05D);
     }
+
+    /** Escarcha en los pies de una victima y la nieve que le llega desde donde se abrio la rafaga (DJT-408). */
+    public static void frost(ServerLevel level, ProjectileTrail trail, Vec3 from, LivingEntity target) {
+        if (trail != ProjectileTrail.SNOW) {
+            return;
+        }
+        double wide = target.getBbWidth() * 0.5D;
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+                target.getX(), target.getY() + 0.15D, target.getZ(), 16, wide, 0.1D, wide, 0.02D);
+        level.sendParticles(ParticleTypes.SNOWFLAKE, target.getX(), target.getY() + target.getBbHeight() * 0.4D, target.getZ(),
+                10, wide, target.getBbHeight() * 0.25D, wide, 0.01D);
+        Vec3 way = target.getBoundingBox().getCenter().subtract(from);
+        for (int i = 0; i < FROST_STREAM; i++) {
+            Vec3 at = from.add(way.scale((i + 0.5D) / FROST_STREAM));
+            level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 0, way.x, way.y, way.z, 0.03D);
+        }
+    }
+
+    private static final int FROST_STREAM = 6;
 
     /** Salpicadura de agua: gotas que caen, espuma y algo de bruma (DJT-280). */
     private static void splash(ServerLevel level, Vec3 at, double size) {
