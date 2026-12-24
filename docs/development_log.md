@@ -8263,4 +8263,6 @@ JSON y las escenas son de DJT-337.
   con contenido, y mide 2 de fondo desde 180 de afinidad y 3 desde 200 (allí 400 y 800, con un tope de 500).
 - Pies en el suelo, como en el datapack. `CHECKLIST_PRUEBAS_DJT276.txt`. Falta verlo en el juego.
 
-
+**Arreglo (lo vio el usuario en su video):** al lanzar el Kirin, el dragon salia un tick en el suelo y de espaldas antes de aparecer
+arriba. El modelo se ponia en el mundo y despues se le decia la altura y hacia donde mirar, que llegaban al cliente un tick tarde.
+Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.

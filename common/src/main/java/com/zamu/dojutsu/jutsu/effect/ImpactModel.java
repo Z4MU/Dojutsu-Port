@@ -86,7 +86,7 @@ public record ImpactModel(float scale, int lifetimeTicks, ProjectileAnimationSpe
         BlockHitResult ground = level.clip(new ClipContext(clear.add(0.0D, 0.1D, 0.0D), clear.subtract(0.0D, GROUND_SEARCH, 0.0D),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, projectile));
         Vec3 center = ground.getType() == HitResult.Type.MISS ? at : ground.getLocation();
-        JutsuVisual.spawn(level, model, scale, animation, lifetimeTicks, true, 0, 0, center, 0.0F, null);
+        JutsuVisual.create(level, model, scale, animation, lifetimeTicks, true, 0, 0, center, 0.0F, null).show();
         puff(level, center);
         ServerTickDispatcher.get().scheduler().schedule(Math.max(1, lifetimeTicks - FADE_TICKS),
                 () -> level.sendParticles(ParticleTypes.POOF, center.x, center.y + scale * 0.5D, center.z,
