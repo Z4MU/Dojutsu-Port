@@ -1,0 +1,362 @@
+{
+ "libres": [],
+ "datapack": {
+  "jutsu/earth/earth_wall.json": {
+   "id": "earth_wall",
+   "chakraCost": 60,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "structure",
+   "effectParams": {
+    "block": "minecraft:dirt",
+    "width": 3,
+    "height": 4,
+    "forward": 2,
+    "needsGround": true,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 1.0,
+    "soundPitch": 0.6,
+    "soundRange": 16.0,
+    "rise": {
+     "modelScale": 2.75,
+     "frameTicks": 2,
+     "delays": [
+      4,
+      6,
+      2,
+      0,
+      4,
+      2,
+      6
+     ],
+     "tiers": [
+      {
+       "affinity": 0,
+       "width": 3,
+       "rows": [
+        {
+         "height": 5,
+         "lastFrame": 5
+        }
+       ]
+      },
+      {
+       "affinity": 400,
+       "width": 5,
+       "rows": [
+        {
+         "height": 5,
+         "lastFrame": 5
+        },
+        {
+         "height": 5,
+         "lastFrame": 5
+        }
+       ]
+      },
+      {
+       "affinity": 800,
+       "width": 7,
+       "rows": [
+        {
+         "height": 5,
+         "lastFrame": 5
+        },
+        {
+         "height": 8,
+         "lastFrame": 9
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -12 -10 12 36",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth",
+    "kill @e[type=cow]"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "muro_3_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 0",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_3",
+   "vista": "camara:4.5,203,-2.5,40,14",
+   "fotos": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 0",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_5",
+   "vista": "camara:5.5,204,-5,30,14",
+   "fotos": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 400",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_7",
+   "vista": "camara:5.5,204,-5,30,14",
+   "fotos": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 800",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_7_detras",
+   "vista": "camara:-6,205,12,-148,18",
+   "fotos": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    40
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 800",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_7_arriba",
+   "vista": "camara:0.5,211,3,0,90",
+   "fotos": [
+    8,
+    14,
+    20,
+    26,
+    34
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 800",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_al_este",
+   "vista": "camara:-5,204,-4.5,-60,14",
+   "fotos": [
+    8,
+    14,
+    20,
+    26,
+    34
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 800",
+    "tp @s 0.5 200 0.5 -90 0",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "muro_noche",
+   "vista": "camara:5.5,204,-5,30,14",
+   "fotos": [
+    8,
+    14,
+    20,
+    26,
+    34
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 800",
+    "tp @s 0.5 200 0.5 0 0",
+    "time set midnight",
+    "@3 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "dojutsuchakra full",
+    "kill @e[tag=v]",
+    "kill @e[type=dojutsu:earth_golem]",
+    "kill @e[type=item]",
+    "fill -12 200 -10 12 212 20 air",
+    "fill -12 199 -10 12 199 20 grass_block",
+    "dojutsunatures aff earth 0",
+    "time set day",
+    "gamerule doMobSpawning true"
+   ]
+  }
+ ]
+}

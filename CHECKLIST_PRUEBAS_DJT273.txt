@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-273 (Earth Golem, el golem de rocas)
+===============================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-tierra.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant earth
+      /dojutsunatures aff earth 100
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+El jutsu tiene 30 segundos de espera.
+
+  [ ] 1  /dojutsujutsu cast earth_golem: el golem sale del suelo delante de ti en 1 segundo, con tierra y polvo.
+  [ ] 2  Mientras sale no anda ni pega.
+  [ ] 3  Tiene boca grande, ojos de piedra, espirales en los hombros y dedos gordos. No se ven lineas parpadeando.
+  [ ] 4  Anda y mueve brazos y piernas sin piezas sueltas.
+  [ ] 5  Ataca a los monstruos que tenga cerca (/summon husk).
+  [ ] 6  Si le pegas tu en supervivencia, te ataca. Es asi en el datapack.
+  [ ] 7  Al morir se desmorona en trozos de roca y polvo, y no suelta nada.
+  [ ] 8  No desaparece solo: sale del mundo, vuelve a entrar y sigue ahi, ya de pie.
+  [ ] 9  Suena un temblor al lanzarlo.
+  [ ] 10 Saltando no sale: avisa y no gasta chakra.
