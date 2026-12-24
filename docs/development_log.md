@@ -7656,3 +7656,18 @@ Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
 
 **Rayo oculto:** con `"vfxOn": "nearest"`, la victima que lleva el modelo no muestra ademas el rayo de Minecraft, que se veia como una
 barra gris dentro de la columna. Se conservan su trueno y su destello.
+
+## 2026-12-23 · DJT-266 — Wind Cloak, un abrigo de viento
+
+Un abrigo abierto: cuello en pico, espalda translúcida, dos solapas y dos faldones largos de puntas verdes. 10 planos, modelo 3438.
+El datapack nunca hizo la técnica, solo su objeto. La guía es el manto del modo Kurama de Naruto (ficha 3.16). Aspecto aprobado por
+el usuario.
+
+- **Abrigo y no cintas con jirones,** como decía la ficha: con hombreras y bandas cruzadas quedaba Fireproof en verde.
+- **La raja de atrás empieza a medio muslo:** desde la cintura parecía una cola de golondrina.
+- **El aire corre hacia abajo,** del cuello a las puntas: hacia arriba se lee como fuego. Sin giro.
+- **Cómo se juega, a elección del usuario:** protege. Resistencia 2 y velocidad 1 (antes 1 y 3) durante 30 s, porque Wind Mode ya
+  es la de correr. Chakra 150, afinidad 250 y 600 ticks entre usos, como estaba.
+- Nada en antebrazos ni espinillas: el modelo va con el torso y no sigue a cada brazo ni a cada pierna.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt266.json`), sobre todo agachado y con armadura o élitros.

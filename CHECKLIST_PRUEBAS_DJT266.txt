@@ -1,0 +1,27 @@
+CHECKLIST DE PRUEBAS - DJT-266 (Wind Cloak)
+===========================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast wind_cloak      (30 segundos entre usos)
+
+  [ ] 1  Con F5: un abrigo abierto de viento, con cuello en pico y dos faldones largos de puntas verdes.
+  [ ] 2  Deja libres la cara, el pecho y las piernas. El aire corre hacia abajo por la tela.
+  [ ] 3  Parece un abrigo: ni alas, ni falda, ni la armadura de llamas de Fireproof.
+  [ ] 4  No se confunde con Wind Mode, que lleva el viento en las piernas.
+  [ ] 5  Anda, corre, salta y agachate: te sigue y no se separa del cuerpo.
+  [ ] 6  Con armadura, con elitros y con capa: la tela no parpadea ni desaparece.
+  [ ] 7  Te quitan bastante menos vida que sin el (resistencia 2). Corres un poco mas (velocidad 1).
+  [ ] 8  Dura 30 segundos y el abrigo se quita a la vez que los efectos.
+  [ ] 9  Cuesta 150 de chakra y no deja relanzar hasta pasados 30 segundos.
+  [ ] 10 En primera persona no se ve el abrigo. Al moverte salen unas pocas particulas bajo la vista; quieto, no.
+  [ ] 11 Se ve de noche, sobre la nieve y de lejos.
+  [ ] 12 Con otro jugador: ve el abrigo en ti, y no en el.

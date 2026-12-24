@@ -1,0 +1,240 @@
+{
+ "libres": [
+  "wind/wind_cloak"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -10 -10 10 90",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures aff wind 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 80 grass_block",
+    "fill -8 200 -6 8 206 23 air",
+    "fill -8 200 24 8 206 53 air",
+    "fill -8 200 54 8 206 80 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "frente",
+   "vista": "frente",
+   "fotos": [
+    6,
+    14
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "espalda",
+   "vista": "espalda",
+   "fotos": [
+    6,
+    10,
+    14
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "lado",
+   "vista": "camara:3.5,201,0.5,90,5",
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "diagonal_atras",
+   "vista": "camara:2.6,201.5,-1.9,41,8",
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "primera_quieto",
+   "vista": "primera",
+   "pitch": 40,
+   "fotos": [
+    10,
+    30
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "corriendo_primera",
+   "vista": "primera",
+   "fotos": [
+    20,
+    34
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "corriendo_espalda",
+   "vista": "espalda",
+   "fotos": [
+    14,
+    17,
+    20,
+    23,
+    26
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "agachado_lado",
+   "vista": "camara:3.5,201,0.5,90,5",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "setblock 0 201 0 smooth_stone_slab[type=top]",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "agachado_atras",
+   "vista": "camara:2.6,201.2,-1.9,41,8",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "de_pie",
+   "vista": "primera",
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "setblock 0 201 0 air"
+   ]
+  },
+  {
+   "nombre": "armadura",
+   "vista": "espalda",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "item replace entity @s armor.chest with netherite_chestplate",
+    "item replace entity @s armor.legs with netherite_leggings",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "armadura_frente",
+   "vista": "frente",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "elitros",
+   "vista": "espalda",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "item replace entity @s armor.chest with elytra",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "sin_armadura",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "item replace entity @s armor.chest with air",
+    "item replace entity @s armor.legs with air"
+   ]
+  },
+  {
+   "nombre": "lejos_hierba",
+   "vista": "camara:0.5,202,-12,0,5",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "nieve",
+   "vista": "espalda",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "fill -8 199 -6 8 199 30 snow_block",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "espalda",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set midnight",
+    "fill -8 199 -6 8 199 30 grass_block",
+    "@2 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}
