@@ -7943,3 +7943,8 @@ vieron el naranja: les llegan a la vez las llamas y el color. `djt376` repetida 
 
 El usuario los probo en partida, en NeoForge, sobre `e4fd8b1`: "ya los probe, si a todo". Vistos por el antes de la prueba: la marca de Kamui
 solo se ve con su dueno conectado, y al dragon no se le saca del End.
+
+## 2026-12-24 · DJT-381 — Ojos propios: Sharingan de 1, 2 y 3 tomoe (borrador)
+
+El usuario aprobo la tanda 5: "si a todo, con el estilo B el estilo del rinnegan me gusta asi". Los ojos eran de ProfTechnic; ahora los dibuja
+`tools/modelos/ojos.py` con formulas propias, a 32x32, sin leer ni calcar nada. Mismos nombres de fichero: no cambia el codigo.
