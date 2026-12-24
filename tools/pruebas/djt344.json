@@ -1,0 +1,151 @@
+{
+ "libres": [
+  "wind/propelling_winds"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "gamerule doMobSpawning false",
+    "forceload add -30 -30 30 30",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures aff wind 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 grass_block",
+    "fill -14 200 -14 14 208 14 air",
+    "fill -14 209 -14 14 217 14 air",
+    "fill -14 218 -14 14 226 14 air",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "campo_abierto_vida",
+   "vista": "primera",
+   "fotos": [
+    90
+   ],
+   "comandos": [
+    "gamerule naturalRegeneration false",
+    "gamemode survival",
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@62 data get entity @s Pos[1] 10",
+    "@1 data get entity @s Health",
+    "@88 data get entity @s Health",
+    "@88 data get entity @s active_effects"
+   ]
+  },
+  {
+   "nombre": "cae_en_agua",
+   "vista": "primera",
+   "fotos": [
+    130
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@10 fill -4 197 -4 4 199 4 water",
+    "@40 data get entity @s Pos[1] 10",
+    "@110 data get entity @s Pos[1] 10",
+    "@110 data get entity @s active_effects",
+    "@110 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "sale_de_pie_en_agua",
+   "vista": "primera",
+   "fotos": [
+    130
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "dojutsuchakra full",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@30 data get entity @s Pos[1] 10",
+    "@30 data get entity @s active_effects",
+    "@110 data get entity @s Pos[1] 10",
+    "@110 data get entity @s active_effects",
+    "@110 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "sale_buceando_2",
+   "vista": "primera",
+   "fotos": [
+    170
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "dojutsuchakra full",
+    "dojutsuchakra setmax 200",
+    "tp @s 0.5 197.2 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@30 data get entity @s Pos[1] 10",
+    "@30 data get entity @s active_effects",
+    "@140 data get entity @s Pos[1] 10",
+    "@140 data get entity @s active_effects",
+    "@140 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "cadena_4",
+   "vista": "primera",
+   "fotos": [
+    300
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "dojutsuchakra full",
+    "dojutsuchakra setmax 1000",
+    "dojutsuchakra full",
+    "fill -4 197 -4 4 199 4 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@24 dojutsujutsu cast propelling_winds",
+    "@46 dojutsujutsu cast propelling_winds",
+    "@68 dojutsujutsu cast propelling_winds",
+    "@72 data get entity @s Pos[1] 10",
+    "@270 data get entity @s Pos[1] 10",
+    "@270 data get entity @s active_effects",
+    "@270 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "gamemode creative",
+    "time set day"
+   ]
+  }
+ ]
+}
