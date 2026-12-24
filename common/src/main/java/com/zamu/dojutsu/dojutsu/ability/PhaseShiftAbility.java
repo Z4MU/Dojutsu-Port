@@ -37,9 +37,10 @@ public final class PhaseShiftAbility implements EyeAbility {
     private static final int SLOW_FALLING_TICKS = 100; // slow_falling al reaparecer
 
     private static final int SPIRAL_ARMS = 4;
-    private static final double DISC_RADIUS = 1.2D;
-    private static final DustParticleOptions GRAY = EyeFx.dust(0x5E5E64, 0.6F);
-    private static final DustParticleOptions PALE = EyeFx.dust(0xB4B4BA, 0.6F);
+    private static final double DISC_RADIUS = 1.5D;
+    private static final double TRAVEL_RADIUS = 0.6D;
+    private static final DustParticleOptions GRAY = EyeFx.dust(0x5E5E64, 1.1F);
+    private static final DustParticleOptions PALE = EyeFx.dust(0xB4B4BA, 1.1F);
 
     @Override
     public int chakraCost() {
@@ -82,7 +83,9 @@ public final class PhaseShiftAbility implements EyeAbility {
             return;
         }
         Vec3 pos = rift.position();
-        drawSpiral(level, rift.getBoundingBox().getCenter(), rift.getDeltaMovement(), 0.5D);
+        if (rift.tickCount > 2) { // recien salido taparia la vista de quien lanza
+            drawSpiral(level, rift.getBoundingBox().getCenter(), rift.getDeltaMovement(), TRAVEL_RADIUS);
+        }
         if (rift.tickCount >= TRAVEL_TICKS - 1) {
             shiftOnce(caster, pos, shifted);
         }

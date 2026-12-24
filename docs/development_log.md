@@ -7693,3 +7693,8 @@ No usa el `chakra_blade` del mod, que es de ProfTechnic. Dano, velocidad y radio
 Un hilo de luz cae sobre la victima; luego, una columna ancha y hasta cinco finas alrededor, durante los 3 segundos que queda clavada.
 Blancas, con borde dorado y de 15 bloques. Son solo dibujo (`JutsuVisual`): el golpe sigue viajando como antes, y de el queda un destello.
 Ninguna fina cae a menos de 2.5 bloques de quien lanza. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-365 — Phase Shift se ve mas de lejos (borrador)
+
+Espirales de 3 bloques al salir y al llegar y de 1.2 la que viaja, con el polvo casi el doble de grueso. Los dos primeros ticks no se
+dibuja, que tapaba la vista. Alcance y tiempos no cambian. **Limite:** de noche apenas se ve. **Borrador:** falta el visto bueno del usuario.
