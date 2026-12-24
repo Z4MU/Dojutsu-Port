@@ -1,0 +1,27 @@
+CHECKLIST DE PRUEBAS - DJT-295 (modelo del Kirin)
+================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-rayo. Necesita DJT-339.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /weather thunder
+      /dojutsunatures grant lightning
+      /dojutsunatures aff lightning 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+  Cuesta 300 de chakra y hay 1 minuto de espera. Pon varios mobs a menos de 20 bloques.
+
+  [ ] 1  /dojutsujutsu cast kirin : un dragon de rayo asoma en el cielo sobre el mob mas cercano y se queda quieto un momento.
+  [ ] 2  Se ve de frente desde cualquier lado: nunca plano ni de canto. Se transparenta el cielo por el azul claro.
+  [ ] 3  Baja en picado con la boca abierta y, al tocar el suelo, se vuelve una columna blanca de borde azul que se apaga.
+  [ ] 4  Un solo dragon aunque haya varios mobs, y un rayo sobre cada uno en el momento del golpe.
+  [ ] 5  El dano llega 1 segundo despues de lanzarlo, no antes, y tambien a quien se haya movido.
+  [ ] 6  Los mobs a mas de 20 bloques no reciben nada, y quien lanza tampoco.
+  [ ] 7  Los rayos no prenden fuego.
+  [ ] 8  Sin tormenta (/weather clear) no se puede lanzar y no gasta chakra.
+  [ ] 9  De noche brilla. Sin cuadros alrededor ni piezas moradas. No queda nada al terminar.
+  [ ] 10 Los mobs golpeados ya no se quedan con el contorno brillante.
+  [ ] 11 El juego no da tirones al lanzarlo.

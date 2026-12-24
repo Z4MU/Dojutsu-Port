@@ -1,0 +1,223 @@
+{
+ "libres": [
+  "lightning/kirin"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -32 -32 32 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant lightning",
+    "effect clear @s",
+    "dojutsudojutsu deactivate"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "fill -28 199 -28 28 199 28 grass_block",
+    "fill -28 200 -28 28 204 28 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "sin_tormenta",
+   "vista": "primera",
+   "fotos": [
+    10,
+    30
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 -25",
+    "summon cow 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin",
+    "@30 data get entity @e[tag=a,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "tormenta",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "weather thunder"
+   ]
+  },
+  {
+   "nombre": "lado",
+   "vista": "camara:-20,203,-10,-48,-12",
+   "fotos": [
+    6,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    34,
+    38,
+    44
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 -25",
+    "summon cow 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin",
+    "@22 data get entity @e[tag=a,limit=1] Health",
+    "@28 data get entity @e[tag=a,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "otro_lado",
+   "vista": "camara:22.5,203,8.5,90,-12",
+   "fotos": [
+    6,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    34,
+    38,
+    44
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 -25",
+    "summon cow 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    6,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    34,
+    38,
+    44
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 -25",
+    "summon cow 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "varias",
+   "vista": "camara:-22,206,-14,-46,-6",
+   "fotos": [
+    6,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    34,
+    38,
+    44
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 -25",
+    "summon cow 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow -9 200 12 {NoAI:1b,Silent:1b,Tags:[\"v\",\"b\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 12 200 14 {NoAI:1b,Silent:1b,Tags:[\"v\",\"c\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 0.5 200 25 {NoAI:1b,Silent:1b,Tags:[\"v\",\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin",
+    "@14 tp @e[tag=b,limit=1] -14 200 4",
+    "@34 data get entity @e[tag=a,limit=1] Health",
+    "@35 data get entity @e[tag=b,limit=1] Health",
+    "@36 data get entity @e[tag=c,limit=1] Health",
+    "@37 data get entity @e[tag=lejos,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "anochece",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "time set midnight",
+    "tp @s 0.5 200 0.5 0 -25"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:-20,203,-10,-48,-12",
+   "fotos": [
+    6,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24,
+    26,
+    30,
+    34,
+    38,
+    44
+   ],
+   "comandos": [
+    "effect clear @s",
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 -25",
+    "summon cow 0.5 200 8.5 {NoAI:1b,Silent:1b,Tags:[\"v\",\"a\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    3
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "weather clear",
+    "time set day"
+   ]
+  }
+ ]
+}

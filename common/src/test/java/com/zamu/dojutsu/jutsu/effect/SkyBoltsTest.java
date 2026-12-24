@@ -15,7 +15,7 @@ class SkyBoltsTest {
     @Test
     void soloCaenDelCieloLosQueLosInvocabanEnElDatapack() throws IOException {
         assertEquals(1, boltsOf("lightning_bolt"));
-        assertEquals(5, boltsOf("kirin"));
+        assertEquals(1, boltsOf("kirin"));
         for (String strike : new String[] {"chidori", "lightning_cutter", "drilling_hand_of_sage_lightning"}) {
             assertEquals(0, boltsOf(strike), strike);
         }

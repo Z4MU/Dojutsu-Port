@@ -7959,6 +7959,7 @@ que tuvo al aire. Los que brillan (fuego, rayo, chakra) siguen a plena luz.
 Visto en los dos loaders de dia, de noche y con antorchas (`tools/pruebas/djt317.json`): el color medio de las caras al pasar del
 modelo a los bloques es el mismo de noche y cambia como mucho unas pocas unidades con antorchas.
 
+
 ## 2026-12-23 · DJT-294 — El Cuerpo instantáneo de rayo tiene modelo
 
 ### DJT-274: cerrado (2026-12-23)
@@ -7973,6 +7974,10 @@ Segundo borrador, aprobado por el usuario; sale de la ficha 3.19 y de lo que el 
 - **No incluido:** la silueta negra con la que aparece en Storm 4; pide código compartido.
 
 **Falta en partida:** `tools/pruebas/djt294.json`.
+
+**Cerrado (2026-12-23):** el usuario lo probó en partida y lo aprueba. Escenas en `tools/pruebas/djt294.json`.
+
+## 2026-12-23 · DJT-317 — Un modelo que imita bloques puede usar la luz del sitio
 
 
 
@@ -8181,6 +8186,21 @@ A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien 
 Earth Golem y Earth Wall. Cerrados. Su única observación, que el gólem no se vuelva contra quien lo creó, está en DJT-335. Se
 quedan los tramos 100/200 del muro y el temblor al lanzarlos. Por decidir: si el gólem suena a piedra en vez de a hierro.
 
+## 2026-12-23 · DJT-295 — El Kirin es un dragón que baja del cielo
+
+Tercer borrador, aprobado por el usuario; sale de la ficha 3.24 y de lo que contestó el investigador. Necesita DJT-339.
+
+- **1,8 segundos:** el dragón asoma quieto (12 ticks), baja en picado con la boca abierta (8) y se vuelve una columna que se
+  estrecha y se apaga (16). Uno solo, sobre la víctima más cercana, y un rayo sobre cada una.
+- **Láminas de frente, una delante de otra**, y el modelo gira hacia quien mira. Se probó con cajas (parecía un robot) y de
+  perfil (en diagonal se enredaba). El relleno es translúcido: es el primer modelo de Rayo que lo usa.
+- Cinco modelos y nueve fotogramas: varios números de `jutsu.json` apuntan al mismo, para que el dragón dure más que el resto.
+- **Valores del datapack:** radio 20 y daño 24 (antes 8 y 16), al tocar el suelo. La afinidad se queda en 500, el tope del mod
+  (el datapack pide 600). Los rayos no queman, a diferencia del datapack, y es uno por víctima en vez de cinco. Las víctimas
+  ya no brillan: el datapack no lo hacía.
+
+**Falta en partida:** `tools/pruebas/djt295.json`.
+
 ## 2026-12-23 · DJT-336 — El golem de tierra suena a piedra
 
 A peticion del usuario. Pasos, golpes, danos y muerte usan sonidos de piedra, mas graves; los del datapack eran los del golem de
@@ -8242,3 +8262,5 @@ JSON y las escenas son de DJT-337.
 - **Se aparta del datapack a propósito:** empieza a ras de los pies (allí deja un escalón), respeta lo irrompible y cualquier bloque
   con contenido, y mide 2 de fondo desde 180 de afinidad y 3 desde 200 (allí 400 y 800, con un tope de 500).
 - Pies en el suelo, como en el datapack. `CHECKLIST_PRUEBAS_DJT276.txt`. Falta verlo en el juego.
+
+
