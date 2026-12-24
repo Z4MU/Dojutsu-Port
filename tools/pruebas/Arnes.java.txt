@@ -51,9 +51,11 @@ public final class ArnesDePruebas {
                     mc.player.getZ() - mc.player.zo, mc.player.getAttributeValue(
                             net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED), mc.player.isSprinting());
         }
+        llamas(mc, mc.player, e.nombre(), t - 12);
         t++;
         contar(mc, actual + " " + (t - 1));
         if (e.fotos().contains(t - 1)) {
+            marcas(mc, e.nombre(), t - 1 - 12);
             Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), t - 1 - 12),
                     mc.getMainRenderTarget(), m -> { });
         }
@@ -135,16 +137,36 @@ public final class ArnesDePruebas {
             int cual = Integer.parseInt(p[0]), tick = Integer.parseInt(p[1]);
             if (cual != actual) { actual = cual; hechas = 0; }
             Escena e = escenas.get(actual);
+            for (var otro : mc.level.players()) { if (otro != mc.player) { llamas(mc, otro, e.nombre(), tick - 12); } }
             mc.options.hideGui = !e.nombre().contains("hud");
             mc.options.keyShift.setDown(e.nombre().startsWith("agachado"));
             boolean nada = e.nombre().startsWith("nadando") && tick > 110; // dentro del agua, correr es nadar
             mc.options.keySprint.setDown(nada); mc.options.keyUp.setDown(nada);
             mc.options.setCameraType(e.nombre().contains("victima_espalda") ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
             if (hechas < e.fotos().size() && tick >= e.fotos().get(hechas)) {
+                marcas(mc, e.nombre(), e.fotos().get(hechas) - 12);
                 Screenshot.grab(mc.gameDirectory, "prueba_%02d_%s_t%03d.png".formatted(actual, e.nombre(), e.fotos().get(hechas++) - 12),
                         mc.getMainRenderTarget(), m -> { });
             }
         } catch (java.io.IOException | NumberFormatException ex) { } // lo estaba escribiendo: al siguiente tick
+    }
+
+    /** En las escenas "andando_fuego", de que color ve este cliente arder a quien anda, tick a tick (solo los cambios). */
+    private static String llama = "";
+    private static void llamas(Minecraft mc, net.minecraft.world.entity.Entity quien, String escena, int tick) {
+        if (!escena.startsWith("andando_fuego")) { llama = ""; return; }
+        String ve = !quien.displayFireAnimation() ? "nada" : com.zamu.dojutsu.world.BlackBurning.isBlack(quien) ? "NEGRO" : "NARANJA";
+        if (!(escena + ve).equals(llama)) {
+            System.out.printf(java.util.Locale.ROOT, "DATO %s%s t%d z=%.1f %s%n", TESTIGO != null ? "TESTIGO " : "", escena, tick, quien.getZ(), ve);
+        }
+        llama = escena + ve;
+    }
+
+    /** Cuantas marcas de Kamui conoce este cliente (son entidades solo suyas, con numero negativo). */
+    private static void marcas(Minecraft mc, String escena, int tick) {
+        int n = 0;
+        for (var e : mc.level.entitiesForRendering()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual && e.getId() < 0) { n++; } }
+        if (escena.startsWith("marca")) { System.out.println("DATO " + (TESTIGO != null ? "TESTIGO " : "") + escena + " t" + tick + " marcas=" + n); }
     }
 
     private static void empezar(Minecraft mc, Escena e) {
@@ -245,11 +267,39 @@ public final class ArnesDePruebas {
         return " naranja=" + naranja + " negro=" + negro + " almas=" + almas + " tablones=" + tablones;
     }
 
+    /** "SITIO nota": donde esta cada jugador y cada criatura con la etiqueta v, en cualquier dimension, y el peor tick reciente. */
+    private static void sitio(net.minecraft.server.MinecraftServer server, net.minecraft.server.level.ServerPlayer p, String nota) {
+        StringBuilder s = new StringBuilder("DATO " + escenas.get(actual).nombre() + " " + nota + " chakra="
+                + com.zamu.dojutsu.data.NinjaData.get(p).chakra().chakra());
+        for (var nivel : server.getAllLevels()) {
+            for (var e : nivel.getAllEntities()) {
+                if (e instanceof net.minecraft.server.level.ServerPlayer || e.getTags().contains("v")) {
+                    s.append(String.format(java.util.Locale.ROOT, " %s@%s(%.1f %.1f %.1f)%s%s", e instanceof net.minecraft.world.entity.player.Player q
+                            ? q.getScoreboardName() : e.getType().toShortString(), nivel.dimension().location().getPath(), e.getX(), e.getY(), e.getZ(),
+                            e.isAlive() ? "" : "muerto", e.isPassenger() ? "montado" : ""));
+                }
+            }
+        }
+        long peor = 0;
+        for (long n : server.getTickTimesNanos()) { peor = Math.max(peor, n); }
+        System.out.println(s + " peorTick=" + peor / 1000000 + "ms");
+    }
+
+    /** "MARCA dimension x y z": pone la marca de Kamui a mano, tambien en un mundo que no existe. */
+    private static void marca(net.minecraft.server.level.ServerPlayer p, String[] c) {
+        var data = com.zamu.dojutsu.data.NinjaData.get(p);
+        data.setEye(data.eye().withKamuiMark(new com.zamu.dojutsu.data.state.KamuiMark(net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(c[1])),
+                new net.minecraft.world.phys.Vec3(Double.parseDouble(c[2]), Double.parseDouble(c[3]), Double.parseDouble(c[4])), 0, 0)));
+    }
+
     private static void ejecutar(Minecraft mc, String comando) {
         if (deCliente(mc, comando)) { return; }
         var server = mc.getSingleplayerServer(); var id = mc.player.getUUID();
         server.execute(() -> { var p = server.getPlayerList().getPlayer(id);
             if (p != null && comando.startsWith("ESTADO")) { estado(server, p, comando); return; }
+            if (p != null && comando.startsWith("SITIO")) { sitio(server, p, comando); return; }
+            if (p != null && comando.startsWith("MARCA ")) { marca(p, comando.split(" ")); return; }
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }
             if (comando.equals("ECHAR")) { server.getPlayerList().getPlayerByName("Testigo").connection.disconnect(

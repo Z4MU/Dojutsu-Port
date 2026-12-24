@@ -276,6 +276,7 @@ public final class EyeDebugCommand {
                 + " eternal=" + eye.eternal()
                 + " strain=" + eye.eyeStrain()
                 + " selected=" + eye.selectedAbility().orElse("(ninguna)")
+                + " kamuiMark=" + eye.kamuiMark().map(m -> m.dimension().location() + " " + m.pos()).orElse("(sin marca)")
                 + " awakened=" + eye.awakened()
                 + " awakenedEyes=" + eye.awakenedEyes()
                 + " useLevels=" + eye.useLevels();

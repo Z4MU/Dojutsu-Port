@@ -140,6 +140,7 @@ public final class DojutsuMod {
             ClientEyeLooks.clear();
             EyeAlignment.forgetServer();
             ClientAttachedVisuals.clear();
+            com.zamu.dojutsu.client.ClientKamuiMarks.clear();
         });
 
         EyeAlignment.load(); // donde lleva el ojo en la cara (F11/DJT-237)

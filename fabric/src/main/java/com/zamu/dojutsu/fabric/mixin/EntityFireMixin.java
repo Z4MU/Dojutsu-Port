@@ -31,6 +31,10 @@ public abstract class EntityFireMixin implements BlackBurning {
     @Unique
     private BlackBurn dojutsu$burn;
 
+    /** Solo en el cliente: en este tick toca fuego negro. Minecraft borra alli lo que arde en cada tick, y esto con ello. */
+    @Unique
+    private boolean dojutsu$touchingBlack;
+
     @Shadow
     protected abstract boolean getSharedFlag(int flag);
 
@@ -45,11 +49,16 @@ public abstract class EntityFireMixin implements BlackBurning {
 
     @Override
     public boolean dojutsu$isBlackFire() {
-        return getSharedFlag(DOJUTSU$BLACK_FLAG);
+        boolean fromServer = getSharedFlag(DOJUTSU$BLACK_FLAG);
+        return level().isClientSide ? BlackBurn.seen(getRemainingFireTicks() > 0, dojutsu$touchingBlack, fromServer) : fromServer;
     }
 
     @Override
     public void dojutsu$touchBlackFire() {
+        if (level().isClientSide) {
+            dojutsu$touchingBlack = true;
+            return;
+        }
         if (dojutsu$burn == null) {
             dojutsu$burn = new BlackBurn();
         }
@@ -59,6 +68,7 @@ public abstract class EntityFireMixin implements BlackBurning {
 
     @Inject(method = "baseTick", at = @At("HEAD"))
     private void dojutsu$beforeTick(CallbackInfo ci) {
+        dojutsu$touchingBlack = false;
         if (dojutsu$burn != null && !level().isClientSide) {
             dojutsu$burn.before(getRemainingFireTicks());
         }

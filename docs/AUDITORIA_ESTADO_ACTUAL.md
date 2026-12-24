@@ -390,7 +390,7 @@ para rutas aleatorias) y `eternalRequirements`.
 | `byakugan` | byakugan | 78 000 t (clan Hyūga/Ōtsutsuki) | `tenseigan` (Ōtsutsuki + uso 864 000) | vacuum_palm, sixty_four_palms, hundred_twenty_eight_palms |
 | `sharingan` | sharingan | 78 000 t (Uchiha/Ōtsutsuki), uso inicial 78 000 | `mangekyo_*` (8 variantes, uso 360 000) · `rinnegan` (Uchiha + flag `hashirama_dna`) | genjutsu_stun, copy_jutsu |
 | `mangekyo_itachi` | mangekyo | por evolución | eterno (EMS) | amaterasu, tsukuyomi, susanoo |
-| `mangekyo_obito` | mangekyo | por evolución | eterno | kamui, kamui_others, susanoo |
+| `mangekyo_obito` | mangekyo | por evolución | eterno | kamui_mark, kamui, kamui_others, susanoo |
 | `mangekyo_sasuke` | mangekyo | por evolución (+ otorga KG `blaze`) | eterno | amaterasu, flame_control, susanoo |
 | `mangekyo_madara` | mangekyo | por evolución | eterno | tengai_shinsei, susanoo |
 | `mangekyo_indra` | mangekyo | por evolución | eterno | hinokagutsuchi, susanoo |
@@ -444,8 +444,9 @@ declarar en ningún ojo.**
 | `copy_jutsu` | **0** | 0 | **200 t** | Aprende el jutsu visto (`LastCastRegistry`) |
 | `susanoo` | 0 | 0 | — | Activa el modo (§2.4) |
 | `tenseigan_chakra_mode` | 0 | 0 | — | Activa el modo (buffs + vuelo) |
-| `kamui` | 0 | 0 | — | Marca-y-vuelve (`KamuiWaypoints`) |
-| `kamui_others` | 0 | 0 | — | Envía a otros al punto marcado |
+| `kamui_mark` | 0 | 0 | — | Marca el sitio (`EyeState.kamuiMark`) |
+| `kamui` | 20 | +2 | 300 (común) | Vuelve al sitio marcado |
+| `kamui_others` | 20 | +3 | 300 (común) | Envía a otros al punto marcado |
 | `tengai_shinsei` | 200 | +13 | 200 t | Meteorito |
 | `hinokagutsuchi` | 20 | +5 | 200 t | Llama negra |
 | `kotoamatsukami` | 50 | +15 | 500 t | Genjutsu supremo |

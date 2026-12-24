@@ -7,7 +7,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -64,7 +63,7 @@ public class JutsuVisual extends Entity {
      * @param firstFrame desde que fotograma cuenta: un teletransporte tiene otros al llegar (DJT-314)
      * @param hiddenFrom a quien no se le dibuja en primera persona porque aparece encima de el, o {@code null}
      */
-    public static JutsuVisual create(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
+    public static JutsuVisual create(Level level, ItemStack model, float scale, ProjectileAnimationSpec animation,
             int lifetimeTicks, boolean grows, int intro, int firstFrame, Vec3 at, float yaw, Entity hiddenFrom) {
         JutsuVisual visual = new JutsuVisual(ModEntities.JUTSU_VISUAL.get(), level);
         visual.moveTo(at.x, at.y, at.z, yaw, 0.0F);
@@ -111,6 +110,59 @@ public class JutsuVisual extends Entity {
         CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
         tag.putBoolean("facing", true);
         entityData.set(DATA_ANIMATION, tag);
+    }
+
+    /** Plano y siempre de cara a quien lo mira, tambien desde arriba, girando sobre si mismo como una rueda (DJT-379). */
+    public void wheel(float degreesPerTick) {
+        put(tag -> tag.putFloat("wheel", degreesPerTick));
+    }
+
+    public boolean isWheel() {
+        return entityData.get(DATA_ANIMATION).contains("wheel");
+    }
+
+    public float wheelDegrees(float age) {
+        return age * entityData.get(DATA_ANIMATION).getFloat("wheel");
+    }
+
+    /** Se encoge si la camara esta dentro: pegado a la cara taparia la vista entera (DJT-379). */
+    public void clearNearCamera() {
+        put(tag -> tag.putBoolean("clear", true));
+    }
+
+    public boolean isClearNearCamera() {
+        return entityData.get(DATA_ANIMATION).getBoolean("clear");
+    }
+
+    /**
+     * Quien llega aparece de golpe donde esta el servidor (DJT-379). Minecraft lleva a los demas de un sitio a otro en tres
+     * ticks, y se veia a quien viaja cruzar el aire.
+     */
+    public void snap(LivingEntity arriving) {
+        put(tag -> {
+            tag.putInt("snap", arriving.getId());
+            tag.putDouble("snapX", arriving.getX());
+            tag.putDouble("snapY", arriving.getY());
+            tag.putDouble("snapZ", arriving.getZ());
+        });
+    }
+
+    private void snapArriving() {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        if (tag.contains("snap") && level().getEntity(tag.getInt("snap")) instanceof LivingEntity arriving
+                && !arriving.isControlledByLocalInstance()) {
+            arriving.moveTo(tag.getDouble("snapX"), tag.getDouble("snapY"), tag.getDouble("snapZ"));
+        }
+    }
+
+    /** Sus fotogramas salen del ultimo al primero: la misma tecnica, deshaciendose (DJT-379). */
+    public void playBackwards() {
+        put(tag -> tag.putBoolean("backwards", true));
+    }
+
+    /** Fotograma que toca, contando que vaya del reves. */
+    public int ordered(int frame) {
+        return entityData.get(DATA_ANIMATION).getBoolean("backwards") ? animation().frames() - 1 - frame : frame;
     }
 
     public boolean facesViewer() {
@@ -293,6 +345,9 @@ public class JutsuVisual extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide && tickCount == 1) {
+            snapArriving();
+        }
         if (!level().isClientSide && tickCount >= lifetime()) {
             discard();
         }

@@ -117,14 +117,28 @@ class EyeAbilityServiceTest {
     }
 
     @Test
-    void kamuiAutogestionaSuCosteAsiQueElContratoEsCeroCero() {
-        // marca=gratis, teletransporte=20/+2 (dentro de execute): el pipeline no cobra nada (roster lote 2).
-        assertEquals(0, new KamuiAbility().chakraCost());
-        assertEquals(0, new KamuiAbility().strainCost());
-        assertEquals(0, new KamuiAbility().cooldownTicks());
-        // Kamui (Others) tambien autogestiona (20/+3 dentro de execute, cooldown compartido).
-        assertEquals(0, new KamuiOthersAbility().chakraCost());
-        assertEquals(0, new KamuiOthersAbility().strainCost());
+    void losDosKamuiTienenLosCostesDelDatapack() {
+        // kamui_set es gratis; kamui_tp -20/+2; kamui_others -20/+3; los dos ultimos, mangekyo_time 300
+        assertEquals(0, new KamuiMarkAbility().chakraCost());
+        assertEquals(0, new KamuiMarkAbility().strainCost());
+        assertEquals(20, new KamuiAbility().chakraCost());
+        assertEquals(2, new KamuiAbility().strainCost());
+        assertEquals(20, new KamuiOthersAbility().chakraCost());
+        assertEquals(3, new KamuiOthersAbility().strainCost());
+        assertEquals(300, new KamuiAbility().sharedCooldownTicks("mangekyo_obito"));
+        assertEquals(300, new KamuiOthersAbility().sharedCooldownTicks("mangekyo_obito"));
+    }
+
+    @Test
+    void losDosKamuiEsperanJuntosPeroNoParanAlRinneganNiAlaMarca() {
+        java.util.UUID player = java.util.UUID.randomUUID();
+        EyeAbilityService.startCooldowns(player, "kamui", new KamuiAbility(), "mangekyo_obito", 1000L);
+
+        assertEquals(1300L, EyeAbilityService.readyAt(player, "kamui", new KamuiAbility(), "mangekyo_obito"));
+        assertEquals(1300L, EyeAbilityService.readyAt(player, "kamui_others", new KamuiOthersAbility(), "mangekyo_obito"));
+        assertEquals(Long.MIN_VALUE, EyeAbilityService.readyAt(player, "kamui_mark", new KamuiMarkAbility(), "mangekyo_obito"));
+        assertEquals(Long.MIN_VALUE, EyeAbilityService.readyAt(player, "shinra_tensei", new ShinraTenseiAbility(), "rinnegan"));
+        EyeAbilityService.forget(player);
     }
 
     @Test
@@ -276,5 +290,18 @@ class EyeAbilityServiceTest {
         EyeAbilityRegistry.register("amaterasu", new AmaterasuAbility());
         assertTrue(EyeAbilityRegistry.get("amaterasu").isPresent());
         assertFalse(EyeAbilityRegistry.get("no_existe").isPresent());
+    }
+
+    @Test
+    void lasMarcasDeKamuiLasVenLosOjosDelDatapack() {
+        var none = com.zamu.dojutsu.data.state.EyeState.DEFAULT;
+        var mangekyo = com.zamu.dojutsu.domain.eye.EyeFamily.MANGEKYO;
+        assertTrue(KamuiMarkSight.sees(none.withActiveEye("mangekyo_obito")));
+        assertTrue(KamuiMarkSight.sees(none.withActiveEye("mangekyo_obito").withEternal(true)));
+        assertTrue(KamuiMarkSight.sees(none.withAwakenedEye(mangekyo, "mangekyo_obito").withActiveEye("rinne_sharingan")));
+        assertFalse(KamuiMarkSight.sees(none));
+        assertFalse(KamuiMarkSight.sees(none.withActiveEye("mangekyo_obito").withEnabled(false)), "apagado no ve nada");
+        assertFalse(KamuiMarkSight.sees(none.withActiveEye("mangekyo_itachi")));
+        assertFalse(KamuiMarkSight.sees(none.withAwakenedEye(mangekyo, "mangekyo_itachi").withActiveEye("rinne_sharingan")));
     }
 }

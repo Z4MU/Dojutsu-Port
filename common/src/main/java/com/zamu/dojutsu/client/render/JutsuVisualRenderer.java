@@ -25,6 +25,10 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
     /** Quien arde la ve en primera persona mas baja, para que no le tape la vista. */
     private static final float OWN_EYES_HEIGHT = 0.88F;
 
+    /** A menos de estos bloques de la camara no se ve lo que se aparta de ella, y tarda estos otros en llegar a su tamano. */
+    private static final float NEAR_GONE = 0.7F;
+    private static final float NEAR_FADE = 0.8F;
+
     private final ItemRenderer items;
     private final JutsuModelFrames frames = new JutsuModelFrames();
 
@@ -56,19 +60,28 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         float age = visual.tickCount + partialTick;
         float scale = visual.scale() * visual.waveSize(age) * ProjectileAnimation.pulseScale(age, anim.pulseAmplitude(), anim.pulseRate())
                 * (visual.grows() ? ProjectileAnimation.placedScale(age, visual.lifetime(), anim.overshoot()) : 1.0F);
+        if (visual.isClearNearCamera()) {
+            float near = (float) Math.sqrt(visual.distanceToSqr(entityRenderDispatcher.camera.getPosition()));
+            scale *= Mth.clamp((near / Math.max(1.0F, visual.scale()) - NEAR_GONE) / NEAR_FADE, 0.0F, 1.0F);
+        }
         if (scale <= 0.0F) {
             return;
         }
         poseStack.pushPose();
         poseStack.translate(0.0F, visual.heightLeft(age), 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(
-                -(visual.facesViewer() ? yawToViewer(visual) : visual.getYRot()) + ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+        if (visual.isWheel()) {
+            poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
+            poseStack.mulPose(Axis.ZP.rotationDegrees(visual.wheelDegrees(age)));
+        } else {
+            poseStack.mulPose(Axis.YP.rotationDegrees(
+                    -(visual.facesViewer() ? yawToViewer(visual) : visual.getYRot()) + ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+        }
         poseStack.scale(scale, scale, scale);
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
                 frames.frame(visual.model(),
-                        visual.firstFrame() + ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(), anim.frames(),
-                                anim.frameTicks(), visual.introFrames(), visual.outroFrames())),
+                        visual.firstFrame() + visual.ordered(ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(),
+                                anim.frames(), anim.frameTicks(), visual.introFrames(), visual.outroFrames()))),
                 ItemDisplayContext.GROUND, visual.usesWorldLight() ? visual.visibleLight(packedLight)
                         : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());

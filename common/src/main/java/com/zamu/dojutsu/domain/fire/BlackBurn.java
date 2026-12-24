@@ -39,6 +39,14 @@ public final class BlackBurn {
         left = fireTicks;
     }
 
+    /**
+     * El color que pinta un cliente. Minecraft ensena alli las llamas en cuanto se roza un fuego, casi medio segundo antes de
+     * que el servidor prenda a nadie: mientras lo toca decide lo que esta tocando, y si no, lo que diga el servidor.
+     */
+    public static boolean seen(boolean touchingFire, boolean touchingBlack, boolean fromServer) {
+        return touchingFire ? touchingBlack : fromServer;
+    }
+
     public boolean isBlack() {
         return black;
     }

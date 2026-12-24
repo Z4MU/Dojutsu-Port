@@ -166,6 +166,8 @@
     { "predicate": { "custom_model_data": 3904 }, "model": "dojutsu:item/jutsu_3d/beams_of_light" },
     { "predicate": { "custom_model_data": 3905 }, "model": "dojutsu:item/jutsu_3d/black_flame" },
     { "predicate": { "custom_model_data": 3906 }, "model": "dojutsu:item/jutsu_3d/hinokagutsuchi" },
+    { "predicate": { "custom_model_data": 3907 }, "model": "dojutsu:item/jutsu_3d/kamui_hole" },
+    { "predicate": { "custom_model_data": 3908 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -293,6 +295,14 @@
     { "predicate": { "custom_model_data": 19053 }, "model": "dojutsu:item/jutsu_3d/black_flame_3" },
     { "predicate": { "custom_model_data": 19061 }, "model": "dojutsu:item/jutsu_3d/hinokagutsuchi_1" },
     { "predicate": { "custom_model_data": 19062 }, "model": "dojutsu:item/jutsu_3d/hinokagutsuchi_2" },
-    { "predicate": { "custom_model_data": 19063 }, "model": "dojutsu:item/jutsu_3d/hinokagutsuchi_3" }
+    { "predicate": { "custom_model_data": 19063 }, "model": "dojutsu:item/jutsu_3d/hinokagutsuchi_3" },
+    { "predicate": { "custom_model_data": 19071 }, "model": "dojutsu:item/jutsu_3d/kamui_hole_1" },
+    { "predicate": { "custom_model_data": 19081 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_1" },
+    { "predicate": { "custom_model_data": 19082 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_2" },
+    { "predicate": { "custom_model_data": 19083 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_3" },
+    { "predicate": { "custom_model_data": 19084 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_4" },
+    { "predicate": { "custom_model_data": 19085 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_5" },
+    { "predicate": { "custom_model_data": 19086 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_6" },
+    { "predicate": { "custom_model_data": 19087 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_7" }
   ]
 }

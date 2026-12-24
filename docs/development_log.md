@@ -8732,3 +8732,54 @@ Salieron al probar lo pendiente de DJT-370.
 **Se quedan naranjas:** quien arde por una flecha encendida en fuego negro o por el golpe de un zombi en llamas; y un no-muerto al sol.
 
 Pruebas: `BlackBurnTest` y `tools/pruebas/djt376_dos.json`, iguales en NeoForge y Fabric.
+
+## 2026-12-24 · DJT-377 — Kamui: marcar y volver por separado, y la marca se queda (borrador)
+
+`kamui_mark` (gratis, en silencio) y `kamui` (20 de chakra, 2 de fatiga) son dos opciones, como en el datapack. La marca no se gasta y
+se guarda en `EyeState.kamuiMark`: sobrevive a salir y a morir. Las partidas viejas cargan sin marca; una marca ilegible se pierde
+sola, sin tocar el resto del ojo; si su mundo ya no existe se avisa y no se cobra, pero la marca se conserva.
+
+Los dos Kamui pasan al pipeline comun (coste, espera y avisos); `EyeAbility.sharedCooldownGroup` separa su espera de la del Rinnegan.
+
+## 2026-12-24 · DJT-378 — Kamui: la llegada, y a otra dimension (borrador)
+
+- **Terreno sin cargar:** el datapack dejaba el chunk de la marca cargado para siempre. Aqui se pide sin parar el servidor y el lanzamiento
+  se repite solo al llegar (`KamuiArrival`, mismo sistema que el salto al Nether; lo comun esta en `ArrivalTerrain`). Peor tick al pedirlo: 14 ms en NeoForge, 27 en Fabric.
+- **Quien vuelve:** a la marca si se cabe, hay suelo y no quema; si no, al sitio firme mas cercano, hasta 15 bloques; si no hay, no viaja ni
+  paga. El datapack no miraba nada. **Pendiente de que lo confirme el usuario.**
+- **Kamui a otros:** al punto exacto aunque haya piedra o lava, y tambien a otra dimension, como el datapack. A los montados se los baja.
+  Al dragon no se le saca del End: su combate crearia otro.
+
+Probado con `djt378_dos.json` en NeoForge: victima que muere o se desconecta en ese instante, lanzador que muere o se desconecta con la marca
+puesta, marca en un mundo que no existe.
+
+## 2026-12-24 · DJT-379 — Kamui: un agujero negro y el cuerpo en cintas (borrador)
+
+Dos modelos hechos desde cero con la ficha 3.44: `kamui_hole` (agujero de 0.4 bloques y seis hilos de rayitas sueltas) y `kamui_ribbons`
+(ocho fotogramas de cintas que entran en el). Sustituyen a las particulas moradas de portal. Quien lanza se va por su ojo derecho; a cada
+victima se la traga un agujero en el pecho. La llegada es lo mismo del reves. El viaje sigue siendo instantaneo.
+
+Piezas nuevas de `JutsuVisual`: `wheel` (plano, siempre de cara a quien mira), `playBackwards`, `clearNearCamera` (dentro de la camara se
+encoge) y `snap`: Minecraft lleva a los demas de un sitio a otro en tres ticks y se veia a quien viaja cruzar el aire; ahora aparece de golpe.
+
+**Limite:** si varios llegan a la vez, caen en el mismo punto, como en el datapack, y sus dibujos se superponen.
+
+## 2026-12-24 · DJT-380 — La marca de Kamui se ve, pero solo con ciertos ojos (borrador)
+
+El mismo agujero en pequeno, con tres hilos cortos, a 1.5 bloques del suelo. Lo ven a 8 bloques quienes llevan encendido el Mangekyo de Obito
+(normal o eterno) o el Rinne-Sharingan de quien desperto ese Mangekyo. En el datapack tambien el Jogan, que el mod no tiene.
+
+Probado en NeoForge y Fabric (`djt377_reinicio`, `djt378`, `djt379` y `djt380`): las marcas siguen tras cerrar el juego.
+
+`KamuiMarkSight` manda los sitios solo a quien puede verlos, y cada cliente pone una entidad que solo existe en el. A los demas no les llega
+nada. **Desvio:** solo se ven las marcas de jugadores conectados; en el datapack seguian ahi sin su dueno.
+
+## 2026-12-24 · DJT-376 — Arreglo: la pantalla salia naranja al entrar en el fuego negro
+
+Lo grabo el usuario en NeoForge. Minecraft ensena las llamas en el cliente en cuanto se roza un fuego, pero el servidor tarda en prender al
+jugador, y el color esperaba al servidor: 9 ticks en naranja en la prueba. Ahora, mientras el cliente toca un fuego, el color es el de ese
+fuego (`BlackBurn.seen`); si no toca ninguno, el del servidor. Lo del cliente dura un tick: no se guarda ni se envia.
+
+Probado andando, en NeoForge y Fabric (`djt376_entrar`): negro desde el primer tick en primera persona y en F5; si se sale antes de prenderse
+no queda nada; del negro al normal y al reves cambia al pisarlo. Tocando los dos a la vez sigue ganando el negro. Los demas jugadores nunca
+vieron el naranja: les llegan a la vez las llamas y el color. `djt376` repetida en Fabric, sin cambios.

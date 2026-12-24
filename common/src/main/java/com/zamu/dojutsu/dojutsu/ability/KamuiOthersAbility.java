@@ -1,82 +1,89 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
-import com.zamu.dojutsu.chakra.ChakraService;
-import com.zamu.dojutsu.data.NinjaData;
-import com.zamu.dojutsu.data.PlayerNinjaData;
-import com.zamu.dojutsu.dojutsu.EyeStrainService;
+import com.zamu.dojutsu.data.state.KamuiMark;
 import java.util.List;
-import java.util.UUID;
-import net.minecraft.network.chat.Component;
+import java.util.Set;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 
 /**
- * Kamui (Others) (Mangekyō de Obito): manda a las <b>entidades cercanas</b> al punto marcado de Kamui — el uso
- * ofensivo del jutsu espacio-tiempo (desterrar/reubicar a los enemigos). Segundo slot del Kamui de Obito, fiel a
- * {@code sharingan/mangekyo/obito/kamui_others}. {@code [S05]}.
+ * Kamui (Others) (Mangekyō de Obito): manda a los que tienes <b>cerca</b> al sitio marcado con {@link KamuiMarkAbility}.
+ * {@code [S05]}, {@code sharingan/mangekyo/obito/kamui_others}: a todos los vivos en {@code distance 0..6} menos a ti.
  *
- * <p><b>Reutiliza la marca de {@link KamuiAbility}</b> (el mismo {@code d.kamui_tp}) via {@link KamuiWaypoints}:
- * hay que haber marcado un punto primero (con la habilidad Kamui). Teletransporta a las entidades vivas en
- * {@code distance 0..6} (excepto al lanzador) a ese punto.
+ * <p>Coste <b>20 chakra / +3 eye_strain</b> (exento con ojo eterno) y la espera de 300 ticks comun con {@link KamuiAbility}.
+ * Sin nadie cerca no cobra.
  *
- * <p>Costes verificados ({@code kamui_others}): <b>20 chakra</b>, <b>+3 eye_strain</b> (una mas que el
- * teletransporte propio; exento con ojo eterno) y el <b>cooldown 300t compartido</b> de Kamui. Auto-gestiona su
- * coste dentro de {@link #execute} (contrato 0/0), como {@link KamuiAbility}.
+ * <p>Como en el datapack, los manda <b>al punto exacto</b> aunque ahora haya piedra o lava, y tambien a otra dimension
+ * (DJT-378). El dragon es la excepcion: sacarlo del End haria que su combate creara otro.
  */
 public final class KamuiOthersAbility implements EyeAbility {
 
-    private static final int CHAKRA = KamuiAbility.TELEPORT_CHAKRA; // 20 (mismo que el propio)
-    private static final int STRAIN = 3;   // kamui_others: +3 eye_strain (una mas que el propio)
-    private static final double RADIUS = 6.0; // distance 0..6 del datapack
+    private static final double RADIUS = 6.0;
 
     @Override
     public int chakraCost() {
-        return 0; // auto-gestionado dentro de execute (necesita marca + cooldown compartido)
+        return KamuiAbility.CHAKRA;
     }
 
     @Override
     public int strainCost() {
-        return 0;
+        return 3;
+    }
+
+    @Override
+    public int sharedCooldownTicks(String eyeId) {
+        return KamuiAbility.COOLDOWN_TICKS;
+    }
+
+    @Override
+    public String sharedCooldownGroup() {
+        return KamuiAbility.COOLDOWN_GROUP;
+    }
+
+    @Override
+    public boolean canApply(EyeAbilityContext context) {
+        return cannotApplyKey(context) == null;
+    }
+
+    @Override
+    public String cannotApplyKey(EyeAbilityContext context) {
+        String problem = KamuiAbility.problem(context.caster());
+        if (problem != null) {
+            return problem;
+        }
+        if (targets(context).isEmpty()) {
+            return "ability.dojutsu.no_target";
+        }
+        return KamuiArrival.ready(context.caster(), mark(context), "kamui_others") ? null : KamuiAbility.OPENING;
     }
 
     @Override
     public void execute(EyeAbilityContext context) {
-        ServerPlayer caster = context.caster();
-        ServerLevel level = context.level();
-        UUID id = caster.getUUID();
-        KamuiWaypoints.Waypoint waypoint = KamuiWaypoints.get(id);
-        if (waypoint == null) {
-            caster.sendSystemMessage(Component.translatable("ability.dojutsu.kamui.no_mark"));
-            return; // sin marca no hay a donde mandarlos (hay que usar Kamui primero)
-        }
-        if (waypoint.dimension() != level.dimension()) {
-            // el destierro es local (como el tp @e ... @s del datapack, con la marca en el mismo mundo)
-            caster.sendSystemMessage(Component.translatable("ability.dojutsu.kamui.wrong_dimension"));
-            return;
-        }
-        long now = level.getGameTime();
-        if (KamuiWaypoints.onCooldown(id, now)) {
-            caster.sendSystemMessage(Component.translatable("ability.dojutsu.kamui.cooldown"));
-            return;
-        }
-        List<LivingEntity> targets = EyeAbilityEffects.livingAround(level, caster, caster.position(), RADIUS);
-        if (targets.isEmpty()) {
-            caster.sendSystemMessage(Component.translatable("ability.dojutsu.no_target"));
-            return; // nadie cerca: no gasta nada (fiel al espiritu de no_cast_nby)
-        }
-        PlayerNinjaData data = NinjaData.get(caster);
-        if (!ChakraService.consume(data, CHAKRA)) {
-            caster.sendSystemMessage(Component.translatable("ability.dojutsu.kamui.no_chakra"));
-            return;
-        }
-        if (!data.eye().eternal()) {
-            EyeStrainService.addStrain(data, STRAIN);
-        }
-        KamuiAbility.KamuiEffects.poof(caster);
+        KamuiMark mark = mark(context); // canApply ya lo comprobo
+        ServerLevel to = context.level().getServer().getLevel(mark.dimension());
+        List<LivingEntity> targets = targets(context);
+        KamuiAbility.sound(context.caster());
         for (LivingEntity target : targets) {
-            target.teleportTo(waypoint.pos().x, waypoint.pos().y, waypoint.pos().z);
+            KamuiVfx.leaveByChest(target);
+            target.stopRiding(); // montado, volveria con su montura
+            target.teleportTo(to, mark.pos().x, mark.pos().y, mark.pos().z, Set.of(), target.getYRot(), target.getXRot());
+            // a otra dimension una criatura llega como una entidad nueva: hay que buscarla
+            if (to.getEntity(target.getUUID()) instanceof LivingEntity arrived && arrived.isAlive()) {
+                KamuiVfx.arriveByChest(arrived);
+            }
         }
-        KamuiWaypoints.setReadyAt(id, now + KamuiAbility.COOLDOWN_TICKS);
+    }
+
+    private static KamuiMark mark(EyeAbilityContext context) {
+        return KamuiAbility.mark(context.caster()).orElseThrow();
+    }
+
+    private static List<LivingEntity> targets(EyeAbilityContext context) {
+        ServerPlayer caster = context.caster();
+        boolean leaves = mark(context).dimension() != context.level().dimension();
+        return EyeAbilityEffects.livingAround(context.level(), caster, caster.position(), RADIUS).stream()
+                .filter(target -> !(leaves && target instanceof EnderDragon)).toList();
     }
 }
