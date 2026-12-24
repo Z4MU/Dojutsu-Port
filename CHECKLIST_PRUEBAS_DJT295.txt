@@ -24,4 +24,7 @@ PREPARACION
   [ ] 8  Sin tormenta (/weather clear) no se puede lanzar y no gasta chakra.
   [ ] 9  De noche brilla. Sin cuadros alrededor ni piezas moradas. No queda nada al terminar.
   [ ] 10 Los mobs golpeados ya no se quedan con el contorno brillante.
-  [ ] 11 El juego no da tirones al lanzarlo.
+  [ ] 11 En primera persona, con el mob a unos 8 bloques y mirando al frente, se ve venir al dragon.
+  [ ] 12 No sale ningun rayo gris dentro de la columna, y el trueno se oye igual.
+  [ ] 13 Al lanzarlo, el dragon no aparece un instante en el suelo ni de espaldas.
+  [ ] 14 El juego no da tirones al lanzarlo.
