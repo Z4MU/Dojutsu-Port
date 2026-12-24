@@ -7670,3 +7670,7 @@ Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
 
 **Rayo oculto:** con `"vfxOn": "nearest"`, la victima que lleva el modelo no muestra ademas el rayo de Minecraft, que se veia como una
 barra gris dentro de la columna. Se conservan su trueno y su destello.
+
+## 2026-12-23 · DJT-297 — Lightning Net se queda sin modelo
+
+Cerrado sin modelo, por decisión del usuario: Lightning Net no cambia, ni en cómo se ve ni en cómo se juega.
