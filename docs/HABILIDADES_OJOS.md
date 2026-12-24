@@ -82,7 +82,7 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | Sonidos del Rinnegan | `sounds/dojutsu/rinnegan/activate`, `bansho_tenin`, `amenotejikara` | R1, R4, R5, R6; R2; R3 |
 | Sonidos del Rinne-Sharingan | `sounds/dojutsu/rinne_sharingan/activate`, `amenominaka` | despertar; RS1 |
 
-Los ojos ya son propios: 24 dibujos de `tools/modelos/ojos.py` (borradores hasta que el usuario los vea). El Naka se queda sin dibujo. **Los sonidos se quedan por ahora** (decisión del usuario): se
+Los ojos ya son propios: 24 dibujos de `tools/modelos/ojos.py`. El Naka se queda sin dibujo. **Los sonidos se quedan por ahora** (decisión del usuario): se
 sustituirán en otra etapa, y mientras tanto se pueden seguir usando los que ya están en el mod. **Fuera de este chat** hay más copias exactas: los sonidos de
 las otras familias, 11 sonidos de jutsus y los iconos de `textures/item` y `textures/gui/clan`.
 
@@ -883,7 +883,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 | **2. Modelos propios pequeños** ✅ | Misil, hojas de metal, meteorito y columna de luz. Receptor negro, si se porta | R6, M10, M6, M9, F4 | C1 | Media |
 | **3. Llama negra** | P1 | M1, M2, M7 | C1, C2, C3 | Media-alta |
 | **4. Remolino** | P2: agujero y cintas | M4, M5 (M11 ya está) | C1 | Media |
-| **5. Ojos propios** | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
+| **5. Ojos propios** ✅ | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
 | **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
 | **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
@@ -948,3 +948,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M4, M5 | «sí, déjalo así con la trampa incluida»: quien vuelve llega al sitio seguro más cercano (15 bloques) o no viaja ni paga, distinto del datapack; Kamui a otros va al punto exacto, aunque haya lava o piedra, como en el datapack |
 | 2026-12-24 | Usuario, transmitido por el hub | M1, M4, M5, M7 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e4fd8b1`: nada naranja al entrar en el fuego negro, el aspecto de Kamui, y marcar y volver. Cierra DJT-376 a DJT-380. Vistos por el usuario antes de la prueba: la marca solo se ve con su dueño conectado, y al dragón no se le saca del End |
 | 2026-12-24 | Usuario, transmitido por el hub | ojos | «sí a todo, con el estilo B el estilo del rinnegan me gusta asi». Aprueba la tanda 5: 24 ojos propios, con el Rinnegan tal como estaba en la muestra, y fuera el dibujo del Naka. DJT-381 a DJT-385, borradores hasta que los vea |
+| 2026-12-24 | Usuario | ojos | «sí a todo, no es necesario probarlos». Da por buenos los 24 dibujos, el arreglo del parpadeo (DJT-386) y las muescas más grandes (DJT-387). Cierra la tanda 5 sin prueba suya en partida |

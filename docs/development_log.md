@@ -7980,3 +7980,8 @@ entero; desde unos 4, los aros del Rinnegan pasan a ser un disco lila. El dibujo
 
 Medido girando, a 1080p: lo que cambia mucho de un fotograma al siguiente en el Rinnegan baja del 27 % al 0 % a 4 bloques y del 38 % al 3 %
 a 8 (NeoForge); en Fabric, 0 y 2 %. Tambien medidos el Sharingan de 3 tomoe e Indra: entre 0 y 2 %. Prueba: `djt386`.
+
+## 2026-12-24 · DJT-387 — Muescas mas grandes en los eternos inventados
+
+El usuario dio por buenos los 24 dibujos ("si a todo, no es necesario probarlos") y pidio agrandarlas, porque casi no se distinguian del ojo
+normal. Itachi, Obito, Shisui, Fugaku, Indra y Shin. Cierra DJT-381 a DJT-387 por decision suya, sin prueba suya en partida.
