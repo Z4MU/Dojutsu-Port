@@ -59,6 +59,7 @@ public final class TsukuyomiEffect extends MobEffect {
      */
     static void trap(LivingEntity victim, LivingEntity caster, int ticks) {
         hold(victim, ticks);
+        GenjutsuMark.put(victim);
         Entity mount = victim.getRootVehicle();
         if (mount == victim || mount.hasIndirectPassenger(caster)) {
             return;

@@ -283,12 +283,14 @@ public final class DojutsuLifecycle {
         TickEvent.SERVER_POST.register(DropCraftingService::tick);
 
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.BlackFlameService::tick); // DJT-369
+        TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.GenjutsuMark::tick); // DJT-395
 
         // Cada mundo tiene su propio getGameTime: limpiar el registro de casts evita comparar ticks
         // de mundos distintos al cambiar de partida (DJT-079).
         LifecycleEvent.SERVER_STOPPING.register(server -> {
             LastCastRegistry.clear();
             com.zamu.dojutsu.jutsu.effect.AttachedVisualService.clear(); // guarda ticks del mundo que se cierra (DJT-249)
+            com.zamu.dojutsu.dojutsu.ability.GenjutsuMark.clear();
             com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); // quien ardia, ardia en ese mundo (DJT-369)
             ChakraVisionService.clear(); // olvida los resaltados (los equipos viven en el scoreboard del mundo)
             DropCraftingService.reset(); // el contador del barrido tampoco cruza partidas (F9/DJT-206)

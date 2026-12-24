@@ -213,6 +213,16 @@ public class JutsuVisual extends Entity {
         return entityData.get(DATA_ANIMATION).contains("host");
     }
 
+    /** Tumbado y girando por encima de la cabeza de quien sigue, que no lo ve en primera persona (DJT-395). */
+    public void hoverAbove(LivingEntity host) {
+        follow(host);
+        put(tag -> tag.putBoolean("above", true));
+    }
+
+    public boolean hoversAbove() {
+        return entityData.get(DATA_ANIMATION).getBoolean("above");
+    }
+
     /** Estirado: ancho, alto y largo (F11/DJT-370). */
     public void stretch(FlameFit fit) {
         put(tag -> {

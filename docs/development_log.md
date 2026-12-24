@@ -8040,3 +8040,9 @@ anade nada a la paralisis de antes: puede pegar, usar objetos y lanzar. Se quita
 
 `VictimView` pinta lo que ve la victima de todo menos Tsukuyomi. Si coinciden dos, manda uno (viaje, Tsukuyomi, Genjutsu, luz) y el otro
 asoma cuando ese se va; el mismo otra vez lo alarga sin repetir la entrada.
+
+## 2026-12-24 · DJT-395 — Tres tomoe sobre la victima
+
+Rojos, tumbados y girando sobre la cabeza de quien esta en Genjutsu o Tsukuyomi, jugador o criatura, por encima del nombre. En Tsukuyomi giran
+a la mitad. Los lleva el servidor (`GenjutsuMark`) y se van con el estado. La victima no los ve en primera persona, y quien es invisible no
+los lleva, para no delatarlo. Dibujo propio: `tools/modelos/genjutsu_dibujos.py`.

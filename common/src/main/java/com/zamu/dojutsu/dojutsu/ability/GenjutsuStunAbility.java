@@ -93,6 +93,7 @@ public final class GenjutsuStunAbility implements EyeAbility {
             // stun/main ciega solo a los no jugadores (a un jugador la pantalla negra sería desproporcionada)
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, STUN_TICKS, BLINDNESS_AMPLIFIER));
         }
+        GenjutsuMark.put(target);
         Vec3 pos = target.position().add(0.0D, 1.5D, 0.0D);
         EyeAbilityEffects.showToOthers(level, target, ParticleTypes.SQUID_INK, pos, 10, 0.5D, 0.0D);
     }
