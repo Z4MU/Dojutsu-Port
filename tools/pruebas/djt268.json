@@ -32,7 +32,8 @@
      "pulseAmplitude": 0,
      "frames": 5,
      "frameTicks": 2
-    }
+    },
+    "flashCount": 14
    }
   }
  },

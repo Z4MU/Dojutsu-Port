@@ -7689,7 +7689,8 @@ el suelo y se rompen en tres trozos (`arrivalFrames` 4, 8 ticks). Modelos 3316 y
 viento en el canon: es propuesta del investigador (ficha 3.10). Segundo borrador, aprobado por el usuario.
 
 - **El primero parecía un barril:** ahora baja de 0,75 a 0,25 bloques de radio, con huecos entre las cintas. Sin hojas, que son de la aldea.
-- **Cómo se juega, sin cambios.** `vfxParticle` pasa de nube a `small_gust`: 140 nubes opacas habrían tapado el modelo.
+- **Cómo se juega, sin cambios.** `vfxParticle` pasa de nube a `small_gust` y `flashCount` baja a 14 (DJT-343):
+  las 140 de siempre tapaban el modelo.
 - `tools/modelos/viento.py`: piezas comunes de DJT-267, 268 y 269.
 
 **Pendiente:** verlo en partida (`tools/pruebas/djt268.json`), sobre todo en la nieve, donde las cintas son finas.
