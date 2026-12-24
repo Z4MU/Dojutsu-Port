@@ -7663,3 +7663,17 @@ Velocidad, daño y alcance no cambian.
 
 Van de él a los ojos de quien copia, en algo más de medio segundo. Las ven todos menos el copiado: nadie le avisa. Partícula propia
 (`copied_sign`) con las letras de Minecraft, registrada en los dos loaders.
+
+## 2026-12-24 · DJT-361 — El meteorito de Tengai Shinsei es una roca (borrador)
+
+Modelo propio de 7 bloques: roca casi redonda, cuencos oscuros con aristas claras y la cima rota. Baja sin girar y suelta polvo por los
+lados. Sustituye a la nube de cascotes de DJT-359.
+
+- Los modelos de los ojos se numeran desde el 901 (`JutsuModelData.eyeModelIds`), porque no tienen pergamino; `EyeModels` da su item.
+- `NinjaProjectileRenderer` sigue dibujando un modelo grande aunque su centro salga de la pantalla.
+- `tools/modelos/hornear.py` pinta la textura punto a punto y lo monta en Blockbench.
+- `EyeModelFitTest` comprueba limites, fotogramas y centrado.
+
+Caida, explosion y caja no cambian. Escenas de la tanda: `tools/pruebas/djt361.json` y `djt361_dos.json`. **Borrador:** falta el visto bueno del usuario.
+
+De la tanda 1, el usuario ha visto las fotos y da paso a esta; **no la ha probado en partida**.

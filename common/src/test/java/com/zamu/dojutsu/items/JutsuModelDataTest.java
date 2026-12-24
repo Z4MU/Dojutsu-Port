@@ -99,7 +99,9 @@ class JutsuModelDataTest {
         // Una override 3D sin jutsu detras, o que apunta a un fichero que no existe, se veria en partida como
         // "el modelo de otra tecnica" (las overrides se resuelven con >=) o como el cubo morado.
         Set<Integer> validWorld = new HashSet<>();
-        for (String id : ALL_TEXTURED) {
+        Set<String> withModel = new HashSet<>(JutsuModelData.eyeModelIds()); // DJT-361
+        withModel.addAll(java.util.List.of(ALL_TEXTURED));
+        for (String id : withModel) {
             validWorld.add(JutsuModelData.worldModelOf(id));
             for (int frame = 1; frame < JutsuModelData.FRAMES_PER_JUTSU; frame++) {
                 validWorld.add(JutsuModelData.frameModelOf(JutsuModelData.worldModelOf(id), frame)); // DJT-259

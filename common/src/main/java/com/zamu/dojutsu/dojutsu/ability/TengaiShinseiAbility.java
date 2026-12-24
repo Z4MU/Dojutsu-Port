@@ -1,7 +1,9 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.dojutsu.EyeFx;
+import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,10 +66,11 @@ public final class TengaiShinseiAbility implements EyeAbility {
         Vec3 spawn = new Vec3(aim.x, aim.y + METEOR_HEIGHT, aim.z);    // el meteoro nace muy por encima
 
         NinjaProjectile meteor = NinjaProjectile.create(level, caster)
-                .withoutItem()
+                .withDisplayItem(EyeModels.of("tengai_shinsei"))
+                .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1)) // baja quieto, sin latir
                 .withGravity(0.05)
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(TengaiShinseiAbility::drawRock)
+                .withFlightTick(TengaiShinseiAbility::drawDust)
                 .withImpactCallback((projectile, hit) -> onImpact(caster, projectile, hit));
         meteor.setPos(spawn.x, spawn.y, spawn.z);
         meteor.launch(new Vec3(0, -1, 0), FALL_SPEED); // cae en picado
@@ -77,19 +80,16 @@ public final class TengaiShinseiAbility implements EyeAbility {
         level.playSound(null, caster.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 5.0f, 0.6f);
     }
 
-    /** Una masa de piedra que suelta cascotes, como la del datapack (DJT-359). Sin llamas: esa roca no arde. */
-    private static void drawRock(NinjaProjectile meteor) {
+    /** Polvo y cascotes que se sueltan de los lados (DJT-361). Sin llamas: esa roca no arde. */
+    private static void drawDust(NinjaProjectile meteor) {
         if (!(meteor.level() instanceof ServerLevel level)) {
             return;
         }
         BlockParticleOption stone = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
-        BlockParticleOption blackstone =
-                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLACKSTONE.defaultBlockState());
-        for (int i = 0; i < 240; i++) {
-            Vec3 out = new Vec3(level.random.nextGaussian(), level.random.nextGaussian(), level.random.nextGaussian());
-            Vec3 at = EyeFx.ahead(level, meteor).add(out.normalize().scale(ROCK_RADIUS));
-            // casi todo cascotes: duran poco y dejan una bola; el polvo dura mas y es la estela
-            EyeFx.show(level, i % 8 == 0 ? DUST : i % 2 == 0 ? stone : blackstone, at);
+        for (int i = 0; i < 40; i++) {
+            double angle = level.random.nextDouble() * Math.PI * 2.0D;
+            Vec3 at = EyeFx.ahead(level, meteor).add(Math.cos(angle) * ROCK_RADIUS, 1.0D, Math.sin(angle) * ROCK_RADIUS);
+            EyeFx.show(level, i % 3 == 0 ? DUST : stone, at);
         }
         EyeFx.show(level, ParticleTypes.LARGE_SMOKE, EyeFx.near(level, meteor.position().add(0.0D, 2.0D, 0.0D), 1.5D, 0.5D));
     }

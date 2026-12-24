@@ -1,0 +1,621 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "meteoro_lado",
+   "vista": "camara:26.5,205,5.5,90,-8",
+   "yaw": 0,
+   "pitch": 6,
+   "fotos": [
+    34,
+    38,
+    42
+   ],
+   "comandos": [
+    "gamemode creative",
+    "time set day",
+    "weather clear",
+    "difficulty normal",
+    "gamerule naturalRegeneration false",
+    "gamerule doMobSpawning false",
+    "gamerule mobGriefing false",
+    "gamerule doFireTick false",
+    "forceload add -30 -30 30 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 90000",
+    "dojutsuchakra full",
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 -10.5 0 6",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "@24 dojutsudojutsu cast tengai_shinsei"
+   ]
+  },
+  {
+   "nombre": "meteoro_arriba",
+   "vista": "camara:0.5,234,-12,0,60",
+   "yaw": 0,
+   "pitch": 6,
+   "fotos": [
+    38,
+    42
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 -10.5 0 6",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "@24 dojutsudojutsu cast tengai_shinsei"
+   ]
+  },
+  {
+   "nombre": "meteoro_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 6,
+   "fotos": [
+    34,
+    38,
+    42
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 -10.5 0 6",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "@24 dojutsudojutsu cast tengai_shinsei"
+   ]
+  },
+  {
+   "nombre": "meteoro_nieve",
+   "vista": "camara:26.5,205,5.5,90,-8",
+   "yaw": 0,
+   "pitch": 6,
+   "fotos": [
+    38,
+    42
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 snow_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 -10.5 0 6",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "@24 dojutsudojutsu cast tengai_shinsei"
+   ]
+  },
+  {
+   "nombre": "meteoro_noche",
+   "vista": "camara:26.5,205,5.5,90,-8",
+   "yaw": 0,
+   "pitch": 6,
+   "fotos": [
+    38,
+    42
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set midnight",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 -10.5 0 6",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_madara",
+    "@24 dojutsudojutsu cast tengai_shinsei"
+   ]
+  },
+  {
+   "nombre": "misil_lado",
+   "vista": "camara:5.5,202.5,8.5,90,12",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    28
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate rinnegan",
+    "@24 dojutsudojutsu cast asura_path"
+   ]
+  },
+  {
+   "nombre": "misil_arriba",
+   "vista": "camara:0.5,207,8.5,0,90",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    28
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate rinnegan",
+    "@24 dojutsudojutsu cast asura_path"
+   ]
+  },
+  {
+   "nombre": "misil_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    28
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate rinnegan",
+    "@24 dojutsudojutsu cast asura_path"
+   ]
+  },
+  {
+   "nombre": "misil_nieve",
+   "vista": "camara:5.5,202.5,8.5,90,12",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    28
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 snow_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate rinnegan",
+    "@24 dojutsudojutsu cast asura_path"
+   ]
+  },
+  {
+   "nombre": "misil_noche",
+   "vista": "camara:5.5,202.5,8.5,90,12",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    28
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set midnight",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate rinnegan",
+    "@24 dojutsudojutsu cast asura_path"
+   ]
+  },
+  {
+   "nombre": "hojas_lado",
+   "vista": "camara:5.5,202.5,8.5,90,12",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    29,
+    30
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast chakra_blades"
+   ]
+  },
+  {
+   "nombre": "hojas_arriba",
+   "vista": "camara:0.5,207,8.5,0,90",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    29,
+    30
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast chakra_blades"
+   ]
+  },
+  {
+   "nombre": "hojas_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    29
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast chakra_blades"
+   ]
+  },
+  {
+   "nombre": "hojas_nieve",
+   "vista": "camara:5.5,202.5,8.5,90,12",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    29,
+    30
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 snow_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast chakra_blades"
+   ]
+  },
+  {
+   "nombre": "hojas_noche",
+   "vista": "camara:5.5,202.5,8.5,90,12",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    29,
+    30
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set midnight",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast chakra_blades"
+   ]
+  },
+  {
+   "nombre": "luz_lado",
+   "vista": "camara:9.5,202.5,6.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    29,
+    36,
+    50
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "@20 summon husk 0.5 200 9.5 {NoAI:1b,Silent:1b,Health:20f}",
+    "@24 dojutsudojutsu cast beams_of_light"
+   ]
+  },
+  {
+   "nombre": "luz_arriba",
+   "vista": "camara:8.5,222,5.5,90,55",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    36,
+    50
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "@20 summon husk 0.5 200 9.5 {NoAI:1b,Silent:1b,Health:20f}",
+    "@24 dojutsudojutsu cast beams_of_light"
+   ]
+  },
+  {
+   "nombre": "luz_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    29,
+    36,
+    50
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "@20 summon husk 0.5 200 9.5 {NoAI:1b,Silent:1b,Health:20f}",
+    "@24 dojutsudojutsu cast beams_of_light"
+   ]
+  },
+  {
+   "nombre": "luz_nieve",
+   "vista": "camara:9.5,202.5,6.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    36,
+    50
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 snow_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "@20 summon husk 0.5 200 9.5 {NoAI:1b,Silent:1b,Health:20f}",
+    "@24 dojutsudojutsu cast beams_of_light"
+   ]
+  },
+  {
+   "nombre": "luz_noche",
+   "vista": "camara:9.5,202.5,6.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    36,
+    50
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set midnight",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "@20 summon husk 0.5 200 9.5 {NoAI:1b,Silent:1b,Health:20f}",
+    "@24 dojutsudojutsu cast beams_of_light"
+   ]
+  },
+  {
+   "nombre": "fase_lado",
+   "vista": "camara:9.5,202.5,6.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    30,
+    34
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast phase_shift"
+   ]
+  },
+  {
+   "nombre": "fase_arriba",
+   "vista": "camara:6.5,212,5.5,90,60",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    34
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast phase_shift"
+   ]
+  },
+  {
+   "nombre": "fase_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    27,
+    30,
+    34
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast phase_shift"
+   ]
+  },
+  {
+   "nombre": "fase_nieve",
+   "vista": "camara:9.5,202.5,6.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    34
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 snow_block",
+    "time set noon",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast phase_shift"
+   ]
+  },
+  {
+   "nombre": "fase_noche",
+   "vista": "camara:9.5,202.5,6.5,90,8",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30,
+    34
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "time set midnight",
+    "effect clear @a",
+    "kill @e[type=!player]",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsudojutsu clearcd",
+    "dojutsuchakra full",
+    "dojutsudojutsu strain 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "@24 dojutsudojutsu cast phase_shift"
+   ]
+  },
+  {
+   "nombre": "recoger",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set day",
+    "fill -14 200 35 14 210 60 air replace fire",
+    "gamerule mobGriefing true",
+    "gamerule doFireTick true",
+    "gamerule doMobSpawning true",
+    "gamerule naturalRegeneration true",
+    "dojutsudojutsu eternal false"
+   ]
+  }
+ ]
+}

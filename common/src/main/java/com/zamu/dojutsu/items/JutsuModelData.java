@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.items;
 
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Mapa de <b>presentacion</b> jutsu → {@code CustomModelData} (F4/DJT-085b). El ítem {@code dojutsu:jutsu} es
@@ -172,7 +173,19 @@ public final class JutsuModelData {
             Map.entry("chakra_shockwave_slash", 498),
             Map.entry("secret_sword_snowstorm_beheading", 499));
 
+    /**
+     * Habilidades oculares con modelo 3D (DJT-361). No son pergaminos, asi que no tienen numero del datapack: los suyos
+     * empiezan en 901, lejos de los autenticos, y solo valen para el modelo en el mundo.
+     */
+    private static final Map<String, Integer> EYE_MODEL_DATA = Map.ofEntries(
+            Map.entry("tengai_shinsei", 901));
+
     private JutsuModelData() {
+    }
+
+    /** Las habilidades oculares que tienen modelo 3D (DJT-361). */
+    public static Set<String> eyeModelIds() {
+        return EYE_MODEL_DATA.keySet();
     }
 
     /** {@code CustomModelData} del jutsu, o 0 si no tiene textura portada (usa el modelo por defecto). */
@@ -228,7 +241,7 @@ public final class JutsuModelData {
     }
 
     public static int worldModelOf(String jutsuId) {
-        int scroll = of(jutsuId);
+        int scroll = EYE_MODEL_DATA.getOrDefault(jutsuId, of(jutsuId));
         return scroll == 0 ? 0 : WORLD_MODEL_OFFSET + scroll;
     }
 }
