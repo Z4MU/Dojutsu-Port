@@ -110,6 +110,7 @@
     "kill @e[type=!player]",
     "fill -28 199 -28 28 199 28 grass_block",
     "fill -28 200 -28 28 208 28 air",
+    "fill -24 208 -20 24 218 28 air",
     "fill -12 209 -12 12 218 28 air",
     "tp @s 0.5 200 0.5 0 0",
     "gamemode survival"
@@ -119,14 +120,17 @@
    "nombre": "primera",
    "vista": "primera",
    "fotos": [
-    4,
     5,
-    6,
-    7,
-    8,
     12,
     18,
-    22
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    34,
+    42
    ],
    "comandos": [
     "kill @e[tag=v]",
@@ -138,37 +142,23 @@
    "nombre": "lado",
    "vista": "camara:22.5,206,15.5,90,-8",
    "fotos": [
-    4,
     5,
-    6,
-    7,
-    8,
     12,
     18,
-    22
+    22,
+    24,
+    25,
+    26,
+    28,
+    30,
+    34,
+    42
    ],
    "comandos": [
     "kill @e[tag=v]",
     "tp @s 0.5 200 0.5 0 0",
     "summon cow 0.5 200 15.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
     "@4 dojutsujutsu cast kirin"
-   ]
-  },
-  {
-   "nombre": "muro",
-   "vista": "camara:5.5,204,-5,30,14",
-   "fotos": [
-    4,
-    5,
-    6,
-    7,
-    10,
-    30
-   ],
-   "comandos": [
-    "kill @e[tag=v]",
-    "weather clear",
-    "@4 dojutsujutsu cast earth_wall"
    ]
   },
   {
