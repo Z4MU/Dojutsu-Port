@@ -8181,4 +8181,7 @@ A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien 
 Earth Golem y Earth Wall. Cerrados. Su única observación, que el gólem no se vuelva contra quien lo creó, está en DJT-335. Se
 quedan los tramos 100/200 del muro y el temblor al lanzarlos. Por decidir: si el gólem suena a piedra en vez de a hierro.
 
+## 2026-12-23 · DJT-336 — El golem de tierra suena a piedra
 
+A peticion del usuario. Pasos, golpes, danos y muerte usan sonidos de piedra, mas graves; los del datapack eran los del golem de
+hierro. Falta que el usuario los oiga.
