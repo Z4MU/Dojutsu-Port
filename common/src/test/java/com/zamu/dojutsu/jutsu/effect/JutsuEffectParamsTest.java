@@ -139,6 +139,13 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void propellingWindsCoincideConElDatapack() {
+        BuffEffect.Params p = BuffEffect.Params.parse(effectParams("wind/propelling_winds"));
+        assertEquals(10.0D, p.riseBlocks());   // tp @s ~ ~10 ~
+        assertEquals(List.of(new MobEffectSpec("minecraft:slow_falling", 3, 0)), p.effects());
+    }
+
+    @Test
     void buffDeFireproofDuraDiezSegundos() {
         BuffEffect.Params p = BuffEffect.Params.parse(effectParams("fire/fireproof"));
         assertEquals(1, p.effects().size());

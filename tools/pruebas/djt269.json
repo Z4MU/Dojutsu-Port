@@ -1,0 +1,285 @@
+{
+ "libres": [
+  "wind/propelling_winds"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "gamerule doMobSpawning false",
+    "forceload add -30 -30 30 30",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures aff wind 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    15
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 grass_block",
+    "fill -14 200 -14 14 208 14 air",
+    "fill -14 209 -14 14 217 14 air",
+    "fill -14 218 -14 14 226 14 air",
+    "kill @e[type=cow]",
+    "kill @e[type=item]",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode creative"
+   ]
+  },
+  {
+   "nombre": "despegue",
+   "vista": "camara:-3.5,202.5,4.5,-139,18",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10"
+   ]
+  },
+  {
+   "nombre": "despegue_de_lejos",
+   "vista": "camara:0.5,206,-13,0,8",
+   "fotos": [
+    3,
+    5,
+    8,
+    12
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds"
+   ]
+  },
+  {
+   "nombre": "despegue_espalda",
+   "vista": "espalda",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds"
+   ]
+  },
+  {
+   "nombre": "primera_mirando_abajo",
+   "vista": "primera",
+   "pitch": 85,
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    3,
+    8
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds"
+   ]
+  },
+  {
+   "nombre": "campo_abierto_vida",
+   "vista": "primera",
+   "fotos": [
+    90
+   ],
+   "comandos": [
+    "gamemode survival",
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@62 data get entity @s Pos[1] 10",
+    "@1 data get entity @s Health",
+    "@88 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "encadenado_2_vida",
+   "vista": "primera",
+   "fotos": [
+    200
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@24 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@26 data get entity @s Pos[1] 10",
+    "@1 data get entity @s Health",
+    "@198 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "encadenado_3_vida",
+   "vista": "primera",
+   "fotos": [
+    200
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@24 dojutsujutsu cast propelling_winds",
+    "@46 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@26 data get entity @s Pos[1] 10",
+    "@48 data get entity @s Pos[1] 10",
+    "@1 data get entity @s Health",
+    "@198 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "encadenado_4_vida",
+   "vista": "primera",
+   "fotos": [
+    200
+   ],
+   "comandos": [
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "@2 dojutsujutsu cast propelling_winds",
+    "@24 dojutsujutsu cast propelling_winds",
+    "@46 dojutsujutsu cast propelling_winds",
+    "@68 dojutsujutsu cast propelling_winds",
+    "@4 data get entity @s Pos[1] 10",
+    "@26 data get entity @s Pos[1] 10",
+    "@48 data get entity @s Pos[1] 10",
+    "@70 data get entity @s Pos[1] 10",
+    "@1 data get entity @s Health",
+    "@198 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "techo",
+   "vista": "camara:-5.5,202,6.5,-139,8",
+   "fotos": [
+    3,
+    6,
+    10
+   ],
+   "comandos": [
+    "gamemode creative",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -3 205 -3 3 205 3 stone",
+    "fill -3 206 -3 3 206 3 air",
+    "@6 dojutsujutsu cast propelling_winds",
+    "@8 data get entity @s Pos[1] 10"
+   ]
+  },
+  {
+   "nombre": "quitar_techo",
+   "vista": "primera",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "fill -3 205 -3 3 205 3 air"
+   ]
+  },
+  {
+   "nombre": "nieve",
+   "vista": "primera",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 snow_block"
+   ]
+  },
+  {
+   "nombre": "nieve_despegue",
+   "vista": "camara:-3.5,202.5,4.5,-139,18",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds"
+   ]
+  },
+  {
+   "nombre": "anochecer",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 14 grass_block",
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:-3.5,202.5,4.5,-139,18",
+   "fotos": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "@2 dojutsujutsu cast propelling_winds"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  }
+ ]
+}

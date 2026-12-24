@@ -7708,3 +7708,16 @@ Para Vacuum Wave (DJT-267), en la familia `area`:
 - **`"vfxTarget": {"frames", "frameTicks", "scale"}`:** otro modelo a los pies de cada víctima, con los fotogramas que siguen a los del
   primero.
 - **`launchY` también para bajo los techos** (`Lift`, DJT-341): metida en los bloques, la víctima se asfixiaba en una técnica sin daño.
+
+## 2026-12-23 · DJT-269 — Propelling Winds, un impulso hacia arriba
+
+Un anillo denso a ras de suelo con el borde en jirones, dos aros finos a trozos y un chorro corto. Cinco fotogramas en 10 ticks: al
+final el anillo se rompe y sale hacia fuera. Se queda en el punto de salida. Modelos 3307 y 13071 a 13074. La guía es Boruto Stream
+(ficha 3.8). Segundo borrador, aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario: como el datapack.** Sube 10 bloques de golpe (`riseBlocks`, DJT-341), caída lenta 3 s y 20
+  ticks entre usos. Antes: salto 4 y caída lenta 6 s, 100 ticks. Con el sonido que faltaba.
+- **Se aparta del datapack** en que para bajo los techos. Se puede encadenar en el aire, como allí.
+- La caída lenta dura 3 s: si se encadenan varios, el final de la caída es normal y puede quitar vida. El datapack hace lo mismo.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt269.json`).
