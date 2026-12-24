@@ -303,7 +303,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta para la tanda 4 (aprobada):** dos modelos, agujero y cintas, que sirven también para M5 y la marca. El viaje sigue siendo instantáneo. «Marcar» y «volver» por separado, y que la marca no se gaste ni se pierda al salir o morir, como el datapack.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** «sí a todo» a la propuesta de la tanda 4; sobre el sitio tapado o con lava, «sí, déjalo así con la trampa incluida».
-- **Ticket:** DJT-377 (marcar y volver), DJT-378 (llegada), DJT-379 (cómo se ve), DJT-380 (ver la marca): borradores
+- **Ticket:** DJT-377 (marcar y volver) ✅; DJT-378 (llegada) ✅; DJT-379 (cómo se ve) ✅; DJT-380 (ver la marca) ✅
 
 ### M5 · Kamui a otros (`kamui_others`) — Obito
 
@@ -327,7 +327,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta para la tanda 4 (aprobada):** los mismos modelos de M4, un agujero en cada víctima, a la altura del pecho y algo mayor (2.5 bloques). El traslado, instantáneo. Mandar también a otra dimensión, como el datapack.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
 - **Decisión del usuario:** «sí a todo» a la propuesta de la tanda 4.
-- **Ticket:** DJT-378 (otra dimensión), DJT-379 (cómo se ve): borradores
+- **Ticket:** DJT-378 (otra dimensión) ✅; DJT-379 (cómo se ve) ✅
 
 ### M6 · Tengai Shinsei (`tengai_shinsei`) — Madara
 
@@ -383,7 +383,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
-- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro) ✅; DJT-376 (llamas negras sobre quien se quema)
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro) ✅; DJT-376 (llamas negras sobre quien se quema) ✅
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -950,3 +950,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Investigador | M4, M5, M11 | Respuesta para la tanda 4: Kamui es un agujero negro pequeño con pocos hilos y cintas, no un disco; Phase Shift se queda como está. Sin decisión del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | M4, M5, M11 | «sí a todo» a la propuesta de la tanda 4: aspecto de Kamui, marcar y volver por separado, marca que se guarda y ven ciertos ojos a 8 bloques, mandar a otra dimensión, Phase Shift en 20 bloques. Abre DJT-377 a DJT-380 |
 | 2026-12-24 | Usuario, transmitido por el hub | M4, M5 | «sí, déjalo así con la trampa incluida»: quien vuelve llega al sitio seguro más cercano (15 bloques) o no viaja ni paga, distinto del datapack; Kamui a otros va al punto exacto, aunque haya lava o piedra, como en el datapack |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M4, M5, M7 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e4fd8b1`: nada naranja al entrar en el fuego negro, el aspecto de Kamui, y marcar y volver. Cierra DJT-376 a DJT-380. Vistos por el usuario antes de la prueba: la marca solo se ve con su dueño conectado, y al dragón no se le saca del End |

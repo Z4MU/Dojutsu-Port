@@ -7938,3 +7938,8 @@ fuego (`BlackBurn.seen`); si no toca ninguno, el del servidor. Lo del cliente du
 Probado andando, en NeoForge y Fabric (`djt376_entrar`): negro desde el primer tick en primera persona y en F5; si se sale antes de prenderse
 no queda nada; del negro al normal y al reves cambia al pisarlo. Tocando los dos a la vez sigue ganando el negro. Los demas jugadores nunca
 vieron el naranja: les llegan a la vez las llamas y el color. `djt376` repetida en Fabric, sin cambios.
+
+## 2026-12-24 · Cierre de DJT-376 a DJT-380 (tanda 4)
+
+El usuario los probo en partida, en NeoForge, sobre `e4fd8b1`: "ya los probe, si a todo". Vistos por el antes de la prueba: la marca de Kamui
+solo se ve con su dueno conectado, y al dragon no se le saca del End.
