@@ -24,7 +24,10 @@
     "execute as Testigo at @s run dojutsudojutsu activate mangekyo_obito",
     "execute in the_nether run forceload add 0 0",
     "@40 execute in the_nether run fill -4 99 -4 4 99 4 stone",
-    "@41 execute in the_nether run fill -4 100 -4 4 104 4 air"
+    "@41 execute in the_nether run fill -4 100 -4 4 104 4 air",
+    "@50 execute in overworld run tp Testigo -12.5 200 32.5",
+    "@55 execute as Testigo at @s run dojutsudojutsu clearcd",
+    "@58 execute as Testigo at @s run dojutsudojutsu cast kamui_mark"
    ]
   },
   {
