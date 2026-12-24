@@ -8077,6 +8077,8 @@ Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas 
 
 ## 2026-12-23 · DJT-275 — Earth Wall, una columna que sube del suelo (modelo)
 
+## 2026-12-23 · DJT-273 y DJT-275 — Earth Golem y Earth Wall, conectados
+
 Borrador aprobado por el usuario, corregido con el investigador (ficha 3.28): roto mientras sube, recto al acabar. Final de bloques
 de tierra normales, tres tamaños según la afinidad como en el datapack y 30 s de espera (el mod no tenía ninguna).
 
@@ -8097,6 +8099,10 @@ investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, mano
 
 **Cerrado (2026-12-23):** el usuario lo probó en partida y lo aprueba. Escenas en `tools/pruebas/djt294.json`.
 
+## 2026-12-23 · DJT-275 — Tamaños de Earth Wall con 100 y 200 de afinidad (se quedan)
+
+El datapack pide 400 y 800, pero la afinidad normal tiene un tope de 500: el muro de 7 no saldría nunca. Se divide entre 4, igual
+que en los proyectiles. El usuario había aprobado 400 y 800; se le explicó, lo probó y no puso pegas.
 ## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
 
 - `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
@@ -8145,3 +8151,9 @@ que en los proyectiles. El usuario había aprobado 400 y 800; se lo explica el c
 
 A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
 (se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
+
+
+## 2026-12-23 · DJT-273 y DJT-275 — Aprobados por el usuario en partida
+
+Earth Golem y Earth Wall. Cerrados. Su única observación, que el gólem no se vuelva contra quien lo creó, está en DJT-335. Se
+quedan los tramos 100/200 del muro y el temblor al lanzarlos. Por decidir: si el gólem suena a piedra en vez de a hierro.
