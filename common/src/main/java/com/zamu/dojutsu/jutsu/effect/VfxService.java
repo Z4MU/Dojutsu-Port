@@ -64,6 +64,12 @@ public final class VfxService {
                 fitScale(target.getBbWidth(), target.getBbHeight()));
     }
 
+    /** Un solo visual para todo el lanzamiento, a su tamano y sin esconderselo a la victima (F11/DJT-339). */
+    static void playOnce(ServerLevel level, JutsuEntry jutsu, LivingEntity caster, LivingEntity target) {
+        burst(level, jutsu, target.position(), target.getBbWidth());
+        place(level, jutsu, target.position(), caster.getYRot(), null);
+    }
+
     /** El visual encima de quien lanza, que no lo ve en primera persona (F11/DJT-319). */
     static void playOver(ServerLevel level, JutsuEntry jutsu, LivingEntity caster) {
         burst(level, jutsu, caster.position(), 1.0D);
@@ -152,6 +158,14 @@ public final class VfxService {
         int outro = GsonHelper.getAsInt(json, "vfxOutroFrames", 0);
         if (outro > 0) {
             visual.endWith(outro);
+        }
+        if (GsonHelper.getAsBoolean(json, "vfxFaceViewer", false)) {
+            visual.faceViewer();
+        }
+        if (json.has("vfxDescend")) {
+            JsonObject descend = GsonHelper.getAsJsonObject(json, "vfxDescend");
+            visual.descendFrom(GsonHelper.getAsFloat(descend, "height"), GsonHelper.getAsInt(descend, "waitTicks", 0),
+                    GsonHelper.getAsInt(descend, "ticks", 10));
         }
         if (GsonHelper.getAsBoolean(json, "vfxWorldLight", false)) {
             visual.useWorldLight();

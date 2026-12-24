@@ -35,10 +35,10 @@ class JutsuEffectParamsTest {
     void elDragonDeTierraMuerdeATodosLosQueTieneCerca() {
         AreaEffect.Params p = AreaEffect.Params.parse(effectParams("earth/earth_dragon_blast"));
         assertEquals(10.0D, p.radius());
-        assertTrue(p.onTargets());
+        assertEquals(AreaEffect.VfxOn.TARGETS, p.vfxOn());
         assertEquals(8, p.damageDelayTicks()); // cuando se cierran las fauces
         assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 255)), p.effects());
-        assertFalse(AreaEffect.Params.parse(effectParams("wind/vacuum_wave")).onTargets());
+        assertEquals(AreaEffect.VfxOn.CASTER, AreaEffect.Params.parse(effectParams("wind/vacuum_wave")).vfxOn());
     }
 
     @Test
@@ -184,5 +184,15 @@ class JutsuEffectParamsTest {
         // Radio 0 / listas vacias: casos borde de la ficha — parsear nunca lanza.
         assertTrue(BuffEffect.Params.parse(empty).effects().isEmpty());
         assertEquals(0.0, ProjectileEffect.Params.parse(empty).radius());
+    }
+
+    @Test
+    void lasVictimasCaenDeUnaEnUnaSinPasarseDeUnSegundo() {
+        AreaEffect.Params p = AreaEffect.Params.parse(com.google.gson.JsonParser.parseString(
+                "{\"vfxOn\": \"nearest\", \"damageDelayTicks\": 20, \"boltStagger\": 1}").getAsJsonObject());
+        assertEquals(AreaEffect.VfxOn.NEAREST, p.vfxOn());
+        assertEquals(20, p.delayFor(0));
+        assertEquals(23, p.delayFor(3));
+        assertEquals(40, p.delayFor(200));
     }
 }

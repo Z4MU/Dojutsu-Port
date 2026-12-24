@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -42,8 +43,9 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             return;
         }
         poseStack.pushPose();
+        poseStack.translate(0.0F, visual.heightLeft(age), 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(
-                -visual.getYRot() + ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+                -(visual.facesViewer() ? yawToViewer(visual) : visual.getYRot()) + ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
         poseStack.scale(scale, scale, scale);
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
@@ -54,6 +56,14 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
                         : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());
         poseStack.popPose();
+    }
+
+    private float yawToViewer(JutsuVisual visual) {
+        Camera camera = entityRenderDispatcher.camera;
+        double dx = camera.getPosition().x - visual.getX();
+        double dz = camera.getPosition().z - visual.getZ();
+        // Justo debajo, un paso cambiaria el angulo del todo: ahi manda hacia donde mira la camara.
+        return dx * dx + dz * dz < 1.0D ? camera.getYRot() + 180.0F : (float) Math.toDegrees(Math.atan2(-dx, dz));
     }
 
     @Override

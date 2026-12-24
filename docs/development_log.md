@@ -7628,3 +7628,23 @@ del modo de rayo del Raikage sale la idea de las cintas y de Mitsuki el trazo (f
 
 **Pendiente:** DJT-338 y verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
 opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensancharlo.
+
+## 2026-12-23 · DJT-337 — Tunnelling cava, como en el datapack
+
+En el porte teletransportaba. Familia nueva `tunnel`: hueco de 3x3 hacia donde se mira, 2 bloques de fondo y 3 desde 200 de
+afinidad (los 400 y 800 del datapack, entre cuatro). Sin modelo: grietas de Minecraft, trozos de cada bloque y polvo en la boca.
+Se aparta del datapack, por decision del usuario, en tres cosas: empieza a ras de los pies, no rompe lo irrompible y respeta los
+bloques que guardan cosas. Tambien respeta la zona protegida del punto de aparicion.
+
+## 2026-12-23 · DJT-338 — Particulas de quien lleva un modelo en el cuerpo
+
+`firstPersonDensity` (particulas por tick, admite decimales) y `firstPersonMoving` (solo al moverse), para los visuales pegados al
+cuerpo. Quien lo lleva no ve su modelo en primera persona, asi que salen unas pocas delante de las piernas. Al declararlo, en
+tercera persona no sale ninguna: ahi ya se ve el modelo. Lo pide Wind Mode (DJT-265).
+
+## 2026-12-23 · DJT-339 — Lo que necesita el Kirin
+
+Para las tecnicas de area: `"vfxOn": "nearest"` (un solo modelo, en la victima mas cercana), `vfxFaceViewer` (cada jugador lo ve de
+frente), `vfxDescend` {`height`, `waitTicks`, `ticks`} (aparece arriba, espera y cae acelerando) y `boltStagger` (ticks entre una
+victima y la siguiente, de cerca a lejos y nunca mas de 20 en total). Los `skyBolts` caen ahora a la vez que el dano, tambien con
+`damageDelayTicks`.
