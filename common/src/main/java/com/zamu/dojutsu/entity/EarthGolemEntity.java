@@ -1,7 +1,9 @@
 package com.zamu.dojutsu.entity;
 
+import java.util.UUID;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -11,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -18,17 +21,56 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * El golem de Earth Golem (F11/DJT-333). El datapack hace {@code summon iron_golem}: se comporta igual que uno salvaje, sin
- * dueno ni caducidad, y no suelta nada. Lo suyo es salir del suelo al invocarlo y desmoronarse al morir.
+ * caducidad, y no suelta nada. Lo suyo es salir del suelo al invocarlo, desmoronarse al morir y no atacar nunca a quien lo creo,
+ * aunque le pegue (DJT-335, a peticion del usuario: el del datapack se volvia contra el).
  */
 public class EarthGolemEntity extends IronGolem {
 
     private static final EntityDataAccessor<Boolean> DATA_RISING =
             SynchedEntityData.defineId(EarthGolemEntity.class, EntityDataSerializers.BOOLEAN);
 
+    private static final String CREATOR_KEY = "Creator";
+
+    private UUID creator; // null: uno puesto con /summon, salvaje
     private int risenTicks; // cada lado cuenta los suyos
 
     public EarthGolemEntity(EntityType<? extends EarthGolemEntity> type, Level level) {
         super(type, level);
+    }
+
+    public void setCreator(LivingEntity creator) {
+        this.creator = creator.getUUID();
+    }
+
+    private boolean isCreator(LivingEntity other) {
+        return creator != null && other != null && creator.equals(other.getUUID());
+    }
+
+    /** Todos sus objetivos pasan por aqui: ni devuelve los golpes de quien lo creo ni lo elige por estar enfadado. */
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !isCreator(target) && super.canAttack(target);
+    }
+
+    @Override
+    public void setTarget(LivingEntity target) {
+        if (!isCreator(target)) {
+            super.setTarget(target);
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (creator != null) {
+            tag.putUUID(CREATOR_KEY, creator);
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        creator = tag.hasUUID(CREATOR_KEY) ? tag.getUUID(CREATOR_KEY) : null;
     }
 
     /** Empieza a salir del suelo. Es solo el dibujo: la entidad ya esta en su sitio. No se guarda con el mundo. */

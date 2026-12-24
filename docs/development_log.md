@@ -7579,7 +7579,24 @@ Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas 
 - Los dos con el temblor de Earth Prison; en el datapack no sonaban.
 - Escenas `djt273.json` y `djt275.json`, y sus checklists. Falta verlos en el juego.
 
-## 2026-12-23 · DJT-275 — Tamaños de Earth Wall con 100 y 200 de afinidad (PENDIENTE de que el usuario lo confirme)
+## 2026-12-23 · DJT-275 — Tamaños de Earth Wall con 100 y 200 de afinidad (se quedan)
 
 El datapack pide 400 y 800, pero la afinidad normal tiene un tope de 500: el muro de 7 no saldría nunca. Se divide entre 4, igual
-que en los proyectiles. El usuario había aprobado 400 y 800; se lo explica el chat principal y puede pedir otra cosa.
+que en los proyectiles. El usuario había aprobado 400 y 800; se le explicó, lo probó y no puso pegas.
+
+## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
+
+- `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
+  solo `cheats/set_test_ninja` la pone en 2000, asi que los tramos de 800 a 1600 no salian nunca. **Se aparta del datapack a
+  proposito.**
+- Las columnas de `"rise"` sueltan tierra y polvo mientras suben.
+
+## 2026-12-23 · DJT-335 — El golem de tierra no ataca a quien lo crea
+
+A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien lo invoca si le pegaba. Ahora recuerda a su creador
+(se guarda con el mundo) y nunca lo elige como objetivo. Con los demas sigue igual. **Se aparta del datapack a proposito.**
+
+## 2026-12-23 · DJT-273 y DJT-275 — Aprobados por el usuario en partida
+
+Earth Golem y Earth Wall. Cerrados. Su única observación, que el gólem no se vuelva contra quien lo creó, está en DJT-335. Se
+quedan los tramos 100/200 del muro y el temblor al lanzarlos. Por decidir: si el gólem suena a piedra en vez de a hierro.

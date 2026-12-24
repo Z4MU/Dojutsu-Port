@@ -18,7 +18,7 @@ El jutsu tiene 30 segundos de espera.
   [ ] 3  Tiene boca grande, ojos de piedra, espirales en los hombros y dedos gordos. No se ven lineas parpadeando.
   [ ] 4  Anda y mueve brazos y piernas sin piezas sueltas.
   [ ] 5  Ataca a los monstruos que tenga cerca (/summon husk).
-  [ ] 6  Si le pegas tu en supervivencia, te ataca. Es asi en el datapack.
+  [ ] 6  No te ataca aunque le pegues, si lo invocaste tu (DJT-335). A los demas que le peguen, si.
   [ ] 7  Al morir se desmorona en trozos de roca y polvo, y no suelta nada.
   [ ] 8  No desaparece solo: sale del mundo, vuelve a entrar y sigue ahi, ya de pie.
   [ ] 9  Suena un temblor al lanzarlo.
