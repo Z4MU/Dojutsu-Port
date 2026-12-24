@@ -7548,3 +7548,6 @@ victima y la siguiente, de cerca a lejos y nunca mas de 20 en total). Los `skyBo
 **Arreglo (lo vio el usuario en su video):** al lanzar el Kirin, el dragon salia un tick en el suelo y de espaldas antes de aparecer
 arriba. El modelo se ponia en el mundo y despues se le decia la altura y hacia donde mirar, que llegaban al cliente un tick tarde.
 Ahora `JutsuVisual.create` lo prepara y `show` lo pone, para todos los modelos.
+
+**Rayo oculto:** con `"vfxOn": "nearest"`, la victima que lleva el modelo no muestra ademas el rayo de Minecraft, que se veia como una
+barra gris dentro de la columna. Se conservan su trueno y su destello.
