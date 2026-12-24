@@ -1,0 +1,187 @@
+{
+ "libres": [
+  "lightning/kirin"
+ ],
+ "datapack": {
+  "jutsu/earth/earth_wall.json": {
+   "id": "earth_wall",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 0
+   },
+   "category": "earth",
+   "effect": "structure",
+   "effectParams": {
+    "block": "minecraft:dirt",
+    "width": 3,
+    "height": 4,
+    "forward": 2,
+    "needsGround": true,
+    "sound": "dojutsu:jutsu.earth",
+    "soundSource": "player",
+    "soundVolume": 1.0,
+    "soundPitch": 0.6,
+    "soundRange": 16.0,
+    "rise": {
+     "modelScale": 2.75,
+     "frameTicks": 2,
+     "delays": [
+      4,
+      6,
+      2,
+      0,
+      4,
+      2,
+      6
+     ],
+     "tiers": [
+      {
+       "affinity": 0,
+       "width": 3,
+       "rows": [
+        {
+         "height": 5,
+         "lastFrame": 5
+        }
+       ]
+      },
+      {
+       "affinity": 100,
+       "width": 5,
+       "rows": [
+        {
+         "height": 5,
+         "lastFrame": 5
+        },
+        {
+         "height": 5,
+         "lastFrame": 5
+        }
+       ]
+      },
+      {
+       "affinity": 200,
+       "width": 7,
+       "rows": [
+        {
+         "height": 5,
+         "lastFrame": 5
+        },
+        {
+         "height": 8,
+         "lastFrame": 9
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "gamerule doMobSpawning false",
+    "forceload add -32 -32 32 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant earth",
+    "dojutsunatures aff earth 500",
+    "weather thunder"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    110
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -28 199 -28 28 199 28 grass_block",
+    "fill -28 200 -28 28 208 28 air",
+    "fill -12 209 -12 12 218 28 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "summon cow 0.5 200 15.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "lado",
+   "vista": "camara:22.5,206,15.5,90,-8",
+   "fotos": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon cow 0.5 200 15.5 {NoAI:1b,Silent:1b,Tags:[\"v\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@4 dojutsujutsu cast kirin"
+   ]
+  },
+  {
+   "nombre": "muro",
+   "vista": "camara:5.5,204,-5,30,14",
+   "fotos": [
+    4,
+    5,
+    6,
+    7,
+    10,
+    30
+   ],
+   "comandos": [
+    "kill @e[tag=v]",
+    "weather clear",
+    "@4 dojutsujutsu cast earth_wall"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 200 -10 12 212 24 air",
+    "gamemode creative"
+   ]
+  }
+ ]
+}
