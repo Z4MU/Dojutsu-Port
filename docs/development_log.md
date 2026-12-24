@@ -8103,6 +8103,23 @@ investigador (ficha 3.30): boca grande y abierta, espirales en los hombros, mano
 
 El datapack pide 400 y 800, pero la afinidad normal tiene un tope de 500: el muro de 7 no saldría nunca. Se divide entre 4, igual
 que en los proyectiles. El usuario había aprobado 400 y 800; se le explicó, lo probó y no puso pegas.
+
+## 2026-12-23 · DJT-331 — Rising Water Slicer y Water Severing Wave hieren al pasar
+
+Conectados con `damageRadius` y `lifetimeByAffinity`, aprobado por el usuario: 6 de daño a todos los que tengan a menos de 5
+bloques, cada medio segundo, y más alcance cuanta más afinidad. Antes golpeaban a uno (8 y 12 de daño) y se paraban. Fuera
+el `radius` de Water Severing Wave, que sin fuego no hacía nada.
+
+Alcance con los tramos de DJT-334 (calculado, no medido):
+
+| Afinidad de agua | Duración | Rising Water Slicer | Water Severing Wave |
+|---|---|---|---|
+| 100 a 199 (mínimo: 100 y 160) | 40 ticks | 14 bloques | 40 bloques |
+| 200 a 299 | 60 ticks | 22 bloques | 60 bloques |
+| 300 a 399 | 80 ticks | 29 bloques | 80 bloques |
+| 400 o más | 100 ticks | 36 bloques | 100 bloques |
+
+Build y tests en verde. **Aprobado por el usuario en partida.** Cerrado.
 ## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
 
 - `lifetimeByAffinity` sube un tramo cada 100 de afinidad y no cada 400. En el datapack la afinidad normal acaba en 500, como aqui;
@@ -8157,3 +8174,5 @@ A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien 
 
 Earth Golem y Earth Wall. Cerrados. Su única observación, que el gólem no se vuelva contra quien lo creó, está en DJT-335. Se
 quedan los tramos 100/200 del muro y el temblor al lanzarlos. Por decidir: si el gólem suena a piedra en vez de a hierro.
+
+
