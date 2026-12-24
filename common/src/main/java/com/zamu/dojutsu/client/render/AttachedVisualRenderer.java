@@ -7,6 +7,7 @@ import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.jutsu.effect.AttachedVisual;
 import com.zamu.dojutsu.jutsu.effect.AttachmentBook;
 import com.zamu.dojutsu.jutsu.effect.VfxAttach;
+import com.zamu.dojutsu.jutsu.effect.VfxPlacement;
 import dev.architectury.event.events.client.ClientTickEvent;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -38,6 +39,8 @@ public final class AttachedVisualRenderer {
 
     /** Particulas por tick en la mano: pocas y concentradas, para que se lean como una bola. */
     private static final int HAND_PARTICLES = 2;
+    /** Por debajo de esto, en bloques por tick, se esta quieto. */
+    private static final double MOVING_BLOCKS = 0.05D;
 
     private AttachedVisualRenderer() {
     }
@@ -147,6 +150,10 @@ public final class AttachedVisualRenderer {
             }
             if (entry.value().attach() == VfxAttach.HAND) {
                 emitAtHand(minecraft, player, particle, ownEyes);
+            } else if (entry.value().placement().ownView().isPresent()) {
+                if (ownEyes) {
+                    emitAhead(minecraft.level, player, particle, entry.value().placement().ownView().get());
+                }
             } else {
                 emitAroundBody(minecraft.level, player, particle, ownEyes);
             }
@@ -183,6 +190,24 @@ public final class AttachedVisualRenderer {
             Vec3 at = AttachmentAnchors.around(player.position(), random.nextDouble() * Math.PI * 2.0D,
                     random.nextDouble() * height);
             level.addParticle(particle, at.x, at.y, at.z, 0.0D, 0.03D, 0.0D);
+        }
+    }
+
+    /** Pocas, delante de las piernas y a su paso: pegadas al cuerpo quedarian fuera de la vista (F11/DJT-338). */
+    private static void emitAhead(ClientLevel level, AbstractClientPlayer player, ParticleOptions particle,
+            VfxPlacement.OwnView view) {
+        Vec3 motion = player.position().subtract(player.xo, player.yo, player.zo);
+        if (view.onlyMoving() && motion.horizontalDistance() < MOVING_BLOCKS) {
+            return;
+        }
+        RandomSource random = player.getRandom();
+        int count = (int) view.density() + (random.nextFloat() < view.density() % 1.0F ? 1 : 0);
+        Vec3 ahead = Vec3.directionFromRotation(0.0F, player.getYRot());
+        for (int i = 0; i < count; i++) {
+            double side = (random.nextBoolean() ? 1.0D : -1.0D) * (0.5D + random.nextDouble() * 0.6D);
+            Vec3 at = player.position().add(motion).add(ahead.scale(1.6D + random.nextDouble() * 0.8D))
+                    .add(-ahead.z * side, random.nextDouble() * 0.7D, ahead.x * side);
+            level.addParticle(particle, at.x, at.y, at.z, motion.x, 0.0D, motion.z);
         }
     }
 
