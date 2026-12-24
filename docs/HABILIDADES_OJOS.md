@@ -27,8 +27,8 @@
    no se lo dan: Tengai Shinsei, Hinokagutsuchi, Chakra Blades, Beams of Light, Phase Shift, Control de llama y Asura Path.
 2. **Ninguna tiene modelo 3D.** Todo son partículas de Minecraft.
 3. **No hay arte aprovechable.** El resource pack original trae modelos, pero son de ProfTechnic: cada modelo se hace desde cero.
-4. **El mod ya usa arte suyo.** Los 26 ojos de `textures/eye` y los 15 sonidos de `sounds/dojutsu` son copias exactas de los
-   suyos (comparados byte a byte). De este chat son 23 ojos y 9 sonidos. Hay que sustituirlos: ver §3.
+4. **El mod aún usa sonidos suyos.** Los 15 de `sounds/dojutsu` son copias exactas (comparados byte a byte); 9 son de este
+   chat. Se quedan por ahora: ver §3. Los ojos de `textures/eye` ya son dibujos propios (DJT-381 a DJT-385).
 
 ### Cómo se juega
 
@@ -75,10 +75,6 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 
 | Qué | Ficheros | Quién lo usa |
 |---|---|---|
-| Ojos del Sharingan (3) | `textures/eye/sharingan_1`, `_2`, `_3` | S1-S3 |
-| Ojos del Mangekyō (16) | `textures/eye/mangekyo_<personaje>` y `_eternal`, de 8 personajes | M1-M12 |
-| Ojo Naka (2) | `textures/eye/naka`, `naka_eternal` | sin técnicas |
-| Rinnegan y Rinne-Sharingan (2) | `textures/eye/rinnegan`, `rinne_sharingan` | R1-R6, RS1 |
 | Sonido del Mangekyō | `sounds/dojutsu/sharingan/mangekyo/activate` | M2, M3, M6-M11 y despertar (también del Sharingan) |
 | Sonido del Susanoo | `sounds/dojutsu/sharingan/mangekyo/susanoo/activate_1` | M12 |
 | Sonido de genjutsu | `sounds/dojutsu/sharingan/genjutsu` | S1 |
@@ -86,8 +82,8 @@ modelo pegado al cuerpo o a la mano de **un jugador** (`AttachedVisualService`);
 | Sonidos del Rinnegan | `sounds/dojutsu/rinnegan/activate`, `bansho_tenin`, `amenotejikara` | R1, R4, R5, R6; R2; R3 |
 | Sonidos del Rinne-Sharingan | `sounds/dojutsu/rinne_sharingan/activate`, `amenominaka` | despertar; RS1 |
 
-Cada ojo se vuelve a dibujar a partir del manga y el anime. **Los sonidos se quedan por ahora** (decisión del usuario): se
-sustituirán en otra etapa, y mientras tanto se pueden seguir usando los que ya están en el mod. **Fuera de este chat** hay más copias exactas: los ojos y sonidos de
+Los ojos ya son propios: 24 dibujos de `tools/modelos/ojos.py` (borradores hasta que el usuario los vea). El Naka se queda sin dibujo. **Los sonidos se quedan por ahora** (decisión del usuario): se
+sustituirán en otra etapa, y mientras tanto se pueden seguir usando los que ya están en el mod. **Fuera de este chat** hay más copias exactas: los sonidos de
 las otras familias, 11 sonidos de jutsus y los iconos de `textures/item` y `textures/gui/clan`.
 
 ## 4. Qué ojo tiene cada habilidad
@@ -141,7 +137,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** necesita C1, C3 y C4 (código compartido). El destello P6 es ampliar `EyeOverlayLayer`, también compartido.
 - **Propuesta del investigador — cómo se juega:** exigir que el lanzador **mire** a la víctima. No recomienda exigir que ella también mire.
   - **Cotejo:** cierto, hoy puede coger a alguien detrás (unos 5 bloques). Va en la línea del datapack, que lanza un proyectil recto. No necesita código compartido.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_1`, `_2`, `_3`. Sonido: `sharingan/genjutsu`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/genjutsu`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -164,7 +160,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** (ficha 3.41) las letras viajan en rojo **desde el ninja copiado** hasta los ojos de quien copia, medio segundo, con destello al llegar (P6). El copiado no recibe aviso. Dificultad baja.
   - **Cotejo:** se puede con lo que existe, salvo P6. El registro guarda quién lanzó el jutsu y dónde: las letras pueden salir del ninja o, si ya no está, del sitio.
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_1`, `_2`, `_3`; el pergamino que recibes también lleva un icono suyo (`textures/item`). Sonido: ninguno suyo.
+- **Arte de ProfTechnic en uso, por sustituir:** el pergamino que recibes lleva un icono suyo (`textures/item`). El ojo ya es propio. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** DJT-360 (letras rojas) ✅
 
@@ -186,7 +182,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se ve:** un contorno que solo vea el dueño, con el color del chakra en vez de amigo o enemigo; es idea suya. Si no, volver a las partículas privadas del datapack (baja).
   - **Cotejo:** el contorno privado es código compartido nuevo. Las partículas se pueden hacer ya, pero deshacen la mejora de rendimiento por la que se cambió: hay que medirlo.
 - **Propuesta del investigador — cómo se juega:** añadir la visión nocturna del datapack. Lo importante es dejar de delatar a los demás.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `sharingan_3` y los del Mangekyō. Sonido: ninguno suyo.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -218,7 +214,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** apuntar también a criaturas; que el agua no la apague.
   - **Cotejo:** cierto, hoy la mira atraviesa a las criaturas. Las dos cosas acercan al datapack. Falta decidir si se recupera su efecto: 15 segundos pegada y 6 de daño por segundo.
 - **Ajuste del investigador (envío 5):** pegar la llama a la víctima. Los 90 de daño matarían a casi cualquiera: el total lo decide el usuario. Va junto a M2, que es lo único que la quita.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_sasuke`, normal y eterno. Sonido: ninguno suyo.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
 - **Decisión del usuario:** que se juegue como en el datapack, con menos daño; «sí a todo, con 1 de daño por segundo» (24 de diciembre): 15 en total en vez de 90.
 - **Añadido nuestro:** quien arde no se cura con la comida mientras dure la llama. El datapack no lo hace; lo pidió el usuario (24 de diciembre).
 - **Ticket:** DJT-355 (apuntar) ✅; DJT-369 (cómo se juega) ✅; DJT-370 (cómo se ve) ✅; DJT-373 (sin curación por comida) ✅; DJT-375 (vista tumbado y dragón) ✅
@@ -245,7 +241,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** necesita C1 o C2; hacerla junto a M1.
 - **Propuesta del investigador — cómo se juega:** arreglar que borra el Susanoo. Aparte, levantar una **barrera de picos negros** con la llama ya puesta (media).
   - **Cotejo:** el arreglo es local. La barrera es una habilidad nueva que no está en el datapack: la decide el usuario.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_sasuke`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** arreglar lo que borraba de más, aprobado. Que apague el Amaterasu de cualquiera y cobre solo si apaga algo: «sí a todo» (24 de diciembre).
 - **Ticket:** DJT-353 ✅; DJT-359 (onda negra) ✅; DJT-371 (de cualquiera, cobro y cómo se apaga)
 
@@ -273,7 +269,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** no cobrar sin objetivo; exigir mirar a la víctima; quitar la ceguera, que tapa el efecto; durar unos 5 segundos.
   - **Cotejo:** los dos primeros acercan al datapack. Quitar la ceguera y los 5 segundos se desvían: el original ciega y dura 10. No habla de la espera: el original tiene 30 segundos y el mod ninguna.
 - **Ajuste del investigador (envío 5):** parálisis total y espera de 600 ticks, como el datapack. Mantiene unos 5 segundos de duración: 10 sin poder jugar es mucho.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_itachi`, `mangekyo_fugaku`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** no cobrar sin objetivo, aprobado. Lo demás, pendiente.
 - **Ticket:** DJT-354 ✅
 
@@ -301,9 +297,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 5):** que la marca no se gaste. La espiral tenue, para los portadores a 8 bloques, como la mancha del datapack.
 - **Respuesta del investigador (tanda 4), que cambia lo anterior:** no es un disco, es un **agujero negro pequeño** a la altura del ojo derecho (0.4 bloques), con unos 6 hilos oscuros de rayitas sueltas alrededor (2 bloques en total) y mucho aire. No encoger al jugador: 4 a 6 **cintas** oscuras que entran en el agujero en 8 a 10 ticks, donde estaba. La llegada, al revés. La marca, el mismo agujero en pequeño (0.3) y casi quieto; es cosa del datapack, en la obra no existe.
 - **Propuesta para la tanda 4 (aprobada):** dos modelos, agujero y cintas, que sirven también para M5 y la marca. El viaje sigue siendo instantáneo. «Marcar» y «volver» por separado, y que la marca no se gaste ni se pierda al salir o morir, como el datapack.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
 - **Decisión del usuario:** «sí a todo» a la propuesta de la tanda 4; sobre el sitio tapado o con lava, «sí, déjalo así con la trampa incluida».
-- **Ticket:** DJT-377 (marcar y volver), DJT-378 (llegada), DJT-379 (cómo se ve), DJT-380 (ver la marca): borradores
+- **Ticket:** DJT-377 (marcar y volver) ✅; DJT-378 (llegada) ✅; DJT-379 (cómo se ve) ✅; DJT-380 (ver la marca) ✅
 
 ### M5 · Kamui a otros (`kamui_others`) — Obito
 
@@ -325,9 +321,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** remolinos con C1; la pantalla, C4.
 - **Propuesta del investigador — cómo se juega:** igual que M4: el traslado espera al remolino.
 - **Propuesta para la tanda 4 (aprobada):** los mismos modelos de M4, un agujero en cada víctima, a la altura del pecho y algo mayor (2.5 bloques). El traslado, instantáneo. Mandar también a otra dimensión, como el datapack.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_obito`, normal y eterno. Sonido: ninguno suyo.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
 - **Decisión del usuario:** «sí a todo» a la propuesta de la tanda 4.
-- **Ticket:** DJT-378 (otra dimensión), DJT-379 (cómo se ve): borradores
+- **Ticket:** DJT-378 (otra dimensión) ✅; DJT-379 (cómo se ve) ✅
 
 ### M6 · Tengai Shinsei (`tengai_shinsei`) — Madara
 
@@ -353,7 +349,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** caer despacio acerca al datapack (2.5 segundos). Lo del techo es cierto por el código: nace 30 bloques arriba sin mirar si hay roca.
 - **Ajuste del investigador (envío 5):** proponía el modelo `meteor`. **Retirado** por la norma del usuario: modelo propio.
 - **Ajuste del investigador (envío 6):** modelo desde cero: bola de 7 capas con la cima rota, unas 22 cajas. La cara de abajo es la que se ve: cuencos casi negros separados por aristas claras. Media.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_madara`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** DJT-359 (cascotes) ✅; DJT-361 ✅
 
@@ -381,9 +377,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** C1 y C2; el anillo, con `WaveGrowth`. Un rastro negro **que queme** necesitaría un bloque propio.
 - **Propuesta del investigador — cómo se juega:** que el daño (8 bloques) y el tamaño se parezcan: agrandar el modelo o bajar el radio.
   - **Cotejo:** el 8 es del datapack; bajar el radio es un desvío. Recomiendo agrandar el modelo.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_indra`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** «sí a todo» (24 de diciembre): bola de 3 o 4 bloques, solo dibujo; se juega igual.
-- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro) ✅; DJT-376 (llamas negras sobre quien se quema)
+- **Ticket:** DJT-359 (bola negra) ✅; DJT-372 (modelo) ✅; DJT-374 (fuego negro) ✅; DJT-376 (llamas negras sobre quien se quema) ✅
 
 ### M8 · Kotoamatsukami (`kotoamatsukami`) — Shisui
 
@@ -406,7 +402,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** el aro, con C1; la pantalla, con C4.
 - **Propuesta del investigador — cómo se juega:** cambiar la ceguera por una confusión suave, porque en la obra la víctima no se entera.
   - **Cotejo:** se desvía del datapack, que ciega. Lo decide el usuario.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** _sin asignar_
 
@@ -435,7 +431,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** el daño cae del cielo en vez de viajar desde quien lanza.
   - **Cotejo:** coincide con el datapack. Falta decidir si alcanza a todos los que estén a 10 bloques, como el original.
 - **Ajuste del investigador (envío 5):** sube de prioridad, porque es volver al datapack. Un haz por víctima.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shisui`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** DJT-359 (haz dorado) ✅; DJT-364 ✅
 
@@ -460,7 +456,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** se puede con lo que existe más C1. El datapack también usa metal.
 - **Propuesta del investigador — cómo se juega:** ningún cambio. **Cotejo:** queda por decidir la velocidad, 4 veces mayor que la original.
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
 - **Ticket:** DJT-359 (metal) ✅; DJT-363 ✅
 
@@ -485,7 +481,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** se puede con lo que existe más C1.
 - **Propuesta del investigador — cómo se juega:** ningún cambio.
 - **Propuesta para la tanda 4 (aprobada):** ningún modelo ni cambio de aspecto; lo confirma el investigador. Se distinguen porque Kamui es un agujero y Phase Shift una rueda.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** aspecto aprobado (DJT-365). Se queda en 20 bloques.
 - **Ticket:** DJT-359 (espiral) ✅; DJT-365 ✅
 
@@ -545,7 +541,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
   - **Cotejo:** antes hay que decidir el nivel máximo (§2).
 - **Ajuste del investigador (envío 5):** quitar la invulnerabilidad. Mientras el usuario no reabra el arte del Susanoo, hacer solo el color por personaje.
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_*` de los 8 personajes, normal y eterno. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
 - **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅
 
@@ -577,7 +573,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** desviar proyectiles; 5 segundos de espera; la versión grande con cráter, solo como carga larga.
   - **Cotejo:** el datapack espera **10** segundos en el Rinnegan y 15 en el Rinne-Sharingan. Desviar y cargar son añadidos. El medio segundo de calma retrasaría el golpe.
 - **Ajuste del investigador (envío 5):** dos versiones, como el datapack: onda de polvo en el Rinnegan; la grande, con destello blanco y cráter, en el Rinne-Sharingan. No romper terreno por defecto. Recuperar la espera.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
 - **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅
 
@@ -604,7 +600,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** **apuntar** a uno y arrastrarlo hasta 2 bloques. Muy recomendable.
   - **Cotejo:** acerca al datapack, que apunta a unos 40 bloques, pero allí arrastra a **todos** los que estén a 5 de ese punto, no solo a uno.
 - **Ajuste del investigador (envío 5):** recuperar la espera. No cobrar sin objetivo.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/bansho_tenin`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/bansho_tenin`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
 - **Ticket:** DJT-351 y DJT-354 ✅; DJT-358 (líneas) ✅
 
@@ -632,7 +628,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** cambiarse también con objetos o proyectiles, en una segunda tanda.
   - **Cotejo:** no está en el datapack, como tampoco el intercambio actual. Faltan la espera y la caída lenta.
 - **Ajuste del investigador (envío 5):** mantener el intercambio, que en la obra es la técnica en sí, y añadir la caída lenta y la espera.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/amenotejikara`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/amenotejikara`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
 - **Ticket:** DJT-351 ✅; DJT-358 (parpadeo) ✅
 
@@ -660,7 +656,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** apuntar y encerrar acercan al datapack. No usar bloques es más seguro y evita romper el mundo.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
 - **Ajuste del investigador (envío 6):** núcleo negro con halo blanco y 12 a 16 losas que aparecen por fotogramas. No copiar la estructura `.nbt`.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
 - **Ticket:** DJT-351 ✅
 
@@ -686,7 +682,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** recuperar la absorción de jutsus y quitar la resistencia a golpes. Media o alta.
   - **Cotejo:** es lo que hace el datapack: +100 de chakra por jutsu a 5 bloques. Marcar qué jutsus se absorben es código compartido. Falta decidir si también roba chakra al golpear.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
 - **Ticket:** DJT-351 ✅
 
@@ -715,7 +711,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** se desvía del datapack, que lanza un disparo y elige arma al azar. Lo decide el usuario. Un solo misil con modelo propio no cambia el juego.
 - **Ajuste del investigador (envío 5):** recuperar la espera. Si se quieren las tres armas, mejor elegirla que al azar; la energía azul claro coincide con el anime.
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinnegan`, `rinne_sharingan`. Sonido: `rinnegan/activate`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
 - **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅
 
@@ -741,7 +737,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Propuesta del investigador — cómo se juega:** que cada uno conserve su posición respecto a los demás; buscar suelo seguro. El segundo de aviso permite escapar.
   - **Cotejo:** confirma por su cuenta el problema del End (§2). El datapack junta a todos en el mismo punto y viaja al instante: posición relativa y aviso son desvíos. El suelo seguro lo recomiendo, sobre todo en el Nether.
 - **Ajuste del investigador (envío 5):** en el End, volver a (0, 68, 0) como el datapack. Buscar suelo seguro solo en el Nether y el Overworld.
-- **Arte de ProfTechnic en uso, por sustituir:** ojo `rinne_sharingan`. Sonido: `rinne_sharingan/amenominaka`.
+- **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinne_sharingan/amenominaka`.
 - **Decisión del usuario:** llegada fija al End y sitio seguro en el Nether, aprobadas. Lo demás, pendiente.
 - **Ticket:** DJT-350 ✅, DJT-367 ✅
 
@@ -950,3 +946,5 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Investigador | M4, M5, M11 | Respuesta para la tanda 4: Kamui es un agujero negro pequeño con pocos hilos y cintas, no un disco; Phase Shift se queda como está. Sin decisión del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | M4, M5, M11 | «sí a todo» a la propuesta de la tanda 4: aspecto de Kamui, marcar y volver por separado, marca que se guarda y ven ciertos ojos a 8 bloques, mandar a otra dimensión, Phase Shift en 20 bloques. Abre DJT-377 a DJT-380 |
 | 2026-12-24 | Usuario, transmitido por el hub | M4, M5 | «sí, déjalo así con la trampa incluida»: quien vuelve llega al sitio seguro más cercano (15 bloques) o no viaja ni paga, distinto del datapack; Kamui a otros va al punto exacto, aunque haya lava o piedra, como en el datapack |
+| 2026-12-24 | Usuario, transmitido por el hub | M1, M4, M5, M7 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e4fd8b1`: nada naranja al entrar en el fuego negro, el aspecto de Kamui, y marcar y volver. Cierra DJT-376 a DJT-380. Vistos por el usuario antes de la prueba: la marca solo se ve con su dueño conectado, y al dragón no se le saca del End |
+| 2026-12-24 | Usuario, transmitido por el hub | ojos | «sí a todo, con el estilo B el estilo del rinnegan me gusta asi». Aprueba la tanda 5: 24 ojos propios, con el Rinnegan tal como estaba en la muestra, y fuera el dibujo del Naka. DJT-381 a DJT-385, borradores hasta que los vea |

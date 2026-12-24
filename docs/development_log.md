@@ -8783,3 +8783,37 @@ fuego (`BlackBurn.seen`); si no toca ninguno, el del servidor. Lo del cliente du
 Probado andando, en NeoForge y Fabric (`djt376_entrar`): negro desde el primer tick en primera persona y en F5; si se sale antes de prenderse
 no queda nada; del negro al normal y al reves cambia al pisarlo. Tocando los dos a la vez sigue ganando el negro. Los demas jugadores nunca
 vieron el naranja: les llegan a la vez las llamas y el color. `djt376` repetida en Fabric, sin cambios.
+
+## 2026-12-24 · Cierre de DJT-376 a DJT-380 (tanda 4)
+
+El usuario los probo en partida, en NeoForge, sobre `e4fd8b1`: "ya los probe, si a todo". Vistos por el antes de la prueba: la marca de Kamui
+solo se ve con su dueno conectado, y al dragon no se le saca del End.
+
+## 2026-12-24 · DJT-381 — Ojos propios: Sharingan de 1, 2 y 3 tomoe (borrador)
+
+El usuario aprobo la tanda 5: "si a todo, con el estilo B el estilo del rinnegan me gusta asi". Los ojos eran de ProfTechnic; ahora los dibuja
+`tools/modelos/ojos.py` con formulas propias, a 32x32, sin leer ni calcar nada. Mismos nombres de fichero: no cambia el codigo.
+
+## 2026-12-24 · DJT-382 — Ojos propios: los ocho Mangekyo (borrador)
+
+Itachi, Sasuke, Obito, Madara, Shisui, Fugaku, Indra (con la espiral del manga) y Shin.
+
+## 2026-12-24 · DJT-383 — Ojos propios: los ocho Mangekyo eternos (borrador)
+
+Sasuke y Madara, los de la obra. Los otros seis no existen en ella: el dibujo normal con tres muescas negras en el borde. Las de Shisui no
+van repartidas por igual: ocupan tres de los cuatro huecos entre sus puntas, para no pisarlas.
+
+## 2026-12-24 · DJT-384 — Ojos propios: Rinnegan y Rinne-Sharingan (borrador)
+
+El Rinnegan, con todos sus aros, como lo eligio el usuario. El Rinne-Sharingan sigue en los dos ojos.
+
+Parpadeo al moverse: lo hay, sobre todo en el Rinnegan. De un fotograma al siguiente cambia mucho el 27 % del ojo a 4 bloques y el 38 % a 8
+(NeoForge, 1080p); con el dibujo antiguo, el 23 y el 25 %. El brillo medio oscila menos que antes. Causa: el juego coge un solo punto del
+dibujo por pixel. Sin tocar.
+
+## 2026-12-24 · DJT-385 — Ojos propios: Byakugan, Tenseigan y Ketsuryugan; se retira el dibujo del Naka (borrador)
+
+Con esto no queda ningun ojo de ProfTechnic. El Naka era un hueco sin tecnicas: se queda, pero sin dibujo. Encendido con el comando, normal o
+eterno, la cara y el editor de posicion ensenan la skin tal cual, sin errores (NeoForge y Fabric).
+
+Un test comprueba que son 24, de 32x32 y ninguno repetido. Pruebas: `djt381_caras` y `djt384_parpadeo`.
