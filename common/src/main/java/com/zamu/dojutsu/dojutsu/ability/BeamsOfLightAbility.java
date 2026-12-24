@@ -1,7 +1,9 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import java.util.Optional;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,6 +39,8 @@ public final class BeamsOfLightAbility implements EyeAbility {
     private static final int PROJECTILE_LIFETIME = 60;
     private static final float PROJECTILE_SPEED = 1.4f;
 
+    private static final DustParticleOptions GOLD = EyeFx.dust(0xFFD84A, 1.0F);
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -64,6 +68,7 @@ public final class BeamsOfLightAbility implements EyeAbility {
         target(context).ifPresent(victim -> {
             root(victim); // beam_hit: lo clava en el sitio
             NinjaProjectile beam = NinjaProjectile.create(level, caster)
+                .withoutItem()
                     .withGravity(0.0)
                     .withLifetime(PROJECTILE_LIFETIME)
                     .withFlightTick(projectile -> sear(caster, projectile));
@@ -96,8 +101,12 @@ public final class BeamsOfLightAbility implements EyeAbility {
         for (LivingEntity victim : EyeAbilityEffects.livingAround(level, caster, pos, BEAM_RADIUS)) {
             victim.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
-        // haz de luz (el datapack usa particle item yellow_stained_glass)
-        level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 30, 0.25, 0.5, 0.25, 0.01);
-        level.sendParticles(ParticleTypes.GLOW, pos.x, pos.y, pos.z, 10, 0.4, 0.4, 0.4, 0.02);
+        // haz de luz blanca y dorada (el datapack usa trozos de cristal amarillo)
+        for (int i = 0; i < 24; i++) {
+            EyeFx.show(level, GOLD, EyeFx.near(level, EyeFx.ahead(level, beam), 0.3D, 0.3D));
+        }
+        for (int i = 0; i < 8; i++) {
+            EyeFx.show(level, ParticleTypes.END_ROD, EyeFx.ahead(level, beam));
+        }
     }
 }

@@ -6,20 +6,16 @@ import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.util.ProjectileMath;
 import com.zamu.dojutsu.util.RaycastHelper;
 import java.util.Objects;
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.core.Direction;
-import net.minecraft.core.BlockPos;
-import java.util.OptionalDouble;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -28,9 +24,13 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.slf4j.Logger;
 
 /**
@@ -163,6 +163,10 @@ public class NinjaProjectile extends ThrowableItemProjectile {
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> DATA_TILT =
             SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.FLOAT);
+
+    /** No se dibuja: lo pintan las particulas de su habilidad (DJT-359). */
+    private static final EntityDataAccessor<Boolean> DATA_HIDDEN =
+            SynchedEntityData.defineId(NinjaProjectile.class, EntityDataSerializers.BOOLEAN);
 
     /** Hitbox maxima admitida: por encima ya no es un proyectil, es un area. */
     public static final float MAX_HITBOX_SIZE = 4.0F;
@@ -376,6 +380,17 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         }
         this.setItem(stack.copyWithCount(1));
         return this;
+    }
+
+    /** Sin dibujo propio: solo se ven sus particulas (DJT-359). */
+    public NinjaProjectile withoutItem() {
+        this.entityData.set(DATA_HIDDEN, true);
+        return this;
+    }
+
+    /** Si no hay que dibujarlo (sincronizado, lo lee el renderer). */
+    public boolean hidden() {
+        return this.entityData.get(DATA_HIDDEN);
     }
 
     /** Lanza el proyectil en una direccion con la velocidad dada (bloques/tick), sin dispersion. */
@@ -608,6 +623,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
         builder.define(DATA_FOLLOW_GROUND, false);
         builder.define(DATA_DISC, false);
         builder.define(DATA_TILT, 0.0F);
+        builder.define(DATA_HIDDEN, false);
         ProjectileAnimationSpec base = ProjectileAnimationSpec.DEFAULT;
         builder.define(DATA_SPIN, base.spinDegreesPerTick());
         builder.define(DATA_PULSE_AMPLITUDE, base.pulseAmplitude());

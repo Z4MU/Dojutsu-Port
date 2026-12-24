@@ -1,9 +1,10 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.AbilityAnchor;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -43,6 +44,8 @@ public final class FlameControlAbility implements EyeAbility {
     private static final float PROJECTILE_SPEED = 1.5f;
     private static final double EXTINGUISH_RADIUS = 3.0; // distance 0..3 del run
 
+    private static final DustParticleOptions BLACK = EyeFx.dust(0x0D0D0D, 0.9F);
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -63,6 +66,7 @@ public final class FlameControlAbility implements EyeAbility {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
         NinjaProjectile wave = NinjaProjectile.create(level, caster)
+                .withoutItem()
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(projectile -> extinguish(caster, projectile));
@@ -92,7 +96,7 @@ public final class FlameControlAbility implements EyeAbility {
         // 3) el fuego del terreno
         clearFireBlocks(level, pos);
 
-        level.sendParticles(ParticleTypes.CLOUD, pos.x, pos.y, pos.z, 12, 0.6, 0.6, 0.6, 0.02);
+        drawWave(level, wave);
     }
 
     /** Retira los bloques de fuego en el cubo alrededor del proyectil. */
@@ -104,6 +108,17 @@ public final class FlameControlAbility implements EyeAbility {
             if (level.getBlockState(pos).is(Blocks.FIRE) || level.getBlockState(pos).is(Blocks.SOUL_FIRE)) {
                 level.removeBlock(pos, false);
             }
+        }
+    }
+
+    /** Una onda negra y fina, curvada hacia atras (DJT-359): es la llama negra, no agua ni viento. */
+    private static void drawWave(ServerLevel level, NinjaProjectile wave) {
+        Vec3 center = wave.getBoundingBox().getCenter();
+        Vec3 flight = wave.getDeltaMovement();
+        for (int i = -8; i <= 8; i++) {
+            double bend = i / 8.0D;
+            EyeFx.show(level, BLACK, EyeFx.around(center, flight, 0.0D, bend * 1.8D)
+                    .subtract(flight.scale(bend * bend * 0.8D)));
         }
     }
 }

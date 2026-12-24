@@ -1,7 +1,9 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,6 +44,10 @@ public final class HinokagutsuchiAbility implements EyeAbility {
     private static final int SELF_RESISTANCE_TICKS = 40;
     private static final float IMPACT_EXPLOSION = 3.0f;
 
+    private static final int CLEAR_TICKS = 4;
+    private static final DustParticleOptions CORE = EyeFx.dust(0x0D0D0D, 1.3F);
+    private static final DustParticleOptions HALO = EyeFx.dust(0x050808, 0.9F);
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -65,6 +71,7 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SELF_RESISTANCE_TICKS, 255, true, false));
 
         NinjaProjectile flame = NinjaProjectile.create(level, caster)
+                .withoutItem()
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(projectile -> scorch(caster, projectile))
@@ -83,9 +90,7 @@ public final class HinokagutsuchiAbility implements EyeAbility {
             target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), FIRE_TICKS));
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
-        // llama negra: humo denso en vez de fuego naranja
-        level.sendParticles(ParticleTypes.SMOKE, pos.x, pos.y, pos.z, 30, 0.8, 0.8, 0.8, 0.02);
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y, pos.z, 10, 0.5, 0.5, 0.5, 0.01);
+        drawFlame(level, flame);
         ignite(level, pos);
     }
 
@@ -105,5 +110,20 @@ public final class HinokagutsuchiAbility implements EyeAbility {
         // detonacion final (los tnt_minecart del run del datapack), con fuego
         level.explode(caster, pos.x, pos.y, pos.z, IMPACT_EXPLOSION, true, Level.ExplosionInteraction.MOB);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, pos.x, pos.y, pos.z, 1, 0, 0, 0, 0);
+    }
+
+    /** Bola de llama negra con lenguas hacia arriba (DJT-359). El datapack la hacia negra; el azul era nuestro. */
+    private static void drawFlame(ServerLevel level, NinjaProjectile flame) {
+        if (flame.tickCount < CLEAR_TICKS) {
+            return; // aun esta encima de quien la lanza y le taparia la vista
+        }
+        for (int i = 0; i < 36; i++) {
+            Vec3 out = new Vec3(level.random.nextGaussian(), level.random.nextGaussian(), level.random.nextGaussian());
+            EyeFx.show(level, CORE, EyeFx.ahead(level, flame).add(out.normalize().scale(1.2D)));
+        }
+        for (int i = 0; i < 12; i++) {
+            EyeFx.show(level, HALO, EyeFx.near(level, EyeFx.ahead(level, flame).add(0.0D, 1.2D, 0.0D), 1.0D, 0.7D),
+                    new Vec3(0.0D, 1.0D, 0.0D));
+        }
     }
 }

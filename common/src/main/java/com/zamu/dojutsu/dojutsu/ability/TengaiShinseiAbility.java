@@ -1,12 +1,16 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -34,6 +38,9 @@ public final class TengaiShinseiAbility implements EyeAbility {
     private static final float FALL_SPEED = 1.2f;
     private static final float EXPLOSION_RADIUS = 5.0f;
 
+    private static final double ROCK_RADIUS = 3.5D;
+    private static final DustParticleOptions DUST = EyeFx.dust(0x4A4E4A, 2.0F);
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -57,9 +64,10 @@ public final class TengaiShinseiAbility implements EyeAbility {
         Vec3 spawn = new Vec3(aim.x, aim.y + METEOR_HEIGHT, aim.z);    // el meteoro nace muy por encima
 
         NinjaProjectile meteor = NinjaProjectile.create(level, caster)
+                .withoutItem()
                 .withGravity(0.05)
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(TengaiShinseiAbility::trail)
+                .withFlightTick(TengaiShinseiAbility::drawRock)
                 .withImpactCallback((projectile, hit) -> onImpact(caster, projectile, hit));
         meteor.setPos(spawn.x, spawn.y, spawn.z);
         meteor.launch(new Vec3(0, -1, 0), FALL_SPEED); // cae en picado
@@ -69,13 +77,21 @@ public final class TengaiShinseiAbility implements EyeAbility {
         level.playSound(null, caster.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 5.0f, 0.6f);
     }
 
-    /** Estela de humo y piedra del meteoro mientras cae. */
-    private static void trail(NinjaProjectile meteor) {
-        if (meteor.level() instanceof ServerLevel level) {
-            Vec3 pos = meteor.position();
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x, pos.y, pos.z, 6, 0.5, 0.5, 0.5, 0.02);
-            level.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 4, 0.4, 0.4, 0.4, 0.02);
+    /** Una masa de piedra que suelta cascotes, como la del datapack (DJT-359). Sin llamas: esa roca no arde. */
+    private static void drawRock(NinjaProjectile meteor) {
+        if (!(meteor.level() instanceof ServerLevel level)) {
+            return;
         }
+        BlockParticleOption stone = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState());
+        BlockParticleOption blackstone =
+                new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLACKSTONE.defaultBlockState());
+        for (int i = 0; i < 240; i++) {
+            Vec3 out = new Vec3(level.random.nextGaussian(), level.random.nextGaussian(), level.random.nextGaussian());
+            Vec3 at = EyeFx.ahead(level, meteor).add(out.normalize().scale(ROCK_RADIUS));
+            // casi todo cascotes: duran poco y dejan una bola; el polvo dura mas y es la estela
+            EyeFx.show(level, i % 8 == 0 ? DUST : i % 2 == 0 ? stone : blackstone, at);
+        }
+        EyeFx.show(level, ParticleTypes.LARGE_SMOKE, EyeFx.near(level, meteor.position().add(0.0D, 2.0D, 0.0D), 1.5D, 0.5D));
     }
 
     private static void onImpact(ServerPlayer caster, NinjaProjectile meteor, HitResult hit) {

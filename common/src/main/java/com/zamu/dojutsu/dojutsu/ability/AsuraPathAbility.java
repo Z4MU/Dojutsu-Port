@@ -1,6 +1,8 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,6 +31,8 @@ public final class AsuraPathAbility implements EyeAbility {
     private static final float IMPACT_DAMAGE = 8.0f;
     private static final int RESISTANCE_TICKS = 40;
 
+    private static final DustParticleOptions STEEL = EyeFx.dust(0x8C8A98, 0.8F);
+
     @Override
     public int chakraCost() {
         return CHAKRA_COST;
@@ -55,11 +59,17 @@ public final class AsuraPathAbility implements EyeAbility {
         ServerLevel level = context.level();
         caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, RESISTANCE_TICKS, 0)); // como el datapack
         NinjaProjectile missile = NinjaProjectile.create(level, caster)
+                .withoutItem()
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
+                .withFlightTick(AsuraPathAbility::drawMissile)
                 .withImpactCallback((projectile, hit) -> onImpact(caster, projectile, hit));
         missile.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(missile);
+        for (int i = 0; i < 10; i++) { // fogonazo en la mano
+            EyeFx.show(level, ParticleTypes.FLAME, EyeFx.near(level, EyeFx.hand(caster), 0.15D, 0.15D),
+                    caster.getLookAngle().scale(0.1D + level.random.nextDouble() * 0.2D));
+        }
     }
 
     private static void onImpact(ServerPlayer caster, NinjaProjectile projectile, net.minecraft.world.phys.HitResult hit) {
@@ -71,6 +81,22 @@ public final class AsuraPathAbility implements EyeAbility {
         if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target
                 && target != caster) {
             target.hurt(level.damageSources().indirectMagic(caster, caster), IMPACT_DAMAGE);
+        }
+    }
+
+    /** Punta de metal, llama en la cola y humo gris detras (DJT-359), hasta que tenga modelo. */
+    private static void drawMissile(NinjaProjectile missile) {
+        if (!(missile.level() instanceof ServerLevel level)) {
+            return;
+        }
+        Vec3 tail = missile.getBoundingBox().getCenter();
+        Vec3 flight = missile.getDeltaMovement();
+        for (int i = 0; i < 8; i++) {
+            EyeFx.show(level, STEEL, EyeFx.near(level, tail.add(flight.scale(0.6D + i * 0.05D)), 0.08D, 0.08D));
+        }
+        for (int i = 0; i < 4; i++) {
+            EyeFx.show(level, ParticleTypes.FLAME, EyeFx.near(level, tail.add(flight.scale(0.45D)), 0.1D, 0.1D));
+            EyeFx.show(level, ParticleTypes.SMOKE, EyeFx.ahead(level, missile));
         }
     }
 }

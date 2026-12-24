@@ -7647,3 +7647,14 @@ y el radio no cambian, y no rompe terreno.
 
 - Bansho Ten'in: líneas claras del objetivo a la mano y polvo bajo sus pies.
 - Amenotejikara: parpadeo morado oscuro con el bulto de cada uno, en los dos sitios a la vez.
+
+## 2026-12-24 · DJT-359 — Siete habilidades oculares dejan de ser una bola de nieve
+
+`NinjaProjectile.withoutItem()` no dibuja nada y las pintan sus partículas, hasta que tengan modelo:
+
+- Control de llama: onda negra. Hinokagutsuchi: bola de llama negra, sin el azul.
+- Chakra Blades: esquirlas de metal girando. Phase Shift: discos de espiral gris al salir, viajar y llegar.
+- Beams of Light: haz blanco y dorado. Camino Asura: punta de metal, llama y humo.
+- Tengai Shinsei: masa de cascotes de unos 7 bloques, sin fuego. **Límite:** de lejos parece una nube; la roca necesita su modelo.
+
+Velocidad, daño y alcance no cambian.

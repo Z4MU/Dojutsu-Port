@@ -58,6 +58,9 @@ public final class NinjaProjectileRenderer extends ThrownItemRenderer<NinjaProje
     @Override
     public void render(NinjaProjectile projectile, float entityYaw, float partialTick, PoseStack poseStack,
             MultiBufferSource buffers, int packedLight) {
+        if (projectile.hidden()) {
+            return; // lo pintan sus particulas (DJT-359)
+        }
         ItemStack stack = projectile.getItem();
         if (!JutsuModelFrames.isWorldModel(stack)) {
             super.render(projectile, entityYaw, partialTick, poseStack, buffers, packedLight); // sprite: a camara
