@@ -1,0 +1,638 @@
+{
+ "libres": [],
+ "escenas": [
+  {
+   "nombre": "preparar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "execute in overworld run tp @a 0.5 201 0.5 0 0",
+    "gamemode creative @a",
+    "time set day",
+    "weather clear",
+    "gamerule doDaylightCycle false",
+    "gamerule doMobSpawning false",
+    "effect clear @a",
+    "clear @a",
+    "kill @e[type=!player]",
+    "fill -6 199 -6 6 199 24 grass_block",
+    "fill -6 200 -6 6 206 24 air"
+   ]
+  },
+  {
+   "nombre": "rinnegan-pone",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 1.3 200 9.5 180 0",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "giro4-rinnegan",
+   "vista": "camara:0.5,201.62,5.25,0,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "comandos": [
+    "tp @s 5.5 200 -4.5 0 0",
+    "@0 tp Testigo 0.305 200 9.5 154.5 0",
+    "@1 tp Testigo 0.318 200 9.5 156.2 0",
+    "@2 tp Testigo 0.331 200 9.5 157.9 0",
+    "@3 tp Testigo 0.344 200 9.5 159.6 0",
+    "@4 tp Testigo 0.357 200 9.5 161.3 0",
+    "@5 tp Testigo 0.370 200 9.5 163.0 0",
+    "@6 tp Testigo 0.383 200 9.5 164.7 0",
+    "@7 tp Testigo 0.396 200 9.5 166.4 0",
+    "@8 tp Testigo 0.409 200 9.5 168.1 0",
+    "@9 tp Testigo 0.422 200 9.5 169.8 0",
+    "@10 tp Testigo 0.435 200 9.5 171.5 0",
+    "@11 tp Testigo 0.448 200 9.5 173.2 0",
+    "@12 tp Testigo 0.461 200 9.5 174.9 0",
+    "@13 tp Testigo 0.474 200 9.5 176.6 0",
+    "@14 tp Testigo 0.487 200 9.5 178.3 0",
+    "@15 tp Testigo 0.500 200 9.5 180.0 0",
+    "@16 tp Testigo 0.513 200 9.5 181.7 0",
+    "@17 tp Testigo 0.526 200 9.5 183.4 0",
+    "@18 tp Testigo 0.539 200 9.5 185.1 0",
+    "@19 tp Testigo 0.552 200 9.5 186.8 0",
+    "@20 tp Testigo 0.565 200 9.5 188.5 0",
+    "@21 tp Testigo 0.578 200 9.5 190.2 0",
+    "@22 tp Testigo 0.591 200 9.5 191.9 0",
+    "@23 tp Testigo 0.604 200 9.5 193.6 0",
+    "@24 tp Testigo 0.617 200 9.5 195.3 0",
+    "@25 tp Testigo 0.630 200 9.5 197.0 0",
+    "@26 tp Testigo 0.643 200 9.5 198.7 0",
+    "@27 tp Testigo 0.656 200 9.5 200.4 0",
+    "@28 tp Testigo 0.669 200 9.5 202.1 0",
+    "@29 tp Testigo 0.682 200 9.5 203.8 0"
+   ]
+  },
+  {
+   "nombre": "giro8-rinnegan",
+   "vista": "camara:0.5,201.62,1.25,0,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "comandos": [
+    "tp @s 5.5 200 -4.5 0 0",
+    "@0 tp Testigo 0.305 200 9.5 154.5 0",
+    "@1 tp Testigo 0.318 200 9.5 156.2 0",
+    "@2 tp Testigo 0.331 200 9.5 157.9 0",
+    "@3 tp Testigo 0.344 200 9.5 159.6 0",
+    "@4 tp Testigo 0.357 200 9.5 161.3 0",
+    "@5 tp Testigo 0.370 200 9.5 163.0 0",
+    "@6 tp Testigo 0.383 200 9.5 164.7 0",
+    "@7 tp Testigo 0.396 200 9.5 166.4 0",
+    "@8 tp Testigo 0.409 200 9.5 168.1 0",
+    "@9 tp Testigo 0.422 200 9.5 169.8 0",
+    "@10 tp Testigo 0.435 200 9.5 171.5 0",
+    "@11 tp Testigo 0.448 200 9.5 173.2 0",
+    "@12 tp Testigo 0.461 200 9.5 174.9 0",
+    "@13 tp Testigo 0.474 200 9.5 176.6 0",
+    "@14 tp Testigo 0.487 200 9.5 178.3 0",
+    "@15 tp Testigo 0.500 200 9.5 180.0 0",
+    "@16 tp Testigo 0.513 200 9.5 181.7 0",
+    "@17 tp Testigo 0.526 200 9.5 183.4 0",
+    "@18 tp Testigo 0.539 200 9.5 185.1 0",
+    "@19 tp Testigo 0.552 200 9.5 186.8 0",
+    "@20 tp Testigo 0.565 200 9.5 188.5 0",
+    "@21 tp Testigo 0.578 200 9.5 190.2 0",
+    "@22 tp Testigo 0.591 200 9.5 191.9 0",
+    "@23 tp Testigo 0.604 200 9.5 193.6 0",
+    "@24 tp Testigo 0.617 200 9.5 195.3 0",
+    "@25 tp Testigo 0.630 200 9.5 197.0 0",
+    "@26 tp Testigo 0.643 200 9.5 198.7 0",
+    "@27 tp Testigo 0.656 200 9.5 200.4 0",
+    "@28 tp Testigo 0.669 200 9.5 202.1 0",
+    "@29 tp Testigo 0.682 200 9.5 203.8 0"
+   ]
+  },
+  {
+   "nombre": "sharingan_3-pone",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 1.3 200 9.5 180 0",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 216000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "giro4-sharingan_3",
+   "vista": "camara:0.5,201.62,5.25,0,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "comandos": [
+    "tp @s 5.5 200 -4.5 0 0",
+    "@0 tp Testigo 0.305 200 9.5 154.5 0",
+    "@1 tp Testigo 0.318 200 9.5 156.2 0",
+    "@2 tp Testigo 0.331 200 9.5 157.9 0",
+    "@3 tp Testigo 0.344 200 9.5 159.6 0",
+    "@4 tp Testigo 0.357 200 9.5 161.3 0",
+    "@5 tp Testigo 0.370 200 9.5 163.0 0",
+    "@6 tp Testigo 0.383 200 9.5 164.7 0",
+    "@7 tp Testigo 0.396 200 9.5 166.4 0",
+    "@8 tp Testigo 0.409 200 9.5 168.1 0",
+    "@9 tp Testigo 0.422 200 9.5 169.8 0",
+    "@10 tp Testigo 0.435 200 9.5 171.5 0",
+    "@11 tp Testigo 0.448 200 9.5 173.2 0",
+    "@12 tp Testigo 0.461 200 9.5 174.9 0",
+    "@13 tp Testigo 0.474 200 9.5 176.6 0",
+    "@14 tp Testigo 0.487 200 9.5 178.3 0",
+    "@15 tp Testigo 0.500 200 9.5 180.0 0",
+    "@16 tp Testigo 0.513 200 9.5 181.7 0",
+    "@17 tp Testigo 0.526 200 9.5 183.4 0",
+    "@18 tp Testigo 0.539 200 9.5 185.1 0",
+    "@19 tp Testigo 0.552 200 9.5 186.8 0",
+    "@20 tp Testigo 0.565 200 9.5 188.5 0",
+    "@21 tp Testigo 0.578 200 9.5 190.2 0",
+    "@22 tp Testigo 0.591 200 9.5 191.9 0",
+    "@23 tp Testigo 0.604 200 9.5 193.6 0",
+    "@24 tp Testigo 0.617 200 9.5 195.3 0",
+    "@25 tp Testigo 0.630 200 9.5 197.0 0",
+    "@26 tp Testigo 0.643 200 9.5 198.7 0",
+    "@27 tp Testigo 0.656 200 9.5 200.4 0",
+    "@28 tp Testigo 0.669 200 9.5 202.1 0",
+    "@29 tp Testigo 0.682 200 9.5 203.8 0"
+   ]
+  },
+  {
+   "nombre": "giro8-sharingan_3",
+   "vista": "camara:0.5,201.62,1.25,0,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "comandos": [
+    "tp @s 5.5 200 -4.5 0 0",
+    "@0 tp Testigo 0.305 200 9.5 154.5 0",
+    "@1 tp Testigo 0.318 200 9.5 156.2 0",
+    "@2 tp Testigo 0.331 200 9.5 157.9 0",
+    "@3 tp Testigo 0.344 200 9.5 159.6 0",
+    "@4 tp Testigo 0.357 200 9.5 161.3 0",
+    "@5 tp Testigo 0.370 200 9.5 163.0 0",
+    "@6 tp Testigo 0.383 200 9.5 164.7 0",
+    "@7 tp Testigo 0.396 200 9.5 166.4 0",
+    "@8 tp Testigo 0.409 200 9.5 168.1 0",
+    "@9 tp Testigo 0.422 200 9.5 169.8 0",
+    "@10 tp Testigo 0.435 200 9.5 171.5 0",
+    "@11 tp Testigo 0.448 200 9.5 173.2 0",
+    "@12 tp Testigo 0.461 200 9.5 174.9 0",
+    "@13 tp Testigo 0.474 200 9.5 176.6 0",
+    "@14 tp Testigo 0.487 200 9.5 178.3 0",
+    "@15 tp Testigo 0.500 200 9.5 180.0 0",
+    "@16 tp Testigo 0.513 200 9.5 181.7 0",
+    "@17 tp Testigo 0.526 200 9.5 183.4 0",
+    "@18 tp Testigo 0.539 200 9.5 185.1 0",
+    "@19 tp Testigo 0.552 200 9.5 186.8 0",
+    "@20 tp Testigo 0.565 200 9.5 188.5 0",
+    "@21 tp Testigo 0.578 200 9.5 190.2 0",
+    "@22 tp Testigo 0.591 200 9.5 191.9 0",
+    "@23 tp Testigo 0.604 200 9.5 193.6 0",
+    "@24 tp Testigo 0.617 200 9.5 195.3 0",
+    "@25 tp Testigo 0.630 200 9.5 197.0 0",
+    "@26 tp Testigo 0.643 200 9.5 198.7 0",
+    "@27 tp Testigo 0.656 200 9.5 200.4 0",
+    "@28 tp Testigo 0.669 200 9.5 202.1 0",
+    "@29 tp Testigo 0.682 200 9.5 203.8 0"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-pone",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 1.3 200 9.5 180 0",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "giro4-mangekyo_indra",
+   "vista": "camara:0.5,201.62,5.25,0,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "comandos": [
+    "tp @s 5.5 200 -4.5 0 0",
+    "@0 tp Testigo 0.305 200 9.5 154.5 0",
+    "@1 tp Testigo 0.318 200 9.5 156.2 0",
+    "@2 tp Testigo 0.331 200 9.5 157.9 0",
+    "@3 tp Testigo 0.344 200 9.5 159.6 0",
+    "@4 tp Testigo 0.357 200 9.5 161.3 0",
+    "@5 tp Testigo 0.370 200 9.5 163.0 0",
+    "@6 tp Testigo 0.383 200 9.5 164.7 0",
+    "@7 tp Testigo 0.396 200 9.5 166.4 0",
+    "@8 tp Testigo 0.409 200 9.5 168.1 0",
+    "@9 tp Testigo 0.422 200 9.5 169.8 0",
+    "@10 tp Testigo 0.435 200 9.5 171.5 0",
+    "@11 tp Testigo 0.448 200 9.5 173.2 0",
+    "@12 tp Testigo 0.461 200 9.5 174.9 0",
+    "@13 tp Testigo 0.474 200 9.5 176.6 0",
+    "@14 tp Testigo 0.487 200 9.5 178.3 0",
+    "@15 tp Testigo 0.500 200 9.5 180.0 0",
+    "@16 tp Testigo 0.513 200 9.5 181.7 0",
+    "@17 tp Testigo 0.526 200 9.5 183.4 0",
+    "@18 tp Testigo 0.539 200 9.5 185.1 0",
+    "@19 tp Testigo 0.552 200 9.5 186.8 0",
+    "@20 tp Testigo 0.565 200 9.5 188.5 0",
+    "@21 tp Testigo 0.578 200 9.5 190.2 0",
+    "@22 tp Testigo 0.591 200 9.5 191.9 0",
+    "@23 tp Testigo 0.604 200 9.5 193.6 0",
+    "@24 tp Testigo 0.617 200 9.5 195.3 0",
+    "@25 tp Testigo 0.630 200 9.5 197.0 0",
+    "@26 tp Testigo 0.643 200 9.5 198.7 0",
+    "@27 tp Testigo 0.656 200 9.5 200.4 0",
+    "@28 tp Testigo 0.669 200 9.5 202.1 0",
+    "@29 tp Testigo 0.682 200 9.5 203.8 0"
+   ]
+  },
+  {
+   "nombre": "giro8-mangekyo_indra",
+   "vista": "camara:0.5,201.62,1.25,0,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "comandos": [
+    "tp @s 5.5 200 -4.5 0 0",
+    "@0 tp Testigo 0.305 200 9.5 154.5 0",
+    "@1 tp Testigo 0.318 200 9.5 156.2 0",
+    "@2 tp Testigo 0.331 200 9.5 157.9 0",
+    "@3 tp Testigo 0.344 200 9.5 159.6 0",
+    "@4 tp Testigo 0.357 200 9.5 161.3 0",
+    "@5 tp Testigo 0.370 200 9.5 163.0 0",
+    "@6 tp Testigo 0.383 200 9.5 164.7 0",
+    "@7 tp Testigo 0.396 200 9.5 166.4 0",
+    "@8 tp Testigo 0.409 200 9.5 168.1 0",
+    "@9 tp Testigo 0.422 200 9.5 169.8 0",
+    "@10 tp Testigo 0.435 200 9.5 171.5 0",
+    "@11 tp Testigo 0.448 200 9.5 173.2 0",
+    "@12 tp Testigo 0.461 200 9.5 174.9 0",
+    "@13 tp Testigo 0.474 200 9.5 176.6 0",
+    "@14 tp Testigo 0.487 200 9.5 178.3 0",
+    "@15 tp Testigo 0.500 200 9.5 180.0 0",
+    "@16 tp Testigo 0.513 200 9.5 181.7 0",
+    "@17 tp Testigo 0.526 200 9.5 183.4 0",
+    "@18 tp Testigo 0.539 200 9.5 185.1 0",
+    "@19 tp Testigo 0.552 200 9.5 186.8 0",
+    "@20 tp Testigo 0.565 200 9.5 188.5 0",
+    "@21 tp Testigo 0.578 200 9.5 190.2 0",
+    "@22 tp Testigo 0.591 200 9.5 191.9 0",
+    "@23 tp Testigo 0.604 200 9.5 193.6 0",
+    "@24 tp Testigo 0.617 200 9.5 195.3 0",
+    "@25 tp Testigo 0.630 200 9.5 197.0 0",
+    "@26 tp Testigo 0.643 200 9.5 198.7 0",
+    "@27 tp Testigo 0.656 200 9.5 200.4 0",
+    "@28 tp Testigo 0.669 200 9.5 202.1 0",
+    "@29 tp Testigo 0.682 200 9.5 203.8 0"
+   ]
+  },
+  {
+   "nombre": "dia",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  },
+  {
+   "nombre": "sharingan_3-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu use sharingan 216000",
+    "dojutsudojutsu activate sharingan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu use sharingan 216000",
+    "execute as Testigo at @s run dojutsudojutsu activate sharingan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "mangekyo_itachi_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_itachi",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_itachi",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shisui_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shisui",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shisui",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_indra_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_indra",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_indra",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "mangekyo_shin_eternal-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate mangekyo_shin",
+    "dojutsudojutsu eternal true",
+    "execute as Testigo at @s run dojutsudojutsu activate mangekyo_shin",
+    "execute as Testigo at @s run dojutsudojutsu eternal true"
+   ]
+  },
+  {
+   "nombre": "rinnegan-d1",
+   "vista": "camara:0.5,201.62,1.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinnegan-d2",
+   "vista": "camara:0.5,201.62,2.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  },
+  {
+   "nombre": "rinnegan-d4",
+   "vista": "camara:0.5,201.62,4.75,180,0",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.12 200 0.5 0 0",
+    "tp Testigo 0.88 200 0.5 0 0",
+    "dojutsudojutsu activate rinnegan",
+    "dojutsudojutsu eternal false",
+    "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
+    "execute as Testigo at @s run dojutsudojutsu eternal false"
+   ]
+  }
+ ]
+}

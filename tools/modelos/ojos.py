@@ -169,7 +169,7 @@ def con_muescas(ojo, desde, reparto=3):
     """La senal de los eternos inventados: el mismo ojo con tres cunas negras en el borde, donde no pisan el dibujo."""
     def eterno(u, v, r, a):
         d = min((giro(a, desde + n * 2 * math.pi / reparto) for n in range(3)), key=abs)
-        if .70 < r < 1.0 and abs(d) < 1 and abs(math.sin(d)) * r < (r - .70) * .75:
+        if .62 < r < 1.0 and abs(d) < 1 and abs(math.sin(d)) * r < (r - .62) * .85:
             return NEGRO
         return ojo(u, v, r, a)
     return eterno
