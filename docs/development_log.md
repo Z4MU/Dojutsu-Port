@@ -7571,10 +7571,19 @@ Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas 
 ## 2026-12-23 · DJT-331 — Rising Water Slicer y Water Severing Wave hieren al pasar
 
 Conectados con `damageRadius` y `lifetimeByAffinity`, aprobado por el usuario: 6 de daño a todos los que tengan a menos de 5
-bloques, cada medio segundo, y de 20 a 100 ticks según la afinidad. Antes golpeaban a uno (8 y 12 de daño) y se paraban. Fuera
+bloques, cada medio segundo, y más alcance cuanta más afinidad. Antes golpeaban a uno (8 y 12 de daño) y se paraban. Fuera
 el `radius` de Water Severing Wave, que sin fuego no hacía nada.
 
-Build y tests en verde. **Falta:** verlo en partida.
+Alcance con los tramos de DJT-334 (calculado, no medido):
+
+| Afinidad de agua | Duración | Rising Water Slicer | Water Severing Wave |
+|---|---|---|---|
+| 100 a 199 (mínimo: 100 y 160) | 40 ticks | 14 bloques | 40 bloques |
+| 200 a 299 | 60 ticks | 22 bloques | 60 bloques |
+| 300 a 399 | 80 ticks | 29 bloques | 80 bloques |
+| 400 o más | 100 ticks | 36 bloques | 100 bloques |
+
+Build y tests en verde. **Aprobado por el usuario en partida.** Cerrado.
 
 ## 2026-12-23 · DJT-334 — Tramos de afinidad alcanzables y polvo al pie del muro
 
