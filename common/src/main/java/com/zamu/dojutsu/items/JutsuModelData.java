@@ -180,7 +180,8 @@ public final class JutsuModelData {
     private static final Map<String, Integer> EYE_MODEL_DATA = Map.ofEntries(
             Map.entry("tengai_shinsei", 901),
             Map.entry("asura_path", 902),
-            Map.entry("chakra_blades", 903));
+            Map.entry("chakra_blades", 903),
+            Map.entry("beams_of_light", 904));
 
     private JutsuModelData() {
     }

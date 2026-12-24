@@ -7687,3 +7687,9 @@ El investigador proponia un bloque; en las fotos no se distinguia. Dano, velocid
 
 Modelo propio: hojas planas de 1.2 bloques, sin mango, con punta en los dos extremos y agujeros. Vuelan en bandada, de punta y sin girar.
 No usa el `chakra_blade` del mod, que es de ProfTechnic. Dano, velocidad y radio no cambian. **Borrador:** falta el visto bueno del usuario.
+
+## 2026-12-24 · DJT-364 — Beams of Light cae del cielo en columnas (borrador)
+
+Un hilo de luz cae sobre la victima; luego, una columna ancha y hasta cinco finas alrededor, durante los 3 segundos que queda clavada.
+Blancas, con borde dorado y de 15 bloques. Son solo dibujo (`JutsuVisual`): el golpe sigue viajando como antes, y de el queda un destello.
+Ninguna fina cae a menos de 2.5 bloques de quien lanza. **Borrador:** falta el visto bueno del usuario.
