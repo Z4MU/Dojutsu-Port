@@ -7623,3 +7623,8 @@ solo se retira esa.
 ## 2026-12-24 · DJT-354 — Tsukuyomi y Bansho Ten'in no cobran sin objetivo
 
 Si no hay nadie al alcance, avisan y no gastan chakra ni fatiga, ni empieza la espera.
+
+## 2026-12-24 · DJT-355 — Amaterasu prende al enemigo que miras
+
+La mirada solo chocaba con bloques: atravesaba al enemigo y la llama salía detrás. Ahora prende a los pies de la primera criatura que mires,
+hasta 20 bloques. Que se le pegue como en el datapack es de la tanda 3.

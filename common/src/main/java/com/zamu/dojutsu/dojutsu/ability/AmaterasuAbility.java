@@ -4,8 +4,12 @@ import com.zamu.dojutsu.entity.AbilityAnchor;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -25,6 +29,7 @@ public final class AmaterasuAbility implements EyeAbility {
     private static final int STRAIN_COST = 10;
     private static final int LIFETIME_TICKS = 200;   // 10 s de fuego negro anclado
     private static final double AIM_RANGE = 20.0;    // alcance del apuntado (anchored eyes del datapack)
+    private static final float AIM_MARGIN = 0.3f;    // holgura al apuntar a una criatura, la de los proyectiles de vanilla
     private static final double BURN_RADIUS = 3.0;   // radio de quemado (distance 0..3 del datapack)
     private static final int FIRE_TICKS = 100;       // fuego renovado cada tick mientras esta cerca (5 s)
     private static final float DAMAGE = 2.0f;
@@ -54,12 +59,30 @@ public final class AmaterasuAbility implements EyeAbility {
     public void execute(EyeAbilityContext context) {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
-        Vec3 target = caster.pick(AIM_RANGE, 1.0f, false).getLocation(); // a donde mira (raycast de bloque)
+        Vec3 target = aim(level, caster);
         AbilityAnchor anchor = AbilityAnchor.create(level, caster, LIFETIME_TICKS)
                 .at(target)
                 .withTickCallback(a -> burnNearby(a, caster));
         anchor.addTag(FLAME_TAG);
         level.addFreshEntity(anchor);
+    }
+
+    /**
+     * Donde prende: a los pies de la primera criatura en la linea de vision o, si no hay, en el bloque al que se mira.
+     * Antes solo contaban los bloques: la mirada atravesaba al enemigo y la llama salia detras (DJT-355).
+     */
+    private static Vec3 aim(ServerLevel level, ServerPlayer caster) {
+        Vec3 eyes = caster.getEyePosition();
+        Vec3 block = caster.pick(AIM_RANGE, 1.0f, false).getLocation();
+        EntityHitResult seen = ProjectileUtil.getEntityHitResult(level, caster, eyes, block,
+                new AABB(eyes, block).inflate(1.0), AmaterasuAbility::burns, AIM_MARGIN);
+        return seen != null ? seen.getEntity().position() : block;
+    }
+
+    /** A quien puede prender: vivos, sin espectadores ni soportes de armadura. */
+    private static boolean burns(Entity entity) {
+        return entity instanceof LivingEntity && entity.isAlive() && !entity.isSpectator()
+                && !(entity instanceof ArmorStand);
     }
 
     /** Si esa ancla es una llama negra y no el avatar de un Susanoo, un genjutsu u otra tecnica del mismo dueno. */
