@@ -8211,3 +8211,18 @@ Para las tecnicas de area: `"vfxOn": "nearest"` (un solo modelo, en la victima m
 frente), `vfxDescend` {`height`, `waitTicks`, `ticks`} (aparece arriba, espera y cae acelerando) y `boltStagger` (ticks entre una
 victima y la siguiente, de cerca a lejos y nunca mas de 20 en total). Los `skyBolts` caen ahora a la vez que el dano, tambien con
 `damageDelayTicks`.
+
+## 2026-12-23 · DJT-276 — Tunnelling vuelve a cavar (borrador aprobado)
+
+El port teletransportaba de 8 a 16 bloques; el datapack **cava** un hueco de 3 x 3. El usuario aprobó volver a cavar. El código, el
+JSON y las escenas son de DJT-337.
+
+- **Sin modelo 3D:** cava en cualquier material y una textura nuestra no casaría con los bloques de alrededor. Grietas de
+  Minecraft, trozos de cada bloque y polvo claro en la boca.
+- **Aspecto** (investigador, ficha 3.32): del centro hacia fuera y todo hacia dentro. En el anime solo se ha visto en el suelo; en
+  una pared es adaptación nuestra.
+- **Tiempos en ticks:** grieta central desde el 0 y las de alrededor desde el 2; la primera capa cae en el 9 y el 11, y cada una de
+  las siguientes 4 después. Con 3 de fondo acaba en el 19.
+- **Se aparta del datapack a propósito:** empieza a ras de los pies (allí deja un escalón), respeta lo irrompible y cualquier bloque
+  con contenido, y mide 2 de fondo desde 180 de afinidad y 3 desde 200 (allí 400 y 800, con un tope de 500).
+- Pies en el suelo, como en el datapack. `CHECKLIST_PRUEBAS_DJT276.txt`. Falta verlo en el juego.

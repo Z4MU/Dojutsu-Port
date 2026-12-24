@@ -1,0 +1,31 @@
+CHECKLIST DE PRUEBAS - DJT-276 (Tunnelling, el tunel que se cava)
+=================================================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Necesita el codigo de DJT-337.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant earth
+      /dojutsunatures aff earth 180
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+El jutsu tiene 5 segundos de espera. Hazlo en un mundo de pruebas: rompe bloques de verdad.
+
+  [ ] 1  /dojutsujutsu cast tunnelling mirando a una pared de piedra: se agrieta primero el centro y luego los lados.
+  [ ] 2  Se rompe del centro hacia fuera y capa a capa hacia dentro, con trozos del mismo bloque.
+  [ ] 3  Al final sale polvo claro por el borde de la boca. Todo dura mas o menos 1 segundo.
+  [ ] 4  Queda un hueco de 3 x 3 y 2 de fondo, a ras de tus pies: entras andando, sin escalon.
+  [ ] 5  Con /dojutsunatures aff earth 200: 3 de fondo.
+  [ ] 6  No te teletransporta.
+  [ ] 7  Los bloques rotos quedan en el suelo del hueco y se pueden recoger.
+  [ ] 8  En tierra, arena y madera se ve igual de bien, con trozos de cada material.
+  [ ] 9  Mirando al suelo: un pozo de 3 x 3 delante de ti, no debajo.
+  [ ] 10 Mirando al norte, sur, este y oeste sale siempre delante de ti.
+  [ ] 11 No rompe la roca madre.
+  [ ] 12 No rompe cofres, hornos ni otros bloques que guardan cosas, y su contenido sigue dentro.
+  [ ] 13 No quedan grietas pintadas en ningun bloque al acabar.
+  [ ] 14 Suena un temblor al lanzarlo y la piedra al romperse, sin hacer demasiado ruido.
+  [ ] 15 Saltando no sale: avisa y no gasta chakra.
+  [ ] 16 Con otro jugador: ve las grietas y el polvo igual que tu.
