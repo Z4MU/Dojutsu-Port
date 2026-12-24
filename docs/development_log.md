@@ -8025,3 +8025,9 @@ desconectarse, todo vuelve a poderse, y tampoco queda la fatiga de minado.
 ## 2026-12-24 · DJT-392 — La leche no libera de Tsukuyomi
 
 Quita los demas efectos como siempre. El totem de la inmortalidad si lo quita, como todos.
+
+## 2026-12-24 · DJT-393 — Los botones del menu Ninja ya no se montan
+
+Con ventana pequena o interfaz grande, los tres botones de abajo se pisaban y tapaban la lista. Ahora se reparten el ancho que haya
+(`MenuLayout`), y las habilidades y las tecnicas del ojo que no caben se recorren con la rueda, con una barra al lado. Fotos de las tres
+pestanas con siete tamanos, en los dos loaders.

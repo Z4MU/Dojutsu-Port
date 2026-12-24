@@ -29,10 +29,13 @@ final class NinjaStatsTab implements MenuTab {
 
     private static final int ROW_HEIGHT = 22;
     private static final int PLUS_SIZE = 20;
+    private static final int ROW_OVERHANG = 6; // lo que sube el boton "+" sobre su texto
 
     private final List<Button> plusButtons = new ArrayList<>();
     private NinjaMenuScreen screen;
     private int listTop;
+    private int visible;
+    private int scroll; // primera habilidad que se ve, si no caben todas (DJT-393)
 
     @Override
     public Component title() {
@@ -45,8 +48,10 @@ final class NinjaStatsTab implements MenuTab {
         plusButtons.clear();
         listTop = screen.contentTop() + 46; // debajo de las tres lineas de cabecera
         int left = screen.width / 2 - 80;
-        for (Skill skill : Skill.values()) {
-            int y = listTop + skill.ordinal() * ROW_HEIGHT;
+        visible = MenuLayout.rowsThatFit(listTop - ROW_OVERHANG, screen.contentBottom(), ROW_HEIGHT);
+        scroll = MenuLayout.clampScroll(scroll, Skill.values().length, visible);
+        for (Skill skill : shown()) {
+            int y = rowY(skill);
             Button plus = Button.builder(Component.literal("+"), button -> requestSpend(skill))
                     .bounds(left + 140, y - 6, PLUS_SIZE, PLUS_SIZE)
                     .tooltip(Tooltip.create(Component.translatable("screen.dojutsu.spend_tooltip", label(skill))))
@@ -55,18 +60,16 @@ final class NinjaStatsTab implements MenuTab {
             plusButtons.add(plus);
         }
         // Editor de HUD (F11/DJT-233): preferencia de interfaz, no gameplay; no manda nada al servidor.
-        screen.addTabWidget(Button.builder(Component.translatable("screen.dojutsu.hud_editor"),
+        screen.addFooterButton(Button.builder(Component.translatable("screen.dojutsu.hud_editor"),
                         button -> Minecraft.getInstance().setScreen(new HudEditorScreen(screen)))
-                .bounds(screen.width / 2 - 130, screen.height - 28, 100, 20)
-                .build());
+                .build(), MenuLayout.LEFT);
         // Cuanto se ven en pantalla los genjutsus que uno sufre (DJT-388): tampoco manda nada al servidor.
-        screen.addTabWidget(Button.builder(screenEffectsLabel(), button -> {
+        screen.addFooterButton(Button.builder(screenEffectsLabel(), button -> {
                     ScreenEffects.cycle();
                     button.setMessage(screenEffectsLabel());
                 })
-                .bounds(screen.width / 2 + 54, screen.height - 28, 100, 20)
                 .tooltip(Tooltip.create(Component.translatable("screen.dojutsu.screen_effects.tooltip")))
-                .build());
+                .build(), MenuLayout.RIGHT);
     }
 
     private static Component screenEffectsLabel() {
@@ -102,12 +105,33 @@ final class NinjaStatsTab implements MenuTab {
                 "Skill Points: " + progression.skillPoints()), centerX, top + 24, 0xFFD700);
 
         int left = centerX - 80;
-        for (Skill skill : Skill.values()) {
-            int y = listTop + skill.ordinal() * ROW_HEIGHT;
+        screen.drawScrollBar(graphics, left + 166, listTop - ROW_OVERHANG, visible * ROW_HEIGHT, scroll, visible, Skill.values().length);
+        for (Skill skill : shown()) {
+            int y = rowY(skill);
             graphics.drawString(font, label(skill), left, y, 0xFFFFFF);
             graphics.drawString(font, Component.literal("Nv " + progression.levelOf(skill)),
                     left + 100, y, 0xAAAAAA);
         }
+    }
+
+    /** Las habilidades que caben ahora mismo. */
+    private List<Skill> shown() {
+        List<Skill> all = List.of(Skill.values());
+        return all.subList(scroll, Math.min(all.size(), scroll + visible));
+    }
+
+    private int rowY(Skill skill) {
+        return listTop + (skill.ordinal() - scroll) * ROW_HEIGHT;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+        int moved = MenuLayout.clampScroll(scroll - (int) Math.signum(deltaY), Skill.values().length, visible);
+        if (moved != scroll) {
+            scroll = moved;
+            screen.rebuild();
+        }
+        return true;
     }
 
     /** Envia la <b>intencion</b> de gastar 1 punto. No modifica nada en cliente: espera el sync del servidor. */
