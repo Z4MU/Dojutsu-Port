@@ -1,7 +1,8 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.dojutsu.EyeFx;
 import java.util.Optional;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,6 +23,8 @@ public final class AmenotejikaraAbility implements EyeAbility {
     private static final int STRAIN_COST = 0; // el Rinnegan no añade eye_strain
     private static final double AIM_RANGE = 20.0;
     private static final double SWAP_RADIUS = 2.5; // margen para "apuntar a" una entidad
+
+    private static final DustParticleOptions SHADE = EyeFx.dust(0x4A1C86, 0.6F);
 
     @Override
     public int chakraCost() {
@@ -52,11 +55,27 @@ public final class AmenotejikaraAbility implements EyeAbility {
         Optional<LivingEntity> target = EyeAbilityEffects.nearestLiving(level, caster, aim, SWAP_RADIUS);
         if (target.isPresent()) {
             Vec3 targetPos = target.get().position();
+            flicker(level, targetPos, target.get());
             caster.teleportTo(targetPos.x, targetPos.y, targetPos.z);
             target.get().teleportTo(casterPos.x, casterPos.y, casterPos.z); // intercambio
         } else {
             caster.teleportTo(aim.x, aim.y, aim.z); // blink al punto de mira
+            flicker(level, aim, caster);
         }
-        level.sendParticles(ParticleTypes.PORTAL, casterPos.x, casterPos.y + 1, casterPos.z, 30, 0.4, 0.6, 0.4, 0.4);
+        flicker(level, casterPos, caster);
+    }
+
+    /**
+     * Un parpadeo morado oscuro con el bulto de quien estaba ahi, <b>en los dos sitios a la vez</b> (DJT-358): asi se
+     * entiende que es un cambio. Antes solo salia donde estaba el lanzador.
+     */
+    private static void flicker(ServerLevel level, Vec3 feet, LivingEntity who) {
+        double radius = who.getBbWidth() / 2.0D + 0.15D;
+        for (double height = 0.1D; height <= who.getBbHeight(); height += 0.2D) {
+            for (int i = 0; i < 8; i++) {
+                double angle = Math.PI * 2.0D * i / 8.0D;
+                EyeFx.show(level, SHADE, feet.add(Math.cos(angle) * radius, height, Math.sin(angle) * radius));
+            }
+        }
     }
 }

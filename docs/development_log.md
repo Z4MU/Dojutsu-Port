@@ -7642,3 +7642,8 @@ Escenas: `tools/pruebas/djt356.json` y, con dos jugadores, `djt356_dos.json`.
 
 Un anillo de trozos del bloque pisado y rayas de aire, de dentro afuera en 0.3 segundos. Sustituye a ocho explosiones. El empuje, el daño
 y el radio no cambian, y no rompe terreno.
+
+## 2026-12-24 · DJT-358 — Se ve a quién atrae Bansho Ten'in y que Amenotejikara es un cambio
+
+- Bansho Ten'in: líneas claras del objetivo a la mano y polvo bajo sus pies.
+- Amenotejikara: parpadeo morado oscuro con el bulto de cada uno, en los dos sitios a la vez.
