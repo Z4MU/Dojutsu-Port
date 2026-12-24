@@ -7952,3 +7952,8 @@ El usuario aprobo la tanda 5: "si a todo, con el estilo B el estilo del rinnegan
 ## 2026-12-24 · DJT-382 — Ojos propios: los ocho Mangekyo (borrador)
 
 Itachi, Sasuke, Obito, Madara, Shisui, Fugaku, Indra (con la espiral del manga) y Shin.
+
+## 2026-12-24 · DJT-383 — Ojos propios: los ocho Mangekyo eternos (borrador)
+
+Sasuke y Madara, los de la obra. Los otros seis no existen en ella: el dibujo normal con tres muescas negras en el borde. Las de Shisui no
+van repartidas por igual: ocupan tres de los cuatro huecos entre sus puntas, para no pisarlas.
