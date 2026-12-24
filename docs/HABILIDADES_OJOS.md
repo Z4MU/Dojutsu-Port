@@ -455,7 +455,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ojo `mangekyo_shin`, normal y eterno. Sonido: `sharingan/mangekyo/activate`.
 - **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (metal) ✅; DJT-363 (visto bueno por fotos; falta probarlo en partida)
+- **Ticket:** DJT-359 (metal) ✅; DJT-363 (retocado a petición del usuario; falta que lo vea y lo pruebe)
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
