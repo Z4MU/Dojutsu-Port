@@ -1,0 +1,109 @@
+{
+ "libres": [
+  "earth/rock_gun"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 60",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant earth"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 199 -10 12 199 50 grass_block",
+    "fill -12 200 -10 12 206 50 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival",
+    "dojutsunatures aff earth 50"
+   ]
+  },
+  {
+   "nombre": "pasa",
+   "vista": "camara:-11,205,8,-90,22",
+   "fotos": [
+    5,
+    8,
+    11,
+    14,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Tags:[\"centro\"],Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow -3.5 200 9.5 {NoAI:1b,Tags:[\"cerca\"],Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 8.5 200 7.5 {NoAI:1b,Tags:[\"lejos\"],Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast rock_gun",
+    "@30 execute as @e[tag=centro,nbt={Health:100f}] run say centro INTACTA",
+    "@30 execute as @e[tag=cerca,nbt={Health:100f}] run say cerca INTACTA",
+    "@30 execute as @e[tag=lejos,nbt={Health:100f}] run say lejos INTACTA",
+    "@30 execute as @e[tag=centro] unless entity @s[nbt={Health:100f}] run say centro HERIDA",
+    "@30 execute as @e[tag=cerca] unless entity @s[nbt={Health:100f}] run say cerca HERIDA",
+    "@30 execute as @e[tag=lejos] unless entity @s[nbt={Health:100f}] run say lejos HERIDA"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    8,
+    12,
+    18,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "summon cow 0.5 200 7.5 {NoAI:1b,Tags:[\"centro\"],Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow -3.5 200 9.5 {NoAI:1b,Tags:[\"cerca\"],Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 8.5 200 7.5 {NoAI:1b,Tags:[\"lejos\"],Rotation:[90f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast rock_gun"
+   ]
+  },
+  {
+   "nombre": "choque",
+   "vista": "camara:-9,204,4,-60,12",
+   "fotos": [
+    8,
+    12,
+    14,
+    18
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "dojutsunatures aff earth 500",
+    "fill -8 200 14 8 205 14 stone_bricks",
+    "@2 dojutsujutsu cast rock_gun"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "fotos": [
+    5
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -8 200 14 8 205 14 air",
+    "gamemode creative"
+   ]
+  }
+ ]
+}
