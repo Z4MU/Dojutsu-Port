@@ -7612,3 +7612,19 @@ A peticion del usuario: el del datapack no tiene dueno y se volvia contra quien 
 
 A peticion del usuario. Pasos, golpes, danos y muerte usan sonidos de piedra, mas graves; los del datapack eran los del golem de
 hierro. Falta que el usuario los oiga.
+
+## 2026-12-23 · DJT-265 — Wind Mode, viento en las piernas
+
+Dos arcos abiertos que giran alrededor de las piernas, blancos con las puntas verdes. 17 planos, modelo 3400. No existe en el anime;
+del modo de rayo del Raikage sale la idea de las cintas y de Mitsuki el trazo (ficha 3.13). Aspecto aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario:** como el datapack. Velocidad 11 y salto 6 durante 7 s (antes 2 y 2 durante 30 s),
+  140 ticks entre usos (antes 400) y 120 de chakra (antes 100). Si cuesta controlarlo, se bajará la velocidad.
+- **Nada por encima de la cadera:** es de velocidad. El torso y el verde dominante se guardan para Wind Cloak (DJT-266), que no
+  debe llevar cintas en las piernas.
+- **Arcos de 225 y 157 grados, a distinto radio:** iguales y con las aberturas enfrentadas parecían un hula-hop.
+- **Velo, núcleo fino y rendijas que corren a lo largo:** macizas, las cintas parecían una bufanda.
+- **Primera persona:** el modelo no se dibuja; `firstPersonDensity` y `firstPersonMoving` (DJT-338) sueltan unas pocas partículas.
+
+**Pendiente:** DJT-338 y verlo en partida (`tools/pruebas/djt265.json`). Si de lejos se pierde sobre hierba o nieve, subir la
+opacidad del núcleo (`core`, 205) a 230-240 en `wind_mode_textura.py`, sin ensancharlo.

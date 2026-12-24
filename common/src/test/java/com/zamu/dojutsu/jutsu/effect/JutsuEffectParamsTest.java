@@ -55,7 +55,7 @@ class JutsuEffectParamsTest {
     @Test
     void elAuraDuraLoQueElEfectoMasLargo() {
         assertEquals(200, BuffEffect.Params.parse(effectParams("fire/fireproof")).durationTicks()); // DJT-256
-        assertEquals(600, BuffEffect.Params.parse(effectParams("wind/wind_mode")).durationTicks());
+        assertEquals(140, BuffEffect.Params.parse(effectParams("wind/wind_mode")).durationTicks()); // DJT-265
         assertEquals(0, BuffEffect.Params.parse(new JsonObject()).durationTicks());
     }
 
