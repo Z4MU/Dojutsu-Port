@@ -1,9 +1,11 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
+import com.zamu.dojutsu.data.NinjaData;
+import com.zamu.dojutsu.dojutsu.EyeAppearance;
+import com.zamu.dojutsu.registry.ModEffects;
 import java.util.Optional;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +26,10 @@ import net.minecraft.world.phys.Vec3;
  * <p>Efectos sobre el objetivo, 100 ticks (5 s) como {@code stun/run}: {@code slowness} amp 255 (inmovilización
  * total) + {@code mining_fatigue} amp 3; la {@code blindness} solo a <b>no jugadores</b>, fiel al
  * {@code unless predicate dojutsu:player/is_player} de {@code stun/main}. Alcance 10 (el {@code distance=0..10}
- * del {@code cast}). Ajuste → balance (F10).
+ * del {@code cast}).
+ *
+ * <p>Exige los tres tomoe, como el datapack, y mirar a la victima, por decision del usuario (DJT-394). A diferencia de
+ * {@link TsukuyomiAbility}, la victima conserva las manos: puede pegar, usar objetos y lanzar.
  */
 public final class GenjutsuStunAbility implements EyeAbility {
 
@@ -36,6 +41,7 @@ public final class GenjutsuStunAbility implements EyeAbility {
     private static final int ROOT_AMPLIFIER = 255; // slowness amp 255 = inmovilizado
     private static final int FATIGUE_AMPLIFIER = 3;
     private static final int BLINDNESS_AMPLIFIER = 1;
+    private static final String NEEDS_TOMOE = "ability.dojutsu.genjutsu_stun.needs_tomoe";
 
     @Override
     public int chakraCost() {
@@ -52,33 +58,50 @@ public final class GenjutsuStunAbility implements EyeAbility {
         return COOLDOWN_TICKS;
     }
 
+    /** Pide tres tomoe ({@code wearing_eye_4}) y a quien paralizar. Ni una cosa ni la otra cobran ni gastan la espera. */
     @Override
     public boolean canApply(EyeAbilityContext context) {
-        return target(context).isPresent(); // "Nothing nearby" (no_cast_nby del sharingan/stun)
+        return hasThreeTomoe(context) && target(context).isPresent();
+    }
+
+    @Override
+    public String cannotApplyKey(EyeAbilityContext context) {
+        return hasThreeTomoe(context) ? EyeAbility.super.cannotApplyKey(context) : NEEDS_TOMOE;
+    }
+
+    private static boolean hasThreeTomoe(EyeAbilityContext context) {
+        return EyeAppearance.hasThreeTomoe(NinjaData.get(context.caster()).eye());
     }
 
     @Override
     public void execute(EyeAbilityContext context) {
-        ServerLevel level = context.level();
-        target(context).ifPresent(target -> stun(level, target));
+        target(context).ifPresent(target -> stun(context.level(), target));
     }
 
-    /** Entidad mas cercana en el cono de mira (misma busqueda para {@link #canApply} y {@link #execute}). */
+    /** A quien mira. En el datapack bastaba con estar cerca; mirarlo lo decidio el usuario (DJT-394). */
     private static Optional<LivingEntity> target(EyeAbilityContext context) {
-        ServerPlayer caster = context.caster();
-        Vec3 eyes = caster.getEyePosition();
-        return EyeAbilityEffects.nearestLiving(
-                context.level(), caster, eyes.add(caster.getLookAngle().scale(REACH / 2)), REACH);
+        return EyeAbilityEffects.lookedAt(context.level(), context.caster(), REACH);
     }
 
-    private static void stun(ServerLevel level, LivingEntity target) {
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUN_TICKS, ROOT_AMPLIFIER));
-        target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, STUN_TICKS, FATIGUE_AMPLIFIER));
+    /** Lo que sufre la victima. */
+    static void stun(ServerLevel level, LivingEntity target) {
+        // sin particulas: girarian delante de la cara de la victima
+        target.addEffect(new MobEffectInstance(ModEffects.genjutsu(), STUN_TICKS, 0, false, false, true));
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STUN_TICKS, ROOT_AMPLIFIER, false, false, true));
+        target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, STUN_TICKS, FATIGUE_AMPLIFIER, false, false, true));
         if (!(target instanceof Player)) {
             // stun/main ciega solo a los no jugadores (a un jugador la pantalla negra sería desproporcionada)
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, STUN_TICKS, BLINDNESS_AMPLIFIER));
         }
-        Vec3 pos = target.position();
-        level.sendParticles(ParticleTypes.SQUID_INK, pos.x, pos.y + 1.5, pos.z, 10, 0.5, 0.5, 0.5, 0);
+        Vec3 pos = target.position().add(0.0D, 1.5D, 0.0D);
+        EyeAbilityEffects.showToOthers(level, target, ParticleTypes.SQUID_INK, pos, 10, 0.5D, 0.0D);
+    }
+
+    /** Al cambiar de dimension o desconectarse se acaba entero (DJT-394). */
+    public static void release(LivingEntity victim) {
+        if (victim.removeEffect(ModEffects.genjutsu())) {
+            victim.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+            victim.removeEffect(MobEffects.DIG_SLOWDOWN);
+        }
     }
 }

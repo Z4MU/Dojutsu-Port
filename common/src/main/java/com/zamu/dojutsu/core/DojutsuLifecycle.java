@@ -313,6 +313,7 @@ public final class DojutsuLifecycle {
 
     private static void onQuit(ServerPlayer player) {
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // nadie vuelve paralizado (DJT-389)
+        com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         com.zamu.dojutsu.dojutsu.EyeLookService.forget(player); // los demas olvidan su ojo (F11/DJT-248)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.stopAll(player); // y sus auras (F11/DJT-249)
         MenuActionHandler.forget(player.getUUID()); // libera el estado anti-spam del menu
@@ -343,6 +344,7 @@ public final class DojutsuLifecycle {
 
     private static void onChangeDimension(ServerPlayer player, ResourceKey<Level> from, ResourceKey<Level> to) {
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // otra dimension corta el genjutsu (DJT-389)
+        com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         NinjaSync.sendFull(player); // re-sync completo tras cambiar de dimension
     }
 
@@ -372,6 +374,7 @@ public final class DojutsuLifecycle {
         EyeMenuHandler.register();           // C2S abrir/seleccionar + S2C vista del menu ocular (DJT-117)
         EyeAbilityService.register();        // habilidades oculares (Amaterasu) + C2S de uso (DJT-118)
         EyeToggleService.register();         // C2S de encender/apagar el dojutsu (F11/DJT-230)
+        com.zamu.dojutsu.network.VictimViewPayload.register(); // S2C, solo a la victima (DJT-396)
         com.zamu.dojutsu.dojutsu.ability.KamuiMarkSight.register(); // S2C, solo a quien ve las marcas (DJT-380)
         com.zamu.dojutsu.jutsu.effect.AttachedVisualService.register(); // S2C a todos: auras y golpes (F11/DJT-249)
         com.zamu.dojutsu.dojutsu.EyeLookService.register(); // S2C a todos: el ojo que se ve en la cara (F11/DJT-248)

@@ -8031,3 +8031,12 @@ Quita los demas efectos como siempre. El totem de la inmortalidad si lo quita, c
 Con ventana pequena o interfaz grande, los tres botones de abajo se pisaban y tapaban la lista. Ahora se reparten el ancho que haya
 (`MenuLayout`), y las habilidades y las tecnicas del ojo que no caben se recorren con la rueda, con una barra al lado. Fotos de las tres
 pestanas con siete tamanos, en los dos loaders.
+
+## 2026-12-24 · DJT-394 — El Genjutsu exige mirar y se ve en la pantalla
+
+Coge a quien se mira, a 10 bloques y sin pared en medio, y exige tres tomoe, como el datapack. Si falla no gasta la espera. La victima ve los
+bordes azul verdoso los 5 segundos y, el primero, un Sharingan transparente en el centro. Es un estado nuevo, `dojutsu:genjutsu`, que no
+anade nada a la paralisis de antes: puede pegar, usar objetos y lanzar. Se quita al morir, cambiar de dimension o desconectarse.
+
+`VictimView` pinta lo que ve la victima de todo menos Tsukuyomi. Si coinciden dos, manda uno (viaje, Tsukuyomi, Genjutsu, luz) y el otro
+asoma cuando ese se va; el mismo otra vez lo alarga sin repetir la entrada.

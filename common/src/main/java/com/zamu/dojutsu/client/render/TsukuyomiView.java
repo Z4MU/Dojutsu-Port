@@ -1,23 +1,16 @@
 package com.zamu.dojutsu.client.render;
 
-import com.google.gson.JsonSyntaxException;
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.logging.LogUtils;
-import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.client.ScreenEffects;
 import com.zamu.dojutsu.client.ScreenFade;
 import com.zamu.dojutsu.registry.ModEffects;
 import dev.architectury.event.events.client.ClientTickEvent;
-import java.io.IOException;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.PostChain;
 import net.minecraft.world.effect.MobEffectInstance;
-import org.slf4j.Logger;
 
 /**
  * Lo que ve quien sufre Tsukuyomi (DJT-390): el mundo sin color, el cielo rojo y una luna roja. <b>Solo cliente.</b>
@@ -27,17 +20,13 @@ import org.slf4j.Logger;
  */
 public final class TsukuyomiView {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
-
     /** La luna sale un poco a la derecha de donde miraba la victima, y se queda quieta en el cielo. */
     private static final float MOON_YAW = 24.0F;
 
     private static final ScreenFade FADE = new ScreenFade();
 
-    private static PostChain chain;
-    private static int width;
-    private static int height;
-    private static boolean broken;
+    private static final ScreenShader SHADER = new ScreenShader("tsukuyomi");
+
     private static float moonYaw;
 
     private TsukuyomiView() {
@@ -54,11 +43,10 @@ public final class TsukuyomiView {
         LocalPlayer player = minecraft.player;
         MobEffectInstance state = player == null ? null : player.getEffect(ModEffects.tsukuyomi());
         if (FADE.isIdle()) {
-            release();
+            SHADER.release();
             if (state == null) {
                 return;
             }
-            broken = false;
             moonYaw = player.getYRot() + MOON_YAW;
         }
         FADE.tick(state == null ? 0 : state.getDuration());
@@ -67,14 +55,7 @@ public final class TsukuyomiView {
     /** Al salir del mundo. */
     public static void clear() {
         FADE.clear();
-        release();
-    }
-
-    private static void release() {
-        if (chain != null) {
-            chain.close();
-            chain = null;
-        }
+        SHADER.release();
     }
 
     /**
@@ -83,44 +64,22 @@ public final class TsukuyomiView {
      */
     public static void paint(GameRenderer renderer, DeltaTracker delta, boolean hand) {
         float strength = FADE.at(delta.getGameTimeDeltaPartialTick(true)) * ScreenEffects.current().strength();
-        if (strength <= 0.0F || broken || !prepare()) {
+        if (strength <= 0.0F || !SHADER.prepare()) {
             return;
         }
         Camera camera = renderer.getMainCamera();
-        chain.setUniform("Strength", strength);
-        chain.setUniform("Hand", hand ? 1.0F : 0.0F);
+        SHADER.set("Strength", strength);
+        SHADER.set("Hand", hand ? 1.0F : 0.0F);
         if (!hand) {
-            chain.setUniform("Yaw", (float) Math.toRadians(camera.getYRot() - moonYaw));
-            chain.setUniform("Pitch", (float) Math.toRadians(camera.getXRot()));
-            chain.setUniform("TanFov", 1.0F / RenderSystem.getProjectionMatrix().m11());
+            SHADER.set("Yaw", (float) Math.toRadians(camera.getYRot() - moonYaw));
+            SHADER.set("Pitch", (float) Math.toRadians(camera.getXRot()));
+            SHADER.set("TanFov", 1.0F / RenderSystem.getProjectionMatrix().m11());
         }
-        RenderSystem.disableBlend();
-        RenderSystem.disableDepthTest();
-        RenderSystem.resetTextureMatrix();
-        chain.process(0.0F);
-        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
-        RenderSystem.enableDepthTest();
+        SHADER.run();
     }
 
-    private static boolean prepare() {
-        Minecraft minecraft = Minecraft.getInstance();
-        RenderTarget main = minecraft.getMainRenderTarget();
-        try {
-            if (chain == null) {
-                chain = new PostChain(minecraft.getTextureManager(), minecraft.getResourceManager(), main,
-                        DojutsuMod.id("shaders/post/tsukuyomi.json"));
-                width = 0;
-            }
-        } catch (IOException | JsonSyntaxException e) {
-            LOGGER.warn("[{}] No se pudo cargar el efecto de Tsukuyomi: no se vera nada en pantalla.", DojutsuMod.MOD_NAME, e);
-            broken = true;
-            return false;
-        }
-        if (width != main.width || height != main.height) {
-            width = main.width;
-            height = main.height;
-            chain.resize(width, height);
-        }
-        return true;
+    /** Cuanto se ve ahora mismo, de 0 a 1: los demas efectos le ceden el sitio (DJT-394). */
+    static float strength(float partialTick) {
+        return FADE.at(partialTick);
     }
 }

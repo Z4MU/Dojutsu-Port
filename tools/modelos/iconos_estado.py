@@ -1,6 +1,6 @@
 """Dibuja los iconos de los estados del mod (DJT-389): py -3 tools/modelos/iconos_estado.py
 
-Dibujo propio, 18x18 como los de Minecraft: la luna roja de Tsukuyomi sobre su cielo.
+Dibujo propio, 18x18 como los de Minecraft: la luna roja de Tsukuyomi sobre su cielo, y tres tomoe para el Genjutsu (DJT-394).
 """
 import os
 from PIL import Image
@@ -22,5 +22,20 @@ def tsukuyomi():
     return im
 
 
+
+def genjutsu():
+    """Un iris rojo con sus tres tomoe, dentro del verde azulado que ve la victima."""
+    im = Image.new("RGBA", (18, 18))
+    for y in range(18):
+        for x in range(18):
+            d = (x - 8.5) ** 2 + (y - 8.5) ** 2
+            if d <= 74:
+                im.putpixel((x, y), (10, 62, 66, 255) if d > 46 else (24, 8, 8, 255) if d > 34 or d <= 2 else (170, 34, 34, 255))
+    for x, y in ((8, 4), (9, 4), (8, 5), (9, 5), (10, 4), (5, 10), (5, 11), (6, 10), (6, 11), (5, 9), (11, 10), (12, 10), (11, 11), (12, 11), (11, 12)):
+        im.putpixel((x, y), (24, 8, 8, 255))
+    return im
+
+
 if __name__ == "__main__":
     tsukuyomi().save(os.path.join(SALIDA, "tsukuyomi.png"))
+    genjutsu().save(os.path.join(SALIDA, "genjutsu.png"))

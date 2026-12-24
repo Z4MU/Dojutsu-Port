@@ -63,6 +63,11 @@ public final class EyeAppearance {
         return !sharingan || tomoe(a) == tomoe(b);
     }
 
+    /** Si el ojo que lleva es maduro: el Sharingan, con sus tres tomoe; los demas ojos no tienen tomoe que ganar (DJT-394). */
+    public static boolean hasThreeTomoe(EyeState state) {
+        return state.activeEye().filter(SHARINGAN::equals).isEmpty() || tomoe(state) == 3;
+    }
+
     private static int tomoe(EyeState state) {
         int use = state.useLevel(EyeFamily.SHARINGAN);
         return use >= THREE_TOMOE_USE ? 3 : use >= TWO_TOMOE_USE ? 2 : 1;

@@ -166,12 +166,13 @@ public final class ArnesDePruebas {
 
     /** En las escenas con "tsuku", cada tick: donde esta cada jugador y criatura con la etiqueta v, y si esta atrapado. */
     private static void traza(Minecraft mc, String escena, int tick) {
-        if (!escena.contains("tsuku")) { return; }
+        if (!escena.contains("tsuku") && !escena.contains("vict_")) { return; }
         StringBuilder s = new StringBuilder("TRAZA " + escena + " " + tick);
         for (var nivel : mc.getSingleplayerServer().getAllLevels()) {
             for (var e : List.copyOf(nivel.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.LivingEntity.class),
                     v -> v instanceof net.minecraft.world.entity.player.Player || v.getTags().contains("v")))) {
                 var estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.tsukuyomi());
+                if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.genjutsu()); }
                 s.append(String.format(java.util.Locale.ROOT, " | %s %s %.3f %.3f %.3f vida %.1f atrapado %d", e.getType().toShortString().equals("player")
                         ? e.getScoreboardName() : e.getType().toShortString(), nivel.dimension().location().getPath(), e.getX(), e.getY(), e.getZ(),
                         e.getHealth(), estado == null ? 0 : estado.getDuration()));

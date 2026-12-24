@@ -3,6 +3,7 @@ package com.zamu.dojutsu.dojutsu.ability;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -63,6 +64,15 @@ final class EyeAbilityEffects {
         AABB target = box.inflate(AIM_MARGIN);
         return look.dot(box.getCenter().subtract(eyes)) > 0.0D
                 && (target.contains(eyes) || target.clip(eyes, eyes.add(look.scale(range))).isPresent());
+    }
+
+    /** Particulas alrededor de una victima, que ven todos menos ella: le taparian la cara. */
+    static void showToOthers(ServerLevel level, LivingEntity victim, ParticleOptions particle, Vec3 at, int count, double spread, double speed) {
+        for (ServerPlayer viewer : level.players()) {
+            if (viewer != victim) {
+                level.sendParticles(viewer, particle, false, at.x, at.y, at.z, count, spread, spread, spread, speed);
+            }
+        }
     }
 
     /** Vector unitario horizontal (con una componente vertical fija) de {@code from} hacia {@code to}. */

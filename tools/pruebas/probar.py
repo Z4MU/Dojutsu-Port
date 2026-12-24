@@ -20,7 +20,7 @@ Para moverse o chocar usa espalda, frente o primera: con "camara:" Minecraft no 
 "SITIO nota" escribe donde esta cada jugador y cada criatura con la etiqueta v, en cualquier dimension, y el peor tick
 reciente del servidor. "MARCA dimension x y z" pone la marca de Kamui a mano.
 Con --dos, "ECHAR" desconecta al testigo; en una escena que empiece por "agachado" o "nadando" lo hace y a los 3 segundos vuelve a entrar.
-En una escena con "tsuku" en el nombre, registro.txt lleva una linea TRAZA por tick: posicion, vida, chakra y ticks atrapado.
+En una escena con "tsuku" o "vict_" en el nombre, registro.txt lleva una linea TRAZA por tick: posicion, vida, chakra y ticks atrapado.
 Con "salta" en el nombre se mantiene pulsado saltar. "PANTALLA full|reduced|off" cambia los efectos de pantalla del
 anfitrion y "CHAT FULL|HIDDEN" ensena su chat.
 "HAZ GOLPEA|USA|SUELTA|HUECO n|PON x y z|EMPIEZA x y z|ACABA x y z|OJO|INTERRUPTOR" manda esa accion al servidor sin pasar por
