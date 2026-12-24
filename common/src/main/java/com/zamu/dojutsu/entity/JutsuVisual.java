@@ -50,7 +50,8 @@ public class JutsuVisual extends Entity {
     }
 
     /**
-     * Lo coloca en el mundo.
+     * Lo prepara, sin ponerlo aun en el mundo: hay que acabar con {@link #show}. Lo que se cambie despues llega al cliente un
+     * tick tarde, y el Kirin se veia un instante en el suelo antes de salir arriba (DJT-339).
      *
      * @param at         donde va el centro del modelo
      * @param yaw        hacia donde mira su nariz, en grados
@@ -59,7 +60,7 @@ public class JutsuVisual extends Entity {
      * @param firstFrame desde que fotograma cuenta: un teletransporte tiene otros al llegar (DJT-314)
      * @param hiddenFrom a quien no se le dibuja en primera persona porque aparece encima de el, o {@code null}
      */
-    public static JutsuVisual spawn(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
+    public static JutsuVisual create(ServerLevel level, ItemStack model, float scale, ProjectileAnimationSpec animation,
             int lifetimeTicks, boolean grows, int intro, int firstFrame, Vec3 at, float yaw, Entity hiddenFrom) {
         JutsuVisual visual = new JutsuVisual(ModEntities.JUTSU_VISUAL.get(), level);
         visual.moveTo(at.x, at.y, at.z, yaw, 0.0F);
@@ -78,8 +79,12 @@ public class JutsuVisual extends Entity {
         tag.putInt("intro", intro);
         tag.putInt("first", firstFrame);
         visual.entityData.set(DATA_ANIMATION, tag);
-        level.addFreshEntity(visual);
         return visual;
+    }
+
+    /** Lo pone en el mundo, con todo ya decidido. */
+    public void show() {
+        level().addFreshEntity(this);
     }
 
     /**
