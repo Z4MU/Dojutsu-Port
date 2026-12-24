@@ -7744,3 +7744,11 @@ Como `susanoo/check_deactivate`: cada tick, antes de cobrar, se mira si el ojo e
   apagar el Mangekyo, que es como se vuelve al normal, si apaga el Susanoo.
 
 Probado con uno y dos jugadores en NeoForge y Fabric.
+
+## 2026-12-24 · DJT-363 — Retoque de las hojas de Shin
+
+El usuario vio las fotos: de lado parecian barras y en primera persona casi no se veian. Ahora miden 1.5 bloques (antes 1.2), la punta de
+delante ocupa casi media hoja, el filo es claro y ancho y varias van de canto, cerradas hacia el objetivo: desde cualquier lado se ve
+alguna de cara. No tapan la vista al lanzarlas. Dano, velocidad, radio y golpe no cambian.
+
+Visto bueno del usuario **por fotos** a DJT-361, 362, 364 y 365. **Los cinco siguen abiertos** hasta que los pruebe en partida.
