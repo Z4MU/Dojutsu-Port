@@ -1,0 +1,25 @@
+CHECKLIST DE PRUEBAS - DJT-264 (Wind Torpedo)
+=============================================
+
+Hazlo en los DOS loaders (NeoForge y Fabric). Marca [x] lo que pase. Rama: arte-viento.
+
+PREPARACION
+-----------
+      /gamemode survival
+      /dojutsunatures grant wind
+      /dojutsunatures aff wind 500
+      /dojutsuchakra setmax 1000
+      /dojutsuchakra full
+
+Para lanzarlo:  /dojutsujutsu cast wind_torpedo      (10 segundos de enfriamiento)
+
+  [ ] 1  Al lanzarlo sale un soplo de aire y un torpedo pequeno que crece hasta 2,2 bloques de largo. No tapa la pantalla.
+  [ ] 2  Es un tubo de aire recto: morro blanco y redondeado, rayas hacia atras y cola que se deshace. No gira.
+  [ ] 3  No se confunde con Drilling Air Bullet: este es una barra, la otra una bola.
+  [ ] 4  Se distingue contra el cielo, contra la hierba y de noche.
+  [ ] 5  Hiere cada medio segundo a los mobs que pasan a menos de 5 bloques, sin empujarlos. A los de mas lejos, no.
+  [ ] 6  Atraviesa a la gente: no se para al tocar a nadie.
+  [ ] 7  No hiere a quien lo lanza.
+  [ ] 8  Al chocar con un bloque deja un aro de aire y polvo blanco, sin bola de humo.
+  [ ] 9  Lanzado al agua, se deshace al tocarla. Lanzado al cielo, se deshace solo.
+  [ ] 10 Con /dojutsunatures aff wind 50 llega menos lejos que con 500. Lo mismo con Drilling Air Bullet (aff 100 y 500).

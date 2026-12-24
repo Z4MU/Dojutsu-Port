@@ -17,6 +17,7 @@
     "tp @s 0.5 205 0.5 0 0",
     "dojutsuchakra setmax 1000",
     "dojutsunatures grant wind",
+    "dojutsunatures aff wind 500",
     "kill @e[type=cow]",
     "kill @e[type=item]"
    ]

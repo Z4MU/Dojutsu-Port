@@ -7,7 +7,7 @@ PREPARACION
 -----------
       /gamemode survival
       /dojutsunatures grant wind
-      /dojutsunatures aff wind 100
+      /dojutsunatures aff wind 500
       /dojutsuchakra setmax 1000
       /dojutsuchakra full
 

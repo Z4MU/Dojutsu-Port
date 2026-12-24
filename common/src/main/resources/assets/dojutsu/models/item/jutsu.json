@@ -128,6 +128,7 @@
     { "predicate": { "custom_model_data": 3301 }, "model": "dojutsu:item/jutsu_3d/great_fireball" },
     { "predicate": { "custom_model_data": 3309 }, "model": "dojutsu:item/jutsu_3d/earth_instantaneous_body" },
     { "predicate": { "custom_model_data": 3314 }, "model": "dojutsu:item/jutsu_3d/fireproof" },
+    { "predicate": { "custom_model_data": 3317 }, "model": "dojutsu:item/jutsu_3d/wind_torpedo" },
     { "predicate": { "custom_model_data": 3338 }, "model": "dojutsu:item/jutsu_3d/fire_dragon_flame_bullet" },
     { "predicate": { "custom_model_data": 3346 }, "model": "dojutsu:item/jutsu_3d/drilling_air_bullet" },
     { "predicate": { "custom_model_data": 3347 }, "model": "dojutsu:item/jutsu_3d/exploding_dragon_strike" },

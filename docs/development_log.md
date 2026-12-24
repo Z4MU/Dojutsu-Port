@@ -7578,3 +7578,20 @@ que invoca el datapack: salvaje, sin dueno ni caducidad, y no suelta nada. Sale 
 mientras tanto) y al morir se desmorona en el sitio. Conserva los sonidos del golem de hierro, como en el datapack.
 
 Familia nueva `"summon"`: `entity` y `forward`. Si delante no cabe, lo pone mas cerca.
+
+## 2026-12-23 · DJT-264 — Wind Torpedo, un tubo de aire que hiere al pasar
+
+Tubo translúcido de 0,55 x 2,2 bloques con el morro blanco y la cola deshecha. 108 piezas, modelo 3317. No existe en el anime; la
+guía es Shinkūgyoku (ficha 3.9, corregida por el investigador). Aspecto aprobado por el usuario.
+
+- **Cómo se juega, a elección del usuario:** como el datapack. Velocidad 0,36 (antes 1,6), 200 ticks de enfriamiento (antes
+  100), 6 de daño cada medio segundo a menos de 5 bloques (antes 7 al tocar), atraviesa a la gente y dura según la afinidad.
+- **Sin aro ni giro:** el aro del primer borrador distraía y no viaja con la bala en el anime; girando, las rayas harían la
+  hélice de Drilling Air Bullet.
+- **La boca de atrás**, un filo fino, es lo que ve quien lo lanza: sin ella solo se veía un disco blanco.
+- **Nace pequeño y crece** (`growTo` 2,4), como la burbuja, porque es igual de lento.
+
+Drilling Air Bullet usa ya `lifetimeByAffinity`.
+
+**Pendiente:** verlo en partida (`tools/pruebas/djt264.json`). La afinidad del mod tiene tope 500, así que con los tramos de 400 de
+DJT-331 nunca se pasa de 40 de los 100 ticks; está avisado para corregirlo en `CasterAffinity`.
