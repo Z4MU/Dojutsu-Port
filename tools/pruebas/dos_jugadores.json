@@ -1,0 +1,425 @@
+{
+ "libres": [
+  "wind/wind_cloak",
+  "lightning/chidori",
+  "wind/rasenshuriken",
+  "fire/great_fireball",
+  "wind/wind_instantaneous_body",
+  "wind/vacuum_wave",
+  "water/water_prison",
+  "earth/earth_prison",
+  "lightning/lightning_net",
+  "wind/propelling_winds",
+  "earth/rock_gun",
+  "water/hidden_mist"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    70
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "time set day",
+    "weather clear",
+    "forceload add -30 -30 30 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "gamemode spectator Testigo",
+    "tp Testigo 0.5 205 3.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "execute as Testigo at @s run dojutsuchakra setmax 1000",
+    "dojutsunatures grant fire",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant lightning",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant water",
+    "execute as Testigo at @s run dojutsunatures grant fire",
+    "execute as Testigo at @s run dojutsunatures grant wind",
+    "execute as Testigo at @s run dojutsunatures grant lightning",
+    "execute as Testigo at @s run dojutsunatures grant earth",
+    "execute as Testigo at @s run dojutsunatures grant water",
+    "@5 dojutsunatures aff fire 500",
+    "@5 dojutsunatures aff wind 500",
+    "@5 dojutsunatures aff lightning 500",
+    "@5 dojutsunatures aff earth 500",
+    "@5 dojutsunatures aff water 500",
+    "@5 execute as Testigo at @s run dojutsunatures aff fire 500",
+    "@5 execute as Testigo at @s run dojutsunatures aff wind 500",
+    "@5 execute as Testigo at @s run dojutsunatures aff lightning 500",
+    "@5 execute as Testigo at @s run dojutsunatures aff earth 500",
+    "@5 execute as Testigo at @s run dojutsunatures aff water 500",
+    "forceload add 380 380 420 420"
+   ]
+  },
+  {
+   "nombre": "esperar_terreno",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    200
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 208 -14 14 215 34 air",
+    "kill @e[type=!player]",
+    "effect clear @a",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 8.5 200 4.5 115 8",
+    "gamemode creative",
+    "gamemode creative Testigo",
+    "gamerule naturalRegeneration false"
+   ]
+  },
+  {
+   "nombre": "abrigo_viento",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    30
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 8.5 200 4.5 115 8",
+    "@3 dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "se_aleja",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20,
+    60
+   ],
+   "comandos": [
+    "tp Testigo 400 200 400 0 0",
+    "@58 data get entity Testigo Pos[0]",
+    "@58 execute at @s run say hay @a[distance=..100]"
+   ]
+  },
+  {
+   "nombre": "vuelve_y_sigue_el_abrigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "tp Testigo 4.5 200 4.5 135 8",
+    "@28 data get entity Testigo Pos[0]"
+   ]
+  },
+  {
+   "nombre": "ojo_sharingan",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 3 180 0",
+    "dojutsudojutsu implant sharingan",
+    "@4 dojutsudojutsu activate sharingan"
+   ]
+  },
+  {
+   "nombre": "chidori",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "dojutsudojutsu deactivate",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 8.5 200 4.5 115 8",
+    "@3 dojutsujutsu cast chidori"
+   ]
+  },
+  {
+   "nombre": "testigo_chidori",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 1.5 200 4.5 150 0",
+    "@3 execute as Testigo at @s run dojutsujutsu cast chidori"
+   ]
+  },
+  {
+   "nombre": "rasenshuriken",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    9,
+    12,
+    20
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 8.5 200 4.5 115 8",
+    "@3 dojutsujutsu cast rasenshuriken"
+   ]
+  },
+  {
+   "nombre": "gran_bola_de_fuego",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    10,
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 8.5 200 4.5 115 8",
+    "@3 dojutsujutsu cast great_fireball"
+   ]
+  },
+  {
+   "nombre": "cuerpo_viento",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    5,
+    7,
+    9
+   ],
+   "comandos": [
+    "fill -14 199 -14 14 199 34 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 6.5 200 -4.5 50 5",
+    "@3 dojutsujutsu cast wind_instantaneous_body"
+   ]
+  },
+  {
+   "nombre": "onda_vacio_al_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    12,
+    20,
+    70
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 5.5 180 0",
+    "gamemode survival Testigo",
+    "effect give Testigo instant_health 1 10",
+    "@2 data get entity Testigo Pos[1] 10",
+    "@3 dojutsujutsu cast vacuum_wave",
+    "@12 data get entity Testigo Pos[1] 10",
+    "@22 data get entity Testigo Pos[1] 10",
+    "@68 data get entity Testigo Pos[1] 10",
+    "@69 data get entity Testigo Health"
+   ]
+  },
+  {
+   "nombre": "prision_agua_al_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    26,
+    50
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 5.5 180 0",
+    "@3 dojutsujutsu cast water_prison",
+    "@49 data get entity Testigo Health"
+   ]
+  },
+  {
+   "nombre": "limpiar1",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "kill @e[type=!player]",
+    "effect clear @a"
+   ]
+  },
+  {
+   "nombre": "prision_tierra_al_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10,
+    16,
+    30
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 5.5 180 0",
+    "@3 dojutsujutsu cast earth_prison",
+    "@29 data get entity Testigo Health"
+   ]
+  },
+  {
+   "nombre": "limpiar2",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6
+   ],
+   "comandos": [
+    "fill -14 200 -14 14 207 34 air",
+    "fill -14 199 -14 14 199 34 grass_block",
+    "kill @e[type=!player]",
+    "effect clear @a"
+   ]
+  },
+  {
+   "nombre": "red_rayo_al_testigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    12,
+    16
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 5.5 180 0",
+    "effect give Testigo instant_health 1 10",
+    "@2 data get entity Testigo Health",
+    "@3 dojutsujutsu cast lightning_net",
+    "@14 data get entity Testigo Health",
+    "@14 effect clear Testigo"
+   ]
+  },
+  {
+   "nombre": "testigo_impulsos",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    5,
+    8,
+    30,
+    150
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 7.5 180 0",
+    "effect give Testigo instant_health 1 10",
+    "@3 execute as Testigo at @s run dojutsujutsu cast propelling_winds",
+    "@6 data get entity Testigo Pos[1] 10",
+    "@25 execute as Testigo at @s run dojutsujutsu cast propelling_winds",
+    "@28 data get entity Testigo Pos[1] 10",
+    "@47 execute as Testigo at @s run dojutsujutsu cast propelling_winds",
+    "@50 data get entity Testigo Pos[1] 10",
+    "@148 data get entity Testigo Pos[1] 10",
+    "@149 data get entity Testigo Health",
+    "@149 data get entity Testigo active_effects"
+   ]
+  },
+  {
+   "nombre": "testigo_abrigo",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 4.5 180 0",
+    "@3 execute as Testigo at @s run dojutsujutsu cast wind_cloak"
+   ]
+  },
+  {
+   "nombre": "testigo_rock_gun_al_anfitrion",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    6,
+    9,
+    30
+   ],
+   "comandos": [
+    "gamemode survival",
+    "effect give @s instant_health 1 10",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@2 data get entity @s Health",
+    "@3 execute as Testigo at @s run dojutsujutsu cast rock_gun",
+    "@28 data get entity @s Health"
+   ]
+  },
+  {
+   "nombre": "niebla",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "gamemode creative",
+    "effect clear @a",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 8.5 180 0",
+    "@3 dojutsujutsu cast hidden_mist"
+   ]
+  },
+  {
+   "nombre": "fin",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10
+   ],
+   "comandos": [
+    "gamemode creative Testigo",
+    "kill @e[type=!player]",
+    "effect clear @a"
+   ]
+  }
+ ]
+}

@@ -7752,3 +7752,12 @@ Visto en los dos loaders (`tools/pruebas/djt267.json`), probado y aprobado por e
   élitros. **Desvío del datapack por decisión del usuario:** Propelling Winds (DJT-269) daba 3 s, y con cuatro impulsos seguidos morías.
 - No basta con `onGround()`: lo dice el cliente y recién subido aún vale `true`; se comprueba además que haya algo debajo.
 - Caminar sobre el agua también cuenta como aterrizar: ni estás en el agua ni pisas suelo, y el efecto se quedaba puesto.
+
+## 2026-12-23 · DJT-345 — Prueba con dos jugadores
+
+- **`probar.py <escenas> --loader X --dos`** abre un segundo Minecraft ("Testigo") que entra en la partida del primero, solo por dentro del
+  ordenador, y guarda las fotos de los dos. Escenas en `tools/pruebas/dos_jugadores.json`.
+- **Resultado, en NeoForge y Fabric:** cada jugador ve lo del otro (abrigo de viento, Chidori, ojo, proyectiles, remolinos), también tras
+  alejarse 400 bloques y volver. Rock Gun quita 6 de vida a otro jugador; Vacuum Wave lo sube 8 bloques sin daño;
+  tres Propelling Winds encadenados acaban con la vida entera. Las dos prisiones lo atrapan.
+- **Sin probar:** sonidos, servidor dedicado con dos jugadores, y entrar en la partida cuando el otro ya lleva un efecto puesto.
