@@ -582,7 +582,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Decisión del usuario:** espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
 - **Hoy, tras la tanda 7:** dos versiones. Rinnegan: 750 de chakra, 10 bloques, 10 de daño hasta 4 bloques y 6 hasta el borde, sin romper nada. Rinne-Sharingan: 600, 12 bloques, de 30 a 8, con cráter. Las dos lanzan hacia fuera los proyectiles, que pasan a ser de quien los desvía.
 - **Distinto del datapack, aprobado:** daño menor de cerca (allí hasta unos 35 y 46); desvía proyectiles; la normal no rompe terreno; la grande abre un cráter propio que no suelta bloques, no toca cofres ni agua y respeta `mobGriefing`, en vez de 54 vagonetas de TNT.
-- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅; DJT-501, DJT-502 y DJT-503, a falta de que el usuario lo pruebe
+- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅; DJT-501, DJT-502 y DJT-503 ✅
 
 ### R2 · Bansho Ten'in (`bansho_tenin`)
 
@@ -693,7 +693,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
 - **Hoy, tras la tanda 7:** diez segundos absorbiendo a 5 bloques los jutsus marcados `"absorbable": true` (+100 de chakra cada uno, sin pasar del máximo) y robando hasta 100 de chakra por golpe. Sin Absorción ni Resistencia. No para golpes, flechas ni explosiones.
 - **Distinto del datapack, aprobado:** cobra los 150; descansa 10 segundos después de acabar; roba a quien se golpea, y no más de lo que tiene; lo absorbido desaparece siempre; no absorbe los jutsus propios. Como en el datapack, no absorbe el Rasenshuriken, Laser Circus, la ola de arena de hierro, Honoikazuchi, C1 ni Truth Seeking Scorched Earth.
-- **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505, a falta de que el usuario lo pruebe
+- **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505 ✅
 
 ### R6 · Camino Asura (`asura_path`)
 
@@ -894,7 +894,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 | **4. Remolino** | P2: agujero y cintas | M4, M5 (M11 ya está) | C1 | Media |
 | **5. Ojos propios** ✅ | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
-| **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
+| **7. Burbuja** ✅ | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
 | **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
 | **9. Susanoo, primera parte** | Costillas y esqueleto comunes, teñidos por personaje. | M12 | C1, dibujo translúcido | Media |
 | **10. Susanoo, resto** | Humanoide y armadura de Itachi y Sasuke, después Madara y los demás; el completo, al final | M12 | C1, dibujo translúcido | **Alta, y mucha cantidad** |
@@ -963,3 +963,4 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | M3 | «sí a todo»: aprueba Tsukuyomi por las fotos. En los 5 segundos la víctima no puede hacer nada con las manos ni con sus técnicas (DJT-391) y la leche no la libera (DJT-392) |
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e43347f`: se aplicó los cinco efectos como víctima. **No consta** que lanzara el Genjutsu ni Amenominaka. Cierra DJT-388 a DJT-399. Encontró que Beams of Light le hacía saltar cientos de bloques: DJT-500 |
 | 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «si apruebo todo» a los nueve puntos de la tanda 7, con la recomendación en cada uno. Abre DJT-501 a DJT-505. Los desvíos del datapack están en las fichas R1 y R5 |
+| 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «sí, haz el cambio del borde, ya se hace el cráter» y después «sí a todo, empieza la propuesta de Chibaku Tensei». Confirma el cráter en partida y aprueba la tanda 7. Cierra DJT-501 a DJT-505. **No consta** qué probó de la versión normal, de Preta ni de los sonidos |

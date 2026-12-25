@@ -38,6 +38,19 @@ class CraterShapeTest {
     }
 
     @Test
+    void cadaPuntaTieneAlLadoAlgoCavado() {
+        for (int dx = -CraterShape.REACH; dx <= CraterShape.REACH; dx++) {
+            for (int dz = -CraterShape.REACH; dz <= CraterShape.REACH; dz++) {
+                if (CraterShape.rim(dx, dz) > 0) {
+                    int[] inward = CraterShape.inward(dx, dz);
+                    assertTrue(CraterShape.depth(inward[0], inward[1]) > 0);
+                    assertTrue(Math.hypot(dx - inward[0], dz - inward[1]) < 3.0D, dx + " " + dz);
+                }
+            }
+        }
+    }
+
+    @Test
     void nadaSeCavaYSeLevantaALaVezNiSeSaleDelAlcance() {
         for (int dx = -20; dx <= 20; dx++) {
             for (int dz = -20; dz <= 20; dz++) {

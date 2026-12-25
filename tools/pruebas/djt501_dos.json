@@ -1383,6 +1383,7 @@
     "fill 100 190 0 140 198 40 air",
     "@20 dojutsudojutsu cast shinra_tensei",
     "@50 execute if block 120 199 20 grass_block",
+    "@50 execute if blocks 108 200 8 132 202 32 108 206 8 all",
     "@51 SITIO fin"
    ]
   },

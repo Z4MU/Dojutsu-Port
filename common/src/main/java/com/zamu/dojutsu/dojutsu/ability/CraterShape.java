@@ -32,6 +32,19 @@ final class CraterShape {
         return distance < edge || distance >= edge + 1.1D || petal <= 0.35D ? 0 : petal > 0.8D ? 2 : 1;
     }
 
+    /** Yendo desde ahi hacia el centro, la primera columna que se cava, como {@code {dx, dz}}. */
+    static int[] inward(int dx, int dz) {
+        double distance = Math.hypot(dx, dz);
+        for (double left = distance; left > 0.0D; left -= 0.5D) {
+            int x = (int) Math.rint(dx * left / distance);
+            int z = (int) Math.rint(dz * left / distance);
+            if (depth(x, z) > 0) {
+                return new int[] {x, z};
+            }
+        }
+        return new int[] {0, 0};
+    }
+
     private static double edge(int dx, int dz) {
         return 7.4D + 2.2D * petal(dx, dz);
     }

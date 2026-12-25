@@ -2,7 +2,9 @@ package com.zamu.dojutsu.dojutsu.ability;
 
 import com.zamu.dojutsu.core.ServerTickDispatcher;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -32,6 +34,8 @@ final class Crater {
 
     private final ServerLevel level;
     private final ServerPlayer caster;
+    /** Las columnas de las que se ha quitado algo, a la altura de los pies de quien lanza. */
+    private final Set<BlockPos> dug = new HashSet<>();
 
     private Crater(ServerLevel level, ServerPlayer caster) {
         this.level = level;
@@ -51,9 +55,12 @@ final class Crater {
         List<List<Runnable>> byTick = new ArrayList<>();
         for (int dx = -CraterShape.REACH; dx <= CraterShape.REACH; dx++) {
             for (int dz = -CraterShape.REACH; dz <= CraterShape.REACH; dz++) {
+                int[] inward = CraterShape.inward(dx, dz);
+                BlockPos beside = feet.offset(inward[0], 0, inward[1]);
+                BlockPos column = feet.offset(dx, 0, dz);
                 int depth = CraterShape.depth(dx, dz);
                 int rim = CraterShape.rim(dx, dz);
-                BlockPos top = depth + rim == 0 ? null : crater.ground(feet.offset(dx, 0, dz));
+                BlockPos top = depth + rim == 0 ? null : crater.ground(column);
                 if (top == null) {
                     continue;
                 }
@@ -61,7 +68,11 @@ final class Crater {
                 while (byTick.size() <= tick) {
                     byTick.add(new ArrayList<>());
                 }
-                byTick.get(tick).add(depth > 0 ? () -> crater.dig(top, depth) : () -> crater.raise(top, rim));
+                if (depth > 0) {
+                    byTick.get(tick).add(0, () -> crater.dig(column, top, depth)); // antes que los bordes de ese mismo tick
+                } else {
+                    byTick.get(tick).add(() -> crater.raise(beside, top, rim));
+                }
             }
         }
         for (int tick = 1; tick < byTick.size(); tick++) {
@@ -90,7 +101,7 @@ final class Crater {
         return state.is(BlockTags.LEAVES) || state.getCollisionShape(level, pos).isEmpty();
     }
 
-    private void dig(BlockPos top, int depth) {
+    private void dig(BlockPos column, BlockPos top, int depth) {
         for (int i = 0; i < depth; i++) {
             BlockPos pos = top.below(i);
             if (!canDig(pos) || !isFirm(pos.below())) {
@@ -100,6 +111,7 @@ final class Crater {
                 clearPlants(pos.above());
             }
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            dug.add(column);
         }
     }
 
@@ -135,10 +147,10 @@ final class Crater {
                 && (!(state.getBlock() instanceof FallingBlock) || level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP));
     }
 
-    /** La punta de un petalo: tierra de ahi mismo, solo de la comun, y nunca donde haya alguien. */
-    private void raise(BlockPos top, int height) {
+    /** La punta de un petalo, solo si se ha cavado justo a su lado, hacia el centro (sin crater no hay borde): tierra de ahi mismo, solo de la comun, y nunca donde haya alguien. */
+    private void raise(BlockPos beside, BlockPos top, int height) {
         BlockState state = level.getBlockState(top);
-        if (!isCommon(state) || !isFirm(top)) {
+        if (!dug.contains(beside) || !isCommon(state) || !isFirm(top)) {
             return;
         }
         BlockState earth = state.is(BlockTags.DIRT) ? Blocks.DIRT.defaultBlockState() : state;

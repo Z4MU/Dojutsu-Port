@@ -9001,3 +9001,9 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - La burbuja se borra a menos de 4 bloques de la camara: al pasar por encima de la victima le ponia un velo gris.
 - Probado con dos jugadores en NeoForge y Fabric (`djt501_dos.py`): cifras, desvio, crater (cofres, agua, cueva, precipicio, isla, casa, gente dentro, `mobGriefing`),
   absorcion, robo, maximo de chakra, dos Preta a la vez, muerte, dimension, desconexion y quitarse el ojo.
+
+## 2026-12-24 · DJT-503 — sin crater no hay borde
+
+- Encontrado por el usuario en partida: sobre un suelo de un bloque de grosor no se cavaba nada, pero el borde de tierra salia igual. Ahora cada petalo se levanta solo si
+  se ha quitado algo justo a su lado, yendo hacia el centro (`CraterShape.inward`). En un precipicio o junto a una casa salen solo los que tienen hoyo delante.
+- Con esto el usuario da por buena la tanda 7: se cierran DJT-501 a DJT-505.
