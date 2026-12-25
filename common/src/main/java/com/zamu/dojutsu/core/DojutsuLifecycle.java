@@ -171,6 +171,7 @@ public final class DojutsuLifecycle {
         // coloreado por relacion, lo dibuja solo su cliente (DJT-516).
         // Activa por defecto con un ojo que la da; la tecla C la silencia. DJT-125.
         dispatcher.pipeline().register(new ChakraVisionService());
+        dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.vision.NightVisionService()); // DJT-517
         ChakraVisionService.register(); // payload C2S de alternar la vision
 
         // F5 (fleco): Tenseigan Chakra Mode como ToggleableMode (TickPhase.DOJUTSU). Buffs + vuelo mientras se
