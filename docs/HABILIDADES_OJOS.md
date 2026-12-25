@@ -549,7 +549,131 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, sin aprobar
+
+#### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, sin aprobar)
+
+Sin código ni modelos. Bocetos en la carpeta de notas, `propuesta_susanoo`: desde fuera, colores, primera persona, situaciones, y cómo aparece y se va. Las cifras del datapack salen de leer sus funciones, no de jugarlo.
+
+**Cómo es hoy, nivel a nivel**
+
+El **nivel** es lo que dominas: sube con 32000 ticks de uso (unos 27 minutos) y decide el coste y la protección. La **etapa** es lo que se ve: cada pulsación la sube una, hasta tu nivel. Es igual en el mod y en el datapack.
+
+| Nivel | Nombre | Chakra + fatiga | Protección mod | Protección datapack | Frena | Se ve en el datapack |
+|---|---|---|---|---|---|---|
+| 1 | Costillas | 6 + 3 cada 20 ticks | 20 % | 20 % | no | un modelo |
+| 2 | Esqueleto | 4 + 2 cada 20 | 40 % | 40 % | no | un modelo |
+| 3 | Armadura | 2 + 1 cada 40 | 60 % | 60 % | sí | un modelo |
+| 4 | Humanoide | 1 + 1 cada 50 | 80 % | no se alcanza | sí | nada |
+| 5 | Cuerpo entero | 1 + 1 cada 60 | 80 % | no se alcanza | no | nada |
+| 6 | Completo | 1 + 1 cada 80 | 80 % | no se alcanza | no | nada |
+
+- El datapack tiene escritos los niveles 4 a 6, pero el uso deja de contar en el 3. Sus modelos son de ProfTechnic: no se usan.
+- **En el mod** los seis niveles se ven casi igual: dos anillos de polvo y llamitas del color del personaje, de 2,5 a 8 bloques de alto. No hay cuerpo.
+- **Se mantiene lo decidido:** 80 % como máximo, color por personaje, y Obito, Fugaku y Shin conservan el suyo. Coste, protección, freno, espera y sonido no cambian.
+
+**Qué aspecto toca a cada nivel**
+
+| Nivel | Aspecto final | En esta primera parte | Alto |
+|---|---|---|---|
+| 1 | Costillas: cinco pares flotando, sin columna, abiertos por delante | **se hace** | 2,5 |
+| 2 | Esqueleto: calavera, columna, clavículas, seis pares de costillas y dos brazos con seis dedos | **se hace** | 4 |
+| 3 | Humanoide: cuerpo con músculo, cara propia y arma (decisión 2) | esqueleto, con más llamas | 5 |
+| 4 | Armadura: manto con capucha de tengu (decisión 2) | esqueleto, con más llamas | 6 |
+| 5 | Cuerpo entero, con piernas | esqueleto, con más llamas | 7 |
+| 6 | Completo: samurái con alas | esqueleto, con más llamas | 8 a 10 |
+
+Hasta la segunda parte, los niveles 3 a 6 enseñan el esqueleto de 4 bloques. Los anillos de polvo desaparecen en los seis.
+
+**Cómo se ve**
+- **Color:** una textura gris que el juego tiñe con el color que ya tiene cada personaje. Borde claro en Itachi, Madara y Shisui; oscuro en Sasuke e Indra, como en la obra. Obito, borde claro; Fugaku y Shin, oscuro: estos tres son idea nuestra.
+- **Transparencia:** hueso al 60 %, borde al 80 %, llamas al 35 %. Se ve a quien va dentro. Los ojos de la calavera son lo único opaco.
+- **Llamas:** cuatro fotogramas, solo por la espalda y los hombros. Por delante no hay.
+- **De noche:** brilla con luz propia, pero no ilumina los bloques. Hacer que alumbre obligaría a poner y quitar luces en el mundo.
+
+**Aparecer y desaparecer**
+
+| Momento | Qué pasa | Cuánto |
+|---|---|---|
+| Encender | Llamarada a los pies; las costillas se dibujan de abajo arriba con el borde encendido | 0,5 s |
+| Subir de etapa | El esqueleto se dibuja igual, de abajo arriba: tórax, brazos y calavera | 1 s |
+| Apagar o quedarse sin chakra | Se consume de abajo arriba, entre llamas | 0,5 s |
+| Morir, desconectarse o cambiar de dimensión | Se quita de golpe | — |
+
+En la obra, el de Itachi hace lo mismo pero tarda unos 3 segundos en formarse y 1 en irse; aquí va más rápido para que el combate no espere. La protección empieza y acaba como hoy: al momento, sin esperar al dibujo.
+
+**Cómo se mueve**
+
+| Situación | Qué hace |
+|---|---|
+| Quieto | Se mece muy poco, como si respirara |
+| Andar y correr | Va con el cuerpo sin retraso. Los brazos se balancean y las llamas se inclinan hacia atrás |
+| Agacharse | Baja un poco y cruza los brazos por delante. Solo es un gesto: no protege más |
+| Nadar o planear con élitros | Se tumba con el cuerpo, con los brazos pegados |
+| Montar | Sale de la cintura del jinete. A la montura no la cubre ni la protege |
+| Pasillo estrecho | Cierra los brazos |
+| Techo bajo | Encoge hasta un 60 %. Con menos de 2,5 bloques, lo que sobra queda dentro del techo |
+
+Es solo un dibujo: no choca, no empuja, no cambia el tamaño de quien lo lleva y no se le puede golpear. En un pasillo de un bloque entra unos 0,7 bloques en la pared, así que no asoma por el otro lado de un muro normal.
+
+**En primera persona**
+- **A, mi propuesta:** los huesos se borran hacia el centro de la pantalla. En la zona de la mira no hay nada; por los bordes asoman tenues.
+- **B, como en la obra:** desde dentro se ve todo teñido de su color, sin huesos. Es más fiel, pero el Susanoo puede durar muchos minutos y el tinte cambia los colores de todo.
+- Tus propias llamas no se te dibujan. Nadando o planeando no ves nada de tu Susanoo, como con el fuego negro.
+- En tercera persona te lo ves entero.
+
+**Rendimiento**
+- **Hoy:** el servidor manda entre 34 y 79 partículas por tick y por Susanoo a cada jugador cercano.
+- **Propuesta:** un solo aviso al encender, al cambiar de etapa y al apagar. Todo lo demás lo dibuja cada ordenador. Quien entra a la partida recibe los que haya puestos, como ya pasa con las auras.
+- **Piezas:** unas 30 cajas las costillas y unas 60 el esqueleto, más las llamas. Diez esqueletos juntos rondan las 600 cajas.
+- **De lejos:** sin llamas a más de 32 bloques; sin nada a más de 96. Con más de ocho a la vista, solo los ocho más cercanos llevan llamas.
+- **Prueba prevista:** diez a la vez en NeoForge y en Fabric, comparando los fotogramas por segundo con y sin ellos. Si baja más de un 10 %, se recorta antes de darlo por bueno.
+- Es código común. Cada loader solo pone el enganche, que ya existe.
+
+**Modelos, en Blockbench, a la vista y con piezas con nombre**
+
+| Pieza | Qué lleva | Sirve para |
+|---|---|---|
+| `susanoo_ribs` | cinco pares de costillas | los ocho, nivel 1 |
+| `susanoo_spine` | columna, clavículas, omóplatos y seis pares | los ocho, nivel 2 |
+| `susanoo_skull` | calavera con los dientes; la mandíbula no se mueve | los ocho, nivel 2 |
+| `susanoo_arm` | un brazo en dos tramos y la mano; el otro es su reflejo | los ocho, nivel 2 |
+| `susanoo_flames` | cuatro fotogramas | los ocho, **todos los niveles** |
+
+Van sueltas para poder moverlas, y porque un solo modelo no admite más de 3 bloques sin agrandarle los píxeles. Nada de ProfTechnic, tampoco como guía.
+
+**Segunda parte, para hacerse una idea** (tendrá su propia propuesta)
+
+| Tanda | Qué | Común a los ocho | Por personaje |
+|---|---|---|---|
+| A | Humanoide y armadura de Itachi y Sasuke | cuerpo, cuatro brazos, manto y mangas | cara, capucha y armas. Itachi: Totsuka y Yata. Sasuke: cuernos, pico de cuervo y arco |
+| B | Humanoide y armadura de Madara, Indra y Shisui | nada nuevo | cara, capucha y armas. Madara, además, dos cuerpos unidos por la espalda |
+| C | Obito, Fugaku y Shin | nada nuevo | cara, capucha y arma; Fugaku y Shin, inventados |
+| D | Cuerpo entero | piernas, falda y espinilleras | nada |
+| E | Completo | armadura de placas y alas | casco y arma de cada uno |
+
+Son unas 10 piezas comunes y de 3 a 5 por personaje: unas 40 en total. La B y la E son las más pesadas. Los cuernos de Sasuke y los ojos cuadrados de Indra ya salen en su calavera en la obra; aquí llegarían en las tandas A y B.
+
+**Qué dice el investigador** (respuesta del 25 de diciembre, tras mirar cuatro vídeos del anime)
+- **Coincide:** el esqueleto tiene dos brazos y ninguna pierna, y brilla de noche sin teñir lo de alrededor (solo pudo mirar una escena nocturna). Sasuke se dobla y se agacha con las costillas puestas.
+- **He cambiado por él** cómo aparece y se va, y he quitado el movimiento de la mandíbula: no lo ha visto.
+- **Es idea mía, sin fuente:** correr, nadar y montar con él puesto, los brazos cruzados al agacharse, y encoger bajo un techo.
+
+**Decisiones para el usuario**
+1. **Aspecto** de costillas y esqueleto como en los bocetos. *Recomiendo sí.*
+2. **Orden de los niveles 3 y 4:** humanoide y luego armadura, como en la obra, en vez de armadura y luego humanoide, como en el datapack. Solo cambian el nombre y el aspecto. *Recomiendo el de la obra: la armadura va encima del cuerpo.*
+3. **Niveles 3 a 6 mientras tanto:** enseñan el esqueleto, con más llamas. *Recomiendo sí.*
+4. **Tamaño:** 2,5 bloques las costillas y 4 el esqueleto. *Recomiendo sí.*
+5. **Transparencia:** hueso al 60 %, con el borde más marcado. *Recomiendo sí.*
+6. **Noche:** brilla, pero no alumbra. *Recomiendo sí.*
+7. **Primera persona:** A) huesos tenues por los bordes; B) todo teñido, como en la obra. *Recomiendo A: con B se ven peor los colores durante mucho rato.*
+8. **Tiempos:** medio segundo para encender y apagar, uno para subir; la protección, al momento. *Recomiendo sí.*
+9. **Agacharse, nadar y montar** como en la tabla, sin cambiar la protección. *Recomiendo sí.*
+10. **Techos y pasillos:** cierra los brazos y encoge, en vez de no dejar encenderlo. *Recomiendo sí.*
+11. **Con poción de invisibilidad** el Susanoo se sigue viendo, como hoy. *Recomiendo sí.*
+12. **Calavera igual para todos** en esta parte. *Recomiendo sí; los cuernos de Sasuke y los ojos de Indra, en la segunda.*
+
+**Reparto, si se aprueba:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
 
 ## 7. Rinnegan y Rinne-Sharingan
 
@@ -1090,3 +1214,4 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-24 | Usuario, transmitido por el hub | S3, F3, F4 | «sí a las tres»: receptor plano, lengua con brazos en el Rey y visión nocturna en el Byakugan, el Ketsuryugan y el Tenseigan (DJT-518 a DJT-520) |
 | 2026-12-24 | Usuario, transmitido por el hub | F4, R6 | «sí a los cinco cambios»: el receptor hiere solo a quien toca, sale de la mano y es algo mayor; los misiles de Asura, más lentos, más grandes y separados, con estallidos menores que hieren a 2 bloques, 8 como mucho por persona (DJT-521 y DJT-522) |
 | 2026-12-25 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-510 a DJT-522; vale también que estallen los misiles de Asura que pasan a 2 bloques de alguien a quien ya dio otro. Chakra Blades corta a 2 bloques en vez de a 5 (DJT-523) |
+| 2026-12-25 | Este chat | M12 | Propuesta del Susanoo en 3D, primera parte (costillas y esqueleto), con seis hojas de bocetos y doce decisiones. Sin código ni modelos; espera al usuario |
