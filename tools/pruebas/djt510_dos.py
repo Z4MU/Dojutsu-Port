@@ -1,4 +1,4 @@
-"""Escribe djt510_dos.json: la tanda corta (DJT-510 a DJT-520).
+"""Escribe djt510_dos.json: la tanda corta (DJT-510 a DJT-522).
 
     py -3 tools/pruebas/djt510_dos.py [palabras] && py -3 tools/pruebas/probar.py tools/pruebas/djt510_dos.json --loader neoforge --dos
 
@@ -26,7 +26,7 @@ def listo(quien, ojo):
 def escena(nombre, comandos, fotos, yo="120.5 200 8.5 0 0", otro="103.5 200 2.5 0 0", vista="primera", hora="day", yaw=0, pitch=0, ojo="rinnegan"):
     E.append({"nombre": nombre, "vista": vista, "yaw": yaw, "pitch": pitch, "fotos": fotos, "comandos": [
         "gamemode survival @a", "effect clear @a", "execute in overworld run tp @s " + yo, "execute in overworld run tp Testigo " + otro, "time set " + hora,
-        "PANTALLA full", "CHAT HIDDEN", "kill @e[type=!player]", "clear @a", "effect give @a instant_health 1 5"] + SUELO + listo(str, ojo) + comandos})
+        "PANTALLA full", "CHAT HIDDEN", "execute as @e[type=!player] at @s run tp @s ~ -200 ~", "kill @e[type=!player]", "clear @a", "effect give @a instant_health 1 5"] + SUELO + listo(str, ojo) + comandos})
 
 
 def lanza(que):
@@ -83,6 +83,48 @@ escena("vision_pocion", CORRAL + ["effect give @s night_vision 600", "@30 dojuts
 for otro_ojo in ("byakugan", "ketsuryugan", "tenseigan"):                    # DJT-520
     escena("vision_" + otro_ojo, CORRAL + ["@30 " + VE, "@32 dojutsudojutsu strain 98", "@50 " + NO_VE, "@52 dojutsudojutsu strain 0", "@72 " + VE,
                                            "@74 dojutsudojutsu toggle", "@92 " + NO_VE], [31, 51, 73, 93], hora="midnight", ojo=otro_ojo)
+
+# --- DJT-521 y 522: a quien hieren y a quien no
+def tocan(si, no):
+    """Comprueba la vida de cada etiqueta: los de si han perdido eso; los de no, nada."""
+    return ["@60 execute if entity @e[tag=%s,nbt={Health:%sf}]" % (n, v) for n, v in list(si.items()) + [(n, "300.0") for n in no]]
+
+
+def uno(nombre, x, z):
+    return bicho(x, z).replace('Tags:["v"]', 'Tags:["v","%s"]' % nombre)
+
+
+TOCA = [uno("a", 120.5, 14.5), uno("b", 120.5, 16.0), uno("c", 122.0, 14.5), uno("d", 119.0, 16.0)]
+RECEPTOR = TOCA + ["@10 " + lanza("black_receiver")] + tocan({"a": "294.0", "b": "294.0"}, "cd")
+escena("vict_r_toca", RECEPTOR + ["@60 ESTADO dos_a_294"], [16, 61], pitch=7.5)
+escena("vict_r_pared", ["fill 116 200 14 126 203 14 glass_pane", uno("a", 120.5, 15.1), "@10 " + lanza("black_receiver")] + tocan({}, "a") + ["@60 ESTADO nadie"], [20, 61], pitch=9)
+escena("vict_r_pegado", [uno("a", 120.5, 9.4), "@10 " + lanza("black_receiver")] + tocan({"a": "294.0"}, "") + ["@60 ESTADO 294"], [14, 61], pitch=40)
+for lejos, pitch in ((4, 14), (10, 5.8), (20, 2.9)):
+    escena("vict_a_solo%d" % lejos, [uno("a", 120.5, 8.5 + lejos), "@10 " + lanza("asura_path")]  + ["@60 ESTADO 8_en_total"], [16, 61], pitch=pitch)
+escena("vict_a_pared", ["fill 116 200 14 126 203 14 stone", uno("a", 120.5, 15.6), "@10 " + lanza("asura_path")] + tocan({}, "a") + ["@60 execute unless block 120 200 14 air", "@60 ESTADO nadie_y_muro_entero"], [20, 61], pitch=9)
+escena("vict_a_pies", ["@10 " + lanza("asura_path"), "@60 ESTADO quien_lanza_20"], [13, 16], pitch=80)
+
+# --- Videos para el usuario: una foto por tick, sin --dos
+GRUPO = [uno("a", 120.5, 20.5), uno("b", 122.0, 21.0), uno("c", 119.0, 21.0), uno("d", 120.5, 22.5), uno("e", 127.5, 20.5)]
+ASURA = GRUPO + ["@10 " + lanza("asura_path"), "@60 ESTADO grupo"]
+V = ["VENTANA 1280 720 2"]
+def video(nombre, comandos, desde, hasta, **mas):
+    mas["yo"] = "120.5 200 8.5 0 %s" % mas.get("pitch", 0)     # con la camara fuera, el juego no manda hacia donde mira
+    escena("video_" + nombre, V + comandos, list(range(desde, hasta)), **mas)
+
+
+video("receptor_lanza", RECEPTOR, 4, 74, pitch=7.5)
+video("receptor_lado", RECEPTOR, 4, 74, pitch=7.5, vista="camara:115.6,203.3,10.6,-60,22")
+video("asura_lanza", ASURA, 4, 74, pitch=4.8)
+video("asura_lado", ASURA, 4, 74, pitch=4.8, vista="camara:112.3,203.8,14.5,-85,17")
+video("rey_lanza", ["@10 " + lanza("naraka_path")], 6, 94, pitch=-4)
+video("rey_lado", ["@10 " + lanza("naraka_path")], 6, 94, vista="camara:115.2,203,4.6,-34,6")
+video("cuchillas_lado", [uno("a", 120.5, 15.5), uno("b", 120.5, 21.5), "@10 " + lanza("chakra_blades")], 4, 74, vista="camara:112,203.4,15.5,-90,12", ojo="mangekyo_shin")
+CAMPO = [bicho(118.5, 16.5), bicho(122.5, 17.5, "sheep"), bicho(121, 21.5, "cow"), "fill 126 200 20 130 204 24 stone", "fill 112 200 24 115 203 27 oak_planks"]
+escena("foto_noche_sin_ojo", V + CAMPO + ["dojutsudojutsu toggle"], [60], hora="midnight", pitch=6)
+escena("foto_noche_con_ojo", V + CAMPO, [60], hora="midnight", pitch=6)
+escena("foto_receptor_pared", V + [MURO, "@10 " + lanza("black_receiver")], [60], vista="camara:118.9,202.3,23.6,-58,18")
+escena("foto_receptor_suelo", V + ["@10 " + lanza("black_receiver")], [40], yo="120.5 200 8.5 0 40", vista="camara:117.6,201.3,9.8,-90,18")
 
 if len(sys.argv) > 1:
     E = E[:1] + [e for e in E[1:] if any(p in e["nombre"] for p in sys.argv[1:])]

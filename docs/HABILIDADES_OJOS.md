@@ -795,7 +795,7 @@ Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada 
 ### R6 · Camino Asura (`asura_path`)
 
 - **Ficheros:** `AsuraPathAbility` · `rinnegan/six_paths/asura/`
-- **Qué hace hoy (DJT-511):** dispara cinco misiles a la vez, separados 3 grados. Cada uno hace 1,6: los cinco suman 8. A menos de unos 5 bloques dan todos a la misma persona; de lejos, uno o tres.
+- **Qué hace hoy (DJT-511 y DJT-522):** dispara cinco misiles de unos dos bloques, a 1,5 por tick como en el datapack. Salen repartidos a los lados del brazo, a 0,7 bloques, y se abren un grado cada uno. Cada estallido hace 1,6 a quien esté a 2 bloques, sin pared por medio: 8 como mucho por persona. Cuando uno da a alguien, los que pasan a 2 bloques de esa persona estallan también: hasta unos 25 bloques le llegan los cinco. No rompen bloques ni hieren a quien lanza.
 
 | | Mod | Datapack |
 |---|---|---|
@@ -819,7 +819,7 @@ Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada 
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** espera, aprobada; varios misiles en abanico con el mismo daño total, aprobado. **Distinto del datapack**, que lanza uno y elige arma al azar.
-- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅; DJT-511, hecho; falta que el usuario la pruebe
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅; DJT-511 y DJT-522, hechos; falta que el usuario la vea
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -896,9 +896,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo **propio** y muy sencillo. Baja: el investigador la portaría la primera.
 - **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
 - **Ajuste del investigador (envío 6):** vara negra mate, 3 o 4 cajas. Baja.
-- **Qué hace hoy (DJT-512):** lanza una hoja negra y plana, con la punta en bisel (DJT-518), que cruza a quien encuentra. Hiere con 6, una sola vez, a cada uno que quede a 3 bloques, y se clava 6 segundos en el primer bloque.
-- **Decisión del usuario:** portarlo, como en el datapack. Frenar el chakra no está aprobado.
-- **Ticket:** DJT-512 y DJT-518, hechos; falta que el usuario la pruebe
+- **Qué hace hoy (DJT-512, DJT-518 y DJT-521):** lanza una hoja negra y plana, con la punta en bisel y unos dos bloques de largo. Sale de la mano hacia el punto de la mira, con una estela oscura fina. Hiere con 6, una sola vez, a cada uno que **toca** (con 0,3 de margen y sin pared por medio), lo cruza y se clava 6 segundos en el primer bloque.
+- **Decisión del usuario:** portarlo; hiere solo a quien toca. **Distinto del datapack**, que hiere a todos a 3 bloques, también tras una pared. Frenar el chakra no está aprobado.
+- **Ticket:** DJT-512, DJT-518 y DJT-521, hechos; falta que el usuario la vea
 
 ### F5 · Chibaku Tensei de los Seis Caminos
 
@@ -1087,3 +1087,4 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-24 | Usuario | R4 | «ya lo probé, empieza la tanda corta». Probado en partida. Cierra DJT-506 a DJT-509 y abre DJT-510 a DJT-517 |
 | 2026-12-24 | Investigador | F1, F3, F4 | El Rey del Infierno, descrito para hacerlo desde cero; el alma son jirones violetas hasta la mano, no una figura de persona |
 | 2026-12-24 | Usuario, transmitido por el hub | S3, F3, F4 | «sí a las tres»: receptor plano, lengua con brazos en el Rey y visión nocturna en el Byakugan, el Ketsuryugan y el Tenseigan (DJT-518 a DJT-520) |
+| 2026-12-24 | Usuario, transmitido por el hub | F4, R6 | «sí a los cinco cambios»: el receptor hiere solo a quien toca, sale de la mano y es algo mayor; los misiles de Asura, más lentos, más grandes y separados, con estallidos menores que hieren a 2 bloques, 8 como mucho por persona (DJT-521 y DJT-522) |

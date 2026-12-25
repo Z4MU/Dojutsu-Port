@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Test;
 /** Las cuentas de la tanda corta (DJT-510 en adelante). */
 class ShortBatchAbilitiesTest {
 
+    private static final int MISSILES_ASIDE = AsuraPathAbility.MISSILES / 2;
+
     @Test
     void lasCuchillasRecorrenLoMismoQueEnElDatapack() {
         assertEquals(17.0D, ChakraBladesAbility.PROJECTILE_SPEED * ChakraBladesAbility.PROJECTILE_LIFETIME, 0.2D);
@@ -90,15 +92,26 @@ class ShortBatchAbilitiesTest {
     @Test
     void elAbanicoSeAbreAlosDosLadosYElDelMedioVaRecto() {
         Vec3 look = new Vec3(0.0D, 0.0D, 1.0D); // guinada 0: al sur
-        double width = 0.0D;
         for (int i = 0; i < AsuraPathAbility.MISSILES; i++) {
             Vec3 way = AsuraPathAbility.fan(look, 0.0F, i);
             Vec3 other = AsuraPathAbility.fan(look, 0.0F, AsuraPathAbility.MISSILES - 1 - i);
             assertEquals(1.0D, way.length(), 1.0E-6D);
             assertEquals(-way.x, other.x, 1.0E-6D);
-            width = Math.max(width, Math.abs(way.x / way.z));
         }
         assertEquals(0.0D, AsuraPathAbility.fan(look, 0.0F, AsuraPathAbility.MISSILES / 2).distanceTo(look), 1.0E-6D);
-        assertTrue(width * 5.0D < 0.6D, "a 5 bloques deben dar los cinco"); // media persona mas el margen de punteria
+        double outer = MISSILES_ASIDE * (AsuraPathAbility.APART + 20.0D * Math.tan(Math.toRadians(AsuraPathAbility.FAN_DEGREES)));
+        assertTrue(outer - 0.3D < AsuraPathAbility.BLAST, "a 20 bloques los cinco pasan cerca de la misma persona");
+    }
+
+    @Test
+    void losMisilesLleganTanLejosComoAntes() {
+        assertEquals(88.0D, AsuraPathAbility.PROJECTILE_SPEED * AsuraPathAbility.PROJECTILE_LIFETIME, 1.0D);
+    }
+
+    @Test
+    void elCompaneroEstallaDondePasaMasCerca() {
+        AABB target = new AABB(-0.3D, 0.0D, 4.7D, 0.3D, 1.8D, 5.3D);
+        Vec3 at = AsuraPathAbility.nearestOnPath(new Vec3(1.4D, 0.9D, 3.0D), new Vec3(0.0D, 0.0D, 3.0D), target);
+        assertEquals(0.0D, at.distanceTo(new Vec3(1.4D, 0.9D, 5.0D)), 1.0E-6D);
     }
 }

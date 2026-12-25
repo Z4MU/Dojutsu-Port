@@ -9067,4 +9067,13 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **DJT-519, Rey del Infierno:** cuatro fotogramas mas (4 a 7) con la lengua que acaba en dos brazos. `NarakaPathAbility.frame` la saca despues de abrir la boca y
   la recoge antes de cerrarla.
 - **DJT-520, vision nocturna:** tambien el Byakugan, el Ketsuryugan y el Tenseigan, encendidos y con menos de 98 de fatiga, como en su `main` del datapack.
-- Falta verlo en el juego: se deja para cuando el usuario acabe de probar.
+- Visto en el juego en NeoForge y Fabric.
+
+## 2026-12-24 · DJT-521 y DJT-522 — receptor negro y Camino Asura, tras probarlos el usuario
+
+- **DJT-521, receptor negro:** desvio del datapack decidido por el usuario: hiere solo a quien toca. `EyeAbilityEffects.touchedAlong` mira el tramo entero que
+  recorre la punta en cada tick, cortado en el primer bloque. Sale de la mano hacia el punto de la mira (`aimPoint` y `towards`).
+- **DJT-522, Camino Asura:** 1,5 por tick y 59 ticks: los mismos 88 bloques. Cada estallido hiere a 2 bloques. Como los misiles van abiertos, los de los lados pasarian
+  de largo: cuando uno da a alguien, los que pasan a 2 bloques de el estallan en su punto mas cercano. Por detras, la llama tapaba el misil: ahora es mas estrecha.
+- Con la camara fuera, el arnes no manda la inclinacion de quien juega: en las escenas de lado va en el `tp`.
+- `djt510_dos.py video_` saca una foto por tick, para montar videos a velocidad real.
