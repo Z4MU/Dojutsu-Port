@@ -188,7 +188,10 @@ public final class JutsuModelData {
             Map.entry("kamui_ribbons", 908),
             Map.entry("genjutsu_tomoe", 909),
             Map.entry("gravity_shell", 910),
-            Map.entry("preta_neck", 911));
+            Map.entry("preta_neck", 911),
+            Map.entry("chibaku_core", 912),
+            Map.entry("chibaku_ball", 913),
+            Map.entry("chibaku_rocks", 914));
 
     private JutsuModelData() {
     }

@@ -667,7 +667,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
 - **Ticket:** DJT-351 ✅
 
-#### Propuesta de la tanda 8 (2026-12-24, sin aprobar)
+#### Propuesta de la tanda 8 (2026-12-24, aprobada entera)
 
 Sin código ni modelos. Bocetos en la carpeta de notas, `propuesta_tanda8`: desde fuera, desde quien lanza y desde la víctima. Las cifras del datapack salen de leer sus funciones, no de jugarlo.
 
@@ -994,6 +994,21 @@ La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario.
 decisión del usuario, partido en dos: primero las costillas y el esqueleto, que sirven para los ocho Mangekyō. Mientras tanto lleva solo
 su color (tanda 1). El investigador coincide en este orden; solo no incluía la 5 (ojos).
 
+### Tanda corta, aprobada y sin empezar (2026-12-24)
+
+Va después de Chibaku Tensei y antes del Susanoo.
+
+1. **Receptor negro:** portarlo.
+2. **Camino Naraka:** portarlo.
+3. **Camino Humano:** portarlo, pero tocando a uno solo, no a todos a 6 bloques.
+4. **Camino Animal:** con el lobo, como en el datapack.
+5. **Visión de chakra:** que el contorno solo lo vea quien lleva el ojo, y añadir la visión nocturna.
+6. **Camino Asura:** 3 a 5 misiles en abanico, con el mismo daño total.
+7. **Chakra Blades:** a la velocidad del datapack.
+8. **Susanoo de Obito, Fugaku y Shin:** se queda como está.
+
+Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las bestias. Los sonidos, en otra etapa.
+
 ### Decisiones tomadas por el usuario (2026-12-23)
 
 1. Empezar por la tanda 0 y seguir con la 1.
@@ -1057,3 +1072,5 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «sí, haz el cambio del borde, ya se hace el cráter» y después «sí a todo, empieza la propuesta de Chibaku Tensei». Confirma el cráter en partida y aprueba la tanda 7. Cierra DJT-501 a DJT-505. **No consta** qué probó de la versión normal, de Preta ni de los sonidos |
 | 2026-12-24 | Investigador | R4 | Respuesta para la tanda 8: la esfera no acaba sola, la rompe la víctima desde dentro; mientras sube aún pelea; el terreno se arranca en bloques grandes; halo amarillo por detrás. Sin decisión del usuario |
 | 2026-12-24 | Chat de los ojos | R4 | Propuesta de la tanda 8 en la ficha R4, con once decisiones. **Pendiente** del usuario |
+| 2026-12-24 | Usuario, transmitido por el hub | R4 | «si los apruebo» a las once decisiones de la tanda 8 con lo recomendado (6: solo parece que se rompe el terreno; 11: la de los Seis Caminos, después), más dos cambios en la bola: losas desiguales con juntas finas, y rendijas más estrechas. Abre DJT-506 a DJT-509 |
+| 2026-12-24 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10, M12 | Aprobada una tanda corta para después de Chibaku. Orden: Chibaku, tanda corta y, al final, Susanoo. Ver §9 |

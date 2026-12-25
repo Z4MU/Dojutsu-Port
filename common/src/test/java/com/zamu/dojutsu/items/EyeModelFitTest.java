@@ -21,8 +21,9 @@ import org.junit.jupiter.api.Test;
 class EyeModelFitTest {
 
     /** Fotogramas que pide cada habilidad en su codigo. */
-    private static final Map<String, Integer> FRAMES = Map.of("asura_path", 3, "beams_of_light", 3, "black_flame", 4, "hinokagutsuchi", 4,
-            "kamui_hole", 2, "kamui_ribbons", 8, "preta_neck", 2);
+    private static final Map<String, Integer> FRAMES = Map.ofEntries(Map.entry("asura_path", 3), Map.entry("beams_of_light", 3),
+            Map.entry("black_flame", 4), Map.entry("hinokagutsuchi", 4), Map.entry("kamui_hole", 2), Map.entry("kamui_ribbons", 8),
+            Map.entry("preta_neck", 2), Map.entry("chibaku_core", 2), Map.entry("chibaku_ball", 6), Map.entry("chibaku_rocks", 3));
 
     @Test
     void ningunNumeroPisaUnPergamino() {

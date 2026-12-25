@@ -9007,3 +9007,10 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - Encontrado por el usuario en partida: sobre un suelo de un bloque de grosor no se cavaba nada, pero el borde de tierra salia igual. Ahora cada petalo se levanta solo si
   se ha quitado algo justo a su lado, yendo hacia el centro (`CraterShape.inward`). En un precipicio o junto a una casa salen solo los que tienen hoyo delante.
 - Con esto el usuario da por buena la tanda 7: se cierran DJT-501 a DJT-505.
+
+## 2026-12-24 · DJT-506 — modelos de Chibaku Tensei
+
+- Tres modelos montados en Blockbench por partes, cada uno en su pestana, con `tools/modelos/chibaku_modelo.py`: `chibaku_core` (bolita negra y halo blanco; otro
+  fotograma con rayos), `chibaku_ball` (26 losas desiguales y 11 piedras clavadas; cinco fotogramas de montaje y uno agrietado) y `chibaku_rocks` (tres rocas).
+- Las juntas se calculan donde una losa toca a otra, asi que son finas y siguen a las losas. Desde dentro se mide cuanto cielo se ve: un 0,5 %, en rendijas.
+- Hechos desde cero con la ficha 3.56. El plugin de Blockbench rechaza el codigo con dos barras seguidas, tambien dentro de una imagen en base64: van escapadas.

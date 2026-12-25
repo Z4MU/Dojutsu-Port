@@ -171,6 +171,9 @@
     { "predicate": { "custom_model_data": 3909 }, "model": "dojutsu:item/jutsu_3d/genjutsu_tomoe" },
     { "predicate": { "custom_model_data": 3910 }, "model": "dojutsu:item/jutsu_3d/gravity_shell" },
     { "predicate": { "custom_model_data": 3911 }, "model": "dojutsu:item/jutsu_3d/preta_neck" },
+    { "predicate": { "custom_model_data": 3912 }, "model": "dojutsu:item/jutsu_3d/chibaku_core" },
+    { "predicate": { "custom_model_data": 3913 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball" },
+    { "predicate": { "custom_model_data": 3914 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -307,6 +310,14 @@
     { "predicate": { "custom_model_data": 19085 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_5" },
     { "predicate": { "custom_model_data": 19086 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_6" },
     { "predicate": { "custom_model_data": 19087 }, "model": "dojutsu:item/jutsu_3d/kamui_ribbons_7" },
-    { "predicate": { "custom_model_data": 19111 }, "model": "dojutsu:item/jutsu_3d/preta_neck_1" }
+    { "predicate": { "custom_model_data": 19111 }, "model": "dojutsu:item/jutsu_3d/preta_neck_1" },
+    { "predicate": { "custom_model_data": 19121 }, "model": "dojutsu:item/jutsu_3d/chibaku_core_1" },
+    { "predicate": { "custom_model_data": 19131 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball_1" },
+    { "predicate": { "custom_model_data": 19132 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball_2" },
+    { "predicate": { "custom_model_data": 19133 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball_3" },
+    { "predicate": { "custom_model_data": 19134 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball_4" },
+    { "predicate": { "custom_model_data": 19135 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball_5" },
+    { "predicate": { "custom_model_data": 19141 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks_1" },
+    { "predicate": { "custom_model_data": 19142 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks_2" }
   ]
 }
