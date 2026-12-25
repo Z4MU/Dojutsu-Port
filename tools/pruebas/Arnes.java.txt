@@ -414,9 +414,10 @@ public final class ArnesDePruebas {
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
             if (p != null && comando.equals("FORMAR")) { // todos los Susanoos vuelven a empezar a formarse
                 for (var e : p.serverLevel().getAllEntities()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual v && v.isSusanoo()) {
+                    var antes = v.susanooLook().guardian() == com.zamu.dojutsu.domain.susanoo.SusanooGuardian.ITACHI_ARMOUR ? com.zamu.dojutsu.domain.susanoo.SusanooGuardian.ITACHI : com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE; // la armadura, del nivel 3
                     var l = v.susanooLook(); long hoy = p.serverLevel().getGameTime(); var sin = com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE;
                     v.susanoo(l.guardian() == sin ? com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), l.stage(), sin, hoy) // el guardian sale del esqueleto
-                            : com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), 2, sin, hoy - 100).at(l.rgb(), l.rim(), l.stage(), l.guardian(), hoy)); } }
+                            : com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), antes == sin ? 2 : 3, antes, hoy - 100).at(l.rgb(), l.rim(), l.stage(), l.guardian(), hoy)); } }
                 return; }
             if (p != null && comando.startsWith("SUSANOOS ")) { susanoos(p, comando.split(" ")); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }

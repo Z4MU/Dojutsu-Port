@@ -26,11 +26,14 @@ class SusanooLookTest {
         SusanooLook guardian = skeleton.at(1, 2, 3, SusanooGuardian.ITACHI, 100L);
         assertEquals(1.0F, guardian.skeleton(100L, 0.0F));
         assertEquals(0.5F, guardian.guarded(110L, 0.0F));
-        SusanooLook armoured = guardian.at(1, 2, 4, SusanooGuardian.ITACHI, 200L);
+        SusanooLook armoured = guardian.at(1, 2, 4, SusanooGuardian.ITACHI_ARMOUR, 200L);
+        assertEquals(SusanooGuardian.NONE, guardian.former());
+        assertEquals(SusanooGuardian.ITACHI, armoured.former()); // se va por donde llega la armadura
+        assertEquals(armoured, armoured.at(1, 2, 4, SusanooGuardian.ITACHI_ARMOUR, 205L));
         CompoundTag tag = new CompoundTag();
         armoured.write(tag);
         assertEquals(armoured, SusanooLook.read(tag));
-        assertEquals(1.0F, SusanooLook.read(tag).guarded(200L, 0.0F));
+        assertEquals(1.0F, SusanooLook.read(tag).guarded(220L, 0.0F));
         assertEquals(0.0F, armoured.at(1, 2, 2, SusanooGuardian.NONE, 300L).guarded(300L, 0.0F));
     }
 

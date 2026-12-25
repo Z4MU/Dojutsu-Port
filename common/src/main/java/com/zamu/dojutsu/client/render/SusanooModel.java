@@ -18,7 +18,10 @@ import org.joml.Vector4f;
  * Un Susanoo guardado como malla (DJT-529): tiene cajas giradas en varios ejes, y los modelos de Minecraft no las admiten. Lo saca del
  * {@code .bbmodel} {@code tools/modelos/susanoo_malla.py}, ya en bloques desde los pies y con sus colores. <b>Solo cliente.</b>
  */
-record SusanooModel(Map<String, Part> parts, Vector4f shoulders, ResourceLocation texture, ResourceLocation flames) {
+record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
+
+    /** La misma para todos, con el cuerpo y las llamas: cambiar de textura entre pieza y pieza cuesta mas que sus cubos (DJT-530). */
+    static final ResourceLocation TEXTURE = DojutsuMod.id("textures/susanoo/itachi.png");
 
     /** El cuerpo sin los brazos ni las llamas. */
     static final String BODY = "cuerpo";
@@ -56,7 +59,7 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders, ResourceLocatio
                 }
                 parts.put(part, new Part(pivot, corners));
             }
-            return new SusanooModel(parts, shoulders(parts), DojutsuMod.id("textures/susanoo/" + name + ".png"), DojutsuMod.id("textures/susanoo/" + name + "_flames.png"));
+            return new SusanooModel(parts, shoulders(parts));
         } catch (IOException e) {
             throw new UncheckedIOException("No se puede leer el Susanoo " + name, e);
         }
@@ -65,8 +68,8 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders, ResourceLocatio
     /** La y, z de los hombros de arriba y la de los de abajo. */
     private static Vector4f shoulders(Map<String, Part> parts) {
         Vector3f high = parts.get("brazo_sup_izq").pivot;
-        Vector3f low = parts.get("brazo_inf_izq").pivot;
-        return new Vector4f(high.y, high.z, low.y, low.z);
+        Part low = parts.get("brazo_inf_izq");
+        return low == null ? new Vector4f(high.y, high.z, 0.0F, 0.0F) : new Vector4f(high.y, high.z, low.pivot.y, low.pivot.z);
     }
 
     void paint(String name, SusanooBuffers target) {
@@ -82,7 +85,7 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders, ResourceLocatio
         });
     }
 
-    /** {@code null} si es {@link #WHOLE}. */
+    /** {@code null} si es {@link #WHOLE} o si no lo tiene. */
     Part part(String name) {
         return parts.get(name);
     }

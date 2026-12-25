@@ -1,7 +1,7 @@
-"""Saca del .bbmodel del Susanoo del usuario la malla y las texturas que carga el mod (DJT-529).
+"""Saca de los .bbmodel del Susanoo del usuario las mallas y las texturas que carga el mod (DJT-529).
 
-Los modelos de Minecraft no admiten cajas giradas en varios ejes, y este tiene cientos: por eso va como malla propia. El .bbmodel no
-se cambia. Uso: py -3 tools/modelos/susanoo_malla.py
+Los modelos de Minecraft no admiten cajas giradas en varios ejes, y estos tienen cientos: por eso van como malla propia. Los .bbmodel
+no se cambian. Uso: py -3 tools/modelos/susanoo_malla.py
 """
 import base64, io, json, math, os, struct
 import numpy as np
@@ -9,8 +9,12 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RECURSOS = os.path.join(AQUI, "../../common/src/main/resources/assets/dojutsu")
-ALTO = 5.0                       # bloques, de los pies a la punta del pelo
-BRAZOS = [a + "_" + b for a in ("sup", "inf") for b in ("der", "izq")]
+# archivo, nombre en el mod y alto en bloques, de los pies a la punta del pelo: ni las llamas ni las armas cuentan
+MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0)]
+# Las cuatro texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
+HOJA = (3072, 2048)
+SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024)}
+ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq"}
 HUESO, BORDE = 165, 215          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
 
 
@@ -21,7 +25,7 @@ def giro(r):
             @ np.array([[1, 0, 0], [0, c(x), -s(x)], [0, s(x), c(x)]]))
 
 
-def caras(e):
+def caras(e, ancho):
     a, b, i = np.array(e["from"], float), np.array(e["to"], float), e.get("inflate", 0)
     (x0, y0, z0), (x1, y1, z1) = a - i, b + i
     o, m = np.array(e.get("origin", [0, 0, 0]), float), giro(e.get("rotation", [0, 0, 0]))
@@ -34,56 +38,72 @@ def caras(e):
             continue
         assert not f.get("rotation"), "cara con la textura girada: sin hacer"
         p = [m @ (np.array(q) - o) + o for q in lados[lado]]
-        u0, v0, u1, v1 = [v / 1024 for v in f["uv"]]
+        u0, v0, u1, v1 = [v / ancho for v in f["uv"]]
         q = list(zip(p, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]))
         yield [q[0], q[3], q[2], q[1]]
 
 
-d = json.load(open(os.path.join(AQUI, "susanoo_itachi.bbmodel"), encoding="utf-8"))
-cajas = {e["uuid"]: e for e in d["elements"]}
-grupos = {g["uuid"]: g for g in d["groups"]}
-partes, ejes = {}, {}
+def convertir(archivo, nombre, alto):
+    d = json.load(open(os.path.join(AQUI, archivo + ".bbmodel"), encoding="utf-8"))
+    ancho = d["resolution"]["width"]
+    cajas = {e["uuid"]: e for e in d["elements"]}
+    grupos = {g["uuid"]: g for g in d["groups"]}
+    partes, ejes = {}, {}
+
+    def recorrer(n, parte):
+        g = grupos[n["uuid"]]
+        assert not any(g.get("rotation", [0])), "grupo girado: sin hacer"
+        if g["name"] == "llamas":
+            parte = "llamas"
+        elif g["name"] in ARMAS:
+            parte = ARMAS[g["name"]]
+        elif g["name"].startswith(("brazo_", "antebrazo_")):  # con un solo par, son los de arriba
+            parte = g["name"] if "_sup_" in g["name"] or "_inf_" in g["name"] else g["name"].replace("brazo_", "brazo_sup_")
+        ejes.setdefault(parte, g["origin"])
+        for h in n["children"]:
+            if isinstance(h, str):
+                partes.setdefault(parte, []).extend(caras(cajas[h], ancho))
+            else:
+                recorrer(h, parte)
+
+    recorrer(d["outliner"][0], "cuerpo")
+    partes["llamas"] += [c[::-1] for c in partes["llamas"]]  # se ven por los dos lados
+    y = [p[1] for n, cs in partes.items() if n != "llamas" and not n.startswith("arma_") for c in cs for p, _ in c]
+    k, suelo = alto / (max(y) - min(y)), min(y)
+    en_juego = lambda p: (-p[0] * k, (p[1] - suelo) * k, -p[2] * k)  # el modelo mira al norte, y el juego lo quiere al sur
+
+    medidas = {}
+    for t in d["textures"]:
+        im = np.array(Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[1]))).convert("RGBA"))
+        son_llamas = t["name"].startswith("llamas")
+        if not son_llamas:
+            r, g, b, a = [im[..., i].astype(int) for i in range(4)]
+            ojos = (r > 220) & (g > 200) & (b < 150)
+            borde = (r > 235) & (g > 190) & (b > 130)
+            im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
+        x, y = SITIOS[nombre + ("_flames" if son_llamas else "")]
+        hoja[y:y + im.shape[0], x:x + im.shape[1]] = im
+        medidas[nombre + ("_flames" if son_llamas else "")] = im.shape[1], im.shape[0]
+
+    def en_hoja(uv, textura):
+        return [(SITIOS[textura][i] + uv[i] * medidas[textura][i]) / HOJA[i] for i in (0, 1)]
+
+    salida = io.BytesIO()
+    salida.write(struct.pack(">i", len(partes)))
+    for parte, cs in partes.items():
+        letras = parte.encode()
+        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *en_juego(ejes[parte]), len(cs)))
+        for c in cs:
+            for p, uv in c:
+                salida.write(struct.pack(">5f", *en_juego(p), *en_hoja(uv, nombre + ("_flames" if parte == "llamas" else ""))))
+        q = np.array([en_juego(p) for c in cs for p, _ in c])
+        print(nombre, parte, len(cs), "eje", np.round(en_juego(ejes[parte]), 2), q.min(0).round(2), q.max(0).round(2))
+    os.makedirs(os.path.join(RECURSOS, "susanoo"), exist_ok=True)
+    open(os.path.join(RECURSOS, "susanoo", nombre + ".mesh"), "wb").write(salida.getvalue())
 
 
-def recorrer(n, parte):
-    g = grupos[n["uuid"]]
-    assert not any(g.get("rotation", [0])), "grupo girado: sin hacer"
-    if g["name"] == "llamas" or g["name"].startswith(("brazo_", "antebrazo_")):
-        parte = g["name"]
-    ejes.setdefault(parte, g["origin"])
-    for h in n["children"]:
-        if isinstance(h, str):
-            partes.setdefault(parte, []).extend(caras(cajas[h]))
-        else:
-            recorrer(h, parte)
-
-
-recorrer(d["outliner"][0], "cuerpo")
-partes["llamas"] += [c[::-1] for c in partes["llamas"]]  # se ven por los dos lados
-y = [p[1] for n, cs in partes.items() if n != "llamas" for c in cs for p, _ in c]
-k, suelo = ALTO / (max(y) - min(y)), min(y)
-en_juego = lambda p: (-p[0] * k, (p[1] - suelo) * k, -p[2] * k)  # el modelo mira al norte, y el juego lo quiere al sur
-
-salida = io.BytesIO()
-salida.write(struct.pack(">i", len(partes)))
-for nombre, cs in partes.items():
-    letras = nombre.encode()
-    salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *en_juego(ejes[nombre]), len(cs)))
-    for c in cs:
-        for p, uv in c:
-            salida.write(struct.pack(">5f", *en_juego(p), *uv))
-    q = np.array([en_juego(p) for c in cs for p, _ in c])
-    print(nombre, len(cs), "eje", np.round(en_juego(ejes[nombre]), 2), q.min(0).round(2), q.max(0).round(2))
-os.makedirs(os.path.join(RECURSOS, "susanoo"), exist_ok=True)
-open(os.path.join(RECURSOS, "susanoo/itachi.mesh"), "wb").write(salida.getvalue())
-
-for t in d["textures"]:
-    im = np.array(Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[1]))).convert("RGBA"))
-    if t["name"] == "susanoo.png":
-        r, g, b, a = [im[..., i].astype(int) for i in range(4)]
-        ojos = (r > 220) & (g > 200) & (b < 150)
-        borde = (r > 235) & (g > 190) & (b > 130)
-        im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
-    nombre = {"susanoo.png": "itachi", "llamas.png": "itachi_flames"}[t["name"]]
-    os.makedirs(os.path.join(RECURSOS, "textures/susanoo"), exist_ok=True)
-    Image.fromarray(im).save(os.path.join(RECURSOS, "textures/susanoo", nombre + ".png"), optimize=True)
+hoja = np.zeros((HOJA[1], HOJA[0], 4), np.uint8)
+for modelo in MODELOS:
+    convertir(*modelo)
+os.makedirs(os.path.join(RECURSOS, "textures/susanoo"), exist_ok=True)
+Image.fromarray(hoja).save(os.path.join(RECURSOS, "textures/susanoo/itachi.png"), optimize=True)

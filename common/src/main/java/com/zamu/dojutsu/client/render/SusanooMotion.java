@@ -49,12 +49,16 @@ final class SusanooMotion {
     private static SusanooStance goal(LivingEntity host, SusanooGuardian guardian, float height) {
         boolean lying = host.isFallFlying() || host.isVisuallySwimming();
         if (lying) {
-            return new SusanooStance(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+            return new SusanooStance(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
         }
         float scale = host.getScale();
-        return new SusanooStance(host.isCrouching() ? 1.0F : 0.0F, 0.0F, guardian.closedBy(wall(host, guardian, 1) / scale),
-                guardian.closedBy(wall(host, guardian, -1) / scale), SusanooStance.shrunkBy(ceiling(host, height * scale), height * scale),
-                host.isPassenger() ? 1.0F : 0.0F);
+        float left = wall(host, guardian, 1) / scale;
+        float right = wall(host, guardian, -1) / scale;
+        float tallest = Math.max(height, guardian.tallest());
+        float room = ceiling(host, tallest * scale) / scale;
+        float shrunk = Math.max(SusanooStance.shrunkBy(room, height), guardian.squeezedBy(Math.min(left, right)));
+        return new SusanooStance(host.isCrouching() ? 1.0F : 0.0F, 0.0F, guardian.closedBy(left), guardian.closedBy(right), shrunk,
+                host.isPassenger() ? 1.0F : 0.0F, room < tallest ? 1.0F : 0.0F);
     }
 
     /** A que distancia del centro hay pared por ese lado: 1, la izquierda; -1, la derecha. */

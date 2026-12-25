@@ -18,7 +18,17 @@ public record SusanooLimb(float out, float forward, float lift, float inward) {
     private static final SusanooLimb CROSSED = new SusanooLimb(-22.0F, 12.0F, 0.0F, 62.0F);
     private static final SusanooLimb CROSSED_LEFT = new SusanooLimb(-22.0F, 34.0F, 0.0F, 62.0F);
 
-    public static SusanooLimb of(SusanooStance stance, boolean isLeft) {
+    /** Con la armadura: junto a una pared, al nadar y al agacharse, con el escudo por delante. Es solo el gesto. */
+    private static final SusanooLimb ARMOUR_CLOSED = new SusanooLimb(-24.0F, 10.0F, 0.0F, 45.0F);
+    private static final SusanooLimb ARMOUR_TUCKED = new SusanooLimb(-14.0F, 0.0F, -80.0F, 0.0F);
+    private static final SusanooLimb ARMOUR_CROSSED = new SusanooLimb(-8.0F, 0.0F, 0.0F, 14.0F);
+    private static final SusanooLimb ARMOUR_CROSSED_LEFT = new SusanooLimb(-20.0F, 38.0F, 0.0F, 52.0F);
+
+    public static SusanooLimb of(SusanooGuardian guardian, SusanooStance stance, boolean isLeft) {
+        if (guardian == SusanooGuardian.ITACHI_ARMOUR) {
+            return RESTING.mix(ARMOUR_CLOSED, isLeft ? stance.left() : stance.right()).mix(ARMOUR_TUCKED, stance.tucked())
+                    .mix(isLeft ? ARMOUR_CROSSED_LEFT : ARMOUR_CROSSED, stance.crossed());
+        }
         return RESTING.mix(CLOSED, isLeft ? stance.left() : stance.right()).mix(TUCKED, stance.tucked())
                 .mix(isLeft ? CROSSED_LEFT : CROSSED, stance.crossed());
     }

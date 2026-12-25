@@ -10,7 +10,8 @@ class SusanooGuardianTest {
     @Test
     void elDeItachiSaleDesdeElNivelTres() {
         for (int stage = 1; stage <= 6; stage++) {
-            assertEquals(stage < 3 ? SusanooGuardian.NONE : SusanooGuardian.ITACHI, SusanooGuardian.of("mangekyo_itachi", stage));
+            SusanooGuardian expected = stage < 3 ? SusanooGuardian.NONE : stage == 3 ? SusanooGuardian.ITACHI : SusanooGuardian.ITACHI_ARMOUR;
+            assertEquals(expected, SusanooGuardian.of("mangekyo_itachi", stage));
         }
     }
 

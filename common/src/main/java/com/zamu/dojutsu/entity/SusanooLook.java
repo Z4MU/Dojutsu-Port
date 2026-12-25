@@ -12,12 +12,14 @@ import net.minecraft.nbt.CompoundTag;
  * @param rim      color del borde
  * @param stage    etapa, de 1 a 6
  * @param guardian el que se ve en lugar del esqueleto
+ * @param former   el que habia antes de ese, que se va por donde el nuevo llega; {@code NONE} si no lo habia
  * @param born     tick del mundo en el que se encendio
  * @param raised   tick en el que empezo a salir el esqueleto, o {@link #NEVER}
  * @param guarded  tick en el que empezo a salir el guardian, o {@link #NEVER}
  * @param dies     tick en el que se apago, o {@link #NEVER}
  */
-public record SusanooLook(int rgb, int rim, int stage, SusanooGuardian guardian, long born, long raised, long guarded, long dies) {
+public record SusanooLook(int rgb, int rim, int stage, SusanooGuardian guardian, SusanooGuardian former, long born, long raised, long guarded,
+        long dies) {
 
     public static final long NEVER = Long.MIN_VALUE;
 
@@ -26,18 +28,19 @@ public record SusanooLook(int rgb, int rim, int stage, SusanooGuardian guardian,
 
     /** Uno que empieza en ese tick, directamente en esa etapa. */
     public static SusanooLook starting(int rgb, int rim, int stage, SusanooGuardian guardian, long tick) {
-        return new SusanooLook(rgb, rim, stage, guardian, tick, NEVER, NEVER, NEVER).at(rgb, rim, stage, guardian, tick);
+        return new SusanooLook(rgb, rim, stage, guardian, SusanooGuardian.NONE, tick, NEVER, NEVER, NEVER).at(rgb, rim, stage, guardian, tick);
     }
 
     /** Con el color y la etapa de ahora; si acaba de llegar al esqueleto o al guardian, empieza a salir. */
     public SusanooLook at(int newRgb, int newRim, int newStage, SusanooGuardian newGuardian, long tick) {
         long skeleton = newStage < SKELETON ? NEVER : raised == NEVER ? tick : raised;
         long guard = newGuardian == SusanooGuardian.NONE ? NEVER : guarded == NEVER || newGuardian != guardian ? tick : guarded;
-        return new SusanooLook(newRgb, newRim, newStage, newGuardian, born, skeleton, guard, dies);
+        SusanooGuardian before = newGuardian == guardian ? former : guardian;
+        return new SusanooLook(newRgb, newRim, newStage, newGuardian, before, born, skeleton, guard, dies);
     }
 
     public SusanooLook endingAt(long tick) {
-        return new SusanooLook(rgb, rim, stage, guardian, born, raised, guarded, tick);
+        return new SusanooLook(rgb, rim, stage, guardian, former, born, raised, guarded, tick);
     }
 
     /** Que parte de las costillas se ha formado. */
@@ -69,6 +72,7 @@ public record SusanooLook(int rgb, int rim, int stage, SusanooGuardian guardian,
         tag.putInt("susanooRim", rim);
         tag.putInt("stage", stage);
         tag.putByte("guardian", (byte) guardian.ordinal());
+        tag.putByte("former", (byte) former.ordinal());
         tag.putLong("born", born);
         tag.putLong("raised", raised);
         tag.putLong("guarded", guarded);
@@ -77,6 +81,6 @@ public record SusanooLook(int rgb, int rim, int stage, SusanooGuardian guardian,
 
     static SusanooLook read(CompoundTag tag) {
         return new SusanooLook(tag.getInt("susanoo"), tag.getInt("susanooRim"), tag.getInt("stage"), SusanooGuardian.values()[tag.getByte("guardian")],
-                tag.getLong("born"), tag.getLong("raised"), tag.getLong("guarded"), tag.getLong("dies"));
+                SusanooGuardian.values()[tag.getByte("former")], tag.getLong("born"), tag.getLong("raised"), tag.getLong("guarded"), tag.getLong("dies"));
     }
 }

@@ -10,7 +10,7 @@ class SusanooRevealTest {
 
     @Test
     void elBordeSubeYAcabaPorEncimaDeTodo() {
-        for (float top : new float[] {SusanooReveal.RIBS_TOP, SusanooReveal.SKELETON_TOP, SusanooGuardian.ITACHI.top()}) {
+        for (float top : new float[] {SusanooReveal.RIBS_TOP, SusanooReveal.SKELETON_TOP, SusanooGuardian.ITACHI.top(), SusanooGuardian.ITACHI_ARMOUR.top()}) {
             assertTrue(SusanooReveal.front(0.0F, top) < 0.0F);
             assertEquals((top + SusanooReveal.SOFT) / 2.0F, SusanooReveal.front(0.5F, top), 0.001F);
             assertTrue(SusanooReveal.front(0.99F, top) > top);

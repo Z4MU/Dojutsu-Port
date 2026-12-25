@@ -9224,3 +9224,28 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **Se nota:** el cuerpo es macizo y desde fuera casi no se ve a quien va dentro.
 - **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
 - **Pruebas:** 1364, 0 fallos.
+
+## Susanoo · DJT-530 — El nivel 4 de Itachi, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_blindado_armas.bbmodel`, 1064 cubos, dos brazos, espada y escudo). No se quita ni
+  se cambia ningun cubo. En `tools/modelos/` hay una copia identica.
+- **Tamano:** 6 bloques medidos con el cuerpo, de los pies a la melena. La espada llega a 7,6 y no cuenta.
+- **`SusanooGuardian.ITACHI_ARMOUR`:** del nivel 4 al 6. **`SusanooLook.former`:** el modelo que habia antes, que se consume por donde llega el
+  nuevo. Se dibuja primero el que se va; al reves, el borde del nuevo lo tapaba y se veia un hueco en el pecho.
+- **Armas:** pieza aparte, que se encoge hacia el puno donde no cabe (`SusanooStance.holding`). Solo dibujo.
+- **Pasillos:** el cuerpo mide unos 6 bloques de ancho, asi que tambien encoge entre paredes, no solo bajo un techo.
+- **Una sola textura:** con el doble de cubos costaba lo mismo que el nivel 3, asi que lo caro no eran los cubos. `susanoo_malla.py` junta las
+  cuatro imagenes de Itachi en una, con los mismos pixeles, y dibujar un modelo ya no cambia de textura.
+- **Medidas** (`tools/pruebas/djt530.py fps_`, diez a la vez, 4 rondas):
+
+| Caso | NeoForge, 4 texturas | NeoForge, una | Fabric, 4 texturas | Fabric, una |
+|---|---|---|---|---|
+| Formados | -5.2 % y -7.2 % | -4.3 % | -7.5 % y -4.8 % | -7.4 % |
+| Del esqueleto a la armadura | -9.8 % y -10.7 % | sin medir | -9.6 % y -7.9 % | sin medir |
+| Del nivel 3 al 4 | sin medir | -7.2 % | sin medir | -8.5 % |
+
+- **Ruido:** dos pasadas iguales se separan hasta tres puntos.
+- **Visto en los dos loaders:** de frente, de lado y por detras, del nivel 3 al 4, consumirse, primera persona, pasillo, techos de 3, 5 y 7,
+  pared a cada lado, agacharse, nadar y dos jugadores. Andar, solo en NeoForge.
+- **Sin probar:** montar y planear con este modelo, mods de sombreadores (Iris, Oculus), y un equipo mas modesto.
+- **Pruebas:** 1365, 0 fallos.

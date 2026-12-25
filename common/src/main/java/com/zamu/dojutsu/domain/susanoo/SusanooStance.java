@@ -8,10 +8,11 @@ package com.zamu.dojutsu.domain.susanoo;
  * @param tucked  brazos pegados al cuerpo, al nadar y al planear
  * @param left    brazo izquierdo recogido, por una pared
  * @param right   lo mismo, el derecho
- * @param shrunk  encogido bajo un techo
+ * @param shrunk  encogido bajo un techo, o entre paredes
  * @param riding  subido a la cintura, al montar
+ * @param low     con un techo donde no cabe la espada en alto
  */
-public record SusanooStance(float crossed, float tucked, float left, float right, float shrunk, float riding) {
+public record SusanooStance(float crossed, float tucked, float left, float right, float shrunk, float riding, float low) {
 
     /** Lo mas pequeno que se hace. */
     public static final float SMALLEST = 0.6F;
@@ -31,6 +32,11 @@ public record SusanooStance(float crossed, float tucked, float left, float right
         return crossed == 0.0F && tucked == 0.0F && (isLeft ? left : right) == 0.0F;
     }
 
+    /** Cuanto queda del arma de esa mano: donde no cabe, se desvanece. */
+    public float holding(boolean isLeft) {
+        return 1.0F - Math.max(tucked, Math.max(shrunk, isLeft ? left : Math.max(right, low)));
+    }
+
     public float size() {
         return 1.0F - (1.0F - SMALLEST) * shrunk;
     }
@@ -38,13 +44,14 @@ public record SusanooStance(float crossed, float tucked, float left, float right
     /** Un tick mas cerca de {@code goal}. */
     public SusanooStance toward(SusanooStance goal) {
         return new SusanooStance(step(crossed, goal.crossed, PACE), step(tucked, goal.tucked, PACE), step(left, goal.left, PACE),
-                step(right, goal.right, PACE), step(shrunk, goal.shrunk, goal.shrunk < shrunk ? GROW_PACE : PACE), step(riding, goal.riding, PACE));
+                step(right, goal.right, PACE), step(shrunk, goal.shrunk, goal.shrunk < shrunk ? GROW_PACE : PACE), step(riding, goal.riding, PACE),
+                step(low, goal.low, PACE));
     }
 
     /** Entre esta y la del tick siguiente. */
     public SusanooStance mix(SusanooStance next, float part) {
         return new SusanooStance(mix(crossed, next.crossed, part), mix(tucked, next.tucked, part), mix(left, next.left, part),
-                mix(right, next.right, part), mix(shrunk, next.shrunk, part), mix(riding, next.riding, part));
+                mix(right, next.right, part), mix(shrunk, next.shrunk, part), mix(riding, next.riding, part), mix(low, next.low, part));
     }
 
     private static float step(float now, float goal, float pace) {
