@@ -54,8 +54,8 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.COPIED_SIGN.get(),
                 CopiedSignParticle::provider); // DJT-360
-        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(SusanooMeshes.INSIDE_SHADER, DefaultVertexFormat.BLOCK,
-                SusanooMeshes::setInsideShader));
+        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(SusanooMeshes.SHADER, DefaultVertexFormat.BLOCK,
+                SusanooMeshes::setShader));
         WorldRenderEvents.AFTER_ENTITIES.register(context -> SusanooMeshes.drawAll()); // DJT-527
         // El dojutsu sobre la cara (F11/DJT-248), en los dos modelos de jugador: brazos anchos y finos.
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {

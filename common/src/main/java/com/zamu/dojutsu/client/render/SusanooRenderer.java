@@ -23,8 +23,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+import org.joml.Vector2f;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 /** Dibuja el Susanoo sobre quien lo lleva (DJT-524). <b>Solo cliente.</b> */
 final class SusanooRenderer {
@@ -35,27 +38,24 @@ final class SusanooRenderer {
     private static final float SKULL = 3.2F;
 
     /** Los hombros, lo que hay de ahi al codo, y lo que queda el centro de los dos tramos por debajo de donde se doblan. */
-    private static final float SHOULDER_SIDE = 1.28F;
-    private static final float SHOULDER_HEIGHT = 2.78F;
-    private static final float SHOULDER_BACK = 0.1F;
+    static final float SHOULDER_SIDE = 1.28F;
+    static final float SHOULDER_HEIGHT = 2.78F;
+    static final float SHOULDER_BACK = 0.1F;
     private static final float UPPER_ARM = 17.0F / 16.0F;
     private static final float ARM_CENTRE = 18.0F / 16.0F;
 
     /** Cuanto mas grandes son las llamas del esqueleto que las de las costillas. */
     private static final float SKELETON_FLAME_WIDTH = 0.45F;
     private static final float SKELETON_FLAME_HEIGHT = 0.5F;
+    private static final float LAYER_MORE = 0.06F;
 
     private static final float FLAME_BLOCKS = 32.0F;
     private static final int FLAMES_AT_ONCE = 8;
     private static final int FLAME_FRAMES = 4;
     private static final int FLAME_FRAME_TICKS = 3;
-    private static final int NO_FLAMES = -1;
 
     /** Media altura del esqueleto. */
     private static final float MIDDLE = 2.0F;
-
-    /** El borde por donde va apareciendo. */
-    private static final int LIT = 0xFFE27A;
 
     private static final float CROUCH = 0.2F;
 
@@ -84,7 +84,7 @@ final class SusanooRenderer {
     }
 
     /** Con el origen en los pies de {@code host}. */
-    void draw(JutsuVisual visual, LivingEntity host, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
+    void draw(JutsuVisual visual, LivingEntity host, float partialTick, PoseStack poseStack) {
         Minecraft minecraft = Minecraft.getInstance();
         boolean ownEyes = host == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson();
         if (!host.isAlive() || ownEyes && (host.isVisuallySwimming() || host.isFallFlying())) {
@@ -113,97 +113,103 @@ final class SusanooRenderer {
         float swing = 7.0F * speed * (1.0F - stance.crossed()) * Mth.cos(step);
         int flame = (int) (time / FLAME_FRAME_TICKS % FLAME_FRAMES);
         boolean burns = !ownEyes && hasFlames(visual, camera.getPosition());
-        if ((!ownEyes || SusanooMeshes.canDrawInside()) && grown >= 1.0F && gone <= 0.0F && (skeleton <= 0.0F || skeleton >= 1.0F)) {
-            drawFormed(visual, look, ownEyes, stance, skeleton > 0.0F, age, swing, burns ? flame : NO_FLAMES, FLAME_LEAN * speed, poseStack);
-            poseStack.popPose();
-            return;
-        }
-        Vector3f feet = poseStack.last().pose().transformPosition(new Vector3f());
-        Vector3f up = poseStack.last().pose().transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
         float consumed = SusanooReveal.front(gone, skeleton > 0.0F ? SusanooReveal.SKELETON_TOP : SusanooReveal.RIBS_TOP);
         float raised = SusanooReveal.front(skeleton, SusanooReveal.SKELETON_TOP);
+        boolean changes = grown < 1.0F || gone > 0.0F || skeleton > 0.0F && skeleton < 1.0F;
+        Vector4f heights = changes ? new Matrix4f(poseStack.last().pose()).invertAffine().getRow(1, new Vector4f()) : null;
+        Vector2f arms = new Vector2f(armSwing(0, age, swing), armSwing(1, age, swing)).mul(Mth.DEG_TO_RAD);
         // Al salir el esqueleto, las costillas se van por donde el va llegando.
-        SusanooBuffers bone = new SusanooBuffers(buffers, look.rgb(), LIT, 1.0F, SusanooReveal.front(grown, SusanooReveal.RIBS_TOP),
-                Math.max(consumed, raised), feet, up.div(up.lengthSquared()), ownEyes ? camera : null, ownEyes);
+        SusanooMeshes.Forming ribsFront = !changes ? null
+                : new SusanooMeshes.Forming(heights, arms, null, SusanooReveal.front(grown, SusanooReveal.RIBS_TOP), Math.max(consumed, raised));
+        SusanooMeshes.Forming skeletonFront = !changes ? null : new SusanooMeshes.Forming(heights, arms, null, raised, consumed);
         if (burns) {
             poseStack.pushPose();
             poseStack.mulPose(Axis.XP.rotationDegrees(-FLAME_LEAN * speed));
-            drawFlames(visual, look.stage(), skeleton, flame, poseStack,
-                    bone.between(skeleton > 0.0F ? Float.MAX_VALUE : bone.formed(), consumed).tinted(SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F)),
-                    gone > 0.0F ? gone : grown < 1.0F ? grown : skeleton);
+            if (changes) {
+                float formed = skeleton > 0.0F ? SusanooReveal.FAR : ribsFront.formed();
+                SusanooMeshes.FlameSize flameSize = flameSize(skeleton, gone > 0.0F ? gone : grown < 1.0F ? grown : skeleton);
+                addFlames("changing", look.stage() * FLAME_FRAMES + flame, look, new SusanooMeshes.Forming(heights, arms, flameSize, formed, consumed), poseStack,
+                        (pose, target) -> drawChangingFlames(visual, look.stage(), flame, pose, target));
+            } else {
+                addFlames("flames", look.stage() * FLAME_FRAMES + flame, look, null, poseStack,
+                        (pose, target) -> drawFlames(visual, look.stage(), skeleton, flame, pose, target));
+            }
             poseStack.popPose();
         }
-        if (skeleton < 1.0F) {
-            drawBones(ribs, 0, visual, look, poseStack, bone, FEET);
+        if (skeleton < 1.0F && Math.max(consumed, raised) < SusanooReveal.RIBS_TOP + SusanooReveal.SOFT) { // despues ya no queda ninguna
+            addPiece("ribs", look, ownEyes, ribsFront, poseStack, new Vector3f(0.0F, MIDDLE / 2.0F, 0.0F),
+                    (pose, target) -> drawBones(ribs, 0, visual, look, pose, target, FEET));
         }
         if (skeleton > 0.0F) {
-            drawSkeleton(visual, look, stance, age, swing, poseStack, bone.between(raised, consumed));
+            addSkeleton(visual, look, ownEyes, skeletonFront, stance, age, swing, poseStack);
         }
         poseStack.popPose();
     }
 
-    /** Ya formado, no cambia de aspecto: cada pieza sale de {@link SusanooMeshes}. */
-    private void drawFormed(JutsuVisual visual, SusanooLook look, boolean inside, SusanooStance stance, boolean isSkeleton, float age, float swing, int flame,
-            float flameLean, PoseStack poseStack) {
-        if (flame != NO_FLAMES) {
-            poseStack.pushPose();
-            poseStack.mulPose(Axis.XP.rotationDegrees(-flameLean));
-            SusanooMeshes.add(new SusanooMeshes.Piece("flames", look.stage() * FLAME_FRAMES + flame, look.rgb(), look.rim()), poseStack.last().pose(), SusanooMeshes.Kind.FLAME,
-                    new Vector3f(0.0F, MIDDLE, -SHOULDER_SIDE), (pose, target) -> drawFlames(visual, look.stage(), isSkeleton ? 1.0F : 0.0F, flame, pose,
-                            whole(look, target, false).tinted(SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F)), 0.0F));
-            poseStack.popPose();
-        }
-        if (!isSkeleton) {
-            addPiece("ribs", look, inside, poseStack, new Vector3f(0.0F, MIDDLE / 2.0F, 0.0F), (pose, target) -> drawBones(ribs, 0, visual, look, pose, whole(look, target, inside), FEET));
+    private void addSkeleton(JutsuVisual visual, SusanooLook look, boolean inside, SusanooMeshes.Forming forming, SusanooStance stance, float age, float swing,
+            PoseStack poseStack) {
+        if (forming != null && stance.isResting(true) && stance.isResting(false)) { // de una vez, y los brazos los balancea el sombreador
+            addPiece("skeleton", look, inside, forming, poseStack, new Vector3f(0.0F, MIDDLE, 0.0F), (pose, target) -> {
+                drawBody(visual, look, pose, target);
+                for (int side = 0; side < 2; side++) {
+                    pose.pushPose();
+                    moveToShoulder(side, 0.0F, pose);
+                    drawArm(visual, look, stance, side, pose, target.ofArm(side == 0 ? 1 : -1));
+                    pose.popPose();
+                }
+            });
             return;
         }
-        addPiece("body", look, inside, poseStack, new Vector3f(0.0F, MIDDLE, 0.0F), (pose, target) -> drawBody(visual, look, pose, whole(look, target, inside)));
+        addPiece("body", look, inside, forming, poseStack, new Vector3f(0.0F, MIDDLE, 0.0F), (pose, target) -> drawBody(visual, look, pose, target));
         for (int side = 0; side < 2; side++) {
-            int hand = 2 + 2 * side;
+            int which = side;
+            int hand = 2 + 2 * side; // fotograma del antebrazo y la mano
             poseStack.pushPose();
-            moveToShoulder(side, age, swing, poseStack);
+            moveToShoulder(side, armSwing(side, age, swing), poseStack);
             if (stance.isResting(side == 0)) { // lo normal: el brazo entero es una sola pieza
-                addPiece("resting" + side, look, inside, poseStack, new Vector3f(0.0F, -UPPER_ARM, 0.0F),
-                        (pose, target) -> drawArm(visual, look, stance, hand, pose, whole(look, target, inside)));
+                addPiece("resting" + side, look, inside, forming, poseStack, new Vector3f(0.0F, -UPPER_ARM, 0.0F),
+                        (pose, target) -> drawArm(visual, look, stance, which, pose, target));
             } else {
                 Vector3f middle = new Vector3f(0.0F, -UPPER_ARM / 2.0F, 0.0F);
-                bendArm(stance, side, poseStack, () -> addPiece("arm", look, inside, poseStack, new Vector3f(middle),
-                        (pose, target) -> drawBones(arm, 0, visual, look, pose, whole(look, target, inside), -ARM_CENTRE)), () -> addPiece("hand" + hand, look, inside, poseStack,
-                        new Vector3f(middle), (pose, target) -> drawBones(arm, hand, visual, look, pose, whole(look, target, inside), -ARM_CENTRE)));
+                bendArm(stance, side, poseStack, () -> addPiece("arm", look, inside, forming, poseStack, new Vector3f(middle),
+                        (pose, target) -> drawBones(arm, 0, visual, look, pose, target, -ARM_CENTRE)), () -> addPiece("hand" + hand, look, inside, forming, poseStack,
+                        new Vector3f(middle), (pose, target) -> drawBones(arm, hand, visual, look, pose, target, -ARM_CENTRE)));
             }
             poseStack.popPose();
         }
     }
 
-    private static void addPiece(String name, SusanooLook look, boolean inside, PoseStack poseStack, Vector3f centre, SusanooMeshes.Painter painter) {
+    /** Pinta la pieza ya con su color. */
+    private interface TintedPainter {
+        void paint(PoseStack poseStack, SusanooBuffers buffers);
+    }
+
+    private static void addPiece(String name, SusanooLook look, boolean inside, SusanooMeshes.Forming forming, PoseStack poseStack, Vector3f centre, TintedPainter painter) {
         SusanooMeshes.add(new SusanooMeshes.Piece(name, inside ? 1 : 0, look.rgb(), look.rim()), poseStack.last().pose(),
-                inside ? SusanooMeshes.Kind.INSIDE : SusanooMeshes.Kind.BONE, centre, painter);
+                inside ? SusanooMeshes.Kind.INSIDE : SusanooMeshes.Kind.BONE, forming, centre,
+                (pose, target) -> painter.paint(pose, new SusanooBuffers(target, look.rgb(), inside, 0, 0.0F)));
     }
 
-    private static SusanooBuffers whole(SusanooLook look, MultiBufferSource target, boolean inside) {
-        return new SusanooBuffers(target, look.rgb(), LIT, 1.0F, Float.MAX_VALUE, -Float.MAX_VALUE, new Vector3f(), new Vector3f(0.0F, 1.0F, 0.0F), null, inside);
+    private static void addFlames(String name, int variant, SusanooLook look, SusanooMeshes.Forming forming, PoseStack poseStack, TintedPainter painter) {
+        SusanooMeshes.add(new SusanooMeshes.Piece(name, variant, look.rgb(), look.rim()), poseStack.last().pose(), SusanooMeshes.Kind.FLAME, forming,
+                new Vector3f(0.0F, MIDDLE, -SHOULDER_SIDE),
+                (pose, target) -> painter.paint(pose, new SusanooBuffers(target, SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F), false, 0, 0.0F)));
     }
 
-    private void drawSkeleton(JutsuVisual visual, SusanooLook look, SusanooStance stance, float age, float swing, PoseStack poseStack, SusanooBuffers bone) {
-        for (int side = 0; side < 2; side++) {
-            poseStack.pushPose();
-            moveToShoulder(side, age, swing, poseStack);
-            drawArm(visual, look, stance, 2 + 2 * side, poseStack, bone);
-            poseStack.popPose();
-        }
-        drawBody(visual, look, poseStack, bone);
+    private void drawArm(JutsuVisual visual, SusanooLook look, SusanooStance stance, int side, PoseStack poseStack, SusanooBuffers bone) {
+        bendArm(stance, side, poseStack, () -> drawBones(arm, 0, visual, look, poseStack, bone, -ARM_CENTRE),
+                () -> drawBones(arm, 2 + 2 * side, visual, look, poseStack, bone, -ARM_CENTRE));
     }
 
-    private static void moveToShoulder(int side, float age, float swing, PoseStack poseStack) {
+    /** En grados. */
+    private static float armSwing(int side, float age, float swing) {
+        return 1.5F * Mth.sin(age * 0.09F + side) + (side == 0 ? swing : -swing);
+    }
+
+    private static void moveToShoulder(int side, float degrees, PoseStack poseStack) {
         int out = side == 0 ? 1 : -1;
         poseStack.translate(out * SHOULDER_SIDE, SHOULDER_HEIGHT, -SHOULDER_BACK);
-        poseStack.mulPose(Axis.XP.rotationDegrees(1.5F * Mth.sin(age * 0.09F + side) + out * swing));
-    }
-
-    /** @param hand fotograma del antebrazo y la mano: 2, el izquierdo; 4, el derecho */
-    private void drawArm(JutsuVisual visual, SusanooLook look, SusanooStance stance, int hand, PoseStack poseStack, SusanooBuffers bone) {
-        bendArm(stance, hand / 2 - 1, poseStack, () -> drawBones(arm, 0, visual, look, poseStack, bone, -ARM_CENTRE),
-                () -> drawBones(arm, hand, visual, look, poseStack, bone, -ARM_CENTRE));
+        poseStack.mulPose(Axis.XP.rotationDegrees(degrees));
     }
 
     /** Desde el hombro, coloca los dos tramos de un brazo y los dibuja, cada uno colgando de donde se dobla. */
@@ -247,32 +253,52 @@ final class SusanooRenderer {
         poseStack.popPose();
     }
 
-    /**
-     * Las llamas de la espalda: una capa hasta el esqueleto, y otra mas, algo girada y mayor, por cada etapa a partir de la 3. Mientras
-     * algo se forma o se consume hay ademas una llamarada a los pies.
-     *
-     * @param part que parte lleva hecha lo que este cambiando
-     */
-    private void drawFlames(JutsuVisual visual, int stage, float skeleton, int frame, PoseStack poseStack, SusanooBuffers fire, float part) {
-        float wide = 1.0F + SKELETON_FLAME_WIDTH * skeleton;
-        float tall = 1.0F + SKELETON_FLAME_HEIGHT * skeleton;
-        for (int layer = 0; layer <= Math.max(0, stage - SusanooLook.SKELETON); layer++) {
-            float more = layer * 0.06F * skeleton;
-            float turn = (layer % 2 == 0 ? -11.0F : 11.0F) * ((layer + 1) / 2);
-            drawFlame(visual, frame + layer, turn, wide + more, tall + more, poseStack, fire);
-        }
-        if (part > 0.0F && part < 1.0F) {
-            SusanooBuffers flare = fire.whole(Math.min(1.0F, part * 5.0F) * (1.0F - part) * 2.4F);
-            for (int side = 0; side < 2; side++) {
-                drawFlame(visual, frame + 2 * side + 1, 180.0F * side, wide * 1.05F, tall * (0.35F + 0.35F * part), poseStack, flare);
-            }
+    /** Las llamas de la espalda: una capa hasta el esqueleto, y otra mas, algo girada y mayor, por cada etapa a partir de la 3. */
+    private void drawFlames(JutsuVisual visual, int stage, float skeleton, int frame, PoseStack poseStack, SusanooBuffers fire) {
+        for (int layer = 0; layer < layers(stage); layer++) {
+            float more = layer * LAYER_MORE * skeleton;
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(layerTurn(layer)));
+            float wide = 1.0F + SKELETON_FLAME_WIDTH * skeleton + more;
+            poseStack.scale(wide, 1.0F + SKELETON_FLAME_HEIGHT * skeleton + more, wide);
+            drawFlame(visual, frame + layer, poseStack, fire);
+            poseStack.popPose();
         }
     }
 
-    private void drawFlame(JutsuVisual visual, int frame, float turn, float wide, float tall, PoseStack poseStack, SusanooBuffers fire) {
+    /** Mientras algo se forma o se consume, sin tamano: se lo da el sombreador. Hay ademas una llamarada a los pies. */
+    private void drawChangingFlames(JutsuVisual visual, int stage, int frame, PoseStack poseStack, SusanooBuffers fire) {
+        for (int layer = 0; layer < layers(stage); layer++) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(layerTurn(layer)));
+            drawFlame(visual, frame + layer, poseStack, fire.ofLayer(SusanooBuffers.layer(layer)));
+            poseStack.popPose();
+        }
+        for (int side = 0; side < 2; side++) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F * side));
+            drawFlame(visual, frame + 2 * side + 1, poseStack, fire.ofLayer(SusanooBuffers.FLARE));
+            poseStack.popPose();
+        }
+    }
+
+    /** @param part que parte lleva hecha lo que este cambiando */
+    private static SusanooMeshes.FlameSize flameSize(float skeleton, float part) {
+        float wide = 1.0F + SKELETON_FLAME_WIDTH * skeleton;
+        float tall = 1.0F + SKELETON_FLAME_HEIGHT * skeleton;
+        return new SusanooMeshes.FlameSize(wide, tall, LAYER_MORE * skeleton, wide * 1.05F, tall * (0.35F + 0.35F * part), Math.min(1.0F, part * 5.0F) * (1.0F - part) * 2.4F);
+    }
+
+    private static int layers(int stage) {
+        return Math.max(0, stage - SusanooLook.SKELETON) + 1;
+    }
+
+    private static float layerTurn(int layer) {
+        return (layer % 2 == 0 ? -11.0F : 11.0F) * ((layer + 1) / 2);
+    }
+
+    private void drawFlame(JutsuVisual visual, int frame, PoseStack poseStack, SusanooBuffers fire) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(turn));
-        poseStack.scale(wide, tall, wide);
         poseStack.translate(0.0F, FEET, 0.0F);
         draw(frames.frame(flames, frame % FLAME_FRAMES), visual, poseStack, fire);
         poseStack.popPose();

@@ -1,5 +1,7 @@
 package com.zamu.dojutsu.client.render;
 
+import com.mojang.blaze3d.shaders.AbstractUniform;
+import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -24,11 +26,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 import org.joml.Matrix4f;
+import org.joml.Vector2f;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 /**
- * Las piezas del Susanoo ya formado, guardadas en la tarjeta grafica (DJT-527). Cada una se pinta una vez por color y lado desde el
+ * Las piezas del Susanoo, guardadas en la tarjeta grafica (DJT-527). Cada una se pinta una vez por color y lado desde el
  * que se mira; luego, en cada cuadro, solo se dice donde va. Recalcular cada cara costaba con diez a la vez mas de cinco milisegundos.
+ * Por donde va al formarse o consumirse lo calcula el sombreador (DJT-528).
  *
  * <p>Se apuntan mientras se dibujan las criaturas y se pintan todas juntas al acabar ({@link #drawAll}): si no, taparian a quien va
  * dentro. <b>Solo cliente.</b>
@@ -44,10 +49,18 @@ public final class SusanooMeshes {
 
     private static final Map<Piece, VertexBuffer[]> MESHES = new HashMap<>();
     private static final List<Shot> SHOTS = new ArrayList<>();
-    private static ShaderInstance insideShader;
+    private static ShaderInstance ownShader;
+    private static AbstractUniform upward;
+    private static AbstractUniform front;
+    private static AbstractUniform arms;
+    private static AbstractUniform flames;
+    private static AbstractUniform flare;
 
     /** En {@code shaders/core}. */
-    public static final ResourceLocation INSIDE_SHADER = DojutsuMod.id("susanoo_inside");
+    public static final ResourceLocation SHADER = DojutsuMod.id("susanoo");
+
+    /** El borde por donde va apareciendo. */
+    private static final Vector3f LIT = new Vector3f(1.0F, 226.0F / 255.0F, 122.0F / 255.0F);
 
     private SusanooMeshes() {
     }
@@ -69,16 +82,40 @@ public final class SusanooMeshes {
     record Piece(String name, int variant, int rgb, int rim) {
     }
 
-    private record Shot(Piece piece, Matrix4f pose, Kind kind, float distance, Painter painter) {
+    /**
+     * Por donde va lo que se esta formando o consumiendo.
+     *
+     * @param heights  da la altura de un punto del mundo sobre los pies de quien lo lleva, con el tamano del Susanoo
+     * @param arms     lo que se balancean el brazo izquierdo y el derecho, en radianes, en las piezas que los llevan puestos
+     * @param flames   lo que miden las llamas, o {@code null} en lo demas
+     * @param formed   hasta que altura se ha formado
+     * @param consumed hasta que altura se ha consumido
+     */
+    record Forming(Vector4f heights, Vector2f arms, FlameSize flames, float formed, float consumed) {
+    }
+
+    /**
+     * @param more       lo que crece cada capa
+     * @param flareForce cuanto se nota la llamarada de los pies
+     */
+    record FlameSize(float wide, float tall, float more, float flareWide, float flareTall, float flareForce) {
+    }
+
+    /** @param forming {@code null} si ya esta formado */
+    private record Shot(Piece piece, Matrix4f pose, Kind kind, Forming forming, float distance, Painter painter) {
+        private boolean needsOwnShader() {
+            return kind == Kind.INSIDE || forming != null;
+        }
     }
 
     /**
      * Apunta una pieza para este cuadro.
      *
-     * @param centre por donde cae la pieza, para ordenarlas de lejos a cerca
+     * @param forming por donde va, o {@code null} si ya esta formada
+     * @param centre  por donde cae la pieza, para ordenarlas de lejos a cerca
      */
-    static void add(Piece piece, Matrix4f pose, Kind kind, Vector3f centre, Painter painter) {
-        SHOTS.add(new Shot(piece, new Matrix4f(pose), kind, pose.transformPosition(centre).lengthSquared(), painter));
+    static void add(Piece piece, Matrix4f pose, Kind kind, Forming forming, Vector3f centre, Painter painter) {
+        SHOTS.add(new Shot(piece, new Matrix4f(pose), kind, forming, pose.transformPosition(centre).lengthSquared(), painter));
     }
 
     /** Lo llama cada loader al acabar de dibujar las criaturas. */
@@ -100,22 +137,29 @@ public final class SusanooMeshes {
         RenderSystem.enableCull();
         ShaderInstance shader = null;
         boolean isShared = false;
+        Matrix4f fromView = new Matrix4f(view).invert();
+        Forming last = null;
         Matrix4f place = new Matrix4f();
         for (int i = 0; i < SHOTS.size(); i++) {
             Shot shot = SHOTS.get(i);
             // Los dos van sin luces ni sombras, pero con niebla.
-            ShaderInstance needed = shot.kind == Kind.INSIDE ? insideShader : GameRenderer.getRendertypeBeaconBeamShader();
+            ShaderInstance needed = shot.needsOwnShader() ? ownShader : GameRenderer.getRendertypeBeaconBeamShader();
             if (needed != shader) {
                 if (isShared) {
                     shader.clear();
                 }
                 shader = needed;
+                last = null;
                 isShared = begin(needed, view);
             }
             RenderSystem.depthMask(shot.kind == Kind.BONE);
             VertexBuffer mesh = meshes.get(i);
             mesh.bind();
             view.mul(shot.pose, place);
+            if (shot.needsOwnShader()) {
+                setForming(shot, fromView, last, isShared);
+                last = shot.forming;
+            }
             if (isShared) { // preparar el sombreador en cada pieza cuesta mas que dibujarla: solo cambia donde va
                 shader.MODEL_VIEW_MATRIX.set(place);
                 shader.MODEL_VIEW_MATRIX.upload();
@@ -133,6 +177,40 @@ public final class SusanooMeshes {
         SHOTS.clear();
     }
 
+    /** @param last el de la pieza anterior: lo que no cambia de una a otra no se vuelve a mandar */
+    private static void setForming(Shot shot, Matrix4f fromView, Forming last, boolean isInUse) {
+        Forming forming = shot.forming;
+        float inside = shot.kind == Kind.INSIDE ? 1.0F : 0.0F;
+        if (forming == null) {
+            front.set(SusanooReveal.FAR, -SusanooReveal.FAR, inside);
+            send(front, isInUse);
+            return;
+        }
+        if (last == null || last.heights != forming.heights) { // otro Susanoo
+            upward.set(new Vector4f(forming.heights).mulTranspose(fromView));
+            arms.set(forming.arms.x, forming.arms.y);
+            send(upward, isInUse);
+            send(arms, isInUse);
+        }
+        if (last != forming) {
+            front.set(forming.formed, forming.consumed, inside);
+            send(front, isInUse);
+            if (forming.flames != null) {
+                flames.set(forming.flames.wide, forming.flames.tall, forming.flames.more);
+                flare.set(forming.flames.flareWide, forming.flames.flareTall, forming.flames.flareForce);
+                send(flames, isInUse);
+                send(flare, isInUse);
+            }
+        }
+    }
+
+    /** Si el sombreador aun no esta puesto, se mandan todos al ponerlo. */
+    private static void send(AbstractUniform value, boolean isInUse) {
+        if (isInUse && value instanceof Uniform known) {
+            known.upload();
+        }
+    }
+
     /** Deja el sombreador listo para todas las piezas seguidas que lo usen; falso si hay que prepararlo en cada una. */
     private static boolean begin(ShaderInstance shader, Matrix4f view) {
         RenderSystem.setShader(() -> shader);
@@ -145,15 +223,18 @@ public final class SusanooMeshes {
     }
 
     /** Lo da cada loader al cargar los recursos. */
-    public static void setInsideShader(ShaderInstance shader) {
+    public static void setShader(ShaderInstance shader) {
         shader.safeGetUniform("Clear").set(SusanooReveal.CLEAR_DEGREES, SusanooReveal.SHOWN_DEGREES, SusanooReveal.LOW_FROM_DEGREES, SusanooReveal.LOW_TO_DEGREES);
         shader.safeGetUniform("Strength").set(SusanooReveal.OWN, SusanooReveal.OWN_LOW);
-        insideShader = shader;
-    }
-
-    /** Si no se pudo cargar, el propio se calcula cara a cara, que cuesta mas. */
-    static boolean canDrawInside() {
-        return insideShader != null;
+        shader.safeGetUniform("Edge").set(SusanooReveal.SOFT, SusanooReveal.GLOW);
+        shader.safeGetUniform("Lit").set(LIT);
+        shader.safeGetUniform("Shoulder").set(SusanooRenderer.SHOULDER_SIDE, SusanooRenderer.SHOULDER_HEIGHT, -SusanooRenderer.SHOULDER_BACK);
+        upward = shader.safeGetUniform("Upward");
+        front = shader.safeGetUniform("Front");
+        arms = shader.safeGetUniform("Arms");
+        flames = shader.safeGetUniform("Flames");
+        flare = shader.safeGetUniform("Flare");
+        ownShader = shader;
     }
 
     /** Al recargar los recursos cambian los modelos y las texturas. */

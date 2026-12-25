@@ -1,37 +1,26 @@
 package com.zamu.dojutsu.client.render;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.zamu.dojutsu.domain.susanoo.SusanooPalette;
-import com.zamu.dojutsu.domain.susanoo.SusanooReveal;
-import java.util.stream.Stream;
-import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.world.inventory.InventoryMenu;
-import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.joml.Vector4f;
 
 /**
- * Tine una pieza gris del Susanoo y decide, esquina a esquina, cuanto se nota (DJT-524). Las posiciones llegan ya respecto de la
- * camara. Ninguna cara se sombrea, como en {@link UnshadedBuffers}.
+ * Tine una pieza gris del Susanoo al guardarla en {@link SusanooMeshes} (DJT-524). Cuanto se nota cada punto lo pone luego el
+ * sombreador. Ninguna cara se sombrea, como en {@link UnshadedBuffers}.
  *
- * @param lit      color del borde por donde se forma o se consume
- * @param formed   hasta que altura se ha formado
- * @param consumed hasta que altura se ha consumido
- * @param feet     los pies de quien lo lleva
- * @param up       hacia su cabeza; medido con el, un bloque de su altura vale 1
- * @param own      la camara, si lo mira desde dentro y hay que contar con ella aqui, o {@code null}
- * @param inside   si se mira desde dentro; sin {@code own}, la transparencia la pone el sombreador de {@link SusanooMeshes}
+ * @param arm    1 si es del brazo izquierdo y lo balancea el sombreador, -1 si es del derecho y 0 si no es de ninguno
+ * @param layer  si es de las llamas, la marca de su capa para el sombreador: {@link #layer} o {@link #FLARE}; si no, 0
+ * @param inside si se mira desde dentro: entonces cada cara va en trozos, porque el sombreador calcula por esquinas
  */
-record SusanooBuffers(MultiBufferSource buffers, int rgb, int lit, float strength, float formed, float consumed, Vector3f feet, Vector3f up, Camera own, boolean inside)
-        implements MultiBufferSource {
+record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, int arm, float layer) implements MultiBufferSource {
 
-    /** Desde dentro, cada cara se parte en trozos de esto, en bloques: borrandola solo por sus esquinas se notarian los cantos. */
+    /** La llamarada de los pies. */
+    static final float FLARE = -1.0F;
+
+    /** Lo que mide cada trozo desde dentro, en bloques: borrando la cara solo por sus esquinas se notarian los cantos. */
     private static final float OWN_PIECE = 0.13F;
     private static final int OWN_PARTS = 8;
-    private static final int ROW = OWN_PARTS + 1;
 
     /** Las caras menores que esto son los topes de las piezas: desde dentro se verian como un recuadro mas oscuro. */
     private static final float OWN_CAP = 0.24F;
@@ -40,43 +29,30 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, int lit, float strengt
     private static final float OWN_FADE = 0.13F;
 
     SusanooBuffers tinted(int colour) {
-        return new SusanooBuffers(buffers, colour, lit, strength, formed, consumed, feet, up, own, inside);
+        return new SusanooBuffers(buffers, colour, inside, arm, layer);
     }
 
-    SusanooBuffers between(float newFormed, float newConsumed) {
-        return new SusanooBuffers(buffers, rgb, lit, strength, newFormed, newConsumed, feet, up, own, inside);
+    SusanooBuffers ofArm(int which) {
+        return new SusanooBuffers(buffers, rgb, inside, which, layer);
     }
 
-    /** Sin formarse ni consumirse: todo a la vez, con esa fuerza. */
-    SusanooBuffers whole(float force) {
-        return new SusanooBuffers(buffers, rgb, lit, force, Float.MAX_VALUE, -Float.MAX_VALUE, feet, up, own, inside);
+    SusanooBuffers ofLayer(float mark) {
+        return new SusanooBuffers(buffers, rgb, inside, arm, mark);
+    }
+
+    static float layer(int which) {
+        return (which + 1) / 8.0F;
     }
 
     @Override
     public VertexConsumer getBuffer(RenderType type) {
-        // Desde dentro es muy tenue, y el dibujo normal no pinta lo que baja del 10 %: se cortaria de golpe. El del faro si.
-        return new Tinted(buffers.getBuffer(!inside ? type : RenderType.beaconBeam(InventoryMenu.BLOCK_ATLAS, true)));
-    }
-
-    private float fromInside(float x, float y, float z) {
-        if (own == null) {
-            return 1.0F;
-        }
-        Vector3f look = own.getLookVector();
-        Vector3f top = own.getUpVector();
-        float ahead = x * look.x + y * look.y + z * look.z;
-        float high = x * top.x + y * top.y + z * top.z;
-        float away = Math.max(1.0E-3F, (float) Math.sqrt(x * x + y * y + z * z));
-        float degrees = (float) Math.toDegrees(Math.acos(Math.clamp(ahead / away, -1.0F, 1.0F)));
-        return SusanooReveal.own(degrees, (float) Math.toDegrees(Math.atan2(-high, Math.max(1.0E-3F, ahead))));
+        return new Tinted(buffers.getBuffer(type));
     }
 
     private final class Tinted implements VertexConsumer {
 
         private final VertexConsumer target;
         private final Corner[] corners = {new Corner(), new Corner(), new Corner(), new Corner()};
-        private final Point[] points = Stream.generate(Point::new).limit(ROW * ROW).toArray(Point[]::new);
-        private final Matrix4f screen = new Matrix4f(RenderSystem.getProjectionMatrix()).mul(RenderSystem.getModelViewMatrix());
         private int filled;
 
         private Tinted(VertexConsumer target) {
@@ -118,32 +94,24 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, int lit, float strengt
         public VertexConsumer setNormal(float x, float y, float z) {
             if (++filled == 4) {
                 filled = 0;
+                float across = corners[0].at.distance(corners[3].at);
+                float along = corners[0].at.distance(corners[1].at);
                 if (!inside) {
-                    face(1, 1);
-                } else if (isSeen()) {
-                    face(parts(corners[0].at.distance(corners[3].at)), parts(corners[0].at.distance(corners[1].at)));
+                    face(1, 1, across, along);
+                } else if (across >= OWN_CAP || along >= OWN_CAP) {
+                    face(parts(across), parts(along), across, along);
                 }
             }
             return this;
         }
 
-        /** Cada punto se calcula una vez, aunque lo compartan cuatro trozos; los trozos que no se notan nada no se mandan (DJT-527). */
-        private void face(int across, int along) {
-            for (int i = 0; i <= across; i++) {
-                for (int j = 0; j <= along; j++) {
-                    work(points[i * ROW + j], (float) i / across, (float) j / along);
-                }
-            }
-            for (int i = 0; i < across; i++) {
-                for (int j = 0; j < along; j++) {
-                    int at = i * ROW + j;
-                    if (inside && points[at].alpha + points[at + 1].alpha + points[at + ROW + 1].alpha + points[at + ROW].alpha == 0) {
-                        continue;
-                    }
-                    emit(points[at]);
-                    emit(points[at + 1]);
-                    emit(points[at + ROW + 1]);
-                    emit(points[at + ROW]);
+        private void face(int rows, int columns, float across, float along) {
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < columns; j++) {
+                    emit((float) i / rows, (float) j / columns, across, along);
+                    emit((float) i / rows, (float) (j + 1) / columns, across, along);
+                    emit((float) (i + 1) / rows, (float) (j + 1) / columns, across, along);
+                    emit((float) (i + 1) / rows, (float) j / columns, across, along);
                 }
             }
         }
@@ -152,44 +120,16 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, int lit, float strengt
             return Math.clamp((int) Math.ceil(length / OWN_PIECE), 1, OWN_PARTS);
         }
 
-        /** Desde dentro: que no sea un tope, ni este de espaldas, ni quede toda detras de la camara. */
-        private boolean isSeen() {
-            if (corners[0].at.distance(corners[1].at) < OWN_CAP && corners[0].at.distance(corners[3].at) < OWN_CAP) {
-                return false;
-            }
-            if (own == null) {
-                return true;
-            }
-            Vector3f normal = new Vector3f(corners[1].at).sub(corners[0].at).cross(new Vector3f(corners[2].at).sub(corners[0].at));
-            boolean ahead = false;
-            for (Corner corner : corners) {
-                ahead |= corner.at.dot(own.getLookVector()) > 0.0F;
-            }
-            return ahead && normal.dot(corners[0].at) < 0.0F && isOnScreen();
-        }
-
-        /** Falso solo si las cuatro esquinas se salen por el mismo lado: casi todo lo de dentro queda a la espalda o a los lados. */
-        private boolean isOnScreen() {
-            int outside = 0b1111;
-            for (Corner corner : corners) {
-                Vector4f at = screen.transform(new Vector4f(corner.at, 1.0F));
-                outside &= (at.x < -at.w ? 1 : 0) | (at.x > at.w ? 2 : 0) | (at.y < -at.w ? 4 : 0) | (at.y > at.w ? 8 : 0);
-            }
-            return outside == 0;
-        }
-
-        private float fromEnds(float s, float t) {
+        private float fromEnds(float s, float t, float across, float along) {
             if (!inside) {
                 return 1.0F;
             }
-            float across = corners[0].at.distance(corners[3].at);
-            float along = corners[0].at.distance(corners[1].at);
             float part = across > along ? s : t;
             return Math.min(1.0F, Math.min(part, 1.0F - part) * Math.max(across, along) / OWN_FADE);
         }
 
         /** Un punto de la cara: {@code s} va de la primera esquina a la cuarta y {@code t} de la primera a la segunda. */
-        private void work(Point point, float s, float t) {
+        private void emit(float s, float t, float across, float along) {
             float x = 0.0F;
             float y = 0.0F;
             float z = 0.0F;
@@ -203,32 +143,10 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, int lit, float strengt
                 u += corners[i].u * weight;
                 v += corners[i].v * weight;
             }
-            float height = (x - feet.x) * up.x + (y - feet.y) * up.y + (z - feet.z) * up.z;
-            float alpha = strength * SusanooReveal.shown(height, formed, consumed) * fromInside(x, y, z) * fromEnds(s, t);
-            point.x = x;
-            point.y = y;
-            point.z = z;
-            point.u = u;
-            point.v = v;
-            point.alpha = Math.min(255, Math.round(255.0F * alpha));
-            point.colour = SusanooPalette.mix(rgb, lit, SusanooReveal.glow(height, formed, consumed));
+            target.addVertex(x, y, z).setColor(rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF, Math.round(255.0F * fromEnds(s, t, across, along)))
+                    .setUv(u, v).setUv1(corners[0].overlay & 0xFFFF, corners[0].overlay >>> 16)
+                    .setUv2(corners[0].light & 0xFFFF, corners[0].light >>> 16).setNormal(arm, 1.0F, layer);
         }
-
-        private void emit(Point point) {
-            target.addVertex(point.x, point.y, point.z).setColor(point.colour >> 16 & 0xFF, point.colour >> 8 & 0xFF, point.colour & 0xFF, point.alpha)
-                    .setUv(point.u, point.v).setUv1(corners[0].overlay & 0xFFFF, corners[0].overlay >>> 16)
-                    .setUv2(corners[0].light & 0xFFFF, corners[0].light >>> 16).setNormal(0.0F, 1.0F, 0.0F);
-        }
-    }
-
-    private static final class Point {
-        private float x;
-        private float y;
-        private float z;
-        private float u;
-        private float v;
-        private int colour;
-        private int alpha;
     }
 
     private static final class Corner {

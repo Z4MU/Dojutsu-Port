@@ -9166,3 +9166,32 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
 - **Visto de paso:** en Fabric, con camara fija, el jugador se puede quedar hundido en el suelo al rehacerlo la prueba; ya pasaba en DJT-525.
 - **Pruebas:** 1363, 0 fallos; repetidas en los dos loaders las escenas de DJT-525 y DJT-526 que toca el cambio.
+
+## Susanoo · DJT-528 — Formarse y consumirse en la tarjeta grafica
+
+- **Que costaba:** mientras se formaba, cada cara se recalculaba en cada cuadro. Diez esqueletos a la vez quitaban el 91 % de los fotogramas.
+- **`shaders/core/susanoo`** (sustituye a `susanoo_inside`): calcula en la tarjeta por donde va el borde y su brillo, el vaiven de los brazos,
+  el tamano de las llamas y lo que se ve desde dentro. `SusanooReveal` sigue dando los numeros. Las piezas guardadas llevan en la normal, que
+  no se usa porque no hay luces, de que brazo o de que capa de llamas son.
+- **Menos piezas al formarse:** cuerpo y brazos van en una, y todas las llamas en otra. Lo comun se manda una vez por Susanoo. Ya formado no
+  cambia nada.
+- **Quitado:** el calculo cara a cara de `SusanooBuffers`, y con el la salida de emergencia si no cargara el sombreador: entonces Minecraft
+  ya no acaba de cargar los recursos.
+- **Medidas** (`tools/pruebas/djt528.py`, volviendo a formarse sin parar; antes, 2 rondas; despues, 4; entre parentesis, ms por fotograma):
+
+| Caso | NeoForge antes | NeoForge despues | Fabric antes | Fabric despues |
+|---|---|---|---|---|
+| Sin ellos | 1144.6 (0.874) | 1172.8 (0.853) | 1115.6 (0.896) | 1219.1 (0.820) |
+| Diez, costillas | 363.6 (2.750) -68.2 % | 1070.8 (0.934) -8.7 % | 387.4 (2.581) -65.3 % | 1145.6 (0.873) -6.0 % |
+| Diez, esqueleto | 103.6 (9.656) -91.0 % | 1066.6 (0.938) -9.1 % | 115.1 (8.686) -89.7 % | 1134.3 (0.882) -7.0 % |
+| Diez, etapa 6 | 103.0 (9.709) -91.0 % | 1057.5 (0.946) -9.8 % | 116.3 (8.598) -89.6 % | 1111.5 (0.900) -8.8 % |
+| Propio, costillas | -5.6 % | +4.1 % | +2.4 % | +0.2 % |
+| Propio, esqueleto | -21.8 % | -1.6 % | -15.9 % | +0.0 % |
+
+- **Ruido:** dos pasadas iguales se separan uno o dos puntos, asi que la etapa 6 en NeoForge queda pegada al limite del 10 %.
+- **Aspecto:** a medias, por fuera y desde dentro, comparado con lo anterior en NeoForge. Por fuera, a ojo, porque las llamas no caen en el
+  mismo fotograma. Desde dentro, menos de 100 puntos distintos de 921600 al formarse, y hasta 431 al consumirse.
+- **Tambien visto:** subir antes de que acaben las costillas y apagar a medias, en los dos loaders; dos jugadores formandose a la vez, en los dos.
+- **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
+- **Visto de paso:** en Fabric, con camara fija, no sale el propio jugador; pasa tambien sin Susanoo y en pasadas anteriores.
+- **Pruebas:** 1362, 0 fallos. Una menos: dos comprobaban cuentas que ahora hace el sombreador, y hay una nueva.

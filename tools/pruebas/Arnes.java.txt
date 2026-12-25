@@ -412,6 +412,10 @@ public final class ArnesDePruebas {
             if (p != null && comando.startsWith("SITIO")) { sitio(server, p, comando); return; }
             if (p != null && comando.startsWith("MARCA ")) { marca(p, comando.split(" ")); return; }
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
+            if (p != null && comando.equals("FORMAR")) { // todos los Susanoos vuelven a empezar a formarse
+                for (var e : p.serverLevel().getAllEntities()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual v && v.isSusanoo()) {
+                    var l = v.susanooLook(); v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), l.stage(), p.serverLevel().getGameTime())); } }
+                return; }
             if (p != null && comando.startsWith("SUSANOOS ")) { susanoos(p, comando.split(" ")); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }
             if (comando.equals("ECHAR")) { server.getPlayerList().getPlayerByName("Testigo").connection.disconnect(

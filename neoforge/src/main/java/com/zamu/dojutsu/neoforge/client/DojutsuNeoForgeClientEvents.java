@@ -69,8 +69,8 @@ public final class DojutsuNeoForgeClientEvents {
 
     @SubscribeEvent
     static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
-        event.registerShader(new ShaderInstance(event.getResourceProvider(), SusanooMeshes.INSIDE_SHADER, DefaultVertexFormat.BLOCK),
-                SusanooMeshes::setInsideShader); // DJT-527
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), SusanooMeshes.SHADER, DefaultVertexFormat.BLOCK),
+                SusanooMeshes::setShader); // DJT-527
     }
 
     @SubscribeEvent

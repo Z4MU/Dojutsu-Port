@@ -552,7 +552,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅; DJT-527 (rendimiento) ✅. Primera parte terminada. Segunda parte, tanda A: propuesta más abajo, sin aprobar
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅; DJT-527 (rendimiento) ✅. Primera parte terminada. DJT-528 (formarse y consumirse en la tarjeta gráfica) ✅. Segunda parte, tanda A: tamaños y movimientos aprobados; el diseño se rehace con guerreros originales
 
 #### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 
@@ -1354,3 +1354,5 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Chat de habilidades oculares | M12 | DJT-527: el Susanoo ya formado se guarda en la tarjeta gráfica, sin cambiar lo que se ve. Diez esqueletos a la vez: de -87 % a -8 % de fotogramas por segundo en NeoForge y de -85 % a -8 % en Fabric. El propio, en primera persona: de -43 % y -41 % a menos de un 2 %. Límites comprobados: llamas hasta 32 bloques y en los ocho más cercanos; nada a más de 96 |
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos de los movimientos, las fotos de los diez y los números: «si lo apruebo continua». Cierra DJT-526 y DJT-527, y con ellos la primera parte del Susanoo |
 | 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta de la segunda parte, tanda A: humanoide y armadura de Itachi y Sasuke. Sin aprobar |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | «apruebo»: arreglar primero el tirón al formarse y rehacer después los bocetos con guerreros originales basados en la mitología japonesa, con esos tamaños y movimientos |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-528: diez formándose a la vez pasan de -91 % a -9,8 % en el peor caso (etapa 6, NeoForge) |

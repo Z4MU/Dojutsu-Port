@@ -74,7 +74,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             if (host != null && !host.isSpectator()) {
                 poseStack.pushPose();
                 moveToHost(visual, host, partialTick, poseStack);
-                susanoo.draw(visual, host, partialTick, poseStack, buffers);
+                susanoo.draw(visual, host, partialTick, poseStack);
                 poseStack.popPose();
             }
             return;

@@ -59,6 +59,15 @@ escena("tiempo", pulsa(8, 28, 60), [27, 30, 33, 36, 39, 42, 45, 49, 61, 63, 65, 
 for etapa in (1, 2):
     for nombre, pitch, hora in (("recto", 0, "day"), ("abajo", 45, "day"), ("arriba", -40, "day"), ("noche", 0, "midnight")):
         escena("dentro%d_%s" % (etapa, nombre), pulsa(*(4, 8)[:etapa]), [44], pitch=pitch, hora=hora, nivel=etapa)
+# --- a mitad de formarse, de subir y de consumirse (DJT-528)
+MEDIAS = [11, 13, 16, 27, 31, 35, 39, 42, 62, 64, 67]
+for ojo in ("itachi", "sasuke"):
+    escena("medias_fuera_" + ojo, pulsa(8, 25, 60), MEDIAS, ojo=ojo, vista=DIAGONAL)
+escena("medias_dentro", pulsa(8, 25, 60), MEDIAS)
+escena("medias_sube_antes", pulsa(8, 13), [12, 14, 18, 24, 40], vista=DIAGONAL) # sube sin que hayan acabado las costillas
+escena("medias_apaga_costillas", pulsa(8, 13), [12, 14, 17, 26], vista=DIAGONAL, nivel=1)
+escena("medias_apaga_esqueleto", pulsa(8, 25, 33), [32, 34, 37, 46], vista=DIAGONAL)
+escena("medias_apaga_dentro", pulsa(8, 25, 33), [32, 34, 37, 46])
 # --- que hace
 escena("mide_subir", pulsa(10) + ["@15 " + UNO] + pulsa(20) + ["@30 " + UNO, "@30 execute if entity @s[nbt={active_effects:[{id:'minecraft:resistance'}]}]"]
        + pulsa(50) + ["@55 " + UNO, "@66 " + NINGUNO, "@66 execute unless entity @s[nbt={active_effects:[{id:'minecraft:resistance'}]}]"], [48, 67], vista=DIAGONAL)
@@ -81,6 +90,7 @@ escena("andando_dentro", SUBE, list(range(6, 124)))
 # --- dos jugadores: cada uno ve el del otro, y quien entra despues, tambien
 OTRO = ["execute in overworld run tp Testigo 120.5 200 15.5 180 0", testigo("dojutsudojutsu deactivate"), "effect clear Testigo"]
 escena("dos_se_ven", OTRO + listo("madara", 2, testigo) + pulsa(4, 8) + pulsa(6, 10, quien=testigo), [50], pitch=-4)
+escena("dos_medias", OTRO + listo("sasuke", 2, testigo) + pulsa(8, 25, 60) + pulsa(8, 25, 60, quien=testigo), [12, 31, 38, 50, 64], pitch=-4)
 escena("agachado_dos_entra_tarde", OTRO + listo("madara", 1, testigo) + pulsa(4, 8) + pulsa(6, quien=testigo) + ["@30 ECHAR", "@36 execute store result score @s q run list"],
        [28, 40, 240], pitch=-4)
 
