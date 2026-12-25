@@ -1,0 +1,333 @@
+{
+ "libres": [
+  "ice/frozen_waste",
+  "ice/ice_spear"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "lado",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@36 ESTADO fin",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "primera",
+   "vista": "primera",
+   "fotos": [
+    10,
+    12,
+    14,
+    17,
+    20,
+    23,
+    25,
+    27,
+    29,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "frente",
+   "vista": "camara:0.5,201.6,9.5,180,15",
+   "fotos": [
+    12,
+    16,
+    20,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "diagonal",
+   "vista": "camara:-3,206,0,-50,45",
+   "fotos": [
+    14,
+    20,
+    23,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 -45 0",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "escalones",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    14,
+    20,
+    23,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -3 200 3 3 200 9 stone",
+    "fill -3 201 5 3 201 9 stone",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "precipicio",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    16,
+    20,
+    23,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -12 196 4 12 199 24 air",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "agua",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    16,
+    20,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -3 199 4 3 199 8 water",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "techo",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    16,
+    20,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -1 202 -1 1 202 9 stone",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "cofre",
+   "vista": "camara:-4.5,204.5,-2,-40,35",
+   "fotos": [
+    16,
+    20,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "setblock 0 200 3 chest",
+    "setblock 0 199 5 chest",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "vaca",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    14,
+    18,
+    22,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon cow 0.5 200 4.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@36 ESTADO vaca",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "muro",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    16,
+    20,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -4 200 4 4 204 4 stone_bricks",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    16,
+    20,
+    23,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set midnight",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "noche_primera",
+   "vista": "primera",
+   "fotos": [
+    16,
+    23,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "lanza",
+   "vista": "camara:8,202.5,6.5,90,0",
+   "fotos": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  }
+ ]
+}

@@ -8916,6 +8916,76 @@ arrastra tambien a quien la lanza. El rayo de Beams no hace dano a su propio due
 Pruebas de DJT-394 a DJT-399: `djt394_dos`, con dos jugadores, en NeoForge y en Fabric. Medido tick a tick: una entrada y una salida, sin
 parpadeo. Con sombreadores de otros mods (Iris) no se ha probado.
 
+## 2026-12-24 · DJT-406 — Las esperas de los jutsus restantes, como en el datapack
+
+- **Qué:** 60 de los 89 jutsus de `JUTSUS_RESTANTES.md` cambian su espera por la del datapack. Lo aprobó el usuario.
+- **Test:** `DatapackCooldownTest` compara los 89 con `esperas_datapack.csv`, que dice de qué línea sale cada número.
+- **Doce no se tocan**, con el motivo en la tabla: los cinco de kenjutsu (dos esperas, según se acierte), Sword of
+  Nunoboko (es un arma), Four Symbols Seal (depende de si sella), Mystical Palm (5 ticks, con otra cura),
+  Multiple Falling Suns (100 escritos, 180 reales) y las tres olas cuyo vuelo pisa la espera (200 escritos, 20 a 100
+  reales). Si uno pasa a coincidir, el test pide quitar su nota.
+
+## 2026-12-24 · DJT-401 — Ice Rock Dome es una cupula
+
+Era un muro que ponia hielo en la cabeza de quien lanza. Ahora sube alrededor en 12 ticks: 9 x 6 x 9, 67 de hielo compacto y 50 de cristal,
+con dibujo propio. No caduca y no pide pisar suelo, como en el datapack.
+
+`"cells"` en una `structure`: `CellShape` dice que casillas (puro) y `CellStructure` las coloca por capas. Sirve para el pincho y para las
+cupulas de madera y acero. Distinto del datapack, a peticion del usuario: no vacia el sitio. Solo ocupa aire, liquidos y plantas silvestres
+(las flores se sueltan), y deja libre la casilla de quien este en la pared, que se queda abierta. Donde el terreno cae, baja hasta 3 bloques.
+
+Escenas en `djt401`, vistas en los dos loaders.
+
+## 2026-12-24 · DJT-402 — Ice Spear sale bajo el enemigo
+
+Era un bloque de hielo delante. Ahora, como en el datapack, coge al ser vivo mas cercano a 10 bloques y lo deja dentro de un pincho de hielo
+compacto (37 bloques, 7 de alto, dibujo propio), donde se asfixia; picando se sale. Sin nadie no se lanza ni cobra. No pide pisar suelo.
+Sube en 4 ticks, y los pies y la cabeza quedan tapados en los dos primeros: hasta entonces se centra a la victima y se la frena.
+
+Distinto del datapack: no borra el bloque de debajo ni rompe nada, y deja libres las casillas de los demas. `"targetRange"` en `cells` es lo
+que lo pone bajo la victima; elegirla es ahora `NearestTarget`, comun con las prisiones, y ya no coge la
+montura de quien lanza. Falta el modelo del abanico (DJT-407).
+
+La cupula y el pincho paran en el techo que haya sobre su centro; antes seguian en el piso de encima.
+
+Escenas en `djt402` y, con dos jugadores, `djt402_dos` (picar desde dentro), vistas en los dos loaders (la de dos jugadores, en NeoForge).
+
+## 2026-12-24 · DJT-403 — Blizzard es una rafaga que avanza
+
+Era un area alrededor sin dano. Ahora vuela a 0,36 durante 30 ticks y, en cuanto alguien queda a 5 bloques, hiere a todos los que haya a esa
+distancia (12, una vez) y se deshace, como el `hit` del datapack. Los 19 seres de `ice_instakill` mueren en el acto. Hiela el agua justo
+debajo de su paso, solo la suelta y quieta, y nunca encima de nadie. No la gasta la montura de quien lanza.
+
+Parametros nuevos de `projectile`: `damageOnce`, `victimEffects`, `instakill` y `freezeWater`; estela `snow`. Los demas proyectiles, igual.
+
+La victima lleva 1 s de lentitud VII y fatiga minera IV y no puede saltar (`dojutsu:grounded`, DJT-500). Quien lanza lleva lentitud VII hasta
+1 s o hasta que la rafaga acaba, y si puede: alli su salto es 255, que en las versiones viejas era un salto normal. El modelo es DJT-408.
+
+Escenas en `djt403`, vistas en los dos loaders.
+
+## 2026-12-24 · DJT-404 — Frozen Waste corre por el suelo y deja hielo
+
+Era un area alrededor sin dano. Ahora avanza 4,3 bloques por el suelo en 12 ticks, a 0,36, y deja una fila de hielo compacto de 1 x 1, que no
+caduca. Hiere (12) a quien tenga a 5 bloques, dos veces como mucho. Se para en los muros y en el agua, como en el datapack.
+
+Distinto del datapack, a peticion del usuario: no sigue la mirada ni deja la fila en el aire, y no hiere a quien lanza al chocar.
+
+`"trailBlock"` en `projectile` es la fila (`BlockTrail`), que usaran The God's Crossing e Intense Flow. No sale en el aire, sobre el agua,
+encima de un cofre ni donde haya alguien. `BlockFill` es lo que ya usaba la cupula para no romper nada. `"releaseCaster"` suelta a quien
+lanza cuando acaba. Los picos son DJT-409.
+
+Escenas en `djt404`, vistas en los dos loaders.
+
+## 2026-12-24 · DJT-405 — El golem de hielo es una criatura
+
+Era un cuadrado de nieve. Entidad `dojutsu:ice_golem`, heredera del golem de nieve que invoca el datapack: 4 de vida, tira nieve a los
+monstruos, la deja al andar, se derrite con el calor y la lluvia, y no suelta nada. Sin calabaza. Pide suelo y sale de el en 10 ticks. Como
+el de tierra, no ataca a quien lo creo. Se ve como el del juego hasta el modelo propio (DJT-410).
+
+Los dos golems comparten `SummonedGolem`, `GolemRise` y `GolemCreator`; el de tierra se comporta igual.
+
+Escenas en `djt405`, vistas en los dos loaders.
+
 ## 2026-12-24 · DJT-500 — Quien esta clavado no salta
 
 El usuario se aplico Beams of Light, salto y murio de la caida. El datapack impide saltar con `jump_boost 128`, que en las versiones antiguas
@@ -8933,6 +9003,60 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - `JumpAmplifierTest` no deja usar Salto ni levitacion con 128 o mas en codigo ni en datos; falla con el codigo de antes.
 - Pruebas: `djt500_dos`, dos jugadores, NeoForge y Fabric, con el salto pulsado: suelo, borde, agua honda, charco, con Salto IV, slime, muerte,
   dimension y desconexion.
+
+## 2026-12-24 · DJT-407 — El abanico de Ice Spear
+
+El modelo sube en 4 ticks: un pincho de 7 bloques y ocho en abanico, hacia donde quedan los bloques. En el tick 6 se rompe en trozos y salen
+los 37 bloques a la vez; antes subian por capas entre el 1 y el 4, asi que la asfixia empieza unos ticks despues. La victima queda clavada desde el
+primer tick con `GroundedEffect.root` y, si algo la empuja, vuelve al centro al salir los bloques. A mas de 3 bloques no: se ha teletransportado.
+
+`"model"` en `cells` (`CellModel`) es la pieza, y vale para otras formas. Con techo bajo se para en el fotograma que cabe y se encoge lo que falte.
+`JutsuVisual.playOnce` pasa los fotogramas una vez y se queda en el ultimo. La cupula no cambia.
+
+Un cubo solo gira en un eje: las cuatro puas de las esquinas son lonchas escalonadas. `hornear.py` ya se puede usar sin Blockbench abierto.
+
+Escenas en `djt407`, vistas en los dos loaders.
+
+## 2026-12-24 · DJT-408 — La rafaga de Blizzard
+
+Sustituye a la bola de nieve: trazos en espiral alrededor de un centro vacio, de 2,6 x 2,4 x 3,5 bloques, para que se vea a traves de ella. Seis
+fotogramas en bucle; cada trazo tiene un gemelo medio recorrido por detras, asi que no salta al repetir. El modelo mide la cuarta parte y crece
+hasta 4 al alejarse. La caja vuelve a sus 0,25 de siempre y no cambia los choques: atraviesa a la gente y contra bloques cuenta el centro.
+
+Al alcanzar a alguien, chocar o agotarse se abre en jirones que caen. `ImpactModel` admite ahora fotogramas en el vuelo (los suyos van detras) e
+`"impactOpensFrom"`, que lo abre en el aire en vez de apoyarlo en el suelo. En `damageOnce` se abre hasta 2,5 bloques hacia la victima, sin cruzar
+muros: con ella a menos de cinco golpea al salir y le taparia la vista a quien lanza. La escarcha de los pies son particulas.
+
+La estela `snow` respeta `trailDensity`. Frozen Waste sigue igual. Escenas en `djt408`, vistas en los dos loaders.
+
+## 2026-12-25 · DJT-409 — Los picos de Frozen Waste
+
+En cada casilla que recorre el proyectil brota un grupo de picos de 2 x 2 bloques, inclinado hacia donde se lanza. Al acabar salen los cinco
+bloques de hielo y los picos se rompen en trozos. La bola de nieve ya no se ve. Dano, alcance y fila final, igual que antes.
+
+`"trailModel"` (`TrailModel`) es la pieza, opcional y para cualquier rastro de bloques: fotogramas, variantes, trozos, y tamano junto a quien lanza,
+que es la mitad para no taparle la vista. Con techo de 2 o sin suelo a los lados salen mas pequenos; en el aire, sobre agua o en un cofre, nada.
+
+Dos fallos vistos en partida: al modelo le faltaba la escala, y salia a menos de la mitad; y los copos de la estela quedaban dentro de los bloques
+nuevos y se veian negros, asi que ahora nacen por encima. Escenas en `djt409`, vistas en los dos loaders.
+
+## 2026-12-25 · DJT-410 — El cuerpo del Ice Golem
+
+Cuerpo propio de 49 placas, montado por partes en Blockbench, con puas en los hombros y la cabeza. Anda con brazos y piernas alternos, levanta el
+brazo derecho al tirar y al morir se separa en placas que caen y menguan en 16 ticks. Vida, bolas de nieve, tamano y comportamiento no cambian.
+
+Cada placa es una pieza suelta de la malla. `ice_golem_modelo.py exportar` lee la pestana de Blockbench y escribe la malla de `IceGolemModel`. El brazo
+se avisa con un evento de entidad; las cuentas estan en `IceGolemMotion`. El empujon del golpe mortal se anula: se llevaba las placas por el aire.
+
+Escenas en `djt410`, vistas en los dos loaders.
+
+## 2026-12-25 · DJT-411 — Preta absorbe Blizzard
+
+Desvio del datapack aprobado por el usuario: `blizzard` lleva `"absorbable": true`. Da 100 de chakra y la rafaga desaparece sin herir ni helar; quien la
+lanzo queda libre al momento (`NinjaProjectile.withAbsorbedCallback`). Barrera y golpe alcanzan lo mismo, cinco bloques de centro a centro, y la barrera
+se mira antes. `frozen_waste` sigue sin absorberse: son picos que salen del suelo.
+
+Escenas en `djt411_dos`, con dos jugadores, vistas en los dos loaders.
 
 ## 2026-12-24 · DJT-501 — La burbuja comun de Shinra Tensei y Preta
 

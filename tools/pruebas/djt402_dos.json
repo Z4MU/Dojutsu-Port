@@ -1,0 +1,102 @@
+{
+ "libres": [
+  "ice/ice_spear"
+ ],
+ "escenas": [
+  {
+   "nombre": "prep",
+   "vista": "primera",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "gamerule doMobSpawning false",
+    "gamerule keepInventory true",
+    "time set day",
+    "weather clear",
+    "kill @e[type=!player]",
+    "tp @a 0.5 205 0.5",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "gamemode survival @a",
+    "execute as Testigo at @s run dojutsuchakra setmax 1000",
+    "execute as Testigo at @s run dojutsunatures grant wind",
+    "execute as Testigo at @s run dojutsunatures grant water",
+    "execute as Testigo at @s run dojutsunatures aff wind 500",
+    "execute as Testigo at @s run dojutsunatures aff water 500",
+    "execute as Testigo at @s run dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "dentro_y_picar",
+   "vista": "primera",
+   "fotos": [
+    2,
+    6,
+    8,
+    12,
+    28,
+    36,
+    60,
+    86
+   ],
+   "comandos": [
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "fill -12 200 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "@3 execute as Testigo at @s run dojutsujutsu cast ice_spear",
+    "@10 SITIO recien cogido",
+    "@12 HAZ EMPIEZA 0 201 0",
+    "@32 HAZ ACABA 0 201 0",
+    "@35 execute if block 0 201 0 air run say CABEZA LIBRE",
+    "@36 HAZ EMPIEZA 0 201 -1",
+    "@56 HAZ ACABA 0 201 -1",
+    "@58 ESTADO ya no debe perder mas vida",
+    "@60 HAZ EMPIEZA 0 200 -1",
+    "@80 HAZ ACABA 0 200 -1",
+    "@84 execute if block 0 200 -1 air if block 0 201 -1 air run say HAY SALIDA",
+    "@86 ESTADO al salir"
+   ]
+  },
+  {
+   "nombre": "salta_no_se_escapa",
+   "vista": "primera",
+   "fotos": [
+    8,
+    20
+   ],
+   "comandos": [
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "fill -12 200 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "@3 execute as Testigo at @s run dojutsujutsu cast ice_spear",
+    "@12 SITIO saltando"
+   ]
+  },
+  {
+   "nombre": "corriendo_no_se_escapa",
+   "vista": "espalda",
+   "fotos": [
+    30,
+    34,
+    44
+   ],
+   "comandos": [
+    "effect clear @a",
+    "effect give @a instant_health 1 5",
+    "fill -12 200 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "tp Testigo 0.5 200 6.5 180 0",
+    "tp @s 0.5 200 -6.5 0 0",
+    "@26 execute as Testigo at @s run dojutsujutsu cast ice_spear",
+    "@34 SITIO corriendo"
+   ]
+  }
+ ]
+}

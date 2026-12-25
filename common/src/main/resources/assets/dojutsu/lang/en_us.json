@@ -576,6 +576,7 @@
   "item.dojutsu.spawn_egg_eight_tails": "Spawn Eight-Tails",
   "item.dojutsu.spawn_egg_nine_tails": "Spawn Nine-Tails",
   "entity.dojutsu.earth_golem": "Earth Golem",
+  "entity.dojutsu.ice_golem": "Ice Golem",
   "entity.dojutsu.explosive_tag": "Explosive Tag",
   "scroll.dojutsu.not_sage": "Cannot use item: You are not a Sage!",
   "crafting.dojutsu.low_medical": "You need at least %s Medical Ninjutsu to craft this item!",

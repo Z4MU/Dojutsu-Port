@@ -1,4 +1,4 @@
-{ "id": "laser_circus", "chakraCost": 180, "cooldownTicks": 100,
+{ "id": "laser_circus", "chakraCost": 180, "cooldownTicks": 200,
   "affinity": [ { "nature": "lightning", "amount": 180 }, { "nature": "water", "amount": 180 } ],
   "kekkeiGenkai": "storm", "category": "storm", "effect": "projectile",
   "absorbable": false,

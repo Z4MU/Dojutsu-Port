@@ -1,4 +1,4 @@
-{ "id": "c1", "chakraCost": 140, "cooldownTicks": 100,
+{ "id": "c1", "chakraCost": 140, "cooldownTicks": 300,
   "affinity": [ { "nature": "earth", "amount": 120 }, { "nature": "lightning", "amount": 120 } ],
   "kekkeiGenkai": "explosion", "category": "explosion", "effect": "projectile",
   "absorbable": false,

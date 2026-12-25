@@ -1,0 +1,321 @@
+{
+ "libres": [
+  "ice/ice_rock_dome"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "llano_fuera",
+   "vista": "camara:9.5,207,-9.5,45,30",
+   "fotos": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    24,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 packed_ice if block 4 201 0 glass if block 0 205 0 packed_ice if block 0 200 0 air if block 0 201 0 air if block 0 204 0 air if block 0 199 0 grass_block run say CUPULA BIEN",
+    "@50 ESTADO tras la cupula"
+   ]
+  },
+  {
+   "nombre": "llano_dentro",
+   "vista": "primera",
+   "fotos": [
+    5,
+    8,
+    11,
+    14,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "@3 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "llano_dentro_arriba",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": [],
+   "pitch": -55
+  },
+  {
+   "nombre": "picar_salida",
+   "vista": "espalda",
+   "fotos": [
+    4,
+    50
+   ],
+   "comandos": [
+    "HAZ EMPIEZA 0 201 -4",
+    "@40 HAZ ACABA 0 201 -4",
+    "@48 execute if block 0 201 -4 air run say SE PICA A MANO"
+   ]
+  },
+  {
+   "nombre": "noche_fuera",
+   "vista": "camara:9.5,207,-9.5,45,30",
+   "fotos": [
+    8,
+    14,
+    24
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "@3 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "noche_dentro",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "cueva_baja",
+   "vista": "camara:0.5,201.6,0.5,90,0",
+   "fotos": [
+    14,
+    24
+   ],
+   "comandos": [
+    "time set day",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 200 -9 9 206 9 stone",
+    "fill -6 200 -6 6 202 6 air",
+    "setblock 2 200 2 torch",
+    "tp @s 0.5 200 0.5 0 0",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 packed_ice if block 4 201 0 glass if block 4 203 0 stone if block 0 203 0 stone if block 0 205 0 stone if block 2 200 2 torch run say CUEVA BIEN"
+   ]
+  },
+  {
+   "nombre": "cueva_dentro",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "piso_de_arriba",
+   "vista": "camara:7.5,206,-7.5,45,20",
+   "fotos": [
+    7,
+    12,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 203 -9 9 203 11 oak_planks",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 packed_ice if block 4 201 0 glass if block 0 203 0 oak_planks if blocks -5 204 -5 5 207 5 -5 204 12 all run say ARRIBA NADA"
+   ]
+  },
+  {
+   "nombre": "piso_de_abajo",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "agua_fuera",
+   "vista": "camara:9.5,207,-9.5,45,30",
+   "fotos": [
+    8,
+    14,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -8 200 -8 8 207 8 stone_bricks",
+    "fill -7 200 -7 7 207 7 water",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect give @s water_breathing 60",
+    "setblock 0 200 -4 kelp",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@28 execute if block 4 200 0 packed_ice if block 4 201 0 glass if block 0 205 0 packed_ice if block 0 200 -4 packed_ice if block 0 202 0 water if block 6 201 0 water run say AGUA BIEN"
+   ]
+  },
+  {
+   "nombre": "agua_dentro",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": []
+  },
+  {
+   "nombre": "borde",
+   "vista": "camara:12,203,-9,45,20",
+   "fotos": [
+    8,
+    14,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -12 193 -10 12 193 24 stone",
+    "fill -12 194 -10 12 198 24 stone",
+    "fill 2 197 -10 12 199 24 air",
+    "fill 2 194 2 12 196 24 air",
+    "tp @s 0.5 200 0.5 0 0",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 199 0 packed_ice if block 4 198 0 packed_ice if block 4 197 0 packed_ice if block 4 196 0 stone if block -4 199 0 grass_block run say BORDE BIEN"
+   ]
+  },
+  {
+   "nombre": "cofre_y_casa",
+   "vista": "camara:9.5,207,-9.5,45,30",
+   "fotos": [
+    8,
+    14,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "setblock 4 200 0 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
+    "fill -4 200 -1 -4 203 1 oak_planks",
+    "setblock 0 200 4 bedrock",
+    "setblock 0 200 2 oak_sapling",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]} if block 4 201 0 glass if block -4 201 0 oak_planks if block 0 200 4 bedrock if block 0 200 2 oak_sapling unless entity @e[type=item] run say NADA ROTO"
+   ]
+  },
+  {
+   "nombre": "plantas_y_nieve",
+   "vista": "camara:9.5,207,-9.5,45,30",
+   "fotos": [
+    14,
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -5 200 -5 5 200 5 short_grass",
+    "fill -5 200 -5 -1 200 5 snow",
+    "setblock 4 200 0 poppy",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 packed_ice if block -4 200 0 packed_ice if block 0 200 -4 packed_ice if entity @e[type=item,nbt={Item:{id:\"minecraft:poppy\"}}] run say PLANTAS BIEN"
+   ]
+  },
+  {
+   "nombre": "vaca_en_el_muro",
+   "vista": "camara:9.5,207,-9.5,45,30",
+   "fotos": [
+    8,
+    14,
+    24,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon cow 4.5 200 0.5 {NoAI:1b,Silent:1b,Tags:[\"v\"]}",
+    "@3 dojutsujutsu cast ice_rock_dome",
+    "@24 execute if block 4 200 0 air if block 4 201 0 air if block 4 202 0 glass run say VACA LIBRE",
+    "@58 data get entity @e[type=cow,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "vaca_dentro",
+   "vista": "primera",
+   "fotos": [
+    2
+   ],
+   "comandos": [],
+   "yaw": -90
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "forceload remove all"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "libres": [
+  "ice/ice_golem",
+  "earth/earth_golem"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "gamerule doWeatherCycle false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures grant earth",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures aff earth 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "gamemode survival",
+    "difficulty normal"
+   ]
+  },
+  {
+   "nombre": "sale_fuera",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    36
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem",
+    "@36 execute if entity @e[type=dojutsu:ice_golem,limit=1] run say HAY GOLEM",
+    "@36 data get entity @e[type=dojutsu:ice_golem,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "sin_calabaza",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "execute if entity @e[type=dojutsu:ice_golem,nbt={Pumpkin:0b}] run say SIN CALABAZA"
+   ]
+  },
+  {
+   "nombre": "tijeras",
+   "vista": "primera",
+   "fotos": [
+    14
+   ],
+   "comandos": [
+    "item replace entity @s weapon.mainhand with shears",
+    "execute as @e[type=dojutsu:ice_golem,limit=1] run data merge entity @s {NoAI:1b}",
+    "tp @e[type=dojutsu:ice_golem,limit=1] 0.5 200 2.5",
+    "@6 HAZ CLIC right",
+    "@12 execute unless entity @e[type=item] run say NADA QUE CORTAR",
+    "@13 item replace entity @s weapon.mainhand with air"
+   ]
+  },
+  {
+   "nombre": "sale_primera",
+   "vista": "primera",
+   "fotos": [
+    9,
+    11,
+    13,
+    16,
+    20,
+    36
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem"
+   ]
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    12,
+    18,
+    36
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem"
+   ]
+  },
+  {
+   "nombre": "dispara_a_un_zombi",
+   "vista": "camara:-6,204,5,-90,25",
+   "fotos": [
+    46,
+    76,
+    106
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "summon zombie 0.5 200 9.5 {NoAI:1b,Silent:1b,Tags:[\"v\"]}",
+    "@8 dojutsujutsu cast ice_golem",
+    "@42 execute if entity @e[type=snowball] run say TIRA NIEVE",
+    "@51 execute if entity @e[type=snowball] run say TIRA NIEVE",
+    "@60 execute if entity @e[type=snowball] run say TIRA NIEVE",
+    "@69 execute if entity @e[type=snowball] run say TIRA NIEVE",
+    "@78 execute if entity @e[type=snowball] run say TIRA NIEVE",
+    "@87 execute if entity @e[type=snowball] run say TIRA NIEVE",
+    "@96 execute if entity @e[type=snowball] run say TIRA NIEVE"
+   ]
+  },
+  {
+   "nombre": "no_ataca_a_quien_lo_creo",
+   "vista": "espalda",
+   "fotos": [
+    36,
+    66,
+    101
+   ],
+   "comandos": [
+    "time set day",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem",
+    "@26 damage @e[type=dojutsu:ice_golem,limit=1] 1 minecraft:player_attack by @s",
+    "@101 execute unless entity @e[type=snowball] run say LEAL",
+    "@101 ESTADO quien lanza entero"
+   ]
+  },
+  {
+   "nombre": "muere_sin_soltar",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    30,
+    32,
+    34,
+    38,
+    46
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem",
+    "@31 damage @e[type=dojutsu:ice_golem,limit=1] 50 minecraft:player_attack by @s",
+    "@46 execute unless entity @e[type=dojutsu:ice_golem,limit=1] unless entity @e[type=item] run say NI RESTOS NI BOTIN"
+   ]
+  },
+  {
+   "nombre": "muere_saliendo",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    11,
+    13,
+    15,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem",
+    "@12 kill @e[type=dojutsu:ice_golem,limit=1]",
+    "@20 execute unless entity @e[type=dojutsu:ice_golem,limit=1] unless entity @e[type=item] run say NADA QUEDA"
+   ]
+  },
+  {
+   "nombre": "calor",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    20,
+    36,
+    56,
+    76
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "fillbiome -12 196 -10 12 212 24 desert",
+    "@8 dojutsujutsu cast ice_golem",
+    "@26 data get entity @e[type=dojutsu:ice_golem,limit=1] Health",
+    "@76 execute unless entity @e[type=dojutsu:ice_golem,limit=1] run say DERRETIDO"
+   ]
+  },
+  {
+   "nombre": "lluvia",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    20,
+    36,
+    56,
+    96
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "weather rain",
+    "@8 dojutsujutsu cast ice_golem",
+    "@26 data get entity @e[type=dojutsu:ice_golem,limit=1] Health",
+    "@96 execute unless entity @e[type=dojutsu:ice_golem,limit=1] run say LA LLUVIA LO DESHACE"
+   ]
+  },
+  {
+   "nombre": "nieve_al_andar",
+   "vista": "camara:-6,206,5,-90,35",
+   "fotos": [
+    66,
+    206
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem"
+   ]
+  },
+  {
+   "nombre": "sitio_estrecho",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "fill -1 200 1 1 202 1 stone_bricks",
+    "fill -1 200 -1 -1 202 1 stone_bricks",
+    "fill 1 200 -1 1 202 1 stone_bricks",
+    "@8 dojutsujutsu cast ice_golem",
+    "@20 SITIO golem junto a quien lanza"
+   ]
+  },
+  {
+   "nombre": "borde",
+   "vista": "camara:6,203,3,90,20",
+   "fotos": [
+    20,
+    36
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "fill -12 193 2 12 199 24 air",
+    "fill -12 196 2 12 196 24 stone",
+    "@8 dojutsujutsu cast ice_golem",
+    "@20 SITIO golem abajo"
+   ]
+  },
+  {
+   "nombre": "en_el_aire",
+   "vista": "primera",
+   "fotos": [
+    8
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "tp @s 0.5 206 0.5 0 0",
+    "@1 dojutsujutsu cast ice_golem",
+    "@8 execute unless entity @e[type=dojutsu:ice_golem,limit=1] run say PIDE SUELO"
+   ]
+  },
+  {
+   "nombre": "guardar",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    36,
+    50
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@8 dojutsujutsu cast ice_golem",
+    "@36 execute if entity @e[type=dojutsu:ice_golem,nbt={Pumpkin:0b}] run data get entity @e[type=dojutsu:ice_golem,limit=1] Creator[0]",
+    "@38 forceload remove all",
+    "@39 tp @s 1000 250 1000",
+    "@46 forceload add -14 -12 14 40",
+    "@49 tp @s 0.5 200 0.5"
+   ]
+  },
+  {
+   "nombre": "guardar_vuelve",
+   "vista": "camara:3.5,201.8,5.5,140,12",
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "@38 data get entity @e[type=dojutsu:ice_golem,limit=1] Creator[0]"
+   ]
+  },
+  {
+   "nombre": "golem_de_tierra",
+   "vista": "camara:3.5,202,7,150,10",
+   "fotos": [
+    11,
+    14,
+    17,
+    21,
+    26,
+    36
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "@10 dojutsujutsu cast earth_golem",
+    "@36 damage @e[type=dojutsu:earth_golem,limit=1] 5 minecraft:player_attack by @s"
+   ]
+  },
+  {
+   "nombre": "golem_de_tierra_leal",
+   "vista": "espalda",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "@58 ESTADO quien lanza entero",
+    "@59 kill @e[type=dojutsu:earth_golem]"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "forceload remove all"
+   ]
+  }
+ ]
+}

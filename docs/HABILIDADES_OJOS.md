@@ -1002,7 +1002,7 @@ Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada 
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
 - **Hoy, tras la tanda 7:** diez segundos absorbiendo a 5 bloques los jutsus marcados `"absorbable": true` (+100 de chakra cada uno, sin pasar del máximo) y robando hasta 100 de chakra por golpe. Sin Absorción ni Resistencia. No para golpes, flechas ni explosiones.
-- **Distinto del datapack, aprobado:** cobra los 150; descansa 10 segundos después de acabar; roba a quien se golpea, y no más de lo que tiene; lo absorbido desaparece siempre; no absorbe los jutsus propios. Como en el datapack, no absorbe el Rasenshuriken, Laser Circus, la ola de arena de hierro, Honoikazuchi, C1 ni Truth Seeking Scorched Earth.
+- **Distinto del datapack, aprobado:** cobra los 150; descansa 10 segundos después de acabar; roba a quien se golpea, y no más de lo que tiene; lo absorbido desaparece siempre; no absorbe los jutsus propios. Como en el datapack, no absorbe el Rasenshuriken, Laser Circus, la ola de arena de hierro, Honoikazuchi, C1 ni Truth Seeking Scorched Earth. **Blizzard sí se absorbe** desde DJT-411, aunque en el datapack no; Frozen Waste, no: son picos que salen del suelo.
 - **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505 ✅
 
 ### R6 · Camino Asura (`asura_path`)

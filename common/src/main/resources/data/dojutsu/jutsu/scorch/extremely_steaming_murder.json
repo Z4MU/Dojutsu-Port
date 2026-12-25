@@ -1,4 +1,4 @@
-{ "id": "extremely_steaming_murder", "chakraCost": 300, "cooldownTicks": 400,
+{ "id": "extremely_steaming_murder", "chakraCost": 300, "cooldownTicks": 600,
   "affinity": [ { "nature": "fire", "amount": 300 }, { "nature": "wind", "amount": 300 } ],
   "kekkeiGenkai": "scorch", "category": "scorch", "effect": "area",
   "absorbable": true,

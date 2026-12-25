@@ -43,7 +43,10 @@ public enum ProjectileTrail {
     WATER,
 
     /** Viento (DJT-312): jirones blancos y celestes que salen del borde del proyectil. Nacio para el Rasenshuriken. */
-    WIND;
+    WIND,
+
+    /** Nieve (DJT-403): las dos particulas de {@code blizzard/run.mcfunction}. Al acabar se abre y cae. */
+    SNOW;
 
     /** Si es un estilo de fuego: los que crepitan en vuelo y se apagan con "fsss" en el agua. */
     public boolean isFire() {

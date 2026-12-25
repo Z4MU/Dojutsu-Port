@@ -5,6 +5,7 @@ import com.zamu.dojutsu.ai.ShinobiEntity;
 import com.zamu.dojutsu.bijuu.entity.TailedBeastEntity;
 import com.zamu.dojutsu.entity.AbilityAnchor;
 import com.zamu.dojutsu.entity.EarthGolemEntity;
+import com.zamu.dojutsu.entity.IceGolemEntity;
 import com.zamu.dojutsu.entity.ExplosiveTagEntity;
 import com.zamu.dojutsu.entity.MarkerEntity;
 import com.zamu.dojutsu.entity.JutsuVisual;
@@ -18,6 +19,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.level.block.Blocks;
 
 /**
  * Registro de tipos de entidad del mod: las tres primitivas de EP-ENTITY (F4/DJT-070..072)
@@ -137,6 +140,16 @@ public final class ModEntities {
                             .clientTrackingRange(10)
                             .build("earth_golem"));
 
+    /** El golem de Ice Golem (F11/DJT-405), con las medidas del de nieve. Se guarda con el mundo. */
+    public static final RegistryEntry<EntityType<IceGolemEntity>> ICE_GOLEM =
+            ENTITIES.register(DojutsuMod.id("ice_golem"),
+                    () -> EntityType.Builder.of(IceGolemEntity::new, MobCategory.MISC)
+                            .immuneTo(Blocks.POWDER_SNOW)
+                            .sized(0.7F, 1.9F)
+                            .eyeHeight(1.7F)
+                            .clientTrackingRange(8)
+                            .build("ice_golem"));
+
     private ModEntities() {
     }
 
@@ -155,5 +168,6 @@ public final class ModEntities {
         EntityAttributeRegistry.register(TAILED_BEAST, TailedBeastEntity::createAttributes);
         EntityAttributeRegistry.register(SHINOBI, ShinobiEntity::createAttributes);
         EntityAttributeRegistry.register(EARTH_GOLEM, IronGolem::createAttributes);
+        EntityAttributeRegistry.register(ICE_GOLEM, SnowGolem::createAttributes);
     }
 }

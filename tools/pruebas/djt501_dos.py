@@ -108,5 +108,6 @@ for nombre, quita in (("muerte", ["@40 kill @s"]), ("dimension", ["@40 execute i
 # el testigo se va con ella puesta y vuelve: ya no la tiene
 escena("vict_preta_desconexion", ["@20 " + testigo(PRETA), "@30 ESTADO puesta", "@35 ECHAR", "@60 ESTADO sin_burbuja", "@200 ESTADO ha_vuelto"], [201], otro="120.5 200 34.5 180 0")
 
-json.dump({"libres": LIBRES, "datapack": {"jutsu/steel/steel_spike.json": PUA}, "escenas": E}, open(os.path.join(AQUI, "djt501_dos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(len(E), "escenas", sum(max(e["fotos"]) + 13 for e in E) // 20, "s")
+if __name__ == "__main__":
+    json.dump({"libres": LIBRES, "datapack": {"jutsu/steel/steel_spike.json": PUA}, "escenas": E}, open(os.path.join(AQUI, "djt501_dos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(len(E), "escenas", sum(max(e["fotos"]) + 13 for e in E) // 20, "s")

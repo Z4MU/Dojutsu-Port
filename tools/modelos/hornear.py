@@ -10,12 +10,11 @@ import time
 import numpy as np
 from PIL import Image
 
-import montar
-
 FACES = {"north": (2, 0, 0, 1), "south": (2, 1, 0, 1), "west": (0, 0, 2, 1), "east": (0, 1, 2, 1),
          "down": (1, 0, 0, 2), "up": (1, 1, 0, 2)}          # eje, lado (0 desde, 1 hasta), eje de la U y de la V
 FLIP_U = {"north", "east"}                                   # la U corre al reves que su eje
-TEXTURES = montar.R + "common/src/main/resources/assets/dojutsu/textures/item/jutsu_3d/%s.png"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/") + "/"
+TEXTURES = ROOT + "common/src/main/resources/assets/dojutsu/textures/item/jutsu_3d/%s.png"
 
 
 def turn(v, axis, degrees):
@@ -100,6 +99,8 @@ def opaque(rgb):
 
 def mount(name, boxes, colour, size, density, display, texture=None):
     """Pinta, monta en Blockbench (en un proyecto propio, que crea si no existe) y exporta."""
+    import montar                                            # aqui, para poder pintar sin Blockbench abierto
+
     els, image = bake(boxes, colour, size, density)
     path = TEXTURES % (texture or name)
     image.save(path)

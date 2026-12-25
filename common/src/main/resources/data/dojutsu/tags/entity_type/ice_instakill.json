@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bat",
+    "minecraft:bee",
+    "minecraft:blaze",
+    "minecraft:endermite",
+    "minecraft:cod",
+    "minecraft:piglin",
+    "minecraft:pufferfish",
+    "minecraft:salmon",
+    "minecraft:slime",
+    "minecraft:squid",
+    "minecraft:strider",
+    "minecraft:tropical_fish",
+    "minecraft:zombified_piglin",
+    "minecraft:ghast",
+    "minecraft:hoglin",
+    "minecraft:magma_cube",
+    "minecraft:silverfish",
+    "minecraft:zoglin",
+    "minecraft:wither_skeleton"
+  ]
+}

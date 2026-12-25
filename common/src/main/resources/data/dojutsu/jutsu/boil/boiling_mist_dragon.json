@@ -1,4 +1,4 @@
-{ "id": "boiling_mist_dragon", "chakraCost": 150, "cooldownTicks": 100,
+{ "id": "boiling_mist_dragon", "chakraCost": 150, "cooldownTicks": 400,
   "affinity": [ { "nature": "fire", "amount": 140 }, { "nature": "water", "amount": 140 } ],
   "kekkeiGenkai": "boil", "category": "boil", "effect": "projectile",
   "absorbable": true,

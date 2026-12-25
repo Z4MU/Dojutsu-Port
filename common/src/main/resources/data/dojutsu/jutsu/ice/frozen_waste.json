@@ -1,4 +1,7 @@
-{ "id": "frozen_waste", "chakraCost": 80, "cooldownTicks": 100,
+{ "id": "frozen_waste", "chakraCost": 80, "cooldownTicks": 200,
   "affinity": [ { "nature": "water", "amount": 60 }, { "nature": "wind", "amount": 60 } ],
-  "kekkeiGenkai": "ice", "category": "ice", "effect": "area",
-  "effectParams": { "radius": 5.0, "effects": [ { "id": "minecraft:slowness", "seconds": 6, "amplifier": 2 } ] } }
+  "kekkeiGenkai": "ice", "category": "ice", "effect": "projectile", "absorbable": false,
+  "effectParams": { "stopInWater": true, "followGround": true, "speed": 0.36, "lifetimeTicks": 13, "damage": 12.0, "damageRadius": 5,
+    "casterEffects": [ { "id": "minecraft:slowness", "seconds": 1, "amplifier": 6 } ], "releaseCaster": true,
+    "trailBlock": "minecraft:packed_ice", "trailModel": { "scale": 2.4, "frames": 3, "variants": 2, "breakFrames": 3, "nearSize": 0.5, "fullAt": 3.5 },
+    "displayItem": "minecraft:snowball" } }

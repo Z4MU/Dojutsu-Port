@@ -46,6 +46,8 @@ class ProjectileTrailTest {
         assertEquals(3, ProjectileTrail.EARTH.id());
         assertEquals(4, ProjectileTrail.WATER.id());
         assertEquals(5, ProjectileTrail.WIND.id());
+        assertEquals(6, ProjectileTrail.SNOW.id());
+        assertEquals(ProjectileTrail.SNOW, ProjectileTrail.byName("snow"));
     }
 
     @Test

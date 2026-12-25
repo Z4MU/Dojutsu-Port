@@ -1,0 +1,523 @@
+{
+ "libres": [
+  "ice/ice_spear",
+  "ice/ice_rock_dome"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "sube_fuera",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@13 execute if block 0 200 6 air run say AUN SIN BLOQUES",
+    "@20 execute if block 0 200 6 packed_ice if block 0 201 6 packed_ice if block 0 206 6 packed_ice if block 1 200 7 packed_ice if block 0 199 6 grass_block run say BLOQUES BIEN",
+    "@20 execute if entity @e[tag=v,x=0.2,y=199.9,z=6.2,dx=0.6,dy=0.6,dz=0.6] run say VICTIMA DENTRO"
+   ]
+  },
+  {
+   "nombre": "sube_de_lado",
+   "vista": "camara:8,202.5,6.5,90,0",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "sube_primera",
+   "vista": "primera",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "sube_victima",
+   "vista": "camara:0.5,201.6,6.4,180,0",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "desde_arriba",
+   "vista": "camara:0.5,210,6.5,0,90",
+   "fotos": [
+    11,
+    13,
+    15,
+    16,
+    18
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "cerca",
+   "vista": "primera",
+   "fotos": [
+    11,
+    13,
+    15,
+    16,
+    18
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "empujada",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    12,
+    14,
+    16,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@12 tp @e[tag=v] 1.6 200 6.5",
+    "@20 execute if entity @e[tag=v,x=0.2,y=199.9,z=6.2,dx=0.6,dy=0.6,dz=0.6] run say EMPUJADA Y SIGUE DENTRO",
+    "@20 execute if block 0 200 6 packed_ice if block 0 201 6 packed_ice if block 0 206 6 packed_ice if block 1 200 7 packed_ice if block 0 199 6 grass_block run say BLOQUES BIEN"
+   ]
+  },
+  {
+   "nombre": "se_teletransporta",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    14,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@12 tp @e[tag=v] 5.5 200 10.5",
+    "@20 execute if entity @e[tag=v,x=5,y=199,z=10,dx=1,dy=2,dz=1] run say NO SE LA TRAE DE VUELTA"
+   ]
+  },
+  {
+   "nombre": "muere_antes",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    14,
+    16,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@12 kill @e[tag=v]",
+    "@20 execute if block 0 200 6 packed_ice if block 0 201 6 packed_ice if block 0 206 6 packed_ice if block 1 200 7 packed_ice if block 0 199 6 grass_block run say SALE SIN VICTIMA"
+   ]
+  },
+  {
+   "nombre": "techo_a_2",
+   "vista": "camara:4,201.2,3,50,-5",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 200 -3 9 208 12 stone",
+    "fill -6 200 -1 6 201 10 air",
+    "setblock -3 200 2 torch",
+    "setblock 3 200 9 torch",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@20 execute if block 0 201 6 packed_ice if block 0 202 6 stone run say TECHO A 2 BIEN"
+   ]
+  },
+  {
+   "nombre": "techo_a_3",
+   "vista": "camara:4,201.2,3,50,-5",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 200 -3 9 208 12 stone",
+    "fill -6 200 -1 6 202 10 air",
+    "setblock -3 200 2 torch",
+    "setblock 3 200 9 torch",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@20 execute if block 0 202 6 packed_ice if block 0 203 6 stone run say TECHO A 3 BIEN"
+   ]
+  },
+  {
+   "nombre": "techo_a_4",
+   "vista": "camara:4,201.2,3,50,-5",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 200 -3 9 208 12 stone",
+    "fill -6 200 -1 6 203 10 air",
+    "setblock -3 200 2 torch",
+    "setblock 3 200 9 torch",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@20 execute if block 0 203 6 packed_ice if block 0 204 6 stone run say TECHO A 4 BIEN"
+   ]
+  },
+  {
+   "nombre": "techo_a_5",
+   "vista": "camara:4,201.2,3,50,-5",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 200 -3 9 208 12 stone",
+    "fill -6 200 -1 6 204 10 air",
+    "setblock -3 200 2 torch",
+    "setblock 3 200 9 torch",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@20 execute if block 0 204 6 packed_ice if block 0 205 6 stone run say TECHO A 5 BIEN"
+   ]
+  },
+  {
+   "nombre": "techo_desde_arriba",
+   "vista": "camara:6.5,206,0.5,45,20",
+   "fotos": [
+    11,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -9 203 -9 9 203 11 oak_planks",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "borde",
+   "vista": "camara:7.5,202,0,45,20",
+   "fotos": [
+    11,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill 1 197 -10 12 199 24 air",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "agua",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "fill -6 200 1 6 207 12 water",
+    "summon drowned 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear",
+    "@20 execute if block 0 200 6 packed_ice if block 0 201 6 packed_ice if block 0 206 6 packed_ice if block 1 200 7 packed_ice if block 0 199 6 grass_block run say AGUA BIEN"
+   ]
+  },
+  {
+   "nombre": "cupula_igual",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "@9 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "anochecer",
+   "vista": "primera",
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "time set midnight"
+   ]
+  },
+  {
+   "nombre": "noche_fuera",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    22,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "noche_antorchas",
+   "vista": "camara:7.5,205,-0.5,45,22",
+   "fotos": [
+    11,
+    13,
+    15,
+    16,
+    18,
+    22
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "setblock 2 200 5 torch",
+    "setblock -2 200 8 torch",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"]}",
+    "@9 dojutsujutsu cast ice_spear"
+   ]
+  },
+  {
+   "nombre": "amanecer",
+   "vista": "primera",
+   "fotos": [
+    25
+   ],
+   "comandos": [
+    "time set day"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "forceload remove all"
+   ]
+  }
+ ]
+}

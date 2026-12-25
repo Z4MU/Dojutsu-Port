@@ -45,6 +45,64 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void laVentiscaGolpeaUnaVezYSeAcaba() {
+        // DJT-403: blizzard/hit.mcfunction marca d.hit en la propia rafaga
+        ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("ice/blizzard"));
+        assertEquals(0.36D, p.speed());
+        assertEquals(30, p.lifetimeTicks());
+        assertEquals(12.0F, p.damage());
+        assertEquals(5.0D, p.damageRadius());
+        assertTrue(p.damageOnce());
+        assertTrue(p.releaseCaster());
+        assertTrue(p.stopInWater());
+        assertTrue(p.freezeWater());
+        assertEquals("dojutsu:ice_instakill", p.instakill().orElseThrow().toString());
+        // Nada de 128 o mas ni jump_boost: en 1.21.1 matan de un salto.
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6), new MobEffectSpec("minecraft:mining_fatigue", 1, 3),
+                new MobEffectSpec("dojutsu:grounded", 1, 0)), p.victimEffects());
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
+    }
+
+    @Test
+    void frozenWasteAvanzaCuatroBloquesPorElSueloYDejaHielo() {
+        // DJT-404: doce pasos, porque en el datapack el tiempo se resta dos veces y los tres primeros ticks no se mueve
+        ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("ice/frozen_waste"));
+        assertTrue(p.followGround());
+        assertEquals(4.32D, p.speed() * (p.lifetimeTicks() - 1), 1.0E-6D);
+        assertEquals(12.0F, p.damage());
+        assertEquals(5.0D, p.damageRadius());
+        assertFalse(p.damageOnce());
+        assertTrue(p.stopInWater());
+        assertEquals("minecraft:packed_ice", p.trailBlock().orElseThrow());
+        assertTrue(p.victimEffects().isEmpty());
+        assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
+        assertTrue(p.releaseCaster());
+    }
+
+    @Test
+    void losGolemsSalenADosBloquesYPidenSuelo() {
+        for (String id : List.of("earth/earth_golem", "ice/ice_golem")) {
+            SummonEffect.Params p = SummonEffect.Params.parse(effectParams(id));
+            assertEquals("dojutsu:" + id.substring(id.indexOf('/') + 1), p.entity());
+            assertEquals(2.0D, p.forward(), id);
+            assertTrue(effectParams(id).get("needsGround").getAsBoolean(), id);
+        }
+    }
+
+    @Test
+    void losDemasProyectilesNoCambian() {
+        for (String id : List.of("wind/wind_torpedo", "wind/drilling_air_bullet", "water/water_severing_wave",
+                "water/rising_water_slicer", "earth/rock_gun")) {
+            ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams(id));
+            assertFalse(p.damageOnce(), id);
+            assertFalse(p.freezeWater(), id);
+            assertFalse(p.releaseCaster(), id);
+            assertTrue(p.trailBlock().isEmpty(), id);
+            assertTrue(p.victimEffects().isEmpty() && p.instakill().isEmpty(), id);
+        }
+    }
+
+    @Test
     void proyectilDelGranFireballCoincideConElDatapack() {
         ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("fire/great_fireball"));
         assertEquals(1.0, p.speed());

@@ -139,6 +139,11 @@ public final class ProjectileAnimation {
         return step < opening ? step : opening + (step - opening) % (stay - opening);
     }
 
+    /** Los fotogramas una sola vez; despues, el ultimo (DJT-407). */
+    public static int onceFrameIndex(int ageTicks, int frames, int frameTicks) {
+        return Math.clamp(ageTicks / frameTicks, 0, frames - 1);
+    }
+
     /** Escala del latido, alrededor de 1. */
     public static float pulseScale(float ageTicks) {
         return pulseScale(ageTicks, PULSE_AMPLITUDE, PULSE_RATE);

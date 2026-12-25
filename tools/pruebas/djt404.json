@@ -1,0 +1,350 @@
+{
+ "libres": [
+  "ice/frozen_waste"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "llano_fuera",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    4,
+    7,
+    10,
+    13,
+    15,
+    17,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@8 MANOS frenado",
+    "@20 execute if block 0 200 1 packed_ice if block 0 200 2 packed_ice if block 0 200 3 packed_ice if block 0 200 4 packed_ice if block 0 200 5 packed_ice if block 0 200 0 air if block 0 200 6 air if block 0 201 3 air if block 0 199 3 grass_block run say FILA BIEN",
+    "@20 MANOS ya suelto"
+   ]
+  },
+  {
+   "nombre": "llano_primera",
+   "vista": "primera",
+   "fotos": [
+    4,
+    7,
+    10,
+    13,
+    17,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "mirando_al_cielo",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 0 -80",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 1 packed_ice if block 0 200 2 packed_ice if block 0 200 3 packed_ice if block 0 200 4 packed_ice if block 0 200 5 packed_ice run say CIELO BIEN"
+   ],
+   "pitch": -80
+  },
+  {
+   "nombre": "noche",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "time set midnight",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "noche_primera",
+   "vista": "primera",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "@2 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "escalon_arriba",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "time set day",
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -4 200 3 4 200 12 stone",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 2 packed_ice if block 0 200 3 stone if block 0 201 3 packed_ice if block 0 201 5 packed_ice run say SUBE BIEN"
+   ]
+  },
+  {
+   "nombre": "escalon_abajo",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -12 198 -10 12 198 24 stone",
+    "fill -12 199 3 12 199 24 air",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 2 packed_ice if block 0 199 3 packed_ice if block 0 199 5 packed_ice if block 0 200 3 air run say BAJA BIEN"
+   ]
+  },
+  {
+   "nombre": "precipicio",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -12 193 3 12 199 24 air",
+    "fill -12 190 3 12 190 24 stone",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 2 packed_ice if block 0 200 3 air if block 0 199 3 air if block 0 198 4 air if block 0 197 5 air run say NADA EN EL AIRE"
+   ]
+  },
+  {
+   "nombre": "agua",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    12,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -12 193 3 12 198 24 stone",
+    "fill -4 199 3 4 199 12 water",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 2 packed_ice if block 0 199 3 water if block 0 200 3 air run say PARA EN EL AGUA"
+   ]
+  },
+  {
+   "nombre": "cofre",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "setblock 0 200 3 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
+    "setblock 0 200 5 oak_sapling",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 2 packed_ice if block 0 200 3 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]} if block 0 201 3 air if block 0 200 4 packed_ice if block 0 200 5 oak_sapling unless entity @e[type=item] run say COFRE LIBRE"
+   ]
+  },
+  {
+   "nombre": "vaca_en_medio",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon cow 0.5 200 3.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 2 packed_ice if block 0 200 3 air if block 0 200 4 packed_ice run say VACA LIBRE",
+    "@30 ESTADO vaca 76, quien lanza entero"
+   ]
+  },
+  {
+   "nombre": "dentro_y_fuera_del_radio",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "summon cow 3.5 200 3.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"a\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 0.5 200 9.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"b\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon cow 0.5 200 14.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lejos\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "summon zombie -2.5 200 3.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"muerto\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@30 data get entity @e[tag=a,limit=1] Health",
+    "@31 data get entity @e[tag=b,limit=1] Health",
+    "@32 data get entity @e[tag=lejos,limit=1] Health",
+    "@33 data get entity @e[tag=muerto,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "muro",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    8,
+    12,
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -4 200 4 4 204 4 stone_bricks",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@9 MANOS suelto al chocar",
+    "@20 execute if block 0 200 3 packed_ice if block 0 200 4 stone_bricks run say MURO ENTERO",
+    "@21 ESTADO quien lanza entero"
+   ]
+  },
+  {
+   "nombre": "plantas",
+   "vista": "camara:-6,203,3,-90,22",
+   "fotos": [
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fill -1 200 1 1 200 5 short_grass",
+    "setblock 0 200 3 poppy",
+    "@2 dojutsujutsu cast frozen_waste",
+    "@20 execute if block 0 200 1 packed_ice if block 0 200 2 packed_ice if block 0 200 3 packed_ice if block 0 200 4 packed_ice if block 0 200 5 packed_ice run say PLANTAS BIEN"
+   ]
+  },
+  {
+   "nombre": "diagonal",
+   "vista": "camara:-3,205,6,-135,45",
+   "fotos": [
+    17
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "tp @s 0.5 200 0.5 -45 0",
+    "@2 dojutsujutsu cast frozen_waste"
+   ],
+   "yaw": -45
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "forceload remove all"
+   ]
+  }
+ ]
+}
