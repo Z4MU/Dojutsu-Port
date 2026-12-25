@@ -511,7 +511,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Se mueve (DJT-526):** al agacharse cruza los brazos delante del pecho; al nadar y planear los pega al cuerpo; junto a una pared recoge el brazo de ese lado, y en un pasillo los dos; bajo un techo encoge lo justo para caber, hasta un 60 %; al montar sube a la cintura del jinete. Al correr, las llamas se inclinan hacia atrás. Todo cambia poco a poco, y empieza a encoger un poco antes de llegar al techo. Es solo dibujo.
 - **Orden de los niveles 3 y 4 (DJT-525):** ya van como en la obra, humanoide y luego armadura (decisión 2). Solo cambian el nombre y el color de Itachi, naranja en el 3 y rojo en el 4; el coste y la protección de cada nivel son los del datapack.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
-- **Falta de cómo se ve:** el esqueleto y las etapas siguientes. Hasta entonces, subir de etapa no cambia el dibujo.
+- **Falta de cómo se ve:** las etapas 3 a 6. Hasta entonces enseñan el esqueleto, con más llamas.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.52) modelos **propios**, hechos desde cero, translúcidos y con llamas. El investigador lo veía como la mejor inversión cuando contaba con los modelos originales; **ya no vale**.
@@ -552,7 +552,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅ hecho, pendiente de que lo vea el usuario; DJT-527 (rendimiento) ✅ hecho
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅; DJT-527 (rendimiento) ✅. Primera parte terminada. Segunda parte, tanda A: propuesta más abajo, sin aprobar
 
 #### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 
@@ -680,6 +680,130 @@ Son unas 10 piezas comunes y de 3 a 5 por personaje: unas 40 en total. La B y la
 **Aprobadas las doce como se recomiendan** (opción A en la 7), con un cambio del usuario: en primera persona los huesos van **más tenues que en la hoja 4**, sobre todo los de abajo, junto a la barra de objetos. Sin cajas ni bordes marcados, y la mira libre.
 
 **Reparto:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
+
+#### Propuesta del Susanoo en 3D, segunda parte, tanda A: humanoide y armadura de Itachi y Sasuke (2026-12-25, sin aprobar)
+
+Sin código ni modelos. Siete hojas de bocetos en la carpeta de notas, `propuesta_susanoo_2`: 1 Itachi, 2 Sasuke, 3 caras y armas de cerca, 4 tamaños, 5 primera persona, 6 subir de etapa, 7 situaciones. **(idea)** marca lo que no tiene fuente.
+
+No cambia nada de cómo se juega: coste, protección, freno, espera y sonidos son los de hoy.
+
+**Qué se ve**
+
+| | Itachi | Sasuke |
+|---|---|---|
+| **Nivel 3 · Humanoide**, 5 bloques | Naranja, borde claro. Mechones a los lados y barba de faraón | Morado, borde oscuro, cara rosada. Cuernos, sonrisa con dientes y barba larga |
+| **Nivel 4 · Armadura**, 6 bloques | Rojo. Manto hasta el suelo y capucha de tengu de nariz larga, con pendientes | Morado. El mismo manto, mangas de plumas y capucha con pico de cuervo y joya en la frente |
+| Mano derecha | Espada Totsuka: un chorro de llama amarilla, sin hoja sólida | Orbe |
+| Mano de más, en el antebrazo derecho | Calabaza de sake | Sable |
+| Brazo izquierdo | Espejo Yata, de 3 bloques | Arco, sujeto a la muñeca |
+
+- **El cuerpo** acaba en pliegues y llamas a ras de suelo, sin piernas. Quien lo lleva se ve teñido, de pie en la parte baja. En la armadura, los ojos brillan dentro de la boca del tengu.
+- **Tamaño:** 5 y 6 bloques, sin contar los cuernos. En la obra mide de 6 a 8 personas; aquí va reducido, siguiendo la escalera ya aprobada: 2,5, 4, 5 y 6.
+- **Un cambio sobre lo que dije:** hablé de cuatro brazos. Propongo dos y una mano de más. En estas dos etapas el investigador no ha visto los cuatro enteros a la vez, y en Itachi la segunda mano derecha nace del antebrazo. En Sasuke se ven tres manos, pero no de dónde sale la tercera **(idea: también del antebrazo)**.
+- **Sin ver en la obra:** cómo acaba por abajo el humanoide de Itachi y la armadura de Sasuke. Les pongo lo mismo que al otro **(idea)**.
+
+**Piezas y cajas**
+
+Contadas en los bocetos; el modelo final puede variar un poco. El borde es una segunda copia de cada pieza, como ahora.
+
+| Pieza | Cajas | Para quién |
+|---|---|---|
+| Cuerpo humanoide, con hombros y pliegues | 26 | los ocho |
+| Dos brazos con sus manos | 20 | los ocho |
+| Mano de más | 8 | Itachi y Sasuke; los demás, cuando toque |
+| Manto y cuello | 27 | los ocho |
+| Dos mangas con sus manos | 20 | los ocho |
+| Llamas de abajo | unas 8 láminas | los ocho, en el humanoide |
+| Itachi: cara / capucha | 19 / 31 | solo él |
+| Itachi: Totsuka / calabaza / Yata | 13 / 4 / 24 | solo él |
+| Sasuke: cara / capucha | 28 / 40 | solo él |
+| Sasuke: arco / orbe / sable | 13 / 2 / 6 | solo él |
+| Sasuke: plumas de las mangas | 12 | solo él |
+
+- **Común:** unas 101 cajas. **Propio:** 91 Itachi y 101 Sasuke.
+- **A la vista:** entre 103 y 114 el humanoide, y 127 o 128 la armadura, sin contar las llamas. El esqueleto de hoy tiene 135.
+- Todo en Blockbench, a la vista, con piezas con nombre y desde cero. Nada de ProfTechnic; sus sonidos se quedan por ahora.
+
+**Cómo se sube de etapa**
+
+| Paso | Qué pasa | Aquí | En la obra |
+|---|---|---|---|
+| Esqueleto a humanoide | Los huesos crecen un poco, el músculo los envuelve de abajo arriba **(idea: el sentido)** y salen la cara y las armas. En Itachi, con el borde encendido; en Sasuke, sin él | 1 s | unos 3 y 8 s |
+| Humanoide a armadura | El manto sube desde el suelo **(idea)** y la capucha se cierra, hasta dejar los ojos dentro de la boca. En Itachi, entre llamas | 1 s | unos 1,5 y 4 s |
+| Apagar | Se consume de abajo arriba, como hoy | 0,5 s | Sasuke: jirones, esqueleto y bruma, unos 6 s |
+
+La protección cambia al momento, sin esperar al dibujo. Quien llega tarde lo ve ya formado.
+
+**Cómo se comporta en lo ya aprobado** (todo idea nuestra, menos lo de andar)
+
+| Situación | Qué hace |
+|---|---|
+| Andar y correr | Igual que el esqueleto: brazos con vaivén, ahora más corto porque llevan armas, y llamas hacia atrás |
+| Agacharse | Itachi pone el espejo Yata delante; Sasuke cruza los brazos. Es un gesto: no protege más |
+| Junto a una pared | Recoge ese brazo, y su arma se desvanece |
+| Pasillo estrecho | Recoge los dos brazos, desvanece las armas y encoge hasta unos 3 bloques, aunque no haya techo |
+| Techo bajo | Encoge hasta unos 3 bloques. Es el 60 % del humanoide, como lo aprobado, pero el **50 % de la armadura**: con el 60 % mediría 3,6 y atravesaría un techo de 3 |
+| Nadar y planear | Tumbado, brazos pegados y sin armas |
+| Montar | Sale de la cintura del jinete; el manto cae sobre el lomo |
+| Primera persona | Como hoy: la mira libre y todo tenue por los bordes, sin contornos ni solapas |
+
+Con un techo de menos de 3 bloques, lo que sobra queda dentro del techo, como ya pasa con el esqueleto.
+
+**Qué hacen las armas**
+
+Por defecto, **nada: son un dibujo**. Es lo decidido: el Susanoo solo defiende. Tampoco tienen golpe ni choque.
+
+Atacar con ellas sería otra propuesta. Cambiaría el equilibrio: hoy protege hasta un 80 % a cambio de no pegar. No lo recomiendo ahora (decisión 8).
+
+**Mientras tanto, los demás**
+
+| | Nivel 3 | Nivel 4 | Niveles 5 y 6 |
+|---|---|---|---|
+| Itachi | humanoide | armadura | su armadura, con más llamas; en el 6, naranja |
+| Sasuke y el Rinne-Sharingan sin dueño conocido | humanoide | armadura | su armadura, con más llamas |
+| Madara, Indra, Shisui, Obito, Fugaku y Shin | esqueleto, como hoy | esqueleto, como hoy | esqueleto, como hoy |
+
+El cuerpo común ya serviría para los otros seis, pero sin cara ni arma propias parecería un error, y habría que rehacerlo al llegar su tanda.
+
+**Rendimiento**
+
+*Ya formado:* diez esqueletos bajan hoy un 7,5 % en NeoForge y un 8,5 % en Fabric. Lo que cuesta es cuántas piezas se mueven por separado, no cuántas cajas tienen: las costillas, con 50 cajas, cuestan casi lo mismo que el esqueleto, con 135. Aquí serían las mismas cuatro piezas, con cada arma pegada a su brazo. **Previsión: entre un 7 y un 10 %, muy cerca del límite.** El propio, en primera persona, menos de un 2 %. Si se pasa, se recorta antes de darlo por bueno.
+
+*Mientras se forma:* lo he medido hoy por primera vez, haciendo que se formen sin parar. Dos rondas por caso; entre paréntesis, milisegundos de más por fotograma.
+
+| Formándose | NeoForge | Fabric |
+|---|---|---|
+| Diez, costillas | -68 % (+1,9) | -65 % (+1,7) |
+| Diez, esqueleto | **-91 % (+8,8)** | **-90 % (+7,8)** |
+| El propio, costillas | -6 % (+0,04) | sin diferencia medible |
+| El propio, esqueleto | **-22 % (+0,2)** | **-16 % (+0,1)** |
+
+- Dura medio segundo en las costillas y uno en el esqueleto, pero **no cumple el 10 %**. En un PC más modesto, diez a la vez se notarían como un tirón.
+- El humanoide lo empeoraría: hueso y músculo se ven a la vez, casi el doble de cajas.
+- **Arreglo que propongo, antes de los modelos:** que la tarjeta gráfica calcule también cómo se forma y se consume, igual que ya hace con la vista desde dentro. Sin cambiar lo que se ve. Espero acercarlo a lo que cuesta ya formado; no lo sabré hasta medirlo.
+
+**Reparto en tickets**
+
+| Ticket | Qué |
+|---|---|
+| DJT-528 | Formarse y consumirse en la tarjeta gráfica, medido con diez a la vez. No cambia el aspecto |
+| DJT-529 | Cuerpo humanoide común y el de Itachi, con sus armas y el paso desde el esqueleto |
+| DJT-530 | Humanoide de Sasuke, con sus armas |
+| DJT-531 | Manto común y armadura de Itachi, con el cierre de la capucha |
+| DJT-532 | Armadura de Sasuke |
+| DJT-533 | Agacharse, pasillos, techos, nadar y montar con las dos etapas, y medida final en los dos loaders |
+
+Uno cada vez, con fotos o vídeo para el usuario antes de pasar al siguiente.
+
+**Decisiones para el usuario**
+1. **Aspecto y tamaño** como en los bocetos: 5 y 6 bloques. *Recomiendo sí.*
+2. **Brazos:** dos y una mano de más, en vez de cuatro. *Recomiendo sí: es lo que se ve en la obra.*
+3. **Subir de etapa** en un segundo por paso, con el músculo y la capucha como en la hoja 6. *Recomiendo sí.*
+4. **Sitios estrechos:** las armas se desvanecen y el cuerpo encoge hasta unos 3 bloques; la armadura, al 50 %. *Recomiendo sí.*
+5. **Agacharse:** Itachi pone el Yata delante y Sasuke cruza los brazos, sin proteger más. *Recomiendo sí.*
+6. **Los otros seis** siguen con el esqueleto hasta su tanda, y los niveles 5 y 6 de Itachi y Sasuke enseñan su armadura. *Recomiendo sí.*
+7. **Empezar por DJT-528**, el tirón al formarse, antes de los modelos. *Recomiendo sí.*
+8. **Aparte: que las armas hagan algo.** *Recomiendo no por ahora. Si lo quieres, mejor con su propia propuesta cuando estén los ocho.*
 
 ## 7. Rinnegan y Rinne-Sharingan
 
@@ -1228,3 +1352,5 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos y las fotos del esqueleto: «sí a todo, y súbelo a github». Cierra DJT-525. Retoque de las manos: dedos separados y con borde, para que no parezcan un guante. Siguen DJT-526 (movimientos) y DJT-527 (rendimiento) |
 | 2026-12-25 | Chat de habilidades oculares | M12 | DJT-526: movimientos del Susanoo, como en la propuesta. Probado en NeoForge y Fabric. Falta que lo vea el usuario |
 | 2026-12-25 | Chat de habilidades oculares | M12 | DJT-527: el Susanoo ya formado se guarda en la tarjeta gráfica, sin cambiar lo que se ve. Diez esqueletos a la vez: de -87 % a -8 % de fotogramas por segundo en NeoForge y de -85 % a -8 % en Fabric. El propio, en primera persona: de -43 % y -41 % a menos de un 2 %. Límites comprobados: llamas hasta 32 bloques y en los ocho más cercanos; nada a más de 96 |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos de los movimientos, las fotos de los diez y los números: «si lo apruebo continua». Cierra DJT-526 y DJT-527, y con ellos la primera parte del Susanoo |
+| 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta de la segunda parte, tanda A: humanoide y armadura de Itachi y Sasuke. Sin aprobar |
