@@ -552,7 +552,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅ hecho, pendiente de que lo vea el usuario; DJT-527 (diez a la vez), en marcha
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅ hecho, pendiente de que lo vea el usuario; DJT-527 (rendimiento) ✅ hecho
 
 #### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 
@@ -1226,3 +1226,5 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-524, con sus dos cambios: morir lo apaga y al cambiar de dimensión sigue puesto. En primera persona, un poco más visibles arriba y a los lados; abajo, igual. Empieza DJT-525, el esqueleto |
 | 2026-12-25 | Chat de habilidades oculares | M12 | DJT-525: esqueleto en 3D, subida de etapa en 1 segundo, primera persona más visible y orden humanoide-armadura. Probado en NeoForge y Fabric, con dos jugadores, nadando y planeando. Falta que lo vea el usuario |
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos y las fotos del esqueleto: «sí a todo, y súbelo a github». Cierra DJT-525. Retoque de las manos: dedos separados y con borde, para que no parezcan un guante. Siguen DJT-526 (movimientos) y DJT-527 (rendimiento) |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-526: movimientos del Susanoo, como en la propuesta. Probado en NeoForge y Fabric. Falta que lo vea el usuario |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-527: el Susanoo ya formado se guarda en la tarjeta gráfica, sin cambiar lo que se ve. Diez esqueletos a la vez: de -87 % a -8 % de fotogramas por segundo en NeoForge y de -85 % a -8 % en Fabric. El propio, en primera persona: de -43 % y -41 % a menos de un 2 %. Límites comprobados: llamas hasta 32 bloques y en los ocho más cercanos; nada a más de 96 |

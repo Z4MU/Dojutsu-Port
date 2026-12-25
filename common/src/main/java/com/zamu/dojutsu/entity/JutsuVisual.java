@@ -47,6 +47,8 @@ public class JutsuVisual extends Entity {
     private int openLight = -1; // lado cliente: la ultima luz con el sitio despejado
     private int witherStart = -1; // edad a la que empezo a menguar
     private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
+    private CompoundTag susanooTag; // la ultima leida, y lo que decia
+    private SusanooLook susanooLook;
 
     public JutsuVisual(EntityType<?> type, Level level) {
         super(type, level);
@@ -421,7 +423,12 @@ public class JutsuVisual extends Entity {
     }
 
     public SusanooLook susanooLook() {
-        return SusanooLook.read(entityData.get(DATA_ANIMATION));
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        if (tag != susanooTag) { // cada cambio trae otra etiqueta: asi no se lee en cada cuadro
+            susanooTag = tag;
+            susanooLook = SusanooLook.read(tag);
+        }
+        return susanooLook;
     }
 
     /** Se apaga: se consume y desaparece solo. */

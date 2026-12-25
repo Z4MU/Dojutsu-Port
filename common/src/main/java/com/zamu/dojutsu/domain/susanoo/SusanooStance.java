@@ -35,6 +35,11 @@ public record SusanooStance(float crossed, float tucked, float left, float right
         return Math.clamp((1.0F - ceiling / height) / (1.0F - SMALLEST), 0.0F, 1.0F);
     }
 
+    /** Si ese brazo cuelga como siempre. */
+    public boolean isResting(boolean isLeft) {
+        return crossed == 0.0F && tucked == 0.0F && (isLeft ? left : right) == 0.0F;
+    }
+
     public float size() {
         return 1.0F - (1.0F - SMALLEST) * shrunk;
     }

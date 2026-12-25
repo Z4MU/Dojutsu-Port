@@ -22,13 +22,13 @@ public final class SusanooReveal {
     private static final float GLOW = 0.55F;
 
     /** En primera persona no hay nada a menos de estos grados de la mira, y a partir de los otros ya no se borra mas. */
-    private static final float CLEAR_DEGREES = 27.0F;
-    private static final float SHOWN_DEGREES = 65.0F;
+    public static final float CLEAR_DEGREES = 27.0F;
+    public static final float SHOWN_DEGREES = 65.0F;
     /** Lo mas que se nota en primera persona, y lo que queda de eso en la parte baja, junto a la barra de objetos. */
-    private static final float OWN = 0.50F;
-    private static final float OWN_LOW = 0.11F;
-    private static final float LOW_FROM_DEGREES = 2.0F;
-    private static final float LOW_TO_DEGREES = 26.0F;
+    public static final float OWN = 0.50F;
+    public static final float OWN_LOW = 0.11F;
+    public static final float LOW_FROM_DEGREES = 2.0F;
+    public static final float LOW_TO_DEGREES = 26.0F;
 
     private SusanooReveal() {
     }

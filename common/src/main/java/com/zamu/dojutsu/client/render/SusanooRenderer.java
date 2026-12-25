@@ -49,6 +49,10 @@ final class SusanooRenderer {
     private static final int FLAMES_AT_ONCE = 8;
     private static final int FLAME_FRAMES = 4;
     private static final int FLAME_FRAME_TICKS = 3;
+    private static final int NO_FLAMES = -1;
+
+    /** Media altura del esqueleto. */
+    private static final float MIDDLE = 2.0F;
 
     /** El borde por donde va apareciendo. */
     private static final int LIT = 0xFFE27A;
@@ -76,6 +80,7 @@ final class SusanooRenderer {
 
     SusanooRenderer(ItemRenderer items) {
         this.items = items;
+        SusanooMeshes.forget();
     }
 
     /** Con el origen en los pies de {@code host}. */
@@ -103,18 +108,27 @@ final class SusanooRenderer {
         poseStack.translate(0.0F, WAIST * stance.riding() - CROUCH * stance.crossed(), 0.0F);
         float size = host.getScale() * stance.size() * (1.0F + 0.008F * Mth.sin(age * 0.09F)); // como si respirara
         poseStack.scale(size, size, size);
+        float speed = Math.min(1.0F, host.walkAnimation.speed(partialTick)) * (1.0F - stance.tucked());
+        float step = host.walkAnimation.position(partialTick) * 0.33F; // mas lento que quien lo lleva: es enorme
+        float swing = 7.0F * speed * (1.0F - stance.crossed()) * Mth.cos(step);
+        int flame = (int) (time / FLAME_FRAME_TICKS % FLAME_FRAMES);
+        boolean burns = !ownEyes && hasFlames(visual, camera.getPosition());
+        if ((!ownEyes || SusanooMeshes.canDrawInside()) && grown >= 1.0F && gone <= 0.0F && (skeleton <= 0.0F || skeleton >= 1.0F)) {
+            drawFormed(visual, look, ownEyes, stance, skeleton > 0.0F, age, swing, burns ? flame : NO_FLAMES, FLAME_LEAN * speed, poseStack);
+            poseStack.popPose();
+            return;
+        }
         Vector3f feet = poseStack.last().pose().transformPosition(new Vector3f());
         Vector3f up = poseStack.last().pose().transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
         float consumed = SusanooReveal.front(gone, skeleton > 0.0F ? SusanooReveal.SKELETON_TOP : SusanooReveal.RIBS_TOP);
         float raised = SusanooReveal.front(skeleton, SusanooReveal.SKELETON_TOP);
         // Al salir el esqueleto, las costillas se van por donde el va llegando.
         SusanooBuffers bone = new SusanooBuffers(buffers, look.rgb(), LIT, 1.0F, SusanooReveal.front(grown, SusanooReveal.RIBS_TOP),
-                Math.max(consumed, raised), feet, up.div(up.lengthSquared()), ownEyes ? camera : null);
-        float speed = Math.min(1.0F, host.walkAnimation.speed(partialTick)) * (1.0F - stance.tucked());
-        if (!ownEyes && hasFlames(visual, camera.getPosition())) {
+                Math.max(consumed, raised), feet, up.div(up.lengthSquared()), ownEyes ? camera : null, ownEyes);
+        if (burns) {
             poseStack.pushPose();
             poseStack.mulPose(Axis.XP.rotationDegrees(-FLAME_LEAN * speed));
-            drawFlames(visual, look.stage(), skeleton, (int) (time / FLAME_FRAME_TICKS % FLAME_FRAMES), poseStack,
+            drawFlames(visual, look.stage(), skeleton, flame, poseStack,
                     bone.between(skeleton > 0.0F ? Float.MAX_VALUE : bone.formed(), consumed).tinted(SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F)),
                     gone > 0.0F ? gone : grown < 1.0F ? grown : skeleton);
             poseStack.popPose();
@@ -123,37 +137,98 @@ final class SusanooRenderer {
             drawBones(ribs, 0, visual, look, poseStack, bone, FEET);
         }
         if (skeleton > 0.0F) {
-            float step = host.walkAnimation.position(partialTick) * 0.33F; // mas lento que quien lo lleva: es enorme
-            float swing = 7.0F * speed * (1.0F - stance.crossed()) * Mth.cos(step);
             drawSkeleton(visual, look, stance, age, swing, poseStack, bone.between(raised, consumed));
         }
         poseStack.popPose();
     }
 
-    private void drawSkeleton(JutsuVisual visual, SusanooLook look, SusanooStance stance, float age, float swing, PoseStack poseStack,
-            SusanooBuffers bone) {
-        drawBones(chest, 0, visual, look, poseStack, bone, CHEST);
-        for (int side = 0; side < 2; side++) {
-            SusanooArm pose = SusanooArm.of(stance, side == 0);
-            int out = side == 0 ? 1 : -1;
+    /** Ya formado, no cambia de aspecto: cada pieza sale de {@link SusanooMeshes}. */
+    private void drawFormed(JutsuVisual visual, SusanooLook look, boolean inside, SusanooStance stance, boolean isSkeleton, float age, float swing, int flame,
+            float flameLean, PoseStack poseStack) {
+        if (flame != NO_FLAMES) {
             poseStack.pushPose();
-            poseStack.translate(out * SHOULDER_SIDE, SHOULDER_HEIGHT, -SHOULDER_BACK);
-            poseStack.mulPose(Axis.XP.rotationDegrees(1.5F * Mth.sin(age * 0.09F + side) + out * swing));
-            Quaternionf upper = Axis.ZP.rotationDegrees(out * pose.out()).mul(Axis.XP.rotationDegrees(-pose.forward()));
-            poseStack.pushPose();
-            poseStack.mulPose(upper);
-            drawBones(arm, 0, visual, look, poseStack, bone, -ARM_CENTRE);
-            poseStack.popPose();
-            Vector3f elbow = upper.transform(new Vector3f(0.0F, -UPPER_ARM, 0.0F));
-            poseStack.translate(elbow.x, elbow.y, elbow.z);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-out * pose.inward()));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-pose.lift()));
-            poseStack.mulPose(Axis.YP.rotationDegrees(out * pose.roll()));
-            drawBones(arm, 2 + 2 * side, visual, look, poseStack, bone, -ARM_CENTRE);
+            poseStack.mulPose(Axis.XP.rotationDegrees(-flameLean));
+            SusanooMeshes.add(new SusanooMeshes.Piece("flames", look.stage() * FLAME_FRAMES + flame, look.rgb(), look.rim()), poseStack.last().pose(), SusanooMeshes.Kind.FLAME,
+                    new Vector3f(0.0F, MIDDLE, -SHOULDER_SIDE), (pose, target) -> drawFlames(visual, look.stage(), isSkeleton ? 1.0F : 0.0F, flame, pose,
+                            whole(look, target, false).tinted(SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F)), 0.0F));
             poseStack.popPose();
         }
+        if (!isSkeleton) {
+            addPiece("ribs", look, inside, poseStack, new Vector3f(0.0F, MIDDLE / 2.0F, 0.0F), (pose, target) -> drawBones(ribs, 0, visual, look, pose, whole(look, target, inside), FEET));
+            return;
+        }
+        addPiece("body", look, inside, poseStack, new Vector3f(0.0F, MIDDLE, 0.0F), (pose, target) -> drawBody(visual, look, pose, whole(look, target, inside)));
+        for (int side = 0; side < 2; side++) {
+            int hand = 2 + 2 * side;
+            poseStack.pushPose();
+            moveToShoulder(side, age, swing, poseStack);
+            if (stance.isResting(side == 0)) { // lo normal: el brazo entero es una sola pieza
+                addPiece("resting" + side, look, inside, poseStack, new Vector3f(0.0F, -UPPER_ARM, 0.0F),
+                        (pose, target) -> drawArm(visual, look, stance, hand, pose, whole(look, target, inside)));
+            } else {
+                Vector3f middle = new Vector3f(0.0F, -UPPER_ARM / 2.0F, 0.0F);
+                bendArm(stance, side, poseStack, () -> addPiece("arm", look, inside, poseStack, new Vector3f(middle),
+                        (pose, target) -> drawBones(arm, 0, visual, look, pose, whole(look, target, inside), -ARM_CENTRE)), () -> addPiece("hand" + hand, look, inside, poseStack,
+                        new Vector3f(middle), (pose, target) -> drawBones(arm, hand, visual, look, pose, whole(look, target, inside), -ARM_CENTRE)));
+            }
+            poseStack.popPose();
+        }
+    }
+
+    private static void addPiece(String name, SusanooLook look, boolean inside, PoseStack poseStack, Vector3f centre, SusanooMeshes.Painter painter) {
+        SusanooMeshes.add(new SusanooMeshes.Piece(name, inside ? 1 : 0, look.rgb(), look.rim()), poseStack.last().pose(),
+                inside ? SusanooMeshes.Kind.INSIDE : SusanooMeshes.Kind.BONE, centre, painter);
+    }
+
+    private static SusanooBuffers whole(SusanooLook look, MultiBufferSource target, boolean inside) {
+        return new SusanooBuffers(target, look.rgb(), LIT, 1.0F, Float.MAX_VALUE, -Float.MAX_VALUE, new Vector3f(), new Vector3f(0.0F, 1.0F, 0.0F), null, inside);
+    }
+
+    private void drawSkeleton(JutsuVisual visual, SusanooLook look, SusanooStance stance, float age, float swing, PoseStack poseStack, SusanooBuffers bone) {
+        for (int side = 0; side < 2; side++) {
+            poseStack.pushPose();
+            moveToShoulder(side, age, swing, poseStack);
+            drawArm(visual, look, stance, 2 + 2 * side, poseStack, bone);
+            poseStack.popPose();
+        }
+        drawBody(visual, look, poseStack, bone);
+    }
+
+    private static void moveToShoulder(int side, float age, float swing, PoseStack poseStack) {
+        int out = side == 0 ? 1 : -1;
+        poseStack.translate(out * SHOULDER_SIDE, SHOULDER_HEIGHT, -SHOULDER_BACK);
+        poseStack.mulPose(Axis.XP.rotationDegrees(1.5F * Mth.sin(age * 0.09F + side) + out * swing));
+    }
+
+    /** @param hand fotograma del antebrazo y la mano: 2, el izquierdo; 4, el derecho */
+    private void drawArm(JutsuVisual visual, SusanooLook look, SusanooStance stance, int hand, PoseStack poseStack, SusanooBuffers bone) {
+        bendArm(stance, hand / 2 - 1, poseStack, () -> drawBones(arm, 0, visual, look, poseStack, bone, -ARM_CENTRE),
+                () -> drawBones(arm, hand, visual, look, poseStack, bone, -ARM_CENTRE));
+    }
+
+    /** Desde el hombro, coloca los dos tramos de un brazo y los dibuja, cada uno colgando de donde se dobla. */
+    private static void bendArm(SusanooStance stance, int side, PoseStack poseStack, Runnable upperArm, Runnable forearm) {
+        SusanooArm pose = SusanooArm.of(stance, side == 0);
+        int out = side == 0 ? 1 : -1;
+        Quaternionf upper = Axis.ZP.rotationDegrees(out * pose.out()).mul(Axis.XP.rotationDegrees(-pose.forward()));
+        poseStack.pushPose();
+        poseStack.mulPose(upper);
+        upperArm.run();
+        poseStack.popPose();
+        poseStack.pushPose();
+        Vector3f elbow = upper.transform(new Vector3f(0.0F, -UPPER_ARM, 0.0F));
+        poseStack.translate(elbow.x, elbow.y, elbow.z);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-out * pose.inward()));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-pose.lift()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(out * pose.roll()));
+        forearm.run();
+        poseStack.popPose();
+    }
+
+    private void drawBody(JutsuVisual visual, SusanooLook look, PoseStack poseStack, SusanooBuffers bone) {
+        drawBones(chest, 0, visual, look, poseStack, bone, CHEST);
         drawBones(skull, 0, visual, look, poseStack, bone, SKULL);
-        if (bone.own() == null) {
+        if (!bone.inside()) {
             poseStack.pushPose();
             poseStack.translate(0.0F, SKULL, 0.0F);
             draw(frames.frame(skull, 2), visual, poseStack, bone.tinted(SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.8F)));
@@ -166,7 +241,7 @@ final class SusanooRenderer {
         poseStack.pushPose();
         poseStack.translate(0.0F, height, 0.0F);
         draw(frames.frame(model, frame), visual, poseStack, bone);
-        if (bone.own() == null) { // desde dentro, un contorno marcado estorba
+        if (!bone.inside()) { // desde dentro, un contorno marcado estorba
             draw(frames.frame(model, frame + 1), visual, poseStack, bone.tinted(look.rim()));
         }
         poseStack.popPose();

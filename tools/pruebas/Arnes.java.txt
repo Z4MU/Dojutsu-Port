@@ -253,6 +253,8 @@ public final class ArnesDePruebas {
                 mc.getWindow().setWindowed(Integer.parseInt(p[1]), Integer.parseInt(p[2]));
                 mc.options.guiScale().set(Integer.parseInt(p[3])); mc.resizeDisplay();
             }
+            case "SINTOPE" -> { mc.options.enableVsync().set(false); mc.options.framerateLimit().set(260); }
+            case "FPS" -> System.out.println("FPS " + escenas.get(actual).nombre() + " " + mc.getFps()); // lo que ha contado el juego en el ultimo segundo
             case "HAZ" -> haz(mc, p);
             case "CAIDA" -> Runtime.getRuntime().halt(1); // el juego se cae de golpe, sin guardar nada mas
             case "RUEDA" -> mc.screen.mouseScrolled(0, 0, 0, Double.parseDouble(p[1]));
@@ -372,6 +374,26 @@ public final class ArnesDePruebas {
         System.out.println(s + " peorTick=" + peor / 1000000 + "ms");
     }
 
+    /** "SUSANOOS etapa x,z x,z ...": una criatura quieta en cada sitio, a la altura de quien juega, con un Susanoo ya formado; con etapa 0, sin el. */
+    private static void susanoos(net.minecraft.server.level.ServerPlayer p, String[] c) {
+        String[] ojos = {"mangekyo_itachi", "mangekyo_sasuke", "mangekyo_shisui", "mangekyo_madara"};
+        var nivel = p.serverLevel(); int etapa = Integer.parseInt(c[1]);
+        for (int i = 2; i < c.length; i++) {
+            String[] xz = c[i].split(",");
+            var husk = net.minecraft.world.entity.EntityType.HUSK.create(nivel);
+            husk.setNoAi(true); husk.setNoGravity(true); husk.setSilent(true); husk.setPersistenceRequired();
+            husk.moveTo(Double.parseDouble(xz[0]), p.getY(), Double.parseDouble(xz[1]), 180, 0); husk.setYHeadRot(180); husk.setYBodyRot(180);
+            nivel.addFreshEntity(husk);
+            if (etapa == 0) { continue; }
+            var v = com.zamu.dojutsu.entity.JutsuVisual.create(nivel, com.zamu.dojutsu.dojutsu.EyeModels.of("susanoo_ribs"), 1, com.zamu.dojutsu.entity.ProjectileAnimationSpec.DEFAULT,
+                    12000, false, 0, 0, husk.position(), 0, null);
+            String ojo = ojos[i % 4];
+            v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(com.zamu.dojutsu.domain.susanoo.SusanooPalette.rgb(ojo, etapa),
+                    com.zamu.dojutsu.domain.susanoo.SusanooPalette.rim(ojo, etapa), etapa, nivel.getGameTime() - 40));
+            v.follow(husk); v.show();
+        }
+    }
+
     /** "MARCA dimension x y z": pone la marca de Kamui a mano, tambien en un mundo que no existe. */
     private static void marca(net.minecraft.server.level.ServerPlayer p, String[] c) {
         var data = com.zamu.dojutsu.data.NinjaData.get(p);
@@ -390,6 +412,7 @@ public final class ArnesDePruebas {
             if (p != null && comando.startsWith("SITIO")) { sitio(server, p, comando); return; }
             if (p != null && comando.startsWith("MARCA ")) { marca(p, comando.split(" ")); return; }
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
+            if (p != null && comando.startsWith("SUSANOOS ")) { susanoos(p, comando.split(" ")); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }
             if (comando.equals("ECHAR")) { server.getPlayerList().getPlayerByName("Testigo").connection.disconnect(
                     net.minecraft.network.chat.Component.literal("prueba")); return; }

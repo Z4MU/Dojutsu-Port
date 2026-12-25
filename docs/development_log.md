@@ -9133,3 +9133,36 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   ticks por delante para encoger antes de llegar. Una pared delante no cuenta como techo.
 - **Modelo:** `susanoo_arm` se parte por el codo: fotogramas 0 y 1, del hombro al codo; 2 y 3, antebrazo y mano izquierdos; 4 y 5, derechos.
 - **Pruebas:** `tools/pruebas/djt526.py` en los dos loaders. El arnes ya hace andar al jugador con camara fija y lo para al acabar.
+
+---
+
+## Susanoo · DJT-527 — Rendimiento
+
+- **Que costaba:** cada cara se tenia que recalcular y volver a mandar en cada cuadro. Diez esqueletos eran mas de cinco milisegundos, y el
+  propio en primera persona, que ademas parte cada cara en trozos, casi medio.
+- **`SusanooMeshes`** (cliente): ya formado, cada pieza se pinta una vez por color y por lado (ocho) y se guarda en la tarjeta grafica; en
+  cada cuadro solo se dice donde va. Se dibujan todas juntas al acabar las criaturas (`AFTER_ENTITIES` en los dos loaders). Mientras se
+  forma o se consume sigue el camino de antes, cara a cara, y con su coste.
+- **Desde dentro:** `shaders/core/susanoo_inside` calcula en la tarjeta la misma transparencia que `SusanooReveal.own`, que sigue siendo
+  quien da los numeros. Si no se pudiera cargar se vuelve al camino de antes, que ya no calcula puntos repetidos ni lo que cae fuera de la
+  pantalla.
+- **Medidas** (`tools/pruebas/djt527.py`; fotogramas por segundo, media de 4 rondas alternadas, 10 medidas por ronda de los diez y 6 del
+  propio, sin limite de fotogramas, RTX 5090 y Ryzen 7 5700X; entre parentesis, ms por fotograma):
+
+| Caso | NeoForge antes | NeoForge despues | Fabric antes | Fabric despues |
+|---|---|---|---|---|
+| Sin ellos | 1225.8 (0.816) | 1215.8 (0.823) | 1232.8 (0.811) | 1244.3 (0.804) |
+| Diez, costillas | 423.9 (2.359) -65.4 % | 1124.8 (0.889) -7.5 % | 459.8 (2.175) -62.7 % | 1160.1 (0.862) -6.8 % |
+| Diez, esqueleto | 162.2 (6.163) -86.8 % | 1124.5 (0.889) -7.5 % | 180.6 (5.537) -85.4 % | 1139.2 (0.878) -8.5 % |
+| Diez, etapa 6 | 160.4 (6.233) -86.9 % | 1113.7 (0.898) -8.4 % | 178.0 (5.617) -85.6 % | 1151.8 (0.868) -7.4 % |
+| Propio, apagado | 1560.5 (0.641) | 1561.1 (0.641) | 1577.8 (0.634) | 1646.8 (0.607) |
+| Propio, costillas | 1242.8 (0.805) -20.4 % | 1551.0 (0.645) -0.6 % | 1267.7 (0.789) -19.7 % | 1616.2 (0.619) -1.9 % |
+| Propio, esqueleto | 895.4 (1.117) -42.6 % | 1566.6 (0.638) +0.4 % | 934.3 (1.070) -40.8 % | 1617.7 (0.618) -1.8 % |
+
+- **Ruido:** la primera ronda sale distinta de las otras, y dos pasadas iguales se separan uno o dos puntos. Una version intermedia dio -10.0 %
+  en Fabric con diez esqueletos.
+- **Limites, en los dos loaders:** llamas a 31 bloques si y a 33 no; el Susanoo a 95 si y a 97 no; de diez en fila, los dos mas lejanos sin llamas.
+- **Aspecto:** desde dentro, comparado pixel a pixel con lo anterior en NeoForge: tres pixeles distintos con costillas y ninguno con esqueleto.
+- **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
+- **Visto de paso:** en Fabric, con camara fija, el jugador se puede quedar hundido en el suelo al rehacerlo la prueba; ya pasaba en DJT-525.
+- **Pruebas:** 1363, 0 fallos; repetidas en los dos loaders las escenas de DJT-525 y DJT-526 que toca el cambio.
