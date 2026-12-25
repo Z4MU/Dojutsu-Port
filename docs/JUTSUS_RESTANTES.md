@@ -437,14 +437,12 @@ Lo pidió el usuario el 2026-12-24: quiere inspeccionarlos mientras se hacen, co
 5. Antes de cada cambio se mira si el usuario ha tocado la pestaña; si la ha tocado, se parte de lo suyo. No se cierra ninguna.
 6. Cada commit de un modelo lleva sus `.bbmodel`, uno por fotograma y con la textura final dentro.
 
-## En pausa: qué falta del hielo (2026-12-24)
+## Estado del hielo (2026-12-25)
 
-Pausa pedida por el usuario: antes se terminan las habilidades del Sharingan. Los cinco jutsus funcionan en los dos loaders.
+Los cinco están hechos y vistos en los dos loaders. Falta que el usuario los pruebe y los dé por buenos.
 
-- **Acabados en borrador:** Ice Rock Dome, Ice Spear y Blizzard. Falta ver en el juego el último retoque de Ice Spear (el abanico dura un tick más).
-- **Frozen Waste (DJT-409), a medias:** modelo hecho en Blockbench (pestaña `frozen_waste`) y conectado al juego. Compila, pero no se ha visto en
-  partida. Faltan sus tests, las escenas `djt409.json`, la entrada del registro y la prueba en los dos loaders.
-- **Ice Golem (DJT-410), sin empezar:** funciona, con el aspecto del golem de nieve del juego. Su modelo se hace en Blockbench.
-- **Por decidir el usuario:** si Blizzard brilla de noche, como los demás proyectiles, o toma la luz del sitio, como Ice Spear.
-- **`arte-ojos` unida (1ccced9):** Preta no absorbe `blizzard` ni `frozen_waste`, como en el datapack, y el daño es de `shooter()`.
-- **Para cerrar la tanda:** fotos de los cinco, de día y de noche, desde quien lanza y desde fuera, y la aprobación del usuario.
+- **Frozen Waste (DJT-409):** los picos, en Blockbench. **Ice Golem (DJT-410):** cuerpo propio con púas; levanta el brazo al tirar.
+- **Desvío del datapack, aprobado por el usuario (DJT-411):** Preta absorbe `blizzard` (+100 de chakra) y la ráfaga desaparece entera. En el datapack no la
+  absorbe. `frozen_waste` sigue sin absorberse.
+- **Decidido por el usuario:** Blizzard brilla de noche, como los demás proyectiles. Ice Spear toma la luz del sitio.
+- **`arte-ojos` unida (1ccced9):** el daño de los proyectiles es de `shooter()`.

@@ -16,7 +16,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * El golem de Ice Golem (F11/DJT-405). El datapack hace {@code summon snow_golem} sin calabaza: se porta como el del juego (se
@@ -28,8 +27,12 @@ public class IceGolemEntity extends SnowGolem implements SummonedGolem {
     private static final EntityDataAccessor<Boolean> DATA_RISING =
             SynchedEntityData.defineId(IceGolemEntity.class, EntityDataSerializers.BOOLEAN);
 
+    /** El mismo aviso con el que el golem de hierro da su golpe; el de nieve no usa ninguno. */
+    private static final byte THROW_EVENT = 4;
+
     private final GolemCreator creator = new GolemCreator();
-    private final GolemRise rise = new GolemRise(10, 2.0F);
+    private final GolemRise rise = new GolemRise(10, 2.2F);
+    private int thrownAt = -1;
 
     public IceGolemEntity(EntityType<? extends IceGolemEntity> type, Level level) {
         super(type, level);
@@ -107,18 +110,42 @@ public class IceGolemEntity extends SnowGolem implements SummonedGolem {
                 || super.isInvulnerableTo(source);
     }
 
-    /** Se rompe en el sitio, en vez de caer de lado. */
+    /** Se rompe en placas en el sitio, en vez de caer de lado. */
     @Override
     protected void tickDeath() {
-        if (level() instanceof ServerLevel server && !isRemoved()) {
+        deathTime++;
+        setDeltaMovement(0.0D, Math.min(getDeltaMovement().y, 0.0D), 0.0D); // el empujon del ultimo golpe se llevaria las placas
+        if (!(level() instanceof ServerLevel server) || isRemoved()) {
+            return;
+        }
+        if (deathTime == 1) {
             double middle = getY() + getBbHeight() * 0.5D;
-            for (BlockState piece : new BlockState[] {Blocks.PACKED_ICE.defaultBlockState(), Blocks.SNOW_BLOCK.defaultBlockState()}) {
-                server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, piece),
-                        getX(), middle, getZ(), 40, 0.35D, 0.5D, 0.35D, 0.1D);
-            }
+            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+                    getX(), middle, getZ(), 24, 0.35D, 0.5D, 0.35D, 0.1D);
             server.playSound(null, getX(), middle, getZ(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1.0F, 0.8F);
+        } else if (deathTime >= IceGolemMotion.SHATTER_TICKS) {
             remove(RemovalReason.KILLED);
         }
+    }
+
+    @Override
+    public void performRangedAttack(LivingEntity target, float power) {
+        super.performRangedAttack(target, power);
+        level().broadcastEntityEvent(this, THROW_EVENT);
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == THROW_EVENT) {
+            thrownAt = tickCount;
+        } else {
+            super.handleEntityEvent(event);
+        }
+    }
+
+    /** Cuanto tiene levantado el brazo derecho, de 0 a 1. Solo en el cliente. */
+    public float armRaise(float partialTick) {
+        return thrownAt < 0 ? 0.0F : IceGolemMotion.raise(tickCount - thrownAt + partialTick);
     }
 
     /** El {@code DeathLootTable:''} del datapack. */

@@ -9029,6 +9029,35 @@ muros: con ella a menos de cinco golpea al salir y le taparia la vista a quien l
 
 La estela `snow` respeta `trailDensity`. Frozen Waste sigue igual. Escenas en `djt408`, vistas en los dos loaders.
 
+## 2026-12-25 · DJT-409 — Los picos de Frozen Waste
+
+En cada casilla que recorre el proyectil brota un grupo de picos de 2 x 2 bloques, inclinado hacia donde se lanza. Al acabar salen los cinco
+bloques de hielo y los picos se rompen en trozos. La bola de nieve ya no se ve. Dano, alcance y fila final, igual que antes.
+
+`"trailModel"` (`TrailModel`) es la pieza, opcional y para cualquier rastro de bloques: fotogramas, variantes, trozos, y tamano junto a quien lanza,
+que es la mitad para no taparle la vista. Con techo de 2 o sin suelo a los lados salen mas pequenos; en el aire, sobre agua o en un cofre, nada.
+
+Dos fallos vistos en partida: al modelo le faltaba la escala, y salia a menos de la mitad; y los copos de la estela quedaban dentro de los bloques
+nuevos y se veian negros, asi que ahora nacen por encima. Escenas en `djt409`, vistas en los dos loaders.
+
+## 2026-12-25 · DJT-410 — El cuerpo del Ice Golem
+
+Cuerpo propio de 49 placas, montado por partes en Blockbench, con puas en los hombros y la cabeza. Anda con brazos y piernas alternos, levanta el
+brazo derecho al tirar y al morir se separa en placas que caen y menguan en 16 ticks. Vida, bolas de nieve, tamano y comportamiento no cambian.
+
+Cada placa es una pieza suelta de la malla. `ice_golem_modelo.py exportar` lee la pestana de Blockbench y escribe la malla de `IceGolemModel`. El brazo
+se avisa con un evento de entidad; las cuentas estan en `IceGolemMotion`. El empujon del golpe mortal se anula: se llevaba las placas por el aire.
+
+Escenas en `djt410`, vistas en los dos loaders.
+
+## 2026-12-25 · DJT-411 — Preta absorbe Blizzard
+
+Desvio del datapack aprobado por el usuario: `blizzard` lleva `"absorbable": true`. Da 100 de chakra y la rafaga desaparece sin herir ni helar; quien la
+lanzo queda libre al momento (`NinjaProjectile.withAbsorbedCallback`). Barrera y golpe alcanzan lo mismo, cinco bloques de centro a centro, y la barrera
+se mira antes. `frozen_waste` sigue sin absorberse: son picos que salen del suelo.
+
+Escenas en `djt411_dos`, con dos jugadores, vistas en los dos loaders.
+
 ## 2026-12-24 · DJT-501 — La burbuja comun de Shinra Tensei y Preta
 
 - Un solo modelo (`gravity_shell`, con su `.bbmodel`) para las tres. Es una esfera de cubos; `ShellBuffers` lleva las esquinas a la esfera de verdad,
