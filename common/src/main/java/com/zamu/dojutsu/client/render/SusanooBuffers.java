@@ -67,7 +67,8 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, float 
 
         @Override
         public VertexConsumer setColor(int red, int green, int blue, int opacity) {
-            return this; // los modelos son grises por su textura: aqui siempre llega blanco
+            corners[filled].opacity = inside ? 1.0F : opacity / 255.0F; // desde dentro lo decide todo el sombreador
+            return this; // el color no: los modelos de objeto son grises por su textura y llega blanco
         }
 
         @Override
@@ -135,6 +136,7 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, float 
             float z = 0.0F;
             float u = 0.0F;
             float v = 0.0F;
+            float opacity = 0.0F;
             for (int i = 0; i < 4; i++) {
                 float weight = (i < 2 ? 1.0F - s : s) * (i == 0 || i == 3 ? 1.0F - t : t);
                 x += corners[i].at.x * weight;
@@ -142,8 +144,9 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, float 
                 z += corners[i].at.z * weight;
                 u += corners[i].u * weight;
                 v += corners[i].v * weight;
+                opacity += corners[i].opacity * weight;
             }
-            target.addVertex(x, y, z).setColor(rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF, Math.round(255.0F * fromEnds(s, t, across, along)))
+            target.addVertex(x, y, z).setColor(rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF, Math.round(255.0F * opacity * fromEnds(s, t, across, along)))
                     .setUv(u, v).setUv1(corners[0].overlay & 0xFFFF, corners[0].overlay >>> 16)
                     .setUv2(corners[0].light & 0xFFFF, corners[0].light >>> 16).setNormal(arm, 1.0F, layer);
         }
@@ -153,6 +156,7 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, float 
         private final Vector3f at = new Vector3f();
         private float u;
         private float v;
+        private float opacity;
         private int overlay;
         private int light;
     }

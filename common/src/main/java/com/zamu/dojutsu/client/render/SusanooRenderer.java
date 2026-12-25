@@ -339,6 +339,9 @@ final class SusanooRenderer {
         poseStack.pushPose();
         poseStack.translate(0.0F, height, 0.0F);
         draw(frames.frame(model, frame), visual, poseStack, bone);
+        if (!bone.inside() && SusanooPalette.isVivid(look.rgb())) { // otra mano igual encima: translucido, el fondo lo apagaba
+            draw(frames.frame(model, frame), visual, poseStack, bone);
+        }
         if (!bone.inside()) { // desde dentro, un contorno marcado estorba
             draw(frames.frame(model, frame + 1), visual, poseStack, bone.tinted(look.rim()));
         }

@@ -3,7 +3,7 @@
 Los modelos de Minecraft no admiten cajas giradas en varios ejes, y estos tienen cientos: por eso van como malla propia. Los .bbmodel
 no se cambian. Uso: py -3 tools/modelos/susanoo_malla.py
 """
-import base64, io, json, math, os, struct
+import base64, hashlib, io, json, math, os, struct
 import numpy as np
 from PIL import Image
 
@@ -19,6 +19,10 @@ SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": 
 TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
 ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq"}
 HUESO, BORDE = 165, 215          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
+# Por debajo es mas transparente, para ver a quien lo lleva (DJT-532): cuanto queda ahi del cuerpo, de sus costados
+# y de los brazos, que de lado se suman; hasta que altura, y desde cual ya esta entero.
+CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3)}
+RAYOS = 24
 
 
 def giro(r):
@@ -56,6 +60,64 @@ def girar_tono(im, dejar, tonos):
     color = np.stack([alto, bajo + (alto - bajo) * nuevo / 60, bajo], 2)  # de 0 a 60 grados, el rojo manda y el azul es el menor
     cambia = (tono <= 60) & ~dejar
     im[..., :3] = np.where(cambia[..., None], np.round(color * 255), im[..., :3])
+
+
+def a_la_vista(q, cuales):
+    """Que parte de cada cara se ve desde fuera, de 0 a 1: si no se ve ninguna, por dentro solo estorba."""
+    guardado = os.path.join(AQUI, "../../build/susanoo_vista_%s.npy" % hashlib.sha1(q.tobytes() + cuales.tobytes()).hexdigest()[:16])
+    if os.path.exists(guardado):  # tarda un minuto por modelo
+        return np.load(guardado)
+    i = np.arange(RAYOS) + 0.5
+    y, g = i / RAYOS - 0.25, i * 2.399963
+    rayos = np.stack([np.sqrt(1 - y * y) * np.cos(g), y, np.sqrt(1 - y * y) * np.sin(g)], 1).astype(np.float32)
+    a, b, c = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]).transpose(1, 0, 2)
+    e1, e2 = b - a, c - a
+    n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    total, libres = np.zeros(len(q)), np.zeros(len(q))
+    puntos = np.array([(0.25, 0.25, 0.25, 0.25)] + [np.roll((0.61, 0.13, 0.13, 0.13), v) for v in range(4)], np.float32)
+    for d in rayos:
+        h = np.cross(d, e2)
+        det = (e1 * h).sum(1)
+        ok = np.abs(det) > 1e-9
+        a0, u1, u2, h0, det0 = a[ok], e1[ok], e2[ok], h[ok], det[ok]
+        mira = cuales[n[cuales] @ d > 0.08]
+        for punto in puntos:
+            desde = np.einsum("k,nkj->nj", punto, q[mira]) + n[mira] * 0.004
+            for z in range(0, len(mira), 200):
+                s = desde[z:z + 200, None] - a0[None]
+                u = (s * h0).sum(2) / det0
+                w = np.cross(s, u1[None])
+                v, t = w @ d / det0, (w * u2[None]).sum(2) / det0
+                total[mira[z:z + 200]] += 1
+                libres[mira[z:z + 200]] += ~((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-4)).any(1)
+    vista = (libres / np.maximum(total, 1))[cuales]
+    os.makedirs(os.path.dirname(guardado), exist_ok=True)
+    np.save(guardado, vista)
+    return vista
+
+
+def suave(v, desde, hasta):
+    t = np.clip((v - desde) / (hasta - desde), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def opacidad(nombre, parte, q):
+    """La de cada esquina, de 0 a 1. Las armas, las llamas, las manos y de la cintura para arriba, enteras."""
+    todo = np.ones(q.shape[:2])
+    if parte == "llamas" or parte.startswith("arma_"):
+        return todo
+    cuerpo, costados, brazos, bajo, alto = CLARO[nombre]
+    claro = 1 - suave(q[:, :, 1], bajo, alto)
+    n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    de_lado = suave(np.abs(n[:, 0]) / (np.linalg.norm(n, axis=1) + 1e-12), 0.4, 0.8)
+    capa = cuerpo + (costados - cuerpo) * de_lado if parte == "cuerpo" else np.full(len(q), brazos)
+    cuales = np.where(q[:, :, 1].min(1) < alto)[0]
+    if len(cuales):
+        capa[cuales] *= suave(a_la_vista(q.astype(np.float32), cuales), 0.0, 0.12)
+    if parte != "cuerpo":
+        claro *= 1 - suave(q[:, :, 2], 0.5, 1.3)  # las manos van por delante y no tapan a nadie
+    return 1 - claro * (1 - capa[:, None])
 
 
 def convertir(archivo, nombre, alto):
@@ -110,10 +172,11 @@ def convertir(archivo, nombre, alto):
     for parte, cs in partes.items():
         letras = parte.encode()
         salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *en_juego(ejes[parte]), len(cs)))
-        for c in cs:
-            for p, uv in c:
-                salida.write(struct.pack(">5f", *en_juego(p), *en_hoja(uv, nombre + ("_flames" if parte == "llamas" else ""))))
-        q = np.array([en_juego(p) for c in cs for p, _ in c])
+        q = np.array([[en_juego(p) for p, _ in c] for c in cs])
+        for c, cara, notas in zip(cs, q, opacidad(nombre, parte, q)):
+            for (_, uv), p, nota in zip(c, cara, notas):
+                salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if parte == "llamas" else "")), nota))
+        q = q.reshape(-1, 3)
         print(nombre, parte, len(cs), "eje", np.round(en_juego(ejes[parte]), 2), q.min(0).round(2), q.max(0).round(2))
     os.makedirs(os.path.join(RECURSOS, "susanoo"), exist_ok=True)
     open(os.path.join(RECURSOS, "susanoo", nombre + ".mesh"), "wb").write(salida.getvalue())

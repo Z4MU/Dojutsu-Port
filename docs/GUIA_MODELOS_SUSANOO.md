@@ -48,6 +48,7 @@ El mod busca estos nombres para mover los brazos. Lo demás puede llamarse como 
 - **Con sus colores.** El mod no las tiñe, salvo que lo pidas: al nivel 3 de Itachi se le giró el naranja hacia el rojo anaranjado del 4 (DJT-531).
 - Usa el mismo tono en todos los niveles de un personaje.
 - **Pinta el cuerpo opaco:** el mod lo hace translúcido. Los ojos amarillos se quedan opacos y los bordes claros, casi.
+- La parte de abajo la aclara el mod para que se vea a quien lo lleva. Tú no tienes que hacer nada.
 - Las llamas sí llevan su propia transparencia.
 - El borde, dibujado en la textura. No dupliques cubos para hacerlo: cuestan el doble.
 

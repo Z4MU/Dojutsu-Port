@@ -9262,3 +9262,19 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   primera persona, niveles 5 y 6 y el esqueleto de Sasuke, sin cambios, se vieron antes de ese ultimo ajuste.
 - **Rendimiento:** sin repetir; no cambia como se dibuja.
 - **Pruebas:** 1366, 0 fallos.
+
+## Susanoo · DJT-532 — Se ve a quien lo lleva, y las fases 1 y 2 de Itachi mas vivas
+
+- **Fases 1 y 2:** el tono salia marron porque el relleno de los huesos tapa la mitad y se mezcla con el fondo. Ahora se pinta dos veces en la
+  misma malla, solo en Itachi (`SusanooPalette.isVivid`), y el tono pasa a `FF5A1E`. No hay piezas nuevas que dibujar.
+- **Fases 3 y 4:** `susanoo_malla.py` guarda en cada esquina cuanto se nota (`CLARO`). Por debajo de unos 2 bloques queda entre un 16 y un 38 %,
+  y sube suave hasta estar entero hacia los 3. Los costados y los brazos bajan mas, porque de lado se suman varias capas.
+- **Caras interiores:** mas de la mitad de las del manto quedan tapadas por otras. Al aclararlo se verian, asi que se calcula con rayos cuales
+  no se ven desde fuera (`a_la_vista`) y esas se borran en la zona baja. No se quita ningun cubo. Tarda un par de minutos y se guarda en `build/`.
+- **No cambian:** manos, armas, llamas, cara, melena ni la primera persona (`SusanooBuffers` no hace caso de esa nota desde dentro).
+- **Medidas** (`tools/pruebas/djt530.py fps_`, diez a la vez): formados -3.0 % en NeoForge y -5.4 % en Fabric; del nivel 3 al 4, -6.5 % y -5.6 %.
+  El ultimo retoque de los costados de la fase 3 es posterior; solo cambia numeros de la malla.
+- **Visto** (`tools/pruebas/djt532.py`): de frente, de lado, por detras y de cerca, de dia y de noche, las cuatro fases juntas, formarse, agacharse
+  y dos jugadores, en los dos loaders. En Fabric, con camara fija, no sale el propio jugador; al otro si se le ve dentro.
+- **Se nota:** por detras, las llamas siguen tapando bastante al jugador.
+- **Pruebas:** 1366, 0 fallos.

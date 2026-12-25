@@ -30,18 +30,18 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
     private static final String FLAMES = "llamas";
 
     private static final int CORNERS = 4;
-    private static final int NUMBERS = 5;
+    private static final int NUMBERS = 6;
 
     /**
      * @param pivot   por donde se dobla
-     * @param corners de cada esquina, donde esta y su sitio en la textura; cuatro por cara
+     * @param corners de cada esquina, donde esta, su sitio en la textura y cuanto se nota; cuatro por cara
      */
     record Part(Vector3f pivot, float[] corners) {
 
         void paint(VertexConsumer target) {
             for (int i = 0; i < corners.length; i += NUMBERS) {
-                target.addVertex(corners[i], corners[i + 1], corners[i + 2]).setColor(255, 255, 255, 255).setUv(corners[i + 3], corners[i + 4])
-                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0.0F, 1.0F, 0.0F);
+                target.addVertex(corners[i], corners[i + 1], corners[i + 2]).setColor(255, 255, 255, Math.round(255.0F * corners[i + 5]))
+                        .setUv(corners[i + 3], corners[i + 4]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0.0F, 1.0F, 0.0F);
             }
         }
     }

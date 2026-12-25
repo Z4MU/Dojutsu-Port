@@ -9,8 +9,8 @@ package com.zamu.dojutsu.domain.susanoo;
  */
 public final class SusanooPalette {
 
-    /** El rojo anaranjado del manto de su armadura: asi todas sus etapas van del mismo tono (DJT-531). */
-    private static final int ITACHI = 0xE0541C;
+    /** El rojo anaranjado del manto de su armadura: asi todas sus etapas van del mismo tono (DJT-531 y DJT-532). */
+    private static final int ITACHI = 0xFF5A1E;
     private static final int SASUKE = 0x7A3FD1;
 
     private SusanooPalette() {
@@ -25,6 +25,11 @@ public final class SusanooPalette {
             case "mangekyo_itachi", "mangekyo_madara", "mangekyo_shisui", "mangekyo_obito" -> mix(rgb, 0xFFFFFF, 0.55F);
             default -> mix(rgb, 0x000000, 0.62F);
         };
+    }
+
+    /** Si sus huesos van con el color mas lleno, para no desentonar con los modelos macizos de las etapas siguientes (DJT-532). */
+    public static boolean isVivid(int rgb) {
+        return rgb == ITACHI;
     }
 
     /** De un color a otro, por canales: 0 es el primero y 1 el segundo. */
