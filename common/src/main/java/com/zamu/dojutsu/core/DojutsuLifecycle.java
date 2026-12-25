@@ -244,6 +244,7 @@ public final class DojutsuLifecycle {
         WeaponAttributeService.register(); // subir kenjutsu -> recalcula el daño reversible de las armas (DJT-082)
         SamehadaService.register(); // golpear con la Samehada -> absorbe chakra (DJT-084)
         WaterWalkService.register(); // un golpe te tira al agua mientras caminas sobre ella (F9/DJT-205)
+        com.zamu.dojutsu.dojutsu.ability.ChibakuPrison.register(); // quien se quedo a medias, al suelo (DJT-508)
         com.zamu.dojutsu.dojutsu.ability.PretaBarrier.register(); // robar chakra a golpes con Preta (DJT-505)
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiLock.register(); // las manos de quien esta atrapado (DJT-391)
         PrimedStrikeManager.register(); // golpe cargado del rayo: arma al castear, descarga al golpear (DJT-085d)
@@ -286,6 +287,7 @@ public final class DojutsuLifecycle {
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.BlackFlameService::tick); // DJT-369
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.GenjutsuMark::tick); // DJT-395
         TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.PretaBarrier::tick); // DJT-504
+        TickEvent.SERVER_POST.register(com.zamu.dojutsu.dojutsu.ability.ChibakuPrison::tick); // DJT-508
 
         // Cada mundo tiene su propio getGameTime: limpiar el registro de casts evita comparar ticks
         // de mundos distintos al cambiar de partida (DJT-079).
@@ -294,6 +296,7 @@ public final class DojutsuLifecycle {
             com.zamu.dojutsu.jutsu.effect.AttachedVisualService.clear(); // guarda ticks del mundo que se cierra (DJT-249)
             com.zamu.dojutsu.dojutsu.ability.GenjutsuMark.clear();
             com.zamu.dojutsu.dojutsu.ability.PretaBarrier.clear();
+            com.zamu.dojutsu.dojutsu.ability.ChibakuPrison.closeAll(server); // nadie se guarda en el aire (DJT-508)
             com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); // quien ardia, ardia en ese mundo (DJT-369)
             ChakraVisionService.clear(); // olvida los resaltados (los equipos viven en el scoreboard del mundo)
             DropCraftingService.reset(); // el contador del barrido tampoco cruza partidas (F9/DJT-206)
@@ -317,6 +320,7 @@ public final class DojutsuLifecycle {
     }
 
     private static void onQuit(ServerPlayer player) {
+        com.zamu.dojutsu.dojutsu.ability.ChibakuPrison.quit(player); // antes de guardarlo: en el suelo y no en el aire (DJT-508)
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // nadie vuelve paralizado (DJT-389)
         com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         com.zamu.dojutsu.jutsu.effect.GroundedEffect.release(player); // DJT-500
@@ -350,6 +354,7 @@ public final class DojutsuLifecycle {
     }
 
     private static void onChangeDimension(ServerPlayer player, ResourceKey<Level> from, ResourceKey<Level> to) {
+        com.zamu.dojutsu.dojutsu.ability.ChibakuPrison.changeDimension(player); // DJT-508
         com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect.release(player); // otra dimension corta el genjutsu (DJT-389)
         com.zamu.dojutsu.dojutsu.ability.GenjutsuStunAbility.release(player);
         com.zamu.dojutsu.jutsu.effect.GroundedEffect.release(player); // DJT-500

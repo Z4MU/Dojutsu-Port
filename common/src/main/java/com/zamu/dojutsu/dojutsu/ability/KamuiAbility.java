@@ -66,6 +66,7 @@ public final class KamuiAbility implements EyeAbility {
 
     @Override
     public void execute(EyeAbilityContext context) {
+        ChibakuPrison.slipOut(context.caster()); // DJT-508
         ServerPlayer caster = context.caster();
         KamuiMark mark = mark(caster).orElseThrow(); // canApply ya lo comprobo
         Vec3 to = KamuiArrival.landing(caster, mark).orElse(mark.pos()); // mismo tick, mismo sitio

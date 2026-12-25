@@ -40,6 +40,7 @@ public final class DojutsuNeoForgeClientEvents {
         // Ancla y marcador son invisibles (logica de servidor).
         event.registerEntityRenderer(ModEntities.ABILITY_ANCHOR.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.MARKER.get(), NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROCK_BALL.get(), NoopRenderer::new); // su dibujo es un JUTSU_VISUAL (DJT-508)
         // La bestia toma prestada la malla del ravager vanilla; modelos propios en F10 (F7/DJT-160).
         event.registerEntityRenderer(ModEntities.TAILED_BEAST.get(), TailedBeastRenderer::new);
         // El shinobi toma prestado el humanoide del zombi; skins por aldea en F10 (F8/DJT-185).

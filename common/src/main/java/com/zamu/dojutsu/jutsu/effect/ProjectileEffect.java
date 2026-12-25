@@ -2,6 +2,7 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.RockBallEntity;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.entity.ProjectileGrowth;
 import com.zamu.dojutsu.entity.ProjectileSpin;
@@ -222,6 +223,12 @@ public final class ProjectileEffect implements JutsuEffect {
             Vec3 motion = target.getDeltaMovement();
             target.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage());
             target.setDeltaMovement(motion);
+        }
+        for (RockBallEntity ball : level.getEntitiesOfClass(RockBallEntity.class, AABB.ofSize(center, radius * 2.0D, radius * 2.0D, radius * 2.0D))) {
+            if (ball.invulnerableTime == 0) { // a Chibaku Tensei se le puede romper la bola desde fuera (DJT-508)
+                ball.invulnerableTime = 10;
+                ball.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage());
+            }
         }
     }
 

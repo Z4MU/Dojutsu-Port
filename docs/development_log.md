@@ -9023,3 +9023,13 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - `JutsuVisual` gana tres cosas: ensenar un fotograma hasta que se le diga otro, viajar desde otro sitio creciendo, y agrietar el suelo. Dos posturas: palmas juntas y brazo en alto.
 - Visto en partida: quedaba un hueco de 25 por 7 grados, mas ventana que rendija. Una losa estirada en Blockbench lo deja en 3 grados; en total se ve un 0,24 % del cielo.
   Con varios dentro, se juntan mas al centro por lo mismo.
+
+## 2026-12-24 · DJT-508 — encierro, escape y casos de Chibaku Tensei
+
+- `ChibakuAim` apunta con la mirada (64 bloques, a los que esten a 5 de ese punto, 6 como mucho). Sin nadie, o con menos de 8 bloques libres encima, no se lanza ni cobra.
+- `ChibakuPrison` lleva la bola: 2 s subiendo, en los que la victima aun puede usar sus tecnicas, y 5 encerrada. Se rompe con 12 golpes desde dentro o 60 de dano desde fuera, o
+  si quien la lanzo muere, se va o cambia de dimension; entonces se abre sin dano y se baja despacio.
+- `EntombedEffect` quita velocidad, salto y gravedad con atributos. Caduca solo: si algo falla nadie se queda en el aire. No deja usar objetos ni tecnicas, pero si golpear.
+- `ChibakuReturns` guarda con el mundo de donde salio cada uno. Desconectarse dentro: se vuelve al suelo con los 12 de dano. Cerrar el mundo: al suelo y sin dano.
+- La bola que se golpea es `RockBallEntity`, una caja invisible de 7 bloques; los jutsus de dano en zona tambien la rompen.
+- Trampa de las pruebas: con la camara fuera del jugador, su cliente no manda su posicion; quien juega tiene que hacer de victima en primera persona.

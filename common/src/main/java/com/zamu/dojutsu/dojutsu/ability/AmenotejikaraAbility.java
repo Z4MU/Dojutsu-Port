@@ -48,6 +48,7 @@ public final class AmenotejikaraAbility implements EyeAbility {
 
     @Override
     public void execute(EyeAbilityContext context) {
+        ChibakuPrison.slipOut(context.caster()); // DJT-508
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
         Vec3 aim = caster.pick(AIM_RANGE, 1.0f, false).getLocation();

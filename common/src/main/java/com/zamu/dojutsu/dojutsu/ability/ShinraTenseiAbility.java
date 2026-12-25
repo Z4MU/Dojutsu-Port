@@ -84,6 +84,7 @@ public final class ShinraTenseiAbility implements EyeAbility {
 
     @Override
     public void execute(EyeAbilityContext context) {
+        ChibakuPrison.slipOut(context.caster()); // aparta lo que tira de el (DJT-508)
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
         ShinraForce force = forceOf(NinjaData.get(caster).eye().poweredEye().orElse(""));

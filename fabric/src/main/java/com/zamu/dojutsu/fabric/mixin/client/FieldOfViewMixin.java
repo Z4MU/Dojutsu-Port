@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.fabric.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.zamu.dojutsu.dojutsu.ability.EntombedEffect;
 import com.zamu.dojutsu.dojutsu.ability.GenjutsuEffect;
 import com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -15,6 +16,6 @@ public abstract class FieldOfViewMixin {
             target = "Lnet/minecraft/client/player/AbstractClientPlayer;getAttributeValue(Lnet/minecraft/core/Holder;)D"))
     private double dojutsu$steadyView(double speed) {
         AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
-        return TsukuyomiEffect.isSpeedHeld(self) || GenjutsuEffect.isHeld(self) ? self.getAbilities().getWalkingSpeed() : speed;
+        return TsukuyomiEffect.isSpeedHeld(self) || EntombedEffect.isSpeedHeld(self) || GenjutsuEffect.isHeld(self) ? self.getAbilities().getWalkingSpeed() : speed;
     }
 }

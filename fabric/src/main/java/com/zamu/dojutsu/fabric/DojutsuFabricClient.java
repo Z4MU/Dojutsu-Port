@@ -40,6 +40,7 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         // Ancla y marcador son invisibles (logica de servidor).
         EntityRendererRegistry.register(ModEntities.ABILITY_ANCHOR.get(), NoopRenderer::new);
         EntityRendererRegistry.register(ModEntities.MARKER.get(), NoopRenderer::new);
+        EntityRendererRegistry.register(ModEntities.ROCK_BALL.get(), NoopRenderer::new); // su dibujo es un JUTSU_VISUAL (DJT-508)
         // La bestia toma prestada la malla del ravager vanilla; modelos propios en F10 (F7/DJT-160).
         EntityRendererRegistry.register(ModEntities.TAILED_BEAST.get(), TailedBeastRenderer::new);
         // El shinobi toma prestado el humanoide del zombi; skins por aldea en F10 (F8/DJT-185).

@@ -51,7 +51,24 @@ def clavado():
     return im
 
 
+def encerrado():
+    """Una bola de losas con juntas oscuras, y una rendija de luz (DJT-508)."""
+    im = Image.new("RGBA", (18, 18))
+    losas = [(5, 5), (12, 4), (4, 11), (9, 9), (14, 10), (8, 15), (13, 15)]
+    tono = [(150, 133, 101), (138, 122, 92), (120, 105, 78), (164, 147, 113), (132, 116, 88), (112, 98, 73), (126, 110, 83)]
+    for y in range(18):
+        for x in range(18):
+            if (x - 8.5) ** 2 + (y - 8.5) ** 2 > 70:
+                continue
+            d = sorted(((x - a) ** 2 + (y - b) ** 2, i) for i, (a, b) in enumerate(losas))
+            im.putpixel((x, y), (59, 50, 38, 255) if d[1][0] ** .5 - d[0][0] ** .5 < 0.9 else tono[d[0][1]] + (255,))
+    for x, y in ((9, 6), (10, 6), (10, 5)):
+        im.putpixel((x, y), (255, 240, 200, 255))
+    return im
+
+
 if __name__ == "__main__":
+    encerrado().save(os.path.join(SALIDA, "entombed.png"))
     clavado().save(os.path.join(SALIDA, "grounded.png"))
     tsukuyomi().save(os.path.join(SALIDA, "tsukuyomi.png"))
     genjutsu().save(os.path.join(SALIDA, "genjutsu.png"))
