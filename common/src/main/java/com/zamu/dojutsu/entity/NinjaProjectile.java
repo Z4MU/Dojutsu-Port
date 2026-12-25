@@ -182,6 +182,7 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private boolean throughEntities;
     private boolean deflectable = true;
     private boolean absorbable;
+    private Runnable absorbedCallback;
     private UUID ownerUuid;
 
     public NinjaProjectile(EntityType<? extends NinjaProjectile> type, Level level) {
@@ -299,6 +300,12 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     /** Reaccion al agotarse la vida en vuelo, sin impactar (server-side), justo antes del descarte (F11/DJT-242). */
     public NinjaProjectile withExpireCallback(java.util.function.Consumer<NinjaProjectile> callback) {
         this.expireCallback = Objects.requireNonNull(callback, "callback");
+        return this;
+    }
+
+    /** Lo que hay que soltar si Preta se lo traga (server-side): entonces ni golpea ni se agota (DJT-411). */
+    public NinjaProjectile withAbsorbedCallback(Runnable callback) {
+        this.absorbedCallback = Objects.requireNonNull(callback, "callback");
         return this;
     }
 
@@ -483,6 +490,9 @@ public class NinjaProjectile extends ThrowableItemProjectile {
                 return;
             }
             if (this.absorbable && PretaBarrier.absorb(this)) {
+                if (this.absorbedCallback != null) {
+                    this.absorbedCallback.run();
+                }
                 return; // antes que su aura y que el golpe
             }
             if (this.flightTick != null) {

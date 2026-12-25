@@ -178,6 +178,7 @@ public final class ProjectileEffect implements JutsuEffect {
                 .withGrowth(params.growth())
                 .withStopInWater(params.stopInWater())
                 .withThroughEntities(params.drag().isPresent() || params.damageRadius() > 0)
+                .withAbsorbedCallback(end)
                 .withExpireCallback(p -> {
                     end.run();
                     Vec3 at = p.getBoundingBox().getCenter();

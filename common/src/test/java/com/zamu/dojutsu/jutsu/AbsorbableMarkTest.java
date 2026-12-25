@@ -45,6 +45,14 @@ class AbsorbableMarkTest {
         }
     }
 
+    /** Desvio del datapack aprobado por el usuario (DJT-411): Blizzard si, y Frozen Waste no, que son picos que salen del suelo. */
+    @Test
+    void delHieloSoloSeAbsorbeBlizzard() throws Exception {
+        List<String> ice = all().stream().filter(jutsu -> jutsu.has("absorbable") && jutsu.get("absorbable").getAsBoolean())
+                .filter(jutsu -> jutsu.get("category").getAsString().equals("ice")).map(jutsu -> jutsu.get("id").getAsString()).toList();
+        assertEquals(List.of("blizzard"), ice);
+    }
+
     @Test
     void losDelDatapackEstanTodos() throws Exception {
         Set<String> marked = new TreeSet<>();

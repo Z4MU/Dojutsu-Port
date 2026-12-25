@@ -1,6 +1,6 @@
 { "id": "blizzard", "chakraCost": 120, "cooldownTicks": 200,
   "affinity": [ { "nature": "water", "amount": 80 }, { "nature": "wind", "amount": 80 } ],
-  "kekkeiGenkai": "ice", "category": "ice", "effect": "projectile", "absorbable": false,
+  "kekkeiGenkai": "ice", "category": "ice", "effect": "projectile", "absorbable": true,
   "effectParams": { "stopInWater": true, "speed": 0.36, "lifetimeTicks": 30, "damage": 12.0, "damageRadius": 5, "damageOnce": true, "releaseCaster": true,
     "victimEffects": [ { "id": "minecraft:slowness", "seconds": 1, "amplifier": 6 }, { "id": "minecraft:mining_fatigue", "seconds": 1, "amplifier": 3 }, { "id": "dojutsu:grounded", "seconds": 1, "amplifier": 0 } ],
     "casterEffects": [ { "id": "minecraft:slowness", "seconds": 1, "amplifier": 6 } ],
