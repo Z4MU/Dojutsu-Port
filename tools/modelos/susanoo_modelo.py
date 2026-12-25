@@ -129,34 +129,38 @@ def skull():
     return boxes
 
 
-def arm(sign):
-    """Un brazo en dos tramos y la mano, de seis dedos. Su origen es el hombro."""
-    side = "izq" if sign > 0 else "der"
-    joint = np.array([MID, 26.0, MID])
-    elbow = joint + np.array([sign * 6.5, -15.7, 0.0])
+JOINT = np.array([MID, 26.0, MID])                           # el hombro en el brazo, y el codo en el antebrazo
+
+
+def bone_of(boxes, name, group, sign, x0, x1, y0, y1, z0, z1, origin=JOINT, rot=None, line=0.5):
+    a, b = sorted((sign * x0, sign * x1))
+    boxes.append(piece(name, group, origin + (a, y0, z0), origin + (b, y1, z1), rot and (rot[0], rot[1], tuple(origin))))
+    boxes[-1]["line"] = line
+
+
+def upper_arm():
+    """Del hombro al codo, recto hacia abajo; vale para los dos lados. `SusanooRenderer` lo gira."""
     boxes = []
+    bone_of(boxes, "hombro", "brazo", 1, -2.7, 2.7, -2.7, 2.7, -2.7, 2.7)
+    bone_of(boxes, "humero", "brazo", 1, -1.6, 1.6, -14.9, -2.7, -1.6, 1.6)
+    bone_of(boxes, "codo", "brazo", 1, -2.1, 2.1, -19.1, -14.9, -2.1, 2.1)
+    return boxes
 
-    def bone_of(name, group, origin, x0, x1, y0, y1, z0, z1, rot=None):
-        a, b = sorted((sign * x0, sign * x1))
-        boxes.append(piece(name, group + "_" + side, origin + (a, y0, z0), origin + (b, y1, z1), rot and (rot[0], rot[1], tuple(origin))))
-        if name.startswith(("dedo", "garra")):
-            boxes[-1]["line"] = 0.25                         # los dedos son finos: con el borde normal no se veria hueso
 
-    bone_of("hombro", "brazo", joint, -2.7, 2.7, -2.7, 2.7, -2.7, 2.7)
-    bone_of("humero", "brazo", joint, -1.6, 1.6, -14.4, -2.7, -1.6, 1.6, ("z", 22.5 * sign))
-    bone_of("codo", "brazo", elbow, -2.1, 2.1, -2.1, 2.1, -2.1, 2.1)
-    down = ("x", -45)
-    bone_of("radio", "antebrazo", elbow, -2.1, -0.5, -15.0, -2.4, -0.8, 0.8, down)
-    bone_of("cubito", "antebrazo", elbow, 0.5, 2.1, -15.0, -2.4, -0.8, 0.8, down)
-    bone_of("palma", "mano", elbow, -4.1, 4.1, -19.6, -15.0, -1.2, 1.2, down)
-    c = np.sqrt(0.5)
-    for i in range(5):
+def forearm(sign):
+    """Del codo a la mano, de seis dedos, recto hacia abajo y con la palma hacia atras."""
+    side = "izq" if sign > 0 else "der"
+    boxes = []
+    bone_of(boxes, "radio", "antebrazo_" + side, sign, -2.1, -0.5, -15.0, -1.9, -0.8, 0.8)
+    bone_of(boxes, "cubito", "antebrazo_" + side, sign, 0.5, 2.1, -15.0, -1.9, -0.8, 0.8)
+    hand = "mano_" + side
+    bone_of(boxes, "palma", hand, sign, -4.1, 4.1, -19.6, -15.0, -1.2, 1.2)
+    for i in range(5):                                       # los dedos son finos: con el borde normal no se veria hueso
         x, long = -3.5 + 1.75 * i, (3.0, 3.6, 3.8, 3.5, 2.8)[i]
-        bone_of("dedo_%d" % (i + 1), "mano", elbow, x - 0.6, x + 0.6, -19.6 - long, -19.6, -0.6, 0.6, down)
-        knuckle = elbow + np.array([sign * x, -(19.6 + long) * c, (19.6 + long) * c])
-        bone_of("garra_%d" % (i + 1), "mano", knuckle, -0.5, 0.5, -2.6, 0.1, -0.5, 0.5, ("x", -22.5))
-    bone_of("dedo_6", "mano", elbow, -6.4, -4.1, -18.4, -17.1, -0.6, 0.6, down)
-    bone_of("garra_6", "mano", elbow, -6.4, -5.4, -21.0, -18.4, -0.5, 0.5, down)
+        bone_of(boxes, "dedo_%d" % (i + 1), hand, sign, x - 0.6, x + 0.6, -19.6 - long, -19.6, -0.6, 0.6, line=0.25)
+        bone_of(boxes, "garra_%d" % (i + 1), hand, 1, -0.5, 0.5, -2.6, 0.1, -0.5, 0.5, JOINT + (sign * x, -19.6 - long, 0), ("x", 22.5), 0.25)
+    bone_of(boxes, "dedo_6", hand, sign, -6.4, -4.1, -18.4, -17.1, -0.6, 0.6, line=0.25)
+    bone_of(boxes, "garra_6", hand, sign, -6.4, -5.4, -21.0, -18.4, -0.5, 0.5, line=0.25)
     return boxes
 
 
@@ -241,8 +245,8 @@ if __name__ == "__main__":
             assemble(name, *hornear.bake(boxes, paint, 256, 2), 1.0)
         montar.shots(photo, around(1, ((0, 6, 45), (30, 10, 32), (45, 4, 0))), crop=.45)
     elif what == "brazo":
-        for name, sign, paint in (("susanoo_arm_3", -1, rims), ("susanoo_arm_2", -1, bones), ("susanoo_arm_1", 1, rims), ("susanoo_arm", 1, bones)):
-            assemble(name, *hornear.bake(arm(sign), paint, 256, 4), 1.0)
+        for f, boxes, paint in ((5, forearm(-1), rims), (4, forearm(-1), bones), (3, forearm(1), rims), (1, upper_arm(), rims), (0, upper_arm(), bones), (2, forearm(1), bones)):
+            assemble("susanoo_arm" + ("_%d" % f if f else ""), *hornear.bake(boxes, paint, 256, 4), 1.0)
         montar.shots(photo, around(1, ((0, 4, 65), (46, 10, 46), (65, 4, 0))), crop=.45)
     elif what == "llamas":
         for f in (3, 2, 1, 0):

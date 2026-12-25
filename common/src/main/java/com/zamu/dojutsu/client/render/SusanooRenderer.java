@@ -3,8 +3,10 @@ package com.zamu.dojutsu.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.zamu.dojutsu.dojutsu.EyeModels;
+import com.zamu.dojutsu.domain.susanoo.SusanooArm;
 import com.zamu.dojutsu.domain.susanoo.SusanooPalette;
 import com.zamu.dojutsu.domain.susanoo.SusanooReveal;
+import com.zamu.dojutsu.domain.susanoo.SusanooStance;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.SusanooLook;
 import java.util.Arrays;
@@ -21,6 +23,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** Dibuja el Susanoo sobre quien lo lleva (DJT-524). <b>Solo cliente.</b> */
@@ -31,10 +34,11 @@ final class SusanooRenderer {
     private static final float CHEST = 24.0F / 16.0F;
     private static final float SKULL = 3.2F;
 
-    /** Los hombros, y lo que queda el centro del modelo del brazo por debajo del suyo. */
+    /** Los hombros, lo que hay de ahi al codo, y lo que queda el centro de los dos tramos por debajo de donde se doblan. */
     private static final float SHOULDER_SIDE = 1.28F;
     private static final float SHOULDER_HEIGHT = 2.78F;
     private static final float SHOULDER_BACK = 0.1F;
+    private static final float UPPER_ARM = 17.0F / 16.0F;
     private static final float ARM_CENTRE = 18.0F / 16.0F;
 
     /** Cuanto mas grandes son las llamas del esqueleto que las de las costillas. */
@@ -51,12 +55,19 @@ final class SusanooRenderer {
 
     private static final float CROUCH = 0.2F;
 
+    /** Lo que hay de los pies de quien monta a su cintura. */
+    private static final float WAIST = 0.55F;
+
+    /** Lo que se echan atras las llamas al correr, en grados. */
+    private static final float FLAME_LEAN = 14.0F;
+
     private final ItemStack ribs = EyeModels.of("susanoo_ribs"); // fotograma 0, el hueso; 1, su borde
     private final ItemStack flames = EyeModels.of("susanoo_flames");
     private final ItemStack chest = EyeModels.of("susanoo_spine"); // igual
     private final ItemStack skull = EyeModels.of("susanoo_skull"); // igual, y 2, los ojos
-    private final ItemStack arm = EyeModels.of("susanoo_arm"); // 0 y 1, el izquierdo; 2 y 3, el derecho
+    private final ItemStack arm = EyeModels.of("susanoo_arm"); // 0 y 1, del hombro al codo; 2 y 3, del codo a la mano, el izquierdo; 4 y 5, el derecho
     private final JutsuModelFrames frames = new JutsuModelFrames();
+    private final SusanooMotion motion = new SusanooMotion();
     private final ItemRenderer items;
 
     /** Hasta que distancia, al cuadrado, llevan llamas; se mira una vez por tick. */
@@ -86,8 +97,11 @@ final class SusanooRenderer {
         float age = visual.tickCount + partialTick;
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partialTick, host.yBodyRotO, host.yBodyRot)));
+        float height = SusanooReveal.RIBS_TOP + (SusanooReveal.SKELETON_TOP - SusanooReveal.RIBS_TOP) * skeleton;
+        SusanooStance stance = motion.of(visual, host, height, partialTick);
         lean(host, partialTick, poseStack);
-        float size = host.getScale() * (1.0F + 0.008F * Mth.sin(age * 0.09F)); // como si respirara
+        poseStack.translate(0.0F, WAIST * stance.riding() - CROUCH * stance.crossed(), 0.0F);
+        float size = host.getScale() * stance.size() * (1.0F + 0.008F * Mth.sin(age * 0.09F)); // como si respirara
         poseStack.scale(size, size, size);
         Vector3f feet = poseStack.last().pose().transformPosition(new Vector3f());
         Vector3f up = poseStack.last().pose().transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
@@ -96,29 +110,46 @@ final class SusanooRenderer {
         // Al salir el esqueleto, las costillas se van por donde el va llegando.
         SusanooBuffers bone = new SusanooBuffers(buffers, look.rgb(), LIT, 1.0F, SusanooReveal.front(grown, SusanooReveal.RIBS_TOP),
                 Math.max(consumed, raised), feet, up.div(up.lengthSquared()), ownEyes ? camera : null);
+        float speed = Math.min(1.0F, host.walkAnimation.speed(partialTick)) * (1.0F - stance.tucked());
         if (!ownEyes && hasFlames(visual, camera.getPosition())) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.XP.rotationDegrees(-FLAME_LEAN * speed));
             drawFlames(visual, look.stage(), skeleton, (int) (time / FLAME_FRAME_TICKS % FLAME_FRAMES), poseStack,
                     bone.between(skeleton > 0.0F ? Float.MAX_VALUE : bone.formed(), consumed).tinted(SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F)),
                     gone > 0.0F ? gone : grown < 1.0F ? grown : skeleton);
+            poseStack.popPose();
         }
         if (skeleton < 1.0F) {
             drawBones(ribs, 0, visual, look, poseStack, bone, FEET);
         }
         if (skeleton > 0.0F) {
-            float walk = 7.0F * host.walkAnimation.speed(partialTick);
             float step = host.walkAnimation.position(partialTick) * 0.33F; // mas lento que quien lo lleva: es enorme
-            drawSkeleton(visual, look, age, walk * Mth.cos(step), poseStack, bone.between(raised, consumed));
+            float swing = 7.0F * speed * (1.0F - stance.crossed()) * Mth.cos(step);
+            drawSkeleton(visual, look, stance, age, swing, poseStack, bone.between(raised, consumed));
         }
         poseStack.popPose();
     }
 
-    private void drawSkeleton(JutsuVisual visual, SusanooLook look, float age, float swing, PoseStack poseStack, SusanooBuffers bone) {
+    private void drawSkeleton(JutsuVisual visual, SusanooLook look, SusanooStance stance, float age, float swing, PoseStack poseStack,
+            SusanooBuffers bone) {
         drawBones(chest, 0, visual, look, poseStack, bone, CHEST);
         for (int side = 0; side < 2; side++) {
+            SusanooArm pose = SusanooArm.of(stance, side == 0);
+            int out = side == 0 ? 1 : -1;
             poseStack.pushPose();
-            poseStack.translate(side == 0 ? SHOULDER_SIDE : -SHOULDER_SIDE, SHOULDER_HEIGHT, -SHOULDER_BACK);
-            poseStack.mulPose(Axis.XP.rotationDegrees(1.5F * Mth.sin(age * 0.09F + side) + (side == 0 ? swing : -swing)));
-            drawBones(arm, 2 * side, visual, look, poseStack, bone, -ARM_CENTRE);
+            poseStack.translate(out * SHOULDER_SIDE, SHOULDER_HEIGHT, -SHOULDER_BACK);
+            poseStack.mulPose(Axis.XP.rotationDegrees(1.5F * Mth.sin(age * 0.09F + side) + out * swing));
+            Quaternionf upper = Axis.ZP.rotationDegrees(out * pose.out()).mul(Axis.XP.rotationDegrees(-pose.forward()));
+            poseStack.pushPose();
+            poseStack.mulPose(upper);
+            drawBones(arm, 0, visual, look, poseStack, bone, -ARM_CENTRE);
+            poseStack.popPose();
+            Vector3f elbow = upper.transform(new Vector3f(0.0F, -UPPER_ARM, 0.0F));
+            poseStack.translate(elbow.x, elbow.y, elbow.z);
+            poseStack.mulPose(Axis.YP.rotationDegrees(-out * pose.inward()));
+            poseStack.mulPose(Axis.XP.rotationDegrees(-pose.lift()));
+            poseStack.mulPose(Axis.YP.rotationDegrees(out * pose.roll()));
+            drawBones(arm, 2 + 2 * side, visual, look, poseStack, bone, -ARM_CENTRE);
             poseStack.popPose();
         }
         drawBones(skull, 0, visual, look, poseStack, bone, SKULL);
@@ -177,7 +208,7 @@ final class SusanooRenderer {
                 visual.getId());
     }
 
-    /** Baja al agacharse y se tumba con el cuerpo al nadar y al planear. */
+    /** Se tumba con el cuerpo al nadar y al planear. */
     private static void lean(LivingEntity host, float partialTick, PoseStack poseStack) {
         if (host.isFallFlying()) {
             float ticks = host.getFallFlyingTicks() + partialTick;
@@ -190,8 +221,6 @@ final class SusanooRenderer {
             if (host.isVisuallySwimming()) {
                 poseStack.translate(0.0F, -1.0F, -0.3F);
             }
-        } else if (host.isCrouching()) {
-            poseStack.translate(0.0F, -CROUCH, 0.0F);
         }
     }
 

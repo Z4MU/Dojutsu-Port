@@ -345,6 +345,8 @@
     { "predicate": { "custom_model_data": 19212 }, "model": "dojutsu:item/jutsu_3d/susanoo_skull_2" },
     { "predicate": { "custom_model_data": 19221 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_1" },
     { "predicate": { "custom_model_data": 19222 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_2" },
-    { "predicate": { "custom_model_data": 19223 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_3" }
+    { "predicate": { "custom_model_data": 19223 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_3" },
+    { "predicate": { "custom_model_data": 19224 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_4" },
+    { "predicate": { "custom_model_data": 19225 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_5" }
   ]
 }

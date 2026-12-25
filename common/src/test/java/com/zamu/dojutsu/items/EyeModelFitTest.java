@@ -25,7 +25,7 @@ class EyeModelFitTest {
             Map.entry("black_flame", 4), Map.entry("hinokagutsuchi", 4), Map.entry("kamui_hole", 2), Map.entry("kamui_ribbons", 8),
             Map.entry("preta_neck", 2), Map.entry("chibaku_core", 2), Map.entry("chibaku_ball", 6), Map.entry("chibaku_rocks", 3), Map.entry("human_soul", 3),
             Map.entry("king_of_hell", 8), Map.entry("susanoo_ribs", 2), Map.entry("susanoo_flames", 4), Map.entry("susanoo_spine", 2), Map.entry("susanoo_skull", 3),
-            Map.entry("susanoo_arm", 4));
+            Map.entry("susanoo_arm", 6));
 
     @Test
     void ningunNumeroPisaUnPergamino() {

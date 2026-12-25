@@ -47,7 +47,9 @@ public final class ArnesDePruebas {
         mc.options.keyUp.setDown(t > 12 && (corre || e.nombre().startsWith("andando")));
         mc.options.keySprint.setDown(corre);
         mc.options.keyJump.setDown(t > 12 && e.nombre().contains("salta"));
-        mc.options.keyShift.setDown(t > 12 && e.nombre().equals("agachado_lado"));
+        mc.options.keyShift.setDown(t > 12 && (e.nombre().equals("agachado_lado")
+                || e.nombre().startsWith("agachando_") && t - 12 >= 30 && t - 12 < 60));
+        if (e.vista().startsWith("camara")) { mc.player.zza = t > 12 && e.nombre().startsWith("andando") ? 0.98F : 0.0F; } // sin esto no andaria, o no pararia
         traza(mc, e.nombre(), t - 12);
         if (corre || e.nombre().startsWith("andando")) {
             System.out.printf(java.util.Locale.ROOT, "PASO %s %d %.3f atributo %.4f sprint %b%n", e.nombre(), t - 12,

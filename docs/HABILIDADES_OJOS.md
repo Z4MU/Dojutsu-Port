@@ -508,6 +508,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 
 - **Se ve hoy (DJT-524):** costillas en 3D del color del personaje, en los seis niveles. Se forman y se consumen de abajo arriba en medio segundo. En primera persona solo asoman, muy tenues, por los bordes.
 - **Se ve hoy (DJT-525):** la etapa 1 son las costillas. Al subir a la 2 sale un esqueleto de 4 bloques, de abajo arriba y en 1 segundo: tórax con columna, dos brazos con seis dedos y calavera con dientes. Los ojos son lo único opaco. Acaba en la cintura y quien lo lleva queda dentro del pecho. Al andar mece los brazos. Los niveles 3 a 6 enseñan el mismo esqueleto, con una capa más de llamas por nivel. Todo se apaga en medio segundo. En primera persona se nota más que antes, arriba y a los lados; abajo sigue igual y la mira, libre.
+- **Se mueve (DJT-526):** al agacharse cruza los brazos delante del pecho; al nadar y planear los pega al cuerpo; junto a una pared recoge el brazo de ese lado, y en un pasillo los dos; bajo un techo encoge lo justo para caber, hasta un 60 %; al montar sube a la cintura del jinete. Al correr, las llamas se inclinan hacia atrás. Todo cambia poco a poco, y empieza a encoger un poco antes de llegar al techo. Es solo dibujo.
 - **Orden de los niveles 3 y 4 (DJT-525):** ya van como en la obra, humanoide y luego armadura (decisión 2). Solo cambian el nombre y el color de Itachi, naranja en el 3 y rojo en el 4; el coste y la protección de cada nivel son los del datapack.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
 - **Falta de cómo se ve:** el esqueleto y las etapas siguientes. Hasta entonces, subir de etapa no cambia el dibujo.
@@ -551,7 +552,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) y DJT-527 (diez a la vez), en marcha
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅ hecho, pendiente de que lo vea el usuario; DJT-527 (diez a la vez), en marcha
 
 #### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 

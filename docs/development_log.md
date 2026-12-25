@@ -9120,3 +9120,16 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **Visto de paso:** con camara fija, una escena que siga a otra en la que se anda sigue andando; las quietas van antes.
 - **Retoque de las manos** (pedido por el usuario al aprobarlo): palma mas ancha, dedos separados y con borde propio, de la mitad de ancho
   que el de los demas huesos (`line` en `susanoo_modelo.py`); el brazo va a 4 pixeles por unidad.
+
+---
+
+## Susanoo · DJT-526 — Movimientos
+
+- **Que:** brazos cruzados al agacharse, pegados al nadar y planear, recogidos junto a las paredes (cada brazo por su lado), encoger hasta
+  un 60 % bajo techos bajos, subir a la cintura del jinete al montar y llamas inclinadas al correr. Solo dibujo, solo cliente.
+- **Dominio:** `SusanooStance` (la postura, de 0 a 1 en cada cosa, que se acerca un 25 % por tick a lo que toca; al volver a crecer, un
+  12 %) y `SusanooArm` (angulos del brazo en cada postura).
+- **Cliente:** `SusanooMotion` mira el sitio una vez por tick con rayos: cuatro a los lados y hasta tres hacia arriba, uno de ellos seis
+  ticks por delante para encoger antes de llegar. Una pared delante no cuenta como techo.
+- **Modelo:** `susanoo_arm` se parte por el codo: fotogramas 0 y 1, del hombro al codo; 2 y 3, antebrazo y mano izquierdos; 4 y 5, derechos.
+- **Pruebas:** `tools/pruebas/djt526.py` en los dos loaders. El arnes ya hace andar al jugador con camara fija y lo para al acabar.
