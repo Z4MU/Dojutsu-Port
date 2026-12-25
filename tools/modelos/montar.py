@@ -46,3 +46,42 @@ def shots(out, cams, frame=None, size=470, crop=.5):
     for i, im in enumerate(ims): o.paste(im, (i % 3 * size, i // 3 * size))
     if out.endswith(".png"): o.save(out)
     return o
+
+
+# --- Por pasos, a la vista del usuario (DJT-409): cada llamada anade algo y deja lo demas como este ---
+def start(name):
+    """Abre la pestana y la deja delante. Si ya existe, la trae sin tocarla."""
+    if bb.js("ModelProject.all.some(p=>p.name=='%s')" % name):
+        open_project(name)
+        return
+    bb.call("create_project", {"name": name, "format": "java_block"})
+    bb.js("(()=>{Project.java_block_version='1.9.0'; Project.texture_width=16; Project.texture_height=16; return 1})()")
+
+
+def add(name, group, els):
+    """Crea un grupo con sus cubos, aun sin textura. Si el grupo ya existe, falla: podria llevar cambios del usuario."""
+    open_project(name)
+    return bb.js("""(()=>{ const E=%s; if(Group.all.some(g=>g.name=='%s')) throw 'ya existe el grupo';
+Undo.initEdit({outliner:true,elements:[]}); const G=new Group({name:'%s',origin:[8,8,8]}).init(), made=[];
+E.forEach(e=>{ const r=[0,0,0]; if(e.rot) r['xyz'.indexOf(e.rot[0])]=e.rot[1];
+ made.push(new Cube({name:e.name,from:e.from,to:e.to,origin:e.rot?e.rot[2]:[8,8,8],rotation:r,shade:false,autouv:0,box_uv:false}).init().addTo(G)); });
+Canvas.updateAll(); Undo.finishEdit('%s',{outliner:true,elements:made}); return Cube.all.length; })()""" % (json.dumps(els), group, group, group))
+
+
+def paint(name, faces, texture=None):
+    """Pone la textura y la UV de cada cubo, por su nombre. faces: {cubo: {cara: {"uv"}}}; los cubos que no salgan se quedan igual."""
+    open_project(name)
+    return bb.js("""(()=>{ const F=%s, some=Cube.all.filter(c=>F[c.name]); let t=Texture.all[0];
+if(!t) t=new Texture({name:'%s.png'}).add(false);
+t.fromPath('%scommon/src/main/resources/assets/dojutsu/textures/item/jutsu_3d/%s.png');
+t.namespace='dojutsu'; t.folder='item/jutsu_3d'; t.particle=true; t.uv_width=16; t.uv_height=16;
+Undo.initEdit({elements:some});
+some.forEach(c=>{ for(const s in c.faces){ const f=F[c.name][s]; c.faces[s].extend(f?{uv:f.uv,texture:t.uuid}:{texture:null}); } });
+Canvas.updateAll(); Undo.finishEdit('textura'); return some.length; })()""" % (json.dumps(faces), texture or name, R, texture or name))
+
+
+def snapshot(name):
+    """Los cubos de la pestana, para saber si el usuario ha tocado algo desde la ultima vez."""
+    open_project(name)
+    return bb.js("JSON.stringify(Object.fromEntries(Cube.all.map(c=>[c.uuid,[c.name,c.from,c.to,c.origin,c.rotation,"
+                 "Object.values(c.faces).map(f=>f.uv),c.parent&&c.parent.name]])))")

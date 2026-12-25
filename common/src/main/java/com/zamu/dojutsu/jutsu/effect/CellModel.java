@@ -83,13 +83,19 @@ record CellModel(float scale, float yaw, List<Integer> heights, int breakFrames)
 
     private void show(ServerLevel level, String jutsuId, BlockPos base, float size, int firstFrame, int frames, int frameTicks,
             int lifetime) {
+        standing(level, jutsuId, base, scale * size, yaw, firstFrame, frames, frameTicks, lifetime).show();
+    }
+
+    /** Un modelo que imita bloques, apoyado en esa casilla. Falta ponerlo en el mundo. */
+    static JutsuVisual standing(ServerLevel level, String jutsuId, BlockPos base, float size, float yaw, int firstFrame, int frames,
+            int frameTicks, int lifetime) {
         ItemStack stack = new ItemStack(ModItems.JUTSU.get());
         stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(JutsuModelData.worldModelOf(jutsuId)));
-        JutsuVisual visual = JutsuVisual.create(level, stack, scale * size,
+        JutsuVisual visual = JutsuVisual.create(level, stack, size,
                 new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, frames, frameTicks), lifetime, false, 0, firstFrame,
                 Vec3.atBottomCenterOf(base), yaw, null);
         visual.playOnce();
         visual.useWorldLight();
-        visual.show();
+        return visual;
     }
 }

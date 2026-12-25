@@ -264,6 +264,11 @@ public class JutsuVisual extends Entity {
         }
     }
 
+    /** Le quedan esos ticks, los que tuviera (DJT-409). */
+    public void endIn(int ticks) {
+        entityData.set(DATA_LIFETIME, tickCount + ticks);
+    }
+
     /** Mengua sola en sus ultimos ticks (F11/DJT-372). */
     public void witherAtEnd(int ticks) {
         put(tag -> tag.putInt("last", ticks));

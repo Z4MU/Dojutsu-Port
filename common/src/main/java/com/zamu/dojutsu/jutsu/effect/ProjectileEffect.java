@@ -64,7 +64,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code damageOnce} (DJT-403, con {@code damageRadius}: en cuanto alcanza a alguien hiere a la vez a todos los que tenga cerca y
  * se acaba; def. false) · {@code releaseCaster} (DJT-403, al acabar quita a quien lanza sus {@code casterEffects}; def. false) ·
  * {@code trailBlock} (DJT-404, con {@code followGround}: el bloque que va dejando en cada casilla, ver {@link BlockTrail}; def.
- * ninguno) · {@code victimEffects} (pociones para los
+ * ninguno) · {@code trailModel} (DJT-409, con {@code trailBlock}: lo que brota en cada casilla antes que los bloques, ver
+ * {@link TrailModel}; def. ninguno) · {@code victimEffects} (pociones para los
  * de {@code damageRadius}) · {@code instakill} (etiqueta de criaturas que mueren en el acto; def. ninguna) · {@code freezeWater}
  * (hiela el agua justo debajo de su paso; def. false).
  *
@@ -102,7 +103,8 @@ public final class ProjectileEffect implements JutsuEffect {
             Optional<ProjectileDrag> drag, boolean launchGust,
             double damageRadius, boolean lifetimeByAffinity, boolean impactGust,
             boolean damageOnce, List<MobEffectSpec> victimEffects, Optional<ResourceLocation> instakill,
-            boolean freezeWater, boolean releaseCaster, Optional<String> trailBlock) {
+            boolean freezeWater, boolean releaseCaster, Optional<String> trailBlock,
+            Optional<TrailModel> trailModel) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -135,7 +137,8 @@ public final class ProjectileEffect implements JutsuEffect {
                     Optional.ofNullable(GsonHelper.getAsString(json, "instakill", null)).map(ResourceLocation::parse),
                     GsonHelper.getAsBoolean(json, "freezeWater", false),
                     GsonHelper.getAsBoolean(json, "releaseCaster", false),
-                    Optional.ofNullable(GsonHelper.getAsString(json, "trailBlock", null)));
+                    Optional.ofNullable(GsonHelper.getAsString(json, "trailBlock", null)),
+                    TrailModel.parse(json));
         }
     }
 
@@ -151,7 +154,8 @@ public final class ProjectileEffect implements JutsuEffect {
         int lifetime = affinity.isPresent()
                 ? CasterAffinity.scaledTicks(params.lifetimeTicks(), affinity.getAsInt()) : params.lifetimeTicks();
         Optional<BlockTrail> blocks = params.trailBlock()
-                .map(id -> new BlockTrail(level, StructureEffect.blockOf(id, Blocks.DIRT).defaultBlockState()));
+                .map(id -> new BlockTrail(level, StructureEffect.blockOf(id, Blocks.DIRT).defaultBlockState(),
+                        params.trailModel(), jutsu.id(), caster.position(), lifetime));
         Runnable end = () -> {
             blocks.ifPresent(BlockTrail::finish);
             if (params.releaseCaster()) {
@@ -233,6 +237,9 @@ public final class ProjectileEffect implements JutsuEffect {
                 });
         if (params.hitboxSize() > 0) {
             projectile.withHitboxSize(params.hitboxSize());
+        }
+        if (params.trailModel().isPresent()) {
+            projectile.withoutItem();
         }
         if (params.followGround()) {
             launchAlongGround(projectile, caster, (float) params.speed());

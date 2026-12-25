@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -174,6 +175,21 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         double dz = camera.getPosition().z - visual.getZ();
         // Justo debajo, un paso cambiaria el angulo del todo: ahi manda hacia donde mira la camara.
         return dx * dx + dz * dz < 1.0D ? camera.getYRot() + 180.0F : (float) Math.toDegrees(Math.atan2(-dx, dz));
+    }
+
+    @Override
+    protected int getSkyLightLevel(JutsuVisual visual, BlockPos pos) {
+        return super.getSkyLightLevel(visual, outOfBlock(visual, pos));
+    }
+
+    @Override
+    protected int getBlockLightLevel(JutsuVisual visual, BlockPos pos) {
+        return super.getBlockLightLevel(visual, outOfBlock(visual, pos));
+    }
+
+    /** Lo que nace dentro de un bloque ya puesto toma la luz de encima: dentro no hay, y los trozos salian negros (DJT-409). */
+    private static BlockPos outOfBlock(JutsuVisual visual, BlockPos pos) {
+        return visual.level().getBlockState(pos).isSolidRender(visual.level(), pos) ? pos.above() : pos;
     }
 
     @Override
