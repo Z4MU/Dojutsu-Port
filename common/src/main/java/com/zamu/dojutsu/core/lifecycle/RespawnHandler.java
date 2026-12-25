@@ -2,9 +2,10 @@ package com.zamu.dojutsu.core.lifecycle;
 
 import com.mojang.logging.LogUtils;
 import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.bijuu.jinchuriki.FormService;
+import com.zamu.dojutsu.dojutsu.susanoo.SusanooService;
 import com.zamu.dojutsu.empowerment.cursedseal.CursedSealService;
 import com.zamu.dojutsu.empowerment.eightgates.EightGatesService;
-import com.zamu.dojutsu.bijuu.jinchuriki.FormService;
 import com.zamu.dojutsu.empowerment.soah.SoahSealService;
 import com.zamu.dojutsu.network.NinjaSync;
 import com.zamu.dojutsu.sage.SageService;
@@ -42,6 +43,7 @@ public final class RespawnHandler {
         EightGatesService.closeSafely(newPlayer);       // F6/DJT-145
         SageService.forget(newPlayer.getUUID());        // F6/DJT-136
         com.zamu.dojutsu.dojutsu.EyeToggleService.forget(newPlayer.getUUID()); // F11/DJT-230
+        SusanooService.forget(newPlayer.getUUID());     // DJT-524: seguia encendido, y cobrando, tras morir
         CursedSealService.forget(newPlayer.getUUID());  // F6/DJT-140
         SoahSealService.forget(newPlayer.getUUID());    // F6/DJT-150 (la reserva del sello sobrevive)
         FormService.forget(newPlayer.getUUID());        // F7/DJT-166 (la bestia sellada sobrevive)

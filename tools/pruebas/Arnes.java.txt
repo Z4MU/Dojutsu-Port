@@ -47,6 +47,7 @@ public final class ArnesDePruebas {
         mc.options.keyUp.setDown(t > 12 && (corre || e.nombre().startsWith("andando")));
         mc.options.keySprint.setDown(corre);
         mc.options.keyJump.setDown(t > 12 && e.nombre().contains("salta"));
+        mc.options.keyShift.setDown(t > 12 && e.nombre().equals("agachado_lado"));
         traza(mc, e.nombre(), t - 12);
         if (corre || e.nombre().startsWith("andando")) {
             System.out.printf(java.util.Locale.ROOT, "PASO %s %d %.3f atributo %.4f sprint %b%n", e.nombre(), t - 12,

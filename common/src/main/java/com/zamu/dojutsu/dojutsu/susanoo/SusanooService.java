@@ -11,16 +11,16 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.PlayerNinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
 import com.zamu.dojutsu.data.state.SusanooState;
+import com.zamu.dojutsu.dojutsu.EyeDefinition;
+import com.zamu.dojutsu.dojutsu.EyeRegistry;
+import com.zamu.dojutsu.dojutsu.EyeStrainService;
 import com.zamu.dojutsu.domain.event.ModeToggledEvent;
 import com.zamu.dojutsu.domain.susanoo.SusanooContext;
 import com.zamu.dojutsu.domain.susanoo.SusanooCostTable;
 import com.zamu.dojutsu.domain.susanoo.SusanooMode;
 import com.zamu.dojutsu.domain.susanoo.SusanooTier;
-import com.zamu.dojutsu.dojutsu.EyeDefinition;
-import com.zamu.dojutsu.dojutsu.EyeRegistry;
-import com.zamu.dojutsu.dojutsu.EyeStrainService;
 import com.zamu.dojutsu.empowerment.ToggleableModeService;
-import com.zamu.dojutsu.entity.AbilityAnchor;
+import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.progression.LevelingService;
 import com.zamu.dojutsu.registry.ModSounds;
 import java.util.Map;
@@ -74,8 +74,8 @@ public final class SusanooService implements PlayerTickSystem {
     /** Etapa manifestada por jugador ({@code d.susanoo_stg}, 1..nivel dominado); ejecucion, no guardado. */
     private static final Map<UUID, Integer> STAGES = new ConcurrentHashMap<>();
 
-    /** Avatar vivo por jugador (DJT-121): el ancla que envuelve al portador mientras el modo esta activo. */
-    private static final Map<UUID, AbilityAnchor> AVATARS = new ConcurrentHashMap<>();
+    /** Lo que se ve de cada uno mientras el modo esta activo (DJT-121, DJT-524). */
+    private static final Map<UUID, JutsuVisual> AVATARS = new ConcurrentHashMap<>();
 
     /** El arnes compartido: hospeda el modo, lo tickea y retira el avatar cuando cae. */
     private static final ToggleableModeService<SusanooMode, SusanooContext> MODES =
@@ -95,12 +95,14 @@ public final class SusanooService implements PlayerTickSystem {
         }
         if (MODES.tick(player)) {
             accumulateUse(player); // solo se progresa mientras el Susanoo esta manifestado
+            UUID id = player.getUUID();
+            AVATARS.compute(id, (key, visual) -> SusanooAvatar.follow(visual, player, stageOf(id)));
         }
     }
 
     /** Al caer por chakra agotado (el apagado no paso por {@code deactivate}): el avatar se va con el. */
     private static void onFall(UUID playerId) {
-        despawnAvatar(playerId);
+        fadeAvatar(playerId);
         STAGES.remove(playerId);
     }
 
@@ -127,7 +129,7 @@ public final class SusanooService implements PlayerTickSystem {
                     return false; // vetado por falta del chakra minimo
                 }
                 STAGES.put(id, 1);
-                AVATARS.put(id, SusanooAvatar.spawn(player));
+                AVATARS.put(id, SusanooAvatar.raise(player, 1));
                 return true;
             }
             case ADVANCE -> {
@@ -171,7 +173,6 @@ public final class SusanooService implements PlayerTickSystem {
         player.playNotifySound(SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.PLAYERS, 1.0f, 0.8f);
     }
 
-    /** Apaga el modo y retira el avatar (nada de anclas colgadas). */
     /**
      * Si ese ojo puede sostener el Susanoo ({@code check_deactivate}, DJT-368): encendido y con el Susanoo entre sus
      * habilidades. Quitarselo, apagarlo o cambiar a uno que no lo tiene lo apaga; pasar de un Mangekyo a otro, no.
@@ -183,17 +184,18 @@ public final class SusanooService implements PlayerTickSystem {
         return eye.poweredEye().flatMap(eyes).filter(def -> def.abilities().contains(MODE_ID)).isPresent();
     }
 
+    /** Apaga el modo; lo que se ve se consume en medio segundo. */
     private static void deactivate(ServerPlayer player) {
         MODES.deactivate(player); // limpieza del modo + evento, en el arnes
-        despawnAvatar(player.getUUID());
+        fadeAvatar(player.getUUID());
         STAGES.remove(player.getUUID());
     }
 
-    /** Descarta el avatar de un jugador si lo tenia. */
-    private static void despawnAvatar(UUID playerId) {
-        AbilityAnchor avatar = AVATARS.remove(playerId);
+    /** Lo que se ve de un jugador empieza a consumirse, si lo tenia. */
+    private static void fadeAvatar(UUID playerId) {
+        JutsuVisual avatar = AVATARS.remove(playerId);
         if (avatar != null) {
-            avatar.discard();
+            avatar.endSusanoo();
         }
     }
 
@@ -217,7 +219,7 @@ public final class SusanooService implements PlayerTickSystem {
         MODES.forget(playerId);
         PULSE_TIMERS.remove(playerId);
         STAGES.remove(playerId);
-        despawnAvatar(playerId);
+        SusanooAvatar.discard(AVATARS.remove(playerId));
     }
 
     /**

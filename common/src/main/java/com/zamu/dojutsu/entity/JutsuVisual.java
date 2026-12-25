@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.entity;
 
 import com.zamu.dojutsu.domain.eye.FlameFit;
+import com.zamu.dojutsu.domain.susanoo.SusanooReveal;
 import com.zamu.dojutsu.registry.ModEntities;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
@@ -41,6 +42,7 @@ public class JutsuVisual extends Entity {
             SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.BOOLEAN);
 
     private static final double VISIBLE_BLOCKS = 160.0D;
+    private static final double SUSANOO_BLOCKS = 96.0D;
 
     private int openLight = -1; // lado cliente: la ultima luz con el sitio despejado
     private int witherStart = -1; // edad a la que empezo a menguar
@@ -409,6 +411,25 @@ public class JutsuVisual extends Entity {
         return entityData.get(DATA_ANIMATION).getBoolean("bare");
     }
 
+    /** Es el Susanoo de quien sigue (DJT-524): el cliente lo forma, lo tine y lo consume. */
+    public void susanoo(SusanooLook look) {
+        put(look::write);
+    }
+
+    public boolean isSusanoo() {
+        return entityData.get(DATA_ANIMATION).contains("susanoo");
+    }
+
+    public SusanooLook susanooLook() {
+        return SusanooLook.read(entityData.get(DATA_ANIMATION));
+    }
+
+    /** Se apaga: se consume y desaparece solo. */
+    public void endSusanoo() {
+        susanoo(susanooLook().endingAt(level().getGameTime()));
+        entityData.set(DATA_LIFETIME, tickCount + SusanooReveal.TICKS + 2);
+    }
+
     /** Mientras se ve, quien lanza adopta esa postura durante esos ticks (DJT-501). */
     public void pose(LivingEntity caster, CasterPose pose, int ticks) {
         put(tag -> {
@@ -477,7 +498,8 @@ public class JutsuVisual extends Entity {
     /** Su caja es minuscula y con la cuenta de vanilla una cupula de doce bloques dejaria de verse a treinta. */
     @Override
     public boolean shouldRenderAtSqrDistance(double distance) {
-        return distance < VISIBLE_BLOCKS * VISIBLE_BLOCKS;
+        double far = isSusanoo() ? SUSANOO_BLOCKS : VISIBLE_BLOCKS;
+        return distance < far * far;
     }
 
     public boolean isHiddenFrom(Entity viewer) {

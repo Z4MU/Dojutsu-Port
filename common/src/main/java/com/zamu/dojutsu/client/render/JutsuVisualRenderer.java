@@ -2,11 +2,11 @@ package com.zamu.dojutsu.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.dojutsu.EyeModels;
+import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.entity.JutsuVisual;
-import com.zamu.dojutsu.entity.ShellLook;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.ShellLook;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -46,6 +46,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
     private static final float ABOVE_SEEN = 35.0F;
 
     private final ItemRenderer items;
+    private final SusanooRenderer susanoo;
     private final JutsuModelFrames frames = new JutsuModelFrames();
 
     /** El cuello de Preta: lo que mide su modelo y a cuanto del pecho acaba. Fotograma 0, la luz; 1, el borde de color. */
@@ -57,6 +58,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
     public JutsuVisualRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.items = context.getItemRenderer();
+        this.susanoo = new SusanooRenderer(items);
     }
 
     @Override
@@ -65,6 +67,16 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         Minecraft minecraft = Minecraft.getInstance();
         if (visual.model().isEmpty() || minecraft.options.getCameraType().isFirstPerson()
                 && visual.isHiddenFrom(minecraft.getCameraEntity())) {
+            return;
+        }
+        if (visual.isSusanoo()) {
+            LivingEntity host = visual.host();
+            if (host != null && !host.isSpectator()) {
+                poseStack.pushPose();
+                moveToHost(visual, host, partialTick, poseStack);
+                susanoo.draw(visual, host, partialTick, poseStack, buffers);
+                poseStack.popPose();
+            }
             return;
         }
         if (visual.isShell()) {

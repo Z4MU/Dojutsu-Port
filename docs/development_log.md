@@ -9084,3 +9084,17 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **DJT-523:** desvio del datapack decidido por el usuario: `CUT_RADIUS` pasa de 5 a 2, medido del centro de la bandada al punto mas cercano de la criatura. Ya no
   corta a traves de un bloque (`EyeAbilityEffects.isExposed`, que tambien usa Asura). Velocidad, alcance y golpes repetidos, igual.
 - Visto en NeoForge y Fabric: a 1,5 bloques recibe 6; a 3,5 bloques, nada; a menos de 2 pero tras un muro, nada. Asura sigue dando 8 y nada tras el muro.
+
+## 2026-12-25 · DJT-524 — costillas del Susanoo en 3D, con encender y apagar
+
+- El usuario aprueba la propuesta entera (ficha M12), con los huesos mas tenues en primera persona.
+- **Modelos**, en Blockbench desde cero con la ficha 3.52: `susanoo_ribs` (0, el hueso; 1, solo el borde) y `susanoo_flames` (cuatro fotogramas). En gris; los tine
+  `SusanooRenderer` con `SusanooPalette.rgb` y `rim`.
+- **Red:** `SusanooAvatar` pone un `JutsuVisual` pegado al dueno, con el color y la hora a la que empieza y acaba (`SusanooLook`). Ya no manda particulas, que eran de
+  34 a 79 por tick. Si se pierde o se cambia de dimension, sale otro ya formado.
+- **Dibujo:** `SusanooReveal` dice lo que se nota de cada punto al formarse, al consumirse y en primera persona. Llamas a menos de 32 bloques y en los ocho mas
+  cercanos; nada a mas de 96.
+- El dibujo normal de Minecraft no pinta lo que baja del 10 % de opacidad y cortaba el desvanecido de primera persona de golpe: ahi se usa el del faro, con cada cara
+  partida en cuadritos.
+- **Morir lo apaga**, como `main/respawn` del datapack: `RespawnHandler` se lo saltaba y seguia encendido, y cobrando, al reaparecer.
+- Los seis niveles ensenan de momento las costillas. Escenas en `tools/pruebas/djt524.py`. Visto en NeoForge y Fabric con un solo jugador.

@@ -1,8 +1,5 @@
 package com.zamu.dojutsu.items;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -16,6 +13,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Los modelos 3D de las habilidades oculares (DJT-361): que carguen y que caigan donde esta su entidad. */
 class EyeModelFitTest {
@@ -24,7 +24,7 @@ class EyeModelFitTest {
     private static final Map<String, Integer> FRAMES = Map.ofEntries(Map.entry("asura_path", 3), Map.entry("beams_of_light", 3),
             Map.entry("black_flame", 4), Map.entry("hinokagutsuchi", 4), Map.entry("kamui_hole", 2), Map.entry("kamui_ribbons", 8),
             Map.entry("preta_neck", 2), Map.entry("chibaku_core", 2), Map.entry("chibaku_ball", 6), Map.entry("chibaku_rocks", 3), Map.entry("human_soul", 3),
-            Map.entry("king_of_hell", 8));
+            Map.entry("king_of_hell", 8), Map.entry("susanoo_ribs", 2), Map.entry("susanoo_flames", 4));
 
     @Test
     void ningunNumeroPisaUnPergamino() {

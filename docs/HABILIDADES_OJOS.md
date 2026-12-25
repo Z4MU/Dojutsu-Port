@@ -504,11 +504,11 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Resistencia nivel 1 / 2 / 3 | 20 / 40 / 60 % | igual |
 | Nivel máximo | **6**: 80 % al 4 y **100 % al 5 y 6** | **3**; más arriba lo devuelve a 3 (`temp_cap`) |
 | Subir de nivel | 32000 ticks de uso | igual |
-| Apagar | otra pulsación al llegar al tope, o quedarse sin el ojo (DJT-368) | opción propia, o quedarse sin el ojo |
+| Apagar | otra pulsación al llegar al tope, quedarse sin el ojo (DJT-368) o morir (DJT-524) | opción propia, quedarse sin el ojo o morir |
 
-- **Se ve hoy:** dos anillos de partículas y llamas azules; el color depende del **nivel**.
+- **Se ve hoy (DJT-524):** costillas en 3D del color del personaje, en los seis niveles. Se forman y se consumen de abajo arriba en medio segundo. En primera persona solo asoman, muy tenues, por los bordes.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
-- **Desvío en cómo se ve:** el original pone modelos 3D (costillas, esqueleto, armadura) y el color depende del **personaje**.
+- **Falta de cómo se ve:** el esqueleto y las etapas siguientes. Hasta entonces, subir de etapa no cambia el dibujo.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.52) modelos **propios**, hechos desde cero, translúcidos y con llamas. El investigador lo veía como la mejor inversión cuando contaba con los modelos originales; **ya no vale**.
@@ -549,7 +549,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas), en marcha
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅ hecho, pendiente de que lo vea el usuario
 
 #### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 
@@ -598,7 +598,8 @@ Hasta la segunda parte, los niveles 3 a 6 enseñan el esqueleto de 4 bloques. Lo
 | Encender | Llamarada a los pies; las costillas se dibujan de abajo arriba con el borde encendido | 0,5 s |
 | Subir de etapa | El esqueleto se dibuja igual, de abajo arriba: tórax, brazos y calavera | 1 s |
 | Apagar o quedarse sin chakra | Se consume de abajo arriba, entre llamas | 0,5 s |
-| Morir, desconectarse o cambiar de dimensión | Se quita de golpe | — |
+| Morir o desconectarse | Se quita de golpe y queda apagado | — |
+| Cambiar de dimensión | Sigue encendido, como en el datapack: se quita de golpe y sale ya formado al otro lado | — |
 
 En la obra, el de Itachi hace lo mismo pero tarda unos 3 segundos en formarse y 1 en irse; aquí va más rápido para que el combate no espere. La protección empieza y acaba como hoy: al momento, sin esperar al dibujo.
 
@@ -1218,3 +1219,4 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-510 a DJT-522; vale también que estallen los misiles de Asura que pasan a 2 bloques de alguien a quien ya dio otro. Chakra Blades corta a 2 bloques en vez de a 5 (DJT-523) |
 | 2026-12-25 | Este chat | M12 | Propuesta del Susanoo en 3D, primera parte (costillas y esqueleto), con seis hojas de bocetos y doce decisiones. Sin código ni modelos; espera al usuario |
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los bocetos: «So a todo con los huesos más tenues» (sí a todo). Aprueba las doce decisiones; los huesos, más tenues en primera persona. Empieza DJT-524 |
+| 2026-12-25 | Este chat | M12 | DJT-524: costillas en 3D, con encender y apagar. Dos cambios sobre lo escrito: morir lo apaga, como en el datapack, y al cambiar de dimensión sigue puesto. Falta que lo vea el usuario |
