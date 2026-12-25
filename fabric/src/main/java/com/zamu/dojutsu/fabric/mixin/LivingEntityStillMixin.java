@@ -1,9 +1,11 @@
 package com.zamu.dojutsu.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.zamu.dojutsu.dojutsu.ability.EntombedEffect;
 import com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect;
 import com.zamu.dojutsu.jutsu.effect.GroundedEffect;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -13,7 +15,8 @@ public abstract class LivingEntityStillMixin {
 
     @ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))
     private boolean dojutsu$still(boolean immobile) {
-        return immobile || TsukuyomiEffect.isTrapped((LivingEntity) (Object) this);
+        LivingEntity self = (LivingEntity) (Object) this;
+        return immobile || TsukuyomiEffect.isTrapped(self) || !(self instanceof Player) && EntombedEffect.isEntombed(self);
     }
 
     /** Todos los saltos pasan por aqui, con el efecto de Salto ya sumado. */

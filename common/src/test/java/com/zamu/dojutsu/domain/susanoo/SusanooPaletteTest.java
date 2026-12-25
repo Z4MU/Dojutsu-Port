@@ -1,7 +1,8 @@
 package com.zamu.dojutsu.domain.susanoo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -12,21 +13,20 @@ class SusanooPaletteTest {
     @Test
     void cadaPersonajeTieneSuColor() {
         assertEquals(8, Stream.of("itachi", "sasuke", "madara", "indra", "shisui", "obito", "fugaku", "shin")
-                .map(name -> SusanooPalette.rgb("mangekyo_" + name, 1)).distinct().count());
+                .map(name -> SusanooPalette.rgb("mangekyo_" + name)).distinct().count());
     }
 
     @Test
-    void soloElDeItachiCambiaConLaEtapa() {
-        int red = SusanooPalette.rgb("mangekyo_itachi", 1);
-        int orange = SusanooPalette.rgb("mangekyo_itachi", 4);
-        assertNotEquals(red, orange);
-        assertEquals(red, SusanooPalette.rgb("mangekyo_itachi", 3));
-        assertEquals(orange, SusanooPalette.rgb("mangekyo_itachi", 6));
-        assertEquals(SusanooPalette.rgb("mangekyo_madara", 1), SusanooPalette.rgb("mangekyo_madara", 6));
+    void itachiEsRojoAnaranjadoYConElBordeClaro() {
+        int rgb = SusanooPalette.rgb("mangekyo_itachi");
+        assertEquals(0xFF5A1E, rgb);
+        assertTrue(SusanooPalette.isVivid(rgb));
+        assertFalse(SusanooPalette.isVivid(SusanooPalette.rgb("mangekyo_madara")));
+        assertEquals(SusanooPalette.mix(rgb, 0xFFFFFF, 0.55F), SusanooPalette.rim("mangekyo_itachi"));
     }
 
     @Test
     void sinPersonajeConocidoCaeEnElDeSasuke() {
-        assertEquals(SusanooPalette.rgb("mangekyo_sasuke", 1), SusanooPalette.rgb("rinne_sharingan", 1));
+        assertEquals(SusanooPalette.rgb("mangekyo_sasuke"), SusanooPalette.rgb("rinne_sharingan"));
     }
 }

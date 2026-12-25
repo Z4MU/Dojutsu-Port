@@ -68,6 +68,11 @@ public final class EyeAppearance {
         return state.activeEye().filter(SHARINGAN::equals).isEmpty() || tomoe(state) == 3;
     }
 
+    /** Desde dos tomoe; los demas ojos no tienen tomoe que ganar. */
+    public static boolean hasTwoTomoe(EyeState state) {
+        return state.activeEye().filter(SHARINGAN::equals).isEmpty() || tomoe(state) >= 2;
+    }
+
     private static int tomoe(EyeState state) {
         int use = state.useLevel(EyeFamily.SHARINGAN);
         return use >= THREE_TOMOE_USE ? 3 : use >= TWO_TOMOE_USE ? 2 : 1;

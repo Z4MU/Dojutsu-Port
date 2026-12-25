@@ -62,7 +62,7 @@ public final class KinrinTenseiBakuAbility implements EyeAbility {
         // el run limpia slowness/jump_boost del lanzador al detonar: la canalizacion termina
         GroundedEffect.release(caster);
         Vec3 pos = projectile.position();
-        for (LivingEntity target : EyeAbilityEffects.livingAround(level, caster, pos, BLAST_RADIUS)) {
+        for (LivingEntity target : EyeAbilityEffects.livingAround(level, projectile.shooter(caster), pos, BLAST_RADIUS)) {
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
         level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 60, BLAST_RADIUS / 2, 1, BLAST_RADIUS / 2, 0.1);

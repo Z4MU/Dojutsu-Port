@@ -101,9 +101,9 @@ las otras familias, 11 sonidos de jutsus y los iconos de `textures/item` y `text
 | Shin | Chakra Blades, Phase Shift, Susanoo | Igual (Susanoo rojo, el del autor) |
 | ProfTechnic | No existe | Bakuhatsu, Yatagarasu, Susanoo. Es el ojo personal del autor: descartado |
 | Naka | Vacío (`implemented: false`) | También es un hueco sin técnicas propias |
-| Rinnegan | Shinra Tensei, Bansho Ten'in, Amenotejikara, Chibaku Tensei, Preta, Asura | Los **seis** caminos, estatua, receptor negro, Chibaku y Bansho; Amenotejikara solo con 6 tomoe |
+| Rinnegan | Shinra Tensei, Bansho Ten'in, Amenotejikara, Chibaku Tensei, los otros cinco caminos y receptor negro | Los **seis** caminos, estatua, receptor negro, Chibaku y Bansho; Amenotejikara solo con 6 tomoe |
 | Rinnegan variantes 2, 3 y 4 | No existen | Una técnica extra: origami, Gyokko o Inukai |
-| Rinne-Sharingan | Shinra, Amenominaka (4), Bansho, Amenotejikara, Chibaku, Preta, Asura, Copiar, Genjutsu, Susanoo | Shinra (versión grande), Amenominaka, los seis caminos, Copiar, Susanoo y **las técnicas de tu Mangekyō** |
+| Rinne-Sharingan | Shinra, Amenominaka (4), Bansho, Amenotejikara, Chibaku, los otros cinco caminos, Copiar, Genjutsu, Susanoo | Shinra (versión grande), Amenominaka, los seis caminos, Copiar, Susanoo y **las técnicas de tu Mangekyō** |
 
 En el mod, todos los Mangekyō conservan la visión de chakra. En el datapack también pueden copiar jutsus; en el mod ya no.
 El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho, Amenotejikara, Chibaku y Genjutsu.
@@ -168,24 +168,24 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### S3 · Visión de chakra y visión nocturna (pasiva)
 
 - **Ficheros:** `vision/ChakraVisionService` · `chakra_vision`
-- **Qué hace hoy:** resalta criaturas a 30 bloques con un contorno de color según sean amigas, neutrales u hostiles.
+- **Qué hace hoy (DJT-516 y DJT-517):** quien lleva el ojo ve el contorno de las criaturas a 30 bloques, a través de las paredes, con los cuatro colores del datapack. Nadie más lo ve. Además ve de noche: Sharingan desde 2 tomoe, Mangekyō, Rinnegan y Rinne-Sharingan. La vista nocturna se va al apagar el ojo o con la fatiga al 98, salvo en el Rinne-Sharingan. También la dan el Byakugan, el Ketsuryugan y el Tenseigan, con el mismo límite de fatiga (DJT-520).
 
 | | Mod | Datapack |
 |---|---|---|
 | Radio | 30 | 30 |
 | Sharingan | desde 3 tomoe | desde 3 tomoe |
 
-- **Se ve hoy:** contorno brillante de Minecraft.
+- **Se ve hoy:** contorno de Minecraft, solo en la pantalla del dueño.
 - **Se oye hoy:** Nada.
-- **Desvío en cómo se ve:** el datapack usa partículas de color que **solo ve el dueño** del ojo; el contorno del mod lo ven todos (decisión ya anotada en el código).
-- **Desvío en cómo se juega:** en multijugador, tu visión delata a los demás. **Falta la visión nocturna**: el original la da con el Sharingan (desde 2 tomoe), el Mangekyō, el Rinnegan de 6 tomoe y el Rinne-Sharingan; en el código no aparece.
+- **Desvío en cómo se ve (corregido):** el datapack usa partículas de color que **solo ve el dueño** del ojo; el contorno del mod lo veían todos (decisión ya anotada en el código).
+- **Desvío en cómo se juega (corregido):** en multijugador, tu visión delataba a los demás. **Faltaba la visión nocturna**: el original la da con el Sharingan (desde 2 tomoe), el Mangekyō, el Rinnegan de 6 tomoe y el Rinne-Sharingan; en el código no aparece.
 - **Piezas:** Un contorno privado por jugador sería código compartido nuevo.
 - **Propuesta del investigador — cómo se ve:** un contorno que solo vea el dueño, con el color del chakra en vez de amigo o enemigo; es idea suya. Si no, volver a las partículas privadas del datapack (baja).
   - **Cotejo:** el contorno privado es código compartido nuevo. Las partículas se pueden hacer ya, pero deshacen la mejora de rendimiento por la que se cambió: hay que medirlo.
 - **Propuesta del investigador — cómo se juega:** añadir la visión nocturna del datapack. Lo importante es dejar de delatar a los demás.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Decisión del usuario:** contorno privado y visión nocturna, aprobados.
+- **Ticket:** DJT-516, DJT-517 y DJT-520 ✅
 
 ## 6. Mangekyō Sharingan
 
@@ -443,27 +443,28 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
 - **Ficheros:** `ChakraBladesAbility` · `shin/blades/`
-- **Qué hace hoy:** cuchillas que cortan todo a 5 bloques de su paso.
+- **Qué hace hoy (DJT-510 y DJT-523):** cuchillas que avanzan despacio y cortan, una y otra vez, a quien queda a 2 bloques de ellas sin una pared por medio. Cruzan a las criaturas; solo las paran los bloques y el agua, como en el datapack.
 
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 20 / 6 | 20 / 6 |
 | Espera | 60 ticks | 60 |
-| Vuelo | 1.6 por tick: unos 64 bloques | 0.36 por tick: unos 17 bloques, **muy lento** |
+| Vuelo | 0.36 por tick: unos 17 bloques (DJT-510) | 0.36 por tick: unos 17 bloques, **muy lento** |
 | Daño | 6 repetido | 6 repetido |
+| Corta a | 2 bloques, sin pared por medio (DJT-523) | 5 bloques, también tras una pared |
 
 - **Se ve hoy:** **bola de nieve** con chispas de crítico.
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** el original usa trozos de netherita: metal oscuro.
-- **Desvío en cómo se juega:** vuela unas 4 veces más rápido y más lejos, así que pega menos veces a cada uno.
+- **Desvío en cómo se juega (corregido):** volaba unas 4 veces más rápido y más lejos, así que pegaba menos veces a cada uno.
 - **Piezas:** Existe + C1.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.50) un solo modelo con 6 a 8 hojas de **metal**, unos 3 bloques, que salen de detrás del lanzador y giran. Al acabar se clavan un momento. Baja o media.
   - **Cotejo:** se puede con lo que existe más C1. El datapack también usa metal.
 - **Propuesta del investigador — cómo se juega:** ningún cambio. **Cotejo:** queda por decidir la velocidad, 4 veces mayor que la original.
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (metal) ✅; DJT-363 ✅
+- **Decisión del usuario:** a la velocidad del datapack, y que corten a 2 bloques. **Distinto del datapack**, que corta a 5 y también tras una pared.
+- **Ticket:** DJT-359 (metal) ✅; DJT-363 ✅; DJT-510 y DJT-523 ✅
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
@@ -503,11 +504,18 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Resistencia nivel 1 / 2 / 3 | 20 / 40 / 60 % | igual |
 | Nivel máximo | **6**: 80 % al 4 y **100 % al 5 y 6** | **3**; más arriba lo devuelve a 3 (`temp_cap`) |
 | Subir de nivel | 32000 ticks de uso | igual |
-| Apagar | otra pulsación al llegar al tope, o quedarse sin el ojo (DJT-368) | opción propia, o quedarse sin el ojo |
+| Apagar | otra pulsación al llegar al tope, quedarse sin el ojo (DJT-368) o morir (DJT-524) | opción propia, quedarse sin el ojo o morir |
 
-- **Se ve hoy:** dos anillos de partículas y llamas azules; el color depende del **nivel**.
+- **Se ve hoy (DJT-524):** costillas en 3D del color del personaje, en los seis niveles. Se forman y se consumen de abajo arriba en medio segundo. En primera persona solo asoman, muy tenues, por los bordes.
+- **Se ve hoy (DJT-525):** la etapa 1 son las costillas. Al subir a la 2 sale un esqueleto de 4 bloques, de abajo arriba y en 1 segundo: tórax con columna, dos brazos con seis dedos y calavera con dientes. Los ojos son lo único opaco. Acaba en la cintura y quien lo lleva queda dentro del pecho. Al andar mece los brazos. Los niveles 3 a 6 enseñan el mismo esqueleto, con una capa más de llamas por nivel, menos en Itachi. Todo se apaga en medio segundo. En primera persona se nota más que antes, arriba y a los lados; abajo sigue igual y la mira, libre.
+- **Se ve hoy (DJT-529), solo Itachi:** al subir al nivel 3 sale el modelo **hecho por el usuario**, `susanoo_itachi`: 5 bloques, mitad hueso y mitad músculo, con cuatro brazos, melena y sus propias llamas. Crece desde el suelo en 1 segundo y el esqueleto se va por donde él llega. Al agacharse cruza los cuatro brazos.
+- **Se ve hoy (DJT-530), solo Itachi:** al subir al nivel 4 sale la armadura, `susanoo_blindado_armas`, también **hecha por el usuario**: 6 bloques de los pies a la melena, dos brazos, espada Totsuka y escudo Yata. Sube desde el suelo en 1 segundo y el modelo de cuatro brazos se va por donde ella llega. Los niveles 5 y 6 enseñan la misma hasta que tengan la suya. Las armas son solo dibujo: ni pegan ni protegen más. Donde no caben se encogen hacia el puño: junto a una pared, la de ese lado; bajo un techo de menos de 7,6 bloques, la espada; nadando o planeando, las dos. Entre paredes encoge, porque el cuerpo mide unos 6 bloques de ancho. Al agacharse pone el escudo delante.
+- **Se ve hoy (DJT-533), Sasuke:** al subir al nivel 3 sale su modelo, `susanoo_morado`, también **hecho por el usuario**: 5 bloques, cuatro brazos, casco con cuernos y un arma de llamas en la mano izquierda de arriba. El arma es solo dibujo y se encoge donde no cabe. Por debajo es transparente, como los de Itachi. Los niveles 4 a 6 enseñan el mismo hasta que tengan el suyo. Las costillas y el esqueleto van del mismo lila, con el borde morado oscuro. El Rinne Sharingan sin dueño conocido comparte el Susanoo de Sasuke, así que también enseña este.
+- **Se mueve (DJT-526):** al agacharse cruza los brazos delante del pecho; al nadar y planear los pega al cuerpo; junto a una pared recoge el brazo de ese lado, y en un pasillo los dos; bajo un techo encoge lo justo para caber, hasta un 60 %; al montar sube a la cintura del jinete. Al correr, las llamas se inclinan hacia atrás. Todo cambia poco a poco, y empieza a encoger un poco antes de llegar al techo. Es solo dibujo.
+- **Orden de los niveles 3 y 4 (DJT-525):** ya van como en la obra, humanoide y luego armadura (decisión 2). Solo cambia el nombre. Itachi va del mismo **rojo anaranjado** en los seis niveles (DJT-531), el del modelo del nivel 4: al del nivel 3 se le gira el tono en la copia del mod, y su archivo queda como estaba. Las costillas y el esqueleto llevan el color más lleno que los demás personajes (DJT-532).
+- **Se ve a quien lo lleva (DJT-532):** los modelos de los niveles 3 y 4 de Itachi son más transparentes por debajo, con un paso suave entre los 2 y los 3 bloques de alto. Las manos, las armas, la cara y la melena, no. En primera persona no cambia nada. El coste y la protección de cada nivel son los del datapack.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
-- **Desvío en cómo se ve:** el original pone modelos 3D (costillas, esqueleto, armadura) y el color depende del **personaje**.
+- **Falta de cómo se ve:** las etapas 3 y 4 de los demás, y la 5 y la 6 de todos. **Los modelos los hace el usuario** (guía en `GUIA_MODELOS_SUSANOO.md`); hasta entonces se ve el más alto que tenga cada uno, o el esqueleto.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.52) modelos **propios**, hechos desde cero, translúcidos y con llamas. El investigador lo veía como la mejor inversión cuando contaba con los modelos originales; **ya no vale**.
@@ -548,7 +556,211 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅; DJT-526 (movimientos) ✅; DJT-527 (rendimiento) ✅. Primera parte terminada. DJT-528 (formarse y consumirse en la tarjeta gráfica) ✅. Segunda parte, tanda A: tamaños y movimientos aprobados; el diseño se rehace con guerreros originales
+
+#### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
+
+Sin código ni modelos. Bocetos en la carpeta de notas, `propuesta_susanoo`: desde fuera, colores, primera persona, situaciones, y cómo aparece y se va. Las cifras del datapack salen de leer sus funciones, no de jugarlo.
+
+**Cómo es hoy, nivel a nivel**
+
+El **nivel** es lo que dominas: sube con 32000 ticks de uso (unos 27 minutos) y decide el coste y la protección. La **etapa** es lo que se ve: cada pulsación la sube una, hasta tu nivel. Es igual en el mod y en el datapack.
+
+| Nivel | Nombre | Chakra + fatiga | Protección mod | Protección datapack | Frena | Se ve en el datapack |
+|---|---|---|---|---|---|---|
+| 1 | Costillas | 6 + 3 cada 20 ticks | 20 % | 20 % | no | un modelo |
+| 2 | Esqueleto | 4 + 2 cada 20 | 40 % | 40 % | no | un modelo |
+| 3 | Humanoide (en el datapack, Armadura) | 2 + 1 cada 40 | 60 % | 60 % | sí | un modelo |
+| 4 | Armadura (en el datapack, Humanoide) | 1 + 1 cada 50 | 80 % | no se alcanza | sí | nada |
+| 5 | Cuerpo entero | 1 + 1 cada 60 | 80 % | no se alcanza | no | nada |
+| 6 | Completo | 1 + 1 cada 80 | 80 % | no se alcanza | no | nada |
+
+- El datapack tiene escritos los niveles 4 a 6, pero el uso deja de contar en el 3. Sus modelos son de ProfTechnic: no se usan.
+- **En el mod** los seis niveles se ven casi igual: dos anillos de polvo y llamitas del color del personaje, de 2,5 a 8 bloques de alto. No hay cuerpo.
+- **Se mantiene lo decidido:** 80 % como máximo, color por personaje, y Obito, Fugaku y Shin conservan el suyo. Coste, protección, freno, espera y sonido no cambian.
+
+**Qué aspecto toca a cada nivel**
+
+| Nivel | Aspecto final | En esta primera parte | Alto |
+|---|---|---|---|
+| 1 | Costillas: cinco pares flotando, sin columna, abiertos por delante | **se hace** | 2,5 |
+| 2 | Esqueleto: calavera, columna, clavículas, seis pares de costillas y dos brazos con seis dedos | **se hace** | 4 |
+| 3 | Humanoide: cuerpo con músculo, cara propia y arma (decisión 2) | esqueleto, con más llamas | 5 |
+| 4 | Armadura: manto con capucha de tengu (decisión 2) | esqueleto, con más llamas | 6 |
+| 5 | Cuerpo entero, con piernas | esqueleto, con más llamas | 7 |
+| 6 | Completo: samurái con alas | esqueleto, con más llamas | 8 a 10 |
+
+Hasta la segunda parte, los niveles 3 a 6 enseñan el esqueleto de 4 bloques. Los anillos de polvo desaparecen en los seis.
+
+**Cómo se ve**
+- **Color:** una textura gris que el juego tiñe con el color que ya tiene cada personaje. Borde claro en Itachi, Madara y Shisui; oscuro en Sasuke e Indra, como en la obra. Obito, borde claro; Fugaku y Shin, oscuro: estos tres son idea nuestra.
+- **Transparencia:** hueso al 60 %, borde al 80 %, llamas al 35 %. Se ve a quien va dentro. Los ojos de la calavera son lo único opaco.
+- **Llamas:** cuatro fotogramas, solo por la espalda y los hombros. Por delante no hay.
+- **De noche:** brilla con luz propia, pero no ilumina los bloques. Hacer que alumbre obligaría a poner y quitar luces en el mundo.
+
+**Aparecer y desaparecer**
+
+| Momento | Qué pasa | Cuánto |
+|---|---|---|
+| Encender | Llamarada a los pies; las costillas se dibujan de abajo arriba con el borde encendido | 0,5 s |
+| Subir de etapa | El esqueleto se dibuja igual, de abajo arriba: tórax, brazos y calavera | 1 s |
+| Apagar o quedarse sin chakra | Se consume de abajo arriba, entre llamas | 0,5 s |
+| Morir o desconectarse | Se quita de golpe y queda apagado | — |
+| Cambiar de dimensión | Sigue encendido, como en el datapack: se quita de golpe y sale ya formado al otro lado | — |
+
+En la obra, el de Itachi hace lo mismo pero tarda unos 3 segundos en formarse y 1 en irse; aquí va más rápido para que el combate no espere. La protección empieza y acaba como hoy: al momento, sin esperar al dibujo.
+
+**Cómo se mueve**
+
+| Situación | Qué hace |
+|---|---|
+| Quieto | Se mece muy poco, como si respirara |
+| Andar y correr | Va con el cuerpo sin retraso. Los brazos se balancean y las llamas se inclinan hacia atrás |
+| Agacharse | Baja un poco y cruza los brazos por delante. Solo es un gesto: no protege más |
+| Nadar o planear con élitros | Se tumba con el cuerpo, con los brazos pegados |
+| Montar | Sale de la cintura del jinete. A la montura no la cubre ni la protege |
+| Pasillo estrecho | Cierra los brazos |
+| Techo bajo | Encoge hasta un 60 %. Con menos de 2,5 bloques, lo que sobra queda dentro del techo |
+
+Es solo un dibujo: no choca, no empuja, no cambia el tamaño de quien lo lleva y no se le puede golpear. En un pasillo de un bloque entra unos 0,7 bloques en la pared, así que no asoma por el otro lado de un muro normal.
+
+**En primera persona**
+- **A, mi propuesta:** los huesos se borran hacia el centro de la pantalla. En la zona de la mira no hay nada; por los bordes asoman tenues.
+- **B, como en la obra:** desde dentro se ve todo teñido de su color, sin huesos. Es más fiel, pero el Susanoo puede durar muchos minutos y el tinte cambia los colores de todo.
+- Tus propias llamas no se te dibujan. Nadando o planeando no ves nada de tu Susanoo, como con el fuego negro.
+- En tercera persona te lo ves entero.
+
+**Rendimiento**
+- **Hoy:** el servidor manda entre 34 y 79 partículas por tick y por Susanoo a cada jugador cercano.
+- **Propuesta:** un solo aviso al encender, al cambiar de etapa y al apagar. Todo lo demás lo dibuja cada ordenador. Quien entra a la partida recibe los que haya puestos, como ya pasa con las auras.
+- **Piezas:** unas 30 cajas las costillas y unas 60 el esqueleto, más las llamas. Diez esqueletos juntos rondan las 600 cajas.
+- **De lejos:** sin llamas a más de 32 bloques; sin nada a más de 96. Con más de ocho a la vista, solo los ocho más cercanos llevan llamas.
+- **Prueba prevista:** diez a la vez en NeoForge y en Fabric, comparando los fotogramas por segundo con y sin ellos. Si baja más de un 10 %, se recorta antes de darlo por bueno.
+- Es código común. Cada loader solo pone el enganche, que ya existe.
+
+**Modelos, en Blockbench, a la vista y con piezas con nombre**
+
+| Pieza | Qué lleva | Sirve para |
+|---|---|---|
+| `susanoo_ribs` | cinco pares de costillas | los ocho, nivel 1 |
+| `susanoo_spine` | columna, clavículas, omóplatos y seis pares | los ocho, nivel 2 |
+| `susanoo_skull` | calavera con los dientes; la mandíbula no se mueve | los ocho, nivel 2 |
+| `susanoo_arm` | un brazo en dos tramos y la mano; el otro es su reflejo | los ocho, nivel 2 |
+| `susanoo_flames` | cuatro fotogramas | los ocho, **todos los niveles** |
+
+Van sueltas para poder moverlas, y porque un solo modelo no admite más de 3 bloques sin agrandarle los píxeles. Nada de ProfTechnic, tampoco como guía.
+
+**Segunda parte, para hacerse una idea** (tendrá su propia propuesta)
+
+| Tanda | Qué | Común a los ocho | Por personaje |
+|---|---|---|---|
+| A | Humanoide y armadura de Itachi y Sasuke | cuerpo, cuatro brazos, manto y mangas | cara, capucha y armas. Itachi: Totsuka y Yata. Sasuke: cuernos, pico de cuervo y arco |
+| B | Humanoide y armadura de Madara, Indra y Shisui | nada nuevo | cara, capucha y armas. Madara, además, dos cuerpos unidos por la espalda |
+| C | Obito, Fugaku y Shin | nada nuevo | cara, capucha y arma; Fugaku y Shin, inventados |
+| D | Cuerpo entero | piernas, falda y espinilleras | nada |
+| E | Completo | armadura de placas y alas | casco y arma de cada uno |
+
+Son unas 10 piezas comunes y de 3 a 5 por personaje: unas 40 en total. La B y la E son las más pesadas. Los cuernos de Sasuke y los ojos cuadrados de Indra ya salen en su calavera en la obra; aquí llegarían en las tandas A y B.
+
+**Qué dice el investigador** (respuesta del 25 de diciembre, tras mirar cuatro vídeos del anime)
+- **Coincide:** el esqueleto tiene dos brazos y ninguna pierna, y brilla de noche sin teñir lo de alrededor (solo pudo mirar una escena nocturna). Sasuke se dobla y se agacha con las costillas puestas.
+- **He cambiado por él** cómo aparece y se va, y he quitado el movimiento de la mandíbula: no lo ha visto.
+- **Es idea mía, sin fuente:** correr, nadar y montar con él puesto, los brazos cruzados al agacharse, y encoger bajo un techo.
+
+**Decisiones para el usuario**
+1. **Aspecto** de costillas y esqueleto como en los bocetos. *Recomiendo sí.*
+2. **Orden de los niveles 3 y 4:** humanoide y luego armadura, como en la obra, en vez de armadura y luego humanoide, como en el datapack. Solo cambian el nombre y el aspecto. *Recomiendo el de la obra: la armadura va encima del cuerpo.*
+3. **Niveles 3 a 6 mientras tanto:** enseñan el esqueleto, con más llamas. *Recomiendo sí.*
+4. **Tamaño:** 2,5 bloques las costillas y 4 el esqueleto. *Recomiendo sí.*
+5. **Transparencia:** hueso al 60 %, con el borde más marcado. *Recomiendo sí.*
+6. **Noche:** brilla, pero no alumbra. *Recomiendo sí.*
+7. **Primera persona:** A) huesos tenues por los bordes; B) todo teñido, como en la obra. *Recomiendo A: con B se ven peor los colores durante mucho rato.*
+8. **Tiempos:** medio segundo para encender y apagar, uno para subir; la protección, al momento. *Recomiendo sí.*
+9. **Agacharse, nadar y montar** como en la tabla, sin cambiar la protección. *Recomiendo sí.*
+10. **Techos y pasillos:** cierra los brazos y encoge, en vez de no dejar encenderlo. *Recomiendo sí.*
+11. **Con poción de invisibilidad** el Susanoo se sigue viendo, como hoy. *Recomiendo sí.*
+12. **Calavera igual para todos** en esta parte. *Recomiendo sí; los cuernos de Sasuke y los ojos de Indra, en la segunda.*
+
+**Aprobadas las doce como se recomiendan** (opción A en la 7), con un cambio del usuario: en primera persona los huesos van **más tenues que en la hoja 4**, sobre todo los de abajo, junto a la barra de objetos. Sin cajas ni bordes marcados, y la mira libre.
+
+**Reparto:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
+
+#### Propuesta del Susanoo en 3D, segunda parte, tanda A: dos guardianes propios (2026-12-25, cancelada)
+
+**Cancelada por el usuario:** no le gustaron los diseños. Los modelos de los niveles 3 a 6 los hace él. Lo de abajo queda solo como registro.
+
+Sustituye a la propuesta anterior, que copiaba demasiado de cerca los diseños de Naruto. Sus hojas (`propuesta_susanoo_2`) quedan descartadas. Las nuevas están en las notas, en `propuesta_susanoo_3`: 1 Tomori, 2 Narukaze, 3 de cerca, 4 tamaños, 5 primera persona, 6 formarse, 7 situaciones.
+
+Los dos son inventados para este mod. Toman ideas sueltas del folclore japonés, no un personaje concreto. Sin código ni modelos.
+
+**Ya aprobado por el usuario:** 5 y 6 bloques, un segundo por nivel, encoger en sitios estrechos, objetos solo como dibujo, y los otros seis con el esqueleto hasta su tanda. No cambian coste, protección, freno, espera ni sonidos.
+
+**Los dos guardianes**
+
+| | Tomori, el guardián del farol | Narukaze, la bestia de la tormenta |
+|---|---|---|
+| Lo lleva | El Mangekyō de Itachi | El Mangekyō de Sasuke y el Rinne-Sharingan sin dueño conocido |
+| De dónde sale | Los faroles de piedra y las campanas de los templos | La bestia del trueno y los tambores de la tormenta |
+| Cabeza | Un farol con tejado; mira por las ventanas, con la brasa dentro | Máscara de tejón, orejas redondas y dos franjas |
+| Cuerpo, nivel 3 | Pilar de piedra con una brasa en el pecho | Nube en capas, melena, un rayo en el pecho y dos colas |
+| Nivel 4 | Faldón de campana, hombreras de tejado, cuerda con papeles y doble tejado | Falda de nube, solapas, cinto, cresta de rayo y arco con cuatro tambores |
+| Objeto | Mazo de templo | Dos baquetas |
+| Colores | Bronce verde, borde dorado y brasa | Azul de tormenta, borde claro y rayo amarillo |
+
+- **Brazos:** dos cada uno. Desaparece la mano de más.
+- **Quien lo lleva** va de pie en la parte baja y se ve teñido, como hoy.
+
+**Cajas** (contadas en los bocetos; el borde es una copia de cada pieza, como ahora)
+
+| Pieza | Tomori 3 / 4 | Narukaze 3 / 4 |
+|---|---|---|
+| Parte baja | 24 / 60 | 22 / 42 |
+| Pecho | 7 / 7 | 7 / 10 |
+| Brazos y manos | 14 / 14 | 14 / 14 |
+| Cabeza | 20 / 28 | 18 / 23 |
+| Hombreras | – / 10 | – / 10 |
+| Melena y colas | – | 17 / 17 |
+| Cuerda / arco de tambores | – / 19 | – / 36 |
+| Mazo / baquetas | 6 / 6 | 6 / 6 |
+| **Total** | **71 / 144** | **84 / 158** |
+
+El esqueleto de hoy tiene 135. Casi todo es propio de cada uno; lo común es la colocación de los brazos y el código. Los modelos se harán en Blockbench, a la vista, con piezas con nombre y desde cero.
+
+**Cómo se forma y cómo se mueve**
+
+| Situación | Qué hace |
+|---|---|
+| Subir al nivel 3 | El guardián crece desde el suelo y el esqueleto se va por donde él llega, como ya hacen las costillas |
+| Subir al nivel 4 | El faldón rodea la base, luego hombros y pecho, y al final el remate y los objetos |
+| Agacharse | Cruza los brazos; Tomori, con el mazo delante. No protege más |
+| Pared, pasillo o techo | Recoge los brazos y desvanece los objetos; encoge hasta unos 3 bloques. **En un pasillo de 1 de ancho hay que estrecharlo además a un tercio**, porque los faldones son anchos |
+| Nadar y planear | Tumbado, brazos pegados, sin objetos |
+| Montar | Sale de la cintura del jinete |
+| Primera persona | La mira libre, sin contornos, y tenue por los bordes |
+
+**Rendimiento**
+
+- **Formarse:** resuelto en DJT-528. Diez a la vez, en el peor caso: -9,8 % en NeoForge y -8,8 % en Fabric.
+- **Lo nuevo:** el coste depende sobre todo de cuántas piezas se mueven sueltas. Serían las mismas que en el esqueleto: el objeto va pegado a su mano, y las colas y los tambores, al cuerpo. Espero números parecidos, pero **casi no queda margen**. Se mide en cada ticket, y si pasa del 10 % se recorta antes de darlo por bueno.
+
+**Mientras tanto:** los niveles 5 y 6 de estos dos enseñan su nivel 4 con más llamas. Los otros seis siguen con el esqueleto.
+
+**Reparto en tickets** (cancelado con los dos guardianes: del DJT-529 en adelante, esos números son ahora los modelos del usuario)
+
+| Ticket | Qué |
+|---|---|
+| DJT-528 | ✅ Formarse y consumirse en la tarjeta gráfica |
+| DJT-529 | Tomori, nivel 3, y el paso desde el esqueleto |
+| DJT-530 | Narukaze, nivel 3 |
+| DJT-531 | Tomori, nivel 4 |
+| DJT-532 | Narukaze, nivel 4 |
+| DJT-533 | Agacharse, pasillos, techos, nadar y montar con los dos, y medida final en los dos loaders |
+
+**Decisiones para el usuario**
+1. **Diseño:** Tomori y Narukaze, como en las hojas 1 a 3. *Recomiendo sí.*
+2. **Colores:** cada guardián con los suyos. Las costillas y el esqueleto siguen rojos y morados, así que el color cambia al subir al nivel 3, durante ese segundo. *Recomiendo sí: verde y azul son parte del diseño. Si el salto no gusta al verlo en el juego, la otra opción es teñir también las dos primeras etapas; no lo haría sin tu permiso.*
+3. **Agacharse:** los dos cruzan los brazos, Tomori con el mazo delante. *Recomiendo sí.*
+4. **Pasillos de 1 de ancho:** estrecharlos además de encogerlos. *Recomiendo sí; sin eso, atraviesan las paredes.*
 
 ## 7. Rinnegan y Rinne-Sharingan
 
@@ -579,8 +791,10 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** el datapack espera **10** segundos en el Rinnegan y 15 en el Rinne-Sharingan. Desviar y cargar son añadidos. El medio segundo de calma retrasaría el golpe.
 - **Ajuste del investigador (envío 5):** dos versiones, como el datapack: onda de polvo en el Rinnegan; la grande, con destello blanco y cráter, en el Rinne-Sharingan. No romper terreno por defecto. Recuperar la espera.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
-- **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅
+- **Decisión del usuario:** espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
+- **Hoy, tras la tanda 7:** dos versiones. Rinnegan: 750 de chakra, 10 bloques, 10 de daño hasta 4 bloques y 6 hasta el borde, sin romper nada. Rinne-Sharingan: 600, 12 bloques, de 30 a 8, con cráter. Las dos lanzan hacia fuera los proyectiles, que pasan a ser de quien los desvía.
+- **Distinto del datapack, aprobado:** daño menor de cerca (allí hasta unos 35 y 46); desvía proyectiles; la normal no rompe terreno; la grande abre un cráter propio que no suelta bloques, no toca cofres ni agua y respeta `mobGriefing`, en vez de 54 vagonetas de TNT.
+- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅; DJT-501, DJT-502 y DJT-503 ✅
 
 ### R2 · Bansho Ten'in (`bansho_tenin`)
 
@@ -640,7 +854,13 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 ### R4 · Chibaku Tensei (`chibaku_tensei`)
 
 - **Ficheros:** `ChibakuTenseiAbility` · `rinnegan/chibaku_tensei/`
-- **Qué hace hoy:** hace flotar y daña a los que estén a 7 bloques de ti.
+- **Qué hace hoy (DJT-506 a DJT-509):** apuntas con la mirada, hasta 64 bloques, y coge a los que estén a 5 de ese punto (6 como mucho). Suben a 20 bloques, se encierran 5 segundos en una bola de roca y al reventar reciben 12, más 6 como mucho por la caída. Cuesta 600 y no cobra si no hay a quién coger o no hay sitio encima.
+- **Salidas:** Shinra Tensei, Kamui o Amenotejikara mientras sube; 12 golpes desde dentro; 60 de daño directo desde fuera (quemar no cuenta); o que caiga quien la lanzó. Entonces no hay daño y se baja despacio.
+- **Terreno:** no pone ni quita ningún bloque. Las rocas y las grietas son dibujo.
+- **Ficheros nuevos:** `ChibakuAim` (a quién coge), `ChibakuPrison` (la bola y sus casos), `ChibakuFall` (cómo se baja), `ChibakuReturns` (de dónde salió cada uno, guardado con el mundo), `ChibakuFx` (lo que se ve), `EntombedEffect`, `RockBallEntity`.
+- **Pruebas:** `tools/pruebas/djt506_dos.py`.
+
+Lo que sigue es el análisis de antes de hacerla.
 
 | | Mod | Datapack |
 |---|---|---|
@@ -663,7 +883,98 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 6):** núcleo negro con halo blanco y 12 a 16 losas que aparecen por fotogramas. No copiar la estructura `.nbt`.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Ticket:** DJT-351 ✅ · DJT-506 a DJT-509 ✅
+
+#### Propuesta de la tanda 8 (2026-12-24, aprobada entera)
+
+Sin código ni modelos. Bocetos en la carpeta de notas, `propuesta_tanda8`: desde fuera, desde quien lanza y desde la víctima. Las cifras del datapack salen de leer sus funciones, no de jugarlo.
+
+**Qué hay hoy**
+
+| | Datapack | Mod |
+|---|---|---|
+| Chakra | 600, solo si acierta | 600, **también sin nadie cerca** |
+| Espera | 30 s, más 3 s común | igual |
+| Apuntar | donde miras, unos 65 bloques; coge a todos los que estén a 5 de ese punto | no se apunta: 7 bloques alrededor de ti |
+| Encierro | al instante, en una bola de 7×7×7 (170 bloques) a 20 de altura | no hay |
+| Duración | 5 s | flota 3 s |
+| Daño | 12 al romperse, unos 17 de la caída y quizá unos 10 por asfixia | 12 al empezar, más la caída |
+
+**Fallos del mod:** cobra sin objetivo; **cura** a los no-muertos en vez de dañarlos; no encierra a nadie.
+
+**Fallos del datapack, para no copiarlos:**
+1. La bola se escribe en el mundo y al acabar deja vacío todo ese cubo: borra lo que hubiera a 20 bloques de altura, también una casa o un cofre.
+2. Cada víctima tiene su bola. Si están juntas se pisan, y al acabar una borra parte de la otra.
+3. Cuando acaba una bola, reciben el daño **todos** los encerrados del servidor, también los de otra.
+4. La víctima queda metida en un bloque macizo, así que parece que se asfixia. Con la caída suma unos 39 de daño: muerte segura sin armadura.
+5. No hay salida: la devuelve al centro en cada tick.
+6. Quien se desconecta dentro se libra, pero vuelve con la marca puesta y puede recibir el daño de otra bola.
+
+**Cómo es en la obra** (ficha 3.56 y respuesta del investigador)
+- Se juntan las manos, nace una bolita negra con halo blanco, más pequeña que un puño, y se suelta con un brazo en alto.
+- El suelo se cuartea y se arranca en bloques grandes. La víctima todavía se mueve y ataca mientras sube.
+- La esfera se cierra de golpe, con mucho polvo. Queda quieta en el cielo, con juntas oscuras y un halo amarillo por detrás. Caen piedras por debajo.
+- No acaba sola: solo consta que saliera el zorro de seis colas, rompiéndola por partes desde dentro. Las grietas rojas son del zorro, no de la técnica.
+
+**Cómo quedaría**
+
+| Fase | Cuándo | Qué pasa |
+|---|---|---|
+| 1. Núcleo | 0 a 0,5 s | Manos juntas y luego brazo en alto. La bolita sube a 20 bloques sobre la víctima |
+| 2. Atracción | 0,5 a 2,5 s | Un solo destello corto en la bolita, nunca en la pantalla. Grietas en el suelo; suben rocas y la víctima, que aún puede actuar |
+| 3. Encierro | 2,5 a 7,5 s | Las últimas losas se cierran con un golpe de polvo. La víctima está dentro los 5 s del datapack |
+| 4. Final | 7,5 a 8,5 s | Grietas claras medio segundo y revienta por partes. Daño y caída |
+
+- **Quien lanza** se puede mover todo el rato, como en el datapack. El sonido sigue siendo el actual.
+- **La víctima** ve subir la bolita, luego el suelo alejarse, y dentro, roca oscura con unas rendijas. Las rendijas son un añadido: en la obra no se ven, pero a oscuras del todo parecería un fallo.
+- **Techo:** si no hay 20 bloques libres, la bola se queda más baja. Con menos de 8 no se lanza y no cobra.
+
+**Terreno** (recomendado: que solo lo parezca)
+- Las rocas, las grietas y la bola son dibujo. No se quita ni se pone ningún bloque, así que no hay nada que recuperar, y cofres, minerales, agua y `mobGriefing` no intervienen.
+- Nadie puede quedar enterrado ni caer a un hoyo. La víctima baja por donde subió. Si debajo hay un precipicio, se la devuelve al sitio donde fue cogida.
+
+**Escapar**
+- **Mientras sube (2 s):** puede usar sus técnicas. Shinra Tensei, Kamui o Amenotejikara la sueltan.
+- **Dentro:** no puede usar objetos ni técnicas, pero sí golpear la roca. A los 12 golpes se abre. Un aliado puede romperla desde fuera con 60 de daño.
+- Si se rompe antes de tiempo, no hay daño de la técnica y cae despacio.
+
+**Casos especiales**
+
+| Caso | Qué pasa |
+|---|---|
+| Varios a la vez | Una sola bola para todos, hasta 6. Cada uno cuenta sus golpes, y si uno la abre salen todos |
+| Dos ninjas sobre la misma víctima | La segunda no la coge ni cobra |
+| Muere quien lanza, se desconecta o cambia de dimensión | La bola se abre sin daño y todos caen despacio |
+| Muere la víctima | Sale de la cuenta; si no queda nadie, la bola revienta |
+| La víctima se desconecta | Recibe los 12 al irse y aparece en el suelo, donde fue cogida |
+| La víctima cambia de dimensión | Queda libre |
+| Se cierra el mundo o el servidor | Todos vuelven al suelo antes de guardar. Si se cae de golpe, se hace al volver a entrar |
+| Criaturas muy grandes (Wither, dragón, bestias con cola) | No caben: reciben los 12 y no se las encierra |
+| Creativo y espectador | No les afecta |
+
+**Rendimiento:** cero bloques cambiados. Como mucho 3 dibujos por lanzamiento (núcleo, bola y rocas) y unas 40 partículas por tick a quien esté a menos de 64 bloques. Es código común, igual en los dos loaders. Con bloques de verdad serían 170 por bola, más el hoyo, y guardarlos para devolverlos.
+
+**Modelos, en Blockbench, a la vista y por partes:**
+1. `chibaku_core`: bolita negra con halo blanco. 2 fotogramas.
+2. `chibaku_ball`: 12 a 16 losas angulosas con juntas oscuras, sin relleno. 6 fotogramas: cinco de montaje y uno agrietado.
+3. `chibaku_rocks`: rocas sueltas, para la subida y para el final. 3 formas.
+
+Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada de ProfTechnic.
+
+**Decisiones para el usuario**
+1. **Aspecto** como en los bocetos, con la obra de guía. *Recomiendo sí.*
+2. **Alcance:** apuntar con la mirada hasta 64 bloques y coger a los que estén a 5, como el datapack. *Recomiendo sí.*
+3. **Coste:** 600, y no cobrar si no hay nadie. *Recomiendo sí.*
+4. **Tiempo:** 2,5 s de subida y 5 s encerrado; en el datapack el encierro es inmediato. *Recomiendo sí: se ve la técnica y da ocasión de defenderse.*
+5. **Daño:** 12 al reventar y 6 como mucho por la caída; 18 en total, un jugador sano sobrevive por poco. El datapack mata. *Recomiendo sí.*
+6. **Terreno:** a) solo lo parece; b) hoyo pequeño que se rellena al acabar; c) hoyo para siempre, con las reglas del cráter de Shinra Tensei. *Recomiendo a): el datapack tampoco cava.*
+7. **Escapar:** 12 golpes desde dentro, 60 de daño desde fuera, o que caiga quien lanzó. El datapack no deja. *Recomiendo sí.*
+8. **Dentro no se usan objetos ni técnicas**, solo golpear la roca. *Recomiendo sí.*
+9. **Varios en la misma bola**, hasta 6. *Recomiendo sí.*
+10. **Criaturas enormes:** daño sin encierro. *Recomiendo sí.*
+11. **Versión de los Seis Caminos** (F5: 900 de chakra, bola de 13 a 40 de altura, 24 de daño): va con el modo sabio, que está sin portar para esto. *Recomiendo dejarla para después; valdrán los mismos modelos.*
+
+**Reparto, si se aprueba:** modelos; subida y encierro; escape y casos especiales; daño y final. Un ticket cada uno, desde DJT-506.
 
 ### R5 · Camino Preta (`preta_path`)
 
@@ -688,13 +999,15 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
   - **Cotejo:** es lo que hace el datapack: +100 de chakra por jutsu a 5 bloques. Marcar qué jutsus se absorben es código compartido. Falta decidir si también roba chakra al golpear.
 - **Ajuste del investigador (envío 5):** recuperar la espera.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
-- **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
+- **Hoy, tras la tanda 7:** diez segundos absorbiendo a 5 bloques los jutsus marcados `"absorbable": true` (+100 de chakra cada uno, sin pasar del máximo) y robando hasta 100 de chakra por golpe. Sin Absorción ni Resistencia. No para golpes, flechas ni explosiones.
+- **Distinto del datapack, aprobado:** cobra los 150; descansa 10 segundos después de acabar; roba a quien se golpea, y no más de lo que tiene; lo absorbido desaparece siempre; no absorbe los jutsus propios. Como en el datapack, no absorbe el Rasenshuriken, Laser Circus, la ola de arena de hierro, Honoikazuchi, C1 ni Truth Seeking Scorched Earth.
+- **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505 ✅
 
 ### R6 · Camino Asura (`asura_path`)
 
 - **Ficheros:** `AsuraPathAbility` · `rinnegan/six_paths/asura/`
-- **Qué hace hoy:** dispara un proyectil recto.
+- **Qué hace hoy (DJT-511 y DJT-522):** dispara cinco misiles de unos dos bloques, a 1,5 por tick como en el datapack. Salen repartidos a los lados del brazo, a 0,7 bloques, y se abren un grado cada uno. Cada estallido hace 1,6 a quien esté a 2 bloques, sin pared por medio: 8 como mucho por persona. Cuando uno da a alguien, los que pasan a 2 bloques de esa persona estallan también: hasta unos 25 bloques le llegan los cinco. No rompen bloques ni hieren a quien lanza.
 
 | | Mod | Datapack |
 |---|---|---|
@@ -717,8 +1030,8 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 5):** recuperar la espera. Si se quieren las tres armas, mejor elegirla que al azar; la energía azul claro coincide con el anime.
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
-- **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅
+- **Decisión del usuario:** espera, aprobada; varios misiles en abanico con el mismo daño total, aprobado. **Distinto del datapack**, que lanza uno y elige arma al azar.
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅; DJT-511 y DJT-522 ✅
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -758,8 +1071,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** C3 para mostrar el alma saliendo.
 - **Propuesta del investigador — cómo se ve:** una mano en la cabeza y un alma morada translúcida que sale del cuerpo. Media.
 - **Propuesta del investigador — cómo se juega:** a **uno** y tocándolo. **Cotejo:** el datapack daña a todos a 6 bloques.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-514):** a 3 bloques, a quien miras. 192 de daño; a los no-muertos los cura, como en el datapack. Sin nadie, o con alguien en creativo, no cobra. Se ven jirones violetas que salen del cuerpo y se encogen hasta la mano.
+- **Decisión del usuario:** portarlo, tocando a **uno solo**. **Distinto del datapack**, que daña a todos a 6 bloques.
+- **Ticket:** DJT-514 ✅
 
 ### F2 · Camino Animal
 
@@ -769,8 +1083,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Existe (lobo de Minecraft). Un animal propio sería entidad nueva.
 - **Propuesta del investigador — cómo se ve:** bestias gigantes con Rinnegan y varas clavadas. Alta.
 - **Propuesta del investigador — cómo se juega:** invocar esas bestias en vez de un lobo. **Cotejo:** exige criaturas nuevas.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-513):** invoca un lobo domado, entre humo blanco. Si ya hay uno invocado a 10 bloques o menos, sea de quien sea, no se lanza ni cobra, como en el datapack.
+- **Decisión del usuario:** con el lobo, como en el datapack.
+- **Ticket:** DJT-513 ✅
 
 ### F3 · Camino Naraka
 
@@ -780,8 +1095,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Existe + C1.
 - **Propuesta del investigador — cómo se ve:** el Rey del Infierno: una cabeza enorme sale del suelo con llamas moradas y restaura al que entra. Media o alta. No urgente.
 - **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-515):** quita la fatiga del ojo y la de las Ocho Puertas, borra los efectos malos de la lista del datapack y cura 40 de vida en 2 segundos. El Rey del Infierno sale del suelo delante de ti, abre la boca, saca una lengua morada que acaba en dos brazos (DJT-519), te restaura, la recoge y se hunde. Es un dibujo: no se choca con él.
+- **Decisión del usuario:** portarlo.
+- **Ticket:** DJT-515 y DJT-519 ✅
 
 ### F4 · Receptor negro
 
@@ -792,8 +1108,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo **propio** y muy sencillo. Baja: el investigador la portaría la primera.
 - **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
 - **Ajuste del investigador (envío 6):** vara negra mate, 3 o 4 cajas. Baja.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-512, DJT-518 y DJT-521):** lanza una hoja negra y plana, con la punta en bisel y unos dos bloques de largo. Sale de la mano hacia el punto de la mira, con una estela oscura fina. Hiere con 6, una sola vez, a cada uno que **toca** (con 0,3 de margen y sin pared por medio), lo cruza y se clava 6 segundos en el primer bloque.
+- **Decisión del usuario:** portarlo; hiere solo a quien toca. **Distinto del datapack**, que hiere a todos a 3 bloques, también tras una pared. Frenar el chakra no está aprobado.
+- **Ticket:** DJT-512, DJT-518 y DJT-521 ✅
 
 ### F5 · Chibaku Tensei de los Seis Caminos
 
@@ -890,14 +1207,29 @@ Une el orden del investigador con los fallos encontrados aquí.
 | **4. Remolino** | P2: agujero y cintas | M4, M5 (M11 ya está) | C1 | Media |
 | **5. Ojos propios** ✅ | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
-| **7. Burbuja** | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
-| **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
+| **7. Burbuja** ✅ | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
+| **8. Chibaku Tensei** ✅ | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
 | **9. Susanoo, primera parte** | Costillas y esqueleto comunes, teñidos por personaje. | M12 | C1, dibujo translúcido | Media |
 | **10. Susanoo, resto** | Humanoide y armadura de Itachi y Sasuke, después Madara y los demás; el completo, al final | M12 | C1, dibujo translúcido | **Alta, y mucha cantidad** |
 
 La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario. El Susanoo va al final por
 decisión del usuario, partido en dos: primero las costillas y el esqueleto, que sirven para los ocho Mangekyō. Mientras tanto lleva solo
 su color (tanda 1). El investigador coincide en este orden; solo no incluía la 5 (ojos).
+
+### Tanda corta (DJT-510 a DJT-523) ✅ (2026-12-25)
+
+Va después de Chibaku Tensei y antes del Susanoo.
+
+1. **Receptor negro:** portarlo.
+2. **Camino Naraka:** portarlo.
+3. **Camino Humano:** portarlo, pero tocando a uno solo, no a todos a 6 bloques.
+4. **Camino Animal:** con el lobo, como en el datapack.
+5. **Visión de chakra:** que el contorno solo lo vea quien lleva el ojo, y añadir la visión nocturna.
+6. **Camino Asura:** 3 a 5 misiles en abanico, con el mismo daño total.
+7. **Chakra Blades:** a la velocidad del datapack.
+8. **Susanoo de Obito, Fugaku y Shin:** se queda como está.
+
+Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las bestias. Los sonidos, en otra etapa.
 
 ### Decisiones tomadas por el usuario (2026-12-23)
 
@@ -912,10 +1244,10 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 
 1. Cuánto daño hace Amaterasu (antes de aplicarlo).
 2. ~~Si los genjutsus (S1, M3) exigen mirar a la víctima.~~ Sí; ella no tiene que mirar.
-3. Si Obito, Fugaku y Shin conservan el Susanoo, y si el humanoide va antes que la armadura.
+3. ~~Si Obito, Fugaku y Shin conservan el Susanoo, y si el humanoide va antes que la armadura.~~ Sí a las dos. El orden del datapack es el contrario: **decisión del usuario**.
 4. ~~Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.~~ Sí: completo, reducido o apagado (DJT-388).
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
-6. Qué se porta de §8.
+6. ~~Qué se porta de §8.~~ F1 a F4 (tanda corta); F5, después.
 7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). La de Tsukuyomi solo
    frena a Tsukuyomi: **decisión del usuario, distinta del datapack**, donde frena a casi todo el Mangekyō.
 8. ~~Si Amenominaka busca un sitio seguro al llegar al Nether.~~ Sí (DJT-367). La vuelta al Overworld sigue usando tus coordenadas.
@@ -958,3 +1290,34 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «si a todo» a los seis puntos de la tanda 6: los efectos como en los bocetos; Genjutsu y Tsukuyomi exigen mirar a la víctima; Tsukuyomi paraliza del todo 5 segundos y no ciega a jugadores; Kotoamatsukami tampoco; tres tomoe sobre la víctima; el Genjutsu pide 3 tomoe. Que Tsukuyomi y Kotoamatsukami no cieguen a jugadores es **distinto del datapack** |
 | 2026-12-24 | Usuario, transmitido por el hub | M3 | «sí a todo»: aprueba Tsukuyomi por las fotos. En los 5 segundos la víctima no puede hacer nada con las manos ni con sus técnicas (DJT-391) y la leche no la libera (DJT-392) |
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e43347f`: se aplicó los cinco efectos como víctima. **No consta** que lanzara el Genjutsu ni Amenominaka. Cierra DJT-388 a DJT-399. Encontró que Beams of Light le hacía saltar cientos de bloques: DJT-500 |
+| 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «si apruebo todo» a los nueve puntos de la tanda 7, con la recomendación en cada uno. Abre DJT-501 a DJT-505. Los desvíos del datapack están en las fichas R1 y R5 |
+| 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «sí, haz el cambio del borde, ya se hace el cráter» y después «sí a todo, empieza la propuesta de Chibaku Tensei». Confirma el cráter en partida y aprueba la tanda 7. Cierra DJT-501 a DJT-505. **No consta** qué probó de la versión normal, de Preta ni de los sonidos |
+| 2026-12-24 | Investigador | R4 | Respuesta para la tanda 8: la esfera no acaba sola, la rompe la víctima desde dentro; mientras sube aún pelea; el terreno se arranca en bloques grandes; halo amarillo por detrás. Sin decisión del usuario |
+| 2026-12-24 | Chat de los ojos | R4 | Propuesta de la tanda 8 en la ficha R4, con once decisiones. **Pendiente** del usuario |
+| 2026-12-24 | Usuario, transmitido por el hub | R4 | «si los apruebo» a las once decisiones de la tanda 8 con lo recomendado (6: solo parece que se rompe el terreno; 11: la de los Seis Caminos, después), más dos cambios en la bola: losas desiguales con juntas finas, y rendijas más estrechas. Abre DJT-506 a DJT-509 |
+| 2026-12-24 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10, M12 | Aprobada una tanda corta para después de Chibaku. Orden: Chibaku, tanda corta y, al final, Susanoo. Ver §9 |
+| 2026-12-24 | Usuario | R4 | «ya lo probé, empieza la tanda corta». Probado en partida. Cierra DJT-506 a DJT-509 y abre DJT-510 a DJT-517 |
+| 2026-12-24 | Investigador | F1, F3, F4 | El Rey del Infierno, descrito para hacerlo desde cero; el alma son jirones violetas hasta la mano, no una figura de persona |
+| 2026-12-24 | Usuario, transmitido por el hub | S3, F3, F4 | «sí a las tres»: receptor plano, lengua con brazos en el Rey y visión nocturna en el Byakugan, el Ketsuryugan y el Tenseigan (DJT-518 a DJT-520) |
+| 2026-12-24 | Usuario, transmitido por el hub | F4, R6 | «sí a los cinco cambios»: el receptor hiere solo a quien toca, sale de la mano y es algo mayor; los misiles de Asura, más lentos, más grandes y separados, con estallidos menores que hieren a 2 bloques, 8 como mucho por persona (DJT-521 y DJT-522) |
+| 2026-12-25 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-510 a DJT-522; vale también que estallen los misiles de Asura que pasan a 2 bloques de alguien a quien ya dio otro. Chakra Blades corta a 2 bloques en vez de a 5 (DJT-523) |
+| 2026-12-25 | Este chat | M12 | Propuesta del Susanoo en 3D, primera parte (costillas y esqueleto), con seis hojas de bocetos y doce decisiones. Sin código ni modelos; espera al usuario |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los bocetos: «So a todo con los huesos más tenues» (sí a todo). Aprueba las doce decisiones; los huesos, más tenues en primera persona. Empieza DJT-524 |
+| 2026-12-25 | Este chat | M12 | DJT-524: costillas en 3D, con encender y apagar. Dos cambios sobre lo escrito: morir lo apaga, como en el datapack, y al cambiar de dimensión sigue puesto. Falta que lo vea el usuario |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-524, con sus dos cambios: morir lo apaga y al cambiar de dimensión sigue puesto. En primera persona, un poco más visibles arriba y a los lados; abajo, igual. Empieza DJT-525, el esqueleto |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-525: esqueleto en 3D, subida de etapa en 1 segundo, primera persona más visible y orden humanoide-armadura. Probado en NeoForge y Fabric, con dos jugadores, nadando y planeando. Falta que lo vea el usuario |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos y las fotos del esqueleto: «sí a todo, y súbelo a github». Cierra DJT-525. Retoque de las manos: dedos separados y con borde, para que no parezcan un guante. Siguen DJT-526 (movimientos) y DJT-527 (rendimiento) |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-526: movimientos del Susanoo, como en la propuesta. Probado en NeoForge y Fabric. Falta que lo vea el usuario |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-527: el Susanoo ya formado se guarda en la tarjeta gráfica, sin cambiar lo que se ve. Diez esqueletos a la vez: de -87 % a -8 % de fotogramas por segundo en NeoForge y de -85 % a -8 % en Fabric. El propio, en primera persona: de -43 % y -41 % a menos de un 2 %. Límites comprobados: llamas hasta 32 bloques y en los ocho más cercanos; nada a más de 96 |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos de los movimientos, las fotos de los diez y los números: «si lo apruebo continua». Cierra DJT-526 y DJT-527, y con ellos la primera parte del Susanoo |
+| 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta de la segunda parte, tanda A: humanoide y armadura de Itachi y Sasuke. Sin aprobar |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | «apruebo»: arreglar primero el tirón al formarse y rehacer después los bocetos con guerreros originales basados en la mitología japonesa, con esos tamaños y movimientos |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-528: diez formándose a la vez pasan de -91 % a -9,8 % en el peor caso (etapa 6, NeoForge) |
+| 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta nueva de la tanda A con dos guardianes propios, Tomori y Narukaze. Sustituye a la anterior. Diseño sin aprobar |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Cancela Tomori y Narukaze: no le gustan los diseños. Los modelos del Susanoo los hace él; aquí se adaptan al mod |
+| 2026-12-25 | Usuario | M12 | Entrega `susanoo_itachi.bbmodel` y confirma, por el hub, que es el nivel 3 de Itachi. También entrega el nivel 4 (`susanoo_blindado_armas`), que va en otro ticket. Los niveles 5 y 6, al final |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-529: el nivel 3 de Itachi, con los 502 cubos del usuario. Diez a la vez, en el peor caso: -8,6 % en NeoForge y -9,2 % en Fabric. Falta que lo vea el usuario |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-530: el nivel 4 de Itachi, con los 1064 cubos del usuario y las cuatro texturas en una sola. Diez a la vez, pasando del 3 al 4: -7,2 % en NeoForge y -8,5 % en Fabric. Falta que lo vea el usuario |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Todas las fases del Susanoo de Itachi, del rojo anaranjado de su nivel 4. Hecho en DJT-531; falta su visto bueno con la foto |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Avivar el rojo de las fases 1 y 2, y aclarar la parte de abajo de la 3 y la 4 para ver al jugador (DJT-532). Después, `susanoo_morado` como nivel 3 de Sasuke |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-533: el nivel 3 de Sasuke, con los 896 cubos del usuario. Diez a la vez, en el peor caso: -8,4 % en NeoForge y -8,1 % en Fabric. Falta que lo vea el usuario |

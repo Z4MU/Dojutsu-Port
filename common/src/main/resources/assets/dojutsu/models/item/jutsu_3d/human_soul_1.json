@@ -1,0 +1,137 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/human_soul_1",
+		"particle": "dojutsu:item/jutsu_3d/human_soul_1"
+	},
+	"elements": [
+		{
+			"name": "jiron_0_0",
+			"from": [8, -1, -10],
+			"to": [8, 17, 24],
+			"shade": false,
+			"rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [4.25, 4.25, 8.5, 6.5], "texture": "#0"},
+				"west": {"uv": [0, 4.25, 4.25, 6.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_1_0",
+			"from": [8, -1, -10],
+			"to": [8, 17, 24],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [0, 6.5, 4.25, 8.75], "texture": "#0"},
+				"west": {"uv": [8.5, 4.25, 12.75, 6.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_1_1",
+			"from": [-1, 8, -10],
+			"to": [17, 8, 24],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [2.25, 0, 4.5, 4.25], "texture": "#0"},
+				"down": {"uv": [0, 0, 2.25, 4.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_2_0",
+			"from": [8, -1, -10],
+			"to": [8, 17, 24],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [8.5, 6.5, 12.75, 8.75], "texture": "#0"},
+				"west": {"uv": [4.25, 6.5, 8.5, 8.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_2_1",
+			"from": [-1, 8, -10],
+			"to": [17, 8, 24],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [6.75, 0, 9, 4.25], "texture": "#0"},
+				"down": {"uv": [4.5, 0, 6.75, 4.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_3_0",
+			"from": [8, -1, -10],
+			"to": [8, 17, 24],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [4.25, 8.75, 8.5, 11], "texture": "#0"},
+				"west": {"uv": [0, 8.75, 4.25, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_3_1",
+			"from": [-1, 8, -10],
+			"to": [17, 8, 24],
+			"shade": false,
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [11.25, 0, 13.5, 4.25], "texture": "#0"},
+				"down": {"uv": [9, 0, 11.25, 4.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "jiron_4_0",
+			"from": [8, -1, -10],
+			"to": [8, 17, 24],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [0, 11, 4.25, 13.25], "texture": "#0"},
+				"west": {"uv": [8.5, 8.75, 12.75, 11], "texture": "#0"}
+			}
+		},
+		{
+			"name": "resplandor_0",
+			"from": [1, 1, -4],
+			"to": [15, 15, -4],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [4.25, 11, 6, 12.75], "texture": "#0"},
+				"south": {"uv": [6, 11, 7.75, 12.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "resplandor_1",
+			"from": [1, 1, 6],
+			"to": [15, 15, 6],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [7.75, 11, 9.5, 12.75], "texture": "#0"},
+				"south": {"uv": [9.5, 11, 11.25, 12.75], "texture": "#0"}
+			}
+		}
+	],
+	"display": {},
+	"groups": [
+		{
+			"name": "jirones",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6, 7]
+		},
+		{
+			"name": "resplandor",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [8, 9]
+		}
+	]
+}

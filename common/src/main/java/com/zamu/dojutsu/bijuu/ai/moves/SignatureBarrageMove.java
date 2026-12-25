@@ -86,6 +86,7 @@ public final class SignatureBarrageMove implements BeastMove {
         AtomicInteger charge = new AtomicInteger(BeastSignatureTable.CHARGE_TICKS);
         NinjaProjectile shot = NinjaProjectile.create(level, caster)
                 .withLifetime(BeastSignatureTable.flightTicks(beast))
+                .withAbsorbable(BeastSignatureTable.isAbsorbable(beast))
                 .withDisplayItem(new ItemStack(Items.CLAY_BALL))
                 .withFlightTick(projectile -> {
                     if (charge.get() > 0) {
@@ -95,7 +96,7 @@ public final class SignatureBarrageMove implements BeastMove {
                     }
                     trailTick(projectile, beast);
                 })
-                .withImpactCallback((projectile, hit) -> burst(projectile.level(), projectile.position(), caster));
+                .withImpactCallback((projectile, hit) -> burst(projectile.level(), projectile.position(), projectile.shooter(caster)));
         shot.setPos(spawn.x, spawn.y, spawn.z);
         level.addFreshEntity(shot);
         shot.launch(look, BeastSignatureTable.SPEED_BLOCKS_PER_TICK);

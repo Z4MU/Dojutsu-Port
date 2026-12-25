@@ -9028,3 +9028,366 @@ Al alcanzar a alguien, chocar o agotarse se abre en jirones que caen. `ImpactMod
 muros: con ella a menos de cinco golpea al salir y le taparia la vista a quien lanza. La escarcha de los pies son particulas.
 
 La estela `snow` respeta `trailDensity`. Frozen Waste sigue igual. Escenas en `djt408`, vistas en los dos loaders.
+
+## 2026-12-24 · DJT-501 — La burbuja comun de Shinra Tensei y Preta
+
+- Un solo modelo (`gravity_shell`, con su `.bbmodel`) para las tres. Es una esfera de cubos; `ShellBuffers` lleva las esquinas a la esfera de verdad,
+  la tine y decide lo opaca que es segun lo de canto que se mire: centro casi invisible y borde marcado. `ShellLook` dice color, borde, borrado y parpadeos.
+- `preta_neck`: el cuello de luz por el que Preta se traga un jutsu.
+- `CasterPose`: palma al frente, o brazos en cruz y algo elevado. La trae el dibujo y solo existe en los clientes; elevar es del mixin `PlayerLiftMixin`.
+- Hechos con `tools/modelos/gravity_shell_modelo.py`, sin Blockbench.
+
+## 2026-12-24 · DJT-502 — Shinra Tensei del Rinnegan
+
+- Dos versiones segun el ojo (`ShinraForce`). La normal: 750 de chakra, 10 bloques en esfera, 10 de dano hasta 4 bloques y 6 hasta el borde, sin romper nada, y un
+  segundo sin dano para quien lanza. El golpe es inmediato; la burbuja gris crece 5 ticks hasta donde llega el golpe y se borra en otros 5.
+- Lanza hacia fuera flechas, kunais y jutsus (`ShinraDeflection`), sin apuntar. **Pasan a ser de quien los desvia**: no le dan a el y si pueden danar a quien los
+  lanzo. Para eso, `NinjaProjectile.shooter` sustituye al lanzador guardado en cada tecnica. El tridente, la perla y la marca del kunai de Minato siguen siendo de su
+  dueno. No se desvian el meteorito ni los proyectiles invisibles, que son guias de su habilidad.
+- Aprobado por el usuario y distinto del datapack: dano mucho menor de cerca (alli, hasta unos 35), no rompe terreno y desvia proyectiles.
+
+## 2026-12-24 · DJT-503 — Shinra Tensei del Rinne-Sharingan
+
+- La grande: 600 de chakra, 12 bloques, 30 de dano hasta 5 bloques bajando a 8 en el borde. Burbuja blanca que crece 12 ticks, un solo destello alrededor de quien
+  lanza (nunca a pantalla completa), brazos en cruz, algo elevado solo en el dibujo, y polvo tres segundos.
+- `Crater`: unos 18 bloques de ancho y 3 de hondo, con el borde en ocho puntas. Se abre con la onda y no suelta bloques. No hace nada sin `mobGriefing`. No toca lo
+  irrompible ni la obsidiana, ni lo que guarda algo ni lo de al lado, ni nada pegado a agua o lava. Deja siempre un bloque firme debajo, asi que no abre cuevas ni
+  agujerea islas. Donde no hay suelo cerca (precipicio, muro, casa) no toca la columna. No levanta tierra donde haya alguien ni copia bloques valiosos.
+- Aprobado por el usuario y distinto del datapack: dano menor (alli, hasta unos 46) y crater propio en vez de 54 vagonetas de TNT.
+
+## 2026-12-24 · DJT-504 — Preta absorbe jutsus
+
+- Se quitan la Absorcion y la Resistencia inventadas. `PretaBarrier`: diez segundos, alcance de 5 bloques, 100 de chakra por jutsu sin pasar del maximo. El
+  jutsu lo mira el propio proyectil antes de moverse y de golpear, asi que tambien vale a quemarropa, y desaparece: con dos Preta cerca paga solo al mas proximo.
+  Se quita al morir, cambiar de dimension, desconectarse o quedarse sin el ojo.
+- **La marca**: `"absorbable": true` o `false` en el JSON del jutsu. `AbsorbableMarkTest` falla si uno que vuela no lo dice. En codigo, `NinjaProjectile.withAbsorbable`; por
+  defecto no, porque un kunai usa el mismo proyectil. Marcados: 19 jutsus y los ataques de Matatabi, Isobu, Son Goku y Saiken.
+- Red de rayos, asesinato por vapor y pua de acero son de zona en el mod: a quien tiene Preta no le hacen nada y pagan una vez, al mas cercano.
+- Se ve: burbuja quieta de 1,4 bloques que parpadea dos veces al acabar; el jutsu encoge y entra por un cuello de luz.
+- Aprobado por el usuario y distinto del datapack: cobra los 150 (alli solo se pedian), descansa 10 segundos despues de acabar (alli se encadenaba), no absorbe los
+  propios, y todo lo que se absorbe desaparece (alli, cinco seguian golpeando y pagaban en cada tick).
+
+## 2026-12-24 · DJT-505 — Preta roba chakra a golpes
+
+- Con Preta puesto, cada golpe de la mano o de un arma roba hasta 100 de chakra al jugador golpeado, o lo que le quede; una criatura da 100. Un robo por tick, y no
+  con golpes que no hacen dano (recien golpeado, creativo, sin PvP, soporte de armadura).
+- Se ve: cuatro hilos violeta con el centro blanco, de la victima al ninja, 15 ticks.
+- Aprobado por el usuario y distinto del datapack: roba a quien se golpea (alli, al jugador mas cercano) y nunca da mas de lo que la victima tenia.
+
+## 2026-12-24 · DJT-501 — los modelos hechos con script son borradores
+
+- `gravity_shell`, `preta_neck` y `preta_neck_1` salieron de un script. El usuario quiere que los modelos se monten en Blockbench, por partes, para verlos mientras se hacen.
+  Quedan como borradores hasta montarlos alli. El script ya no pisa los `.bbmodel`.
+
+## 2026-12-24 · DJT-503 — el crater deja enteras las casas
+
+- Encontrado en partida: al lanzar la grande dentro de una casa, el crater quitaba la fila alta de los muros. Ahora, por encima de los pies de quien lanza, solo cuenta
+  como suelo el terreno natural (una cuesta); un muro o un tejado hacen que esa columna no se toque.
+
+## 2026-12-24 · DJT-501 — burbuja y cuello montados en Blockbench
+
+- `gravity_shell` (16 anillos con nombre), `preta_neck` y `preta_neck_1` (boca, medio y punta) se han montado en Blockbench, cada uno en su pestana, con la textura
+  pintada alli, y se exportan desde alli. Sustituyen a los borradores. `gravity_shell_modelo.py` solo guarda las medidas.
+
+## 2026-12-24 · DJT-501 — retoques tras verlo en partida
+
+- El cuello de Preta era un tubo de tres escalones; ahora es un cono de doce tramos, blanco, como en el boceto. Corregido en sus pestanas de Blockbench. El de dentro lleva
+  una tapa por tramo: sin ella, quien lanza veia huecos.
+- La burbuja se borra a menos de 4 bloques de la camara: al pasar por encima de la victima le ponia un velo gris.
+- Probado con dos jugadores en NeoForge y Fabric (`djt501_dos.py`): cifras, desvio, crater (cofres, agua, cueva, precipicio, isla, casa, gente dentro, `mobGriefing`),
+  absorcion, robo, maximo de chakra, dos Preta a la vez, muerte, dimension, desconexion y quitarse el ojo.
+
+## 2026-12-24 · DJT-503 — sin crater no hay borde
+
+- Encontrado por el usuario en partida: sobre un suelo de un bloque de grosor no se cavaba nada, pero el borde de tierra salia igual. Ahora cada petalo se levanta solo si
+  se ha quitado algo justo a su lado, yendo hacia el centro (`CraterShape.inward`). En un precipicio o junto a una casa salen solo los que tienen hoyo delante.
+- Con esto el usuario da por buena la tanda 7: se cierran DJT-501 a DJT-505.
+
+## 2026-12-24 · DJT-506 — modelos de Chibaku Tensei
+
+- Tres modelos montados en Blockbench por partes, cada uno en su pestana, con `tools/modelos/chibaku_modelo.py`: `chibaku_core` (bolita negra y halo blanco; otro
+  fotograma con rayos), `chibaku_ball` (26 losas desiguales y 11 piedras clavadas; cinco fotogramas de montaje y uno agrietado) y `chibaku_rocks` (tres rocas).
+- Las juntas se calculan donde una losa toca a otra, asi que son finas y siguen a las losas. Desde dentro se mide cuanto cielo se ve: un 0,5 %, en rendijas.
+- Hechos desde cero con la ficha 3.56. El plugin de Blockbench rechaza el codigo con dos barras seguidas, tambien dentro de una imagen en base64: van escapadas.
+
+## 2026-12-24 · DJT-507 — como se ve Chibaku Tensei
+
+- `ChibakuFx`: la bolita negra nace entre las palmas y sube, un unico destello, grietas en el suelo, rocas que suben, la bola que se cierra por losas con polvo, las grietas
+  claras y el final por partes. Como mucho tres dibujos a la vez y unas 16 particulas por tick, con golpes sueltos al cerrarse y al reventar. No cambia ningun bloque.
+- `RockSwarm`: todas las rocas en un solo dibujo; cada cliente calcula donde esta cada una con cuentas puras. `GroundCracks`: rayas quebradas que siguen la altura del suelo.
+- `JutsuVisual` gana tres cosas: ensenar un fotograma hasta que se le diga otro, viajar desde otro sitio creciendo, y agrietar el suelo. Dos posturas: palmas juntas y brazo en alto.
+- Visto en partida: quedaba un hueco de 25 por 7 grados, mas ventana que rendija. Una losa estirada en Blockbench lo deja en 3 grados; en total se ve un 0,24 % del cielo.
+  Con varios dentro, se juntan mas al centro por lo mismo.
+
+## 2026-12-24 · DJT-508 — encierro, escape y casos de Chibaku Tensei
+
+- `ChibakuAim` apunta con la mirada (64 bloques, a los que esten a 5 de ese punto, 6 como mucho). Sin nadie, o con menos de 8 bloques libres encima, no se lanza ni cobra.
+- `ChibakuPrison` lleva la bola: 2 s subiendo, en los que la victima aun puede usar sus tecnicas, y 5 encerrada. Se rompe con 12 golpes desde dentro o 60 de dano desde fuera, o
+  si quien la lanzo muere, se va o cambia de dimension; entonces se abre sin dano y se baja despacio.
+- `EntombedEffect` quita velocidad, salto y gravedad con atributos. Caduca solo: si algo falla nadie se queda en el aire. No deja usar objetos ni tecnicas, pero si golpear.
+- `ChibakuReturns` guarda con el mundo de donde salio cada uno. Desconectarse dentro: se vuelve al suelo con los 12 de dano. Cerrar el mundo: al suelo y sin dano.
+- La bola que se golpea es `RockBallEntity`, una caja invisible de 7 bloques; los jutsus de dano en zona tambien la rompen.
+- Trampa de las pruebas: con la camara fuera del jugador, su cliente no manda su posicion; quien juega tiene que hacer de victima en primera persona.
+
+## 2026-12-24 · DJT-509 — dano y caida de Chibaku Tensei
+
+- 12 al reventar, tambien a los no-muertos (antes los curaba), y 6 como mucho por la caida: se limita lo acumulado en cada tick. Las criaturas enormes reciben los 12 sin encierro.
+- El golpe no empuja: en la primera prueba movia a la victima cuatro bloques, que junto a un precipicio era tirarla. Si debajo no hay suelo firme se la devuelve a donde la
+  cogieron, y si ese suelo ya no esta, al sitio firme mas cercano.
+- Probado con dos jugadores en NeoForge y Fabric (`djt506_dos.py`, `djt506_reabrir.json`): cifras, no cobrar, techo, precipicio, varios, dos ninjas, escape, desconexion,
+  muerte, dimension y cierre del mundo con gente dentro. El juego caido de golpe, solo en NeoForge: ese codigo es comun.
+
+## 2026-12-24 · DJT-510 a DJT-517 — tanda corta de los ojos
+
+El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda corta»), asi que DJT-506 a DJT-509 quedan cerrados.
+
+- **DJT-510, Chakra Blades:** 0,36 por tick y 47 ticks, unos 17 bloques. A esa velocidad ya no podian pararse en la primera criatura: ahora las cruzan y solo
+  las frenan los bloques y el agua, como en el datapack.
+- **DJT-511, Camino Asura:** cinco misiles a 3 grados, de 1,6 cada uno. Llegan en el mismo tick, y Minecraft solo cuenta el primer golpe: a quien ya ha recibido uno
+  de ese disparo se le quita la invulnerabilidad para que cuenten los demas.
+- **DJT-512, receptor negro:** `BlackReceiverAbility`. Hiere una vez a cada uno a tres bloques y se clava. `JutsuVisual` ya respeta la inclinacion de la entidad.
+- **DJT-513, Camino Animal:** lobo domado con la etiqueta `dojutsu.animal_path`.
+- **DJT-514, Camino Humano:** el mismo `instant_damage` 5 del datapack (192), pero a uno y a tres bloques. `EyeAbilityEffects.harm` lo aplica a nombre de quien lanza.
+- **DJT-515, Camino Naraka:** los efectos de `full_heals`. El Rey del Infierno son cuatro fotogramas (boca cerrada y abierta, dos llamas); sale del suelo y se hunde.
+- **DJT-516, vision de chakra:** el servidor solo dice a cada jugador si la tiene; el contorno lo pone su cliente con dos mixins por loader. Se quita el efecto
+  brillante y se borran de los mundos guardados los equipos `dojutsu.cv.*`.
+- **DJT-517, vision nocturna:** el efecto de Minecraft, sin icono, renovado antes de los 200 ticks para que no parpadee. No toca la de una pocion.
+- Modelos nuevos, hechos en Blockbench desde cero con la ficha 3.60: `black_receiver`, `human_soul` y `king_of_hell`. Una vez el montaje perdio grupos enteros sin
+  avisar: ahora se cuentan las piezas antes de exportar.
+- Probado con dos jugadores en NeoForge y Fabric (`djt510_dos.py`).
+
+## 2026-12-24 · DJT-518 a DJT-520 — retoques de la tanda corta
+
+- **DJT-518, receptor negro:** hoja plana de 3x1 con la punta en bisel, girada 45 grados para que no desaparezca vista de canto.
+- **DJT-519, Rey del Infierno:** cuatro fotogramas mas (4 a 7) con la lengua que acaba en dos brazos. `NarakaPathAbility.frame` la saca despues de abrir la boca y
+  la recoge antes de cerrarla.
+- **DJT-520, vision nocturna:** tambien el Byakugan, el Ketsuryugan y el Tenseigan, encendidos y con menos de 98 de fatiga, como en su `main` del datapack.
+- Visto en el juego en NeoForge y Fabric.
+
+## 2026-12-24 · DJT-521 y DJT-522 — receptor negro y Camino Asura, tras probarlos el usuario
+
+- **DJT-521, receptor negro:** desvio del datapack decidido por el usuario: hiere solo a quien toca. `EyeAbilityEffects.touchedAlong` mira el tramo entero que
+  recorre la punta en cada tick, cortado en el primer bloque. Sale de la mano hacia el punto de la mira (`aimPoint` y `towards`).
+- **DJT-522, Camino Asura:** 1,5 por tick y 59 ticks: los mismos 88 bloques. Cada estallido hiere a 2 bloques. Como los misiles van abiertos, los de los lados pasarian
+  de largo: cuando uno da a alguien, los que pasan a 2 bloques de el estallan en su punto mas cercano. Por detras, la llama tapaba el misil: ahora es mas estrecha.
+- Con la camara fuera, el arnes no manda la inclinacion de quien juega: en las escenas de lado va en el `tp`.
+- `djt510_dos.py video_` saca una foto por tick, para montar videos a velocidad real.
+
+## 2026-12-25 · DJT-523 — Chakra Blades corta a dos bloques
+
+- El usuario cierra DJT-510 a DJT-522 tras ver los videos y las fotos.
+- **DJT-523:** desvio del datapack decidido por el usuario: `CUT_RADIUS` pasa de 5 a 2, medido del centro de la bandada al punto mas cercano de la criatura. Ya no
+  corta a traves de un bloque (`EyeAbilityEffects.isExposed`, que tambien usa Asura). Velocidad, alcance y golpes repetidos, igual.
+- Visto en NeoForge y Fabric: a 1,5 bloques recibe 6; a 3,5 bloques, nada; a menos de 2 pero tras un muro, nada. Asura sigue dando 8 y nada tras el muro.
+
+## 2026-12-25 · DJT-524 — costillas del Susanoo en 3D, con encender y apagar
+
+- El usuario aprueba la propuesta entera (ficha M12), con los huesos mas tenues en primera persona.
+- **Modelos**, en Blockbench desde cero con la ficha 3.52: `susanoo_ribs` (0, el hueso; 1, solo el borde) y `susanoo_flames` (cuatro fotogramas). En gris; los tine
+  `SusanooRenderer` con `SusanooPalette.rgb` y `rim`.
+- **Red:** `SusanooAvatar` pone un `JutsuVisual` pegado al dueno, con el color y la hora a la que empieza y acaba (`SusanooLook`). Ya no manda particulas, que eran de
+  34 a 79 por tick. Si se pierde o se cambia de dimension, sale otro ya formado.
+- **Dibujo:** `SusanooReveal` dice lo que se nota de cada punto al formarse, al consumirse y en primera persona. Llamas a menos de 32 bloques y en los ocho mas
+  cercanos; nada a mas de 96.
+- El dibujo normal de Minecraft no pinta lo que baja del 10 % de opacidad y cortaba el desvanecido de primera persona de golpe: ahi se usa el del faro, con cada cara
+  partida en cuadritos.
+- **Morir lo apaga**, como `main/respawn` del datapack: `RespawnHandler` se lo saltaba y seguia encendido, y cobrando, al reaparecer.
+- Los seis niveles ensenan de momento las costillas. Escenas en `tools/pruebas/djt524.py`. Visto en NeoForge y Fabric con un solo jugador.
+
+---
+
+## Susanoo · DJT-525 — El esqueleto, y subir de etapa
+
+- **Que:** a partir de la etapa 2 el Susanoo es un esqueleto de 4 bloques. Sale de abajo arriba en 20 ticks mientras las costillas se
+  van por donde el va llegando. De la 3 a la 6, el mismo con una capa mas de llamas por etapa. Todo se apaga en 10 ticks.
+- **Modelos** (Blockbench, `tools/modelos/susanoo_modelo.py torax|calavera|brazo`): `susanoo_spine` (920), `susanoo_skull` (921; el
+  fotograma 2 son los ojos y los dientes) y `susanoo_arm` (922; 0 y 1 el izquierdo, 2 y 3 el derecho). Van sueltos porque no caben
+  juntos en un modelo de item y porque los brazos se mecen; donde van lo dice `SusanooRenderer`.
+- **`SusanooLook`** lleva ahora la etapa y el tick en que empezo a salir el esqueleto: subir mas no repite la animacion y quien entra
+  despues lo ve formado. `SusanooReveal` trabaja con alturas (`front`) en vez de con partes, para que costillas y esqueleto compartan
+  el mismo borde.
+- **Primera persona:** mas visible arriba y a los lados; abajo queda igual. Para que no se noten cantos no se dibujan los topes de las
+  piezas y las puntas se funden, porque donde se pisaban dos se veia un recuadro mas oscuro.
+- **Desvio del datapack, decidido por el usuario:** el nivel 3 es el humanoide y el 4 la armadura. Cambian el nombre y el color de
+  Itachi, no el coste ni la proteccion.
+- **Pruebas:** `tools/pruebas/djt525.py`, en los dos loaders: etapas, tiempos, apagar a medias, visual perdido, nadar, planear, y dos
+  jugadores a la vez, tambien uno que se va y vuelve. Suite: 1359 pruebas, 0 fallos.
+- **Visto de paso:** con camara fija, una escena que siga a otra en la que se anda sigue andando; las quietas van antes.
+- **Retoque de las manos** (pedido por el usuario al aprobarlo): palma mas ancha, dedos separados y con borde propio, de la mitad de ancho
+  que el de los demas huesos (`line` en `susanoo_modelo.py`); el brazo va a 4 pixeles por unidad.
+
+---
+
+## Susanoo · DJT-526 — Movimientos
+
+- **Que:** brazos cruzados al agacharse, pegados al nadar y planear, recogidos junto a las paredes (cada brazo por su lado), encoger hasta
+  un 60 % bajo techos bajos, subir a la cintura del jinete al montar y llamas inclinadas al correr. Solo dibujo, solo cliente.
+- **Dominio:** `SusanooStance` (la postura, de 0 a 1 en cada cosa, que se acerca un 25 % por tick a lo que toca; al volver a crecer, un
+  12 %) y `SusanooArm` (angulos del brazo en cada postura).
+- **Cliente:** `SusanooMotion` mira el sitio una vez por tick con rayos: cuatro a los lados y hasta tres hacia arriba, uno de ellos seis
+  ticks por delante para encoger antes de llegar. Una pared delante no cuenta como techo.
+- **Modelo:** `susanoo_arm` se parte por el codo: fotogramas 0 y 1, del hombro al codo; 2 y 3, antebrazo y mano izquierdos; 4 y 5, derechos.
+- **Pruebas:** `tools/pruebas/djt526.py` en los dos loaders. El arnes ya hace andar al jugador con camara fija y lo para al acabar.
+
+---
+
+## Susanoo · DJT-527 — Rendimiento
+
+- **Que costaba:** cada cara se tenia que recalcular y volver a mandar en cada cuadro. Diez esqueletos eran mas de cinco milisegundos, y el
+  propio en primera persona, que ademas parte cada cara en trozos, casi medio.
+- **`SusanooMeshes`** (cliente): ya formado, cada pieza se pinta una vez por color y por lado (ocho) y se guarda en la tarjeta grafica; en
+  cada cuadro solo se dice donde va. Se dibujan todas juntas al acabar las criaturas (`AFTER_ENTITIES` en los dos loaders). Mientras se
+  forma o se consume sigue el camino de antes, cara a cara, y con su coste.
+- **Desde dentro:** `shaders/core/susanoo_inside` calcula en la tarjeta la misma transparencia que `SusanooReveal.own`, que sigue siendo
+  quien da los numeros. Si no se pudiera cargar se vuelve al camino de antes, que ya no calcula puntos repetidos ni lo que cae fuera de la
+  pantalla.
+- **Medidas** (`tools/pruebas/djt527.py`; fotogramas por segundo, media de 4 rondas alternadas, 10 medidas por ronda de los diez y 6 del
+  propio, sin limite de fotogramas, RTX 5090 y Ryzen 7 5700X; entre parentesis, ms por fotograma):
+
+| Caso | NeoForge antes | NeoForge despues | Fabric antes | Fabric despues |
+|---|---|---|---|---|
+| Sin ellos | 1225.8 (0.816) | 1215.8 (0.823) | 1232.8 (0.811) | 1244.3 (0.804) |
+| Diez, costillas | 423.9 (2.359) -65.4 % | 1124.8 (0.889) -7.5 % | 459.8 (2.175) -62.7 % | 1160.1 (0.862) -6.8 % |
+| Diez, esqueleto | 162.2 (6.163) -86.8 % | 1124.5 (0.889) -7.5 % | 180.6 (5.537) -85.4 % | 1139.2 (0.878) -8.5 % |
+| Diez, etapa 6 | 160.4 (6.233) -86.9 % | 1113.7 (0.898) -8.4 % | 178.0 (5.617) -85.6 % | 1151.8 (0.868) -7.4 % |
+| Propio, apagado | 1560.5 (0.641) | 1561.1 (0.641) | 1577.8 (0.634) | 1646.8 (0.607) |
+| Propio, costillas | 1242.8 (0.805) -20.4 % | 1551.0 (0.645) -0.6 % | 1267.7 (0.789) -19.7 % | 1616.2 (0.619) -1.9 % |
+| Propio, esqueleto | 895.4 (1.117) -42.6 % | 1566.6 (0.638) +0.4 % | 934.3 (1.070) -40.8 % | 1617.7 (0.618) -1.8 % |
+
+- **Ruido:** la primera ronda sale distinta de las otras, y dos pasadas iguales se separan uno o dos puntos. Una version intermedia dio -10.0 %
+  en Fabric con diez esqueletos.
+- **Limites, en los dos loaders:** llamas a 31 bloques si y a 33 no; el Susanoo a 95 si y a 97 no; de diez en fila, los dos mas lejanos sin llamas.
+- **Aspecto:** desde dentro, comparado pixel a pixel con lo anterior en NeoForge: tres pixeles distintos con costillas y ninguno con esqueleto.
+- **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
+- **Visto de paso:** en Fabric, con camara fija, el jugador se puede quedar hundido en el suelo al rehacerlo la prueba; ya pasaba en DJT-525.
+- **Pruebas:** 1363, 0 fallos; repetidas en los dos loaders las escenas de DJT-525 y DJT-526 que toca el cambio.
+
+## Susanoo · DJT-528 — Formarse y consumirse en la tarjeta grafica
+
+- **Que costaba:** mientras se formaba, cada cara se recalculaba en cada cuadro. Diez esqueletos a la vez quitaban el 91 % de los fotogramas.
+- **`shaders/core/susanoo`** (sustituye a `susanoo_inside`): calcula en la tarjeta por donde va el borde y su brillo, el vaiven de los brazos,
+  el tamano de las llamas y lo que se ve desde dentro. `SusanooReveal` sigue dando los numeros. Las piezas guardadas llevan en la normal, que
+  no se usa porque no hay luces, de que brazo o de que capa de llamas son.
+- **Menos piezas al formarse:** cuerpo y brazos van en una, y todas las llamas en otra. Lo comun se manda una vez por Susanoo. Ya formado no
+  cambia nada.
+- **Quitado:** el calculo cara a cara de `SusanooBuffers`, y con el la salida de emergencia si no cargara el sombreador: entonces Minecraft
+  ya no acaba de cargar los recursos.
+- **Medidas** (`tools/pruebas/djt528.py`, volviendo a formarse sin parar; antes, 2 rondas; despues, 4; entre parentesis, ms por fotograma):
+
+| Caso | NeoForge antes | NeoForge despues | Fabric antes | Fabric despues |
+|---|---|---|---|---|
+| Sin ellos | 1144.6 (0.874) | 1172.8 (0.853) | 1115.6 (0.896) | 1219.1 (0.820) |
+| Diez, costillas | 363.6 (2.750) -68.2 % | 1070.8 (0.934) -8.7 % | 387.4 (2.581) -65.3 % | 1145.6 (0.873) -6.0 % |
+| Diez, esqueleto | 103.6 (9.656) -91.0 % | 1066.6 (0.938) -9.1 % | 115.1 (8.686) -89.7 % | 1134.3 (0.882) -7.0 % |
+| Diez, etapa 6 | 103.0 (9.709) -91.0 % | 1057.5 (0.946) -9.8 % | 116.3 (8.598) -89.6 % | 1111.5 (0.900) -8.8 % |
+| Propio, costillas | -5.6 % | +4.1 % | +2.4 % | +0.2 % |
+| Propio, esqueleto | -21.8 % | -1.6 % | -15.9 % | +0.0 % |
+
+- **Ruido:** dos pasadas iguales se separan uno o dos puntos, asi que la etapa 6 en NeoForge queda pegada al limite del 10 %.
+- **Aspecto:** a medias, por fuera y desde dentro, comparado con lo anterior en NeoForge. Por fuera, a ojo, porque las llamas no caen en el
+  mismo fotograma. Desde dentro, menos de 100 puntos distintos de 921600 al formarse, y hasta 431 al consumirse.
+- **Tambien visto:** subir antes de que acaben las costillas y apagar a medias, en los dos loaders; dos jugadores formandose a la vez, en los dos.
+- **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
+- **Visto de paso:** en Fabric, con camara fija, no sale el propio jugador; pasa tambien sin Susanoo y en pasadas anteriores.
+- **Pruebas:** 1362, 0 fallos. Una menos: dos comprobaban cuentas que ahora hace el sombreador, y hay una nueva.
+
+## Susanoo · DJT-529 — El nivel 3 de Itachi, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_itachi.bbmodel`, 502 cubos, cuatro brazos). Aqui solo se adapta: no se quita ni se
+  cambia ningun cubo. En `tools/modelos/` hay una copia identica.
+- **Malla propia:** 391 cubos giran en varios ejes y los modelos de Minecraft no lo admiten. `susanoo_malla.py` saca la malla y las texturas,
+  y `SusanooModel` las carga. El cuerpo se hace translucido al sacar la textura; los ojos quedan opacos.
+- **`SusanooGuardian`:** quien tiene cuerpo propio, desde que nivel, su alto y a que distancia de una pared recoge los brazos. Itachi, del 3 al 6.
+- **`SusanooLimb`:** posturas de sus brazos, como giros desde la postura en que estan modelados.
+- **Una sola pieza:** al principio iba en seis y costaba hasta un 22 %. Ahora cuerpo y brazos van juntos y el sombreador mece los cuatro; si
+  alguno se dobla, vuelven a ir por separado. Cambiar de textura ya no obliga a preparar otra vez el sombreador.
+- **Color de Itachi:** rojo en los seis niveles. Antes el esqueleto se volvia naranja en el 3 y en el 6; ahora el naranja lo trae el modelo.
+- **Medidas** (`tools/pruebas/djt529.py fps_`, diez a la vez, 4 rondas; entre parentesis, ms por fotograma):
+
+| Caso | NeoForge en seis piezas | NeoForge | Fabric en seis piezas | Fabric |
+|---|---|---|---|---|
+| Sin ellos | 937.2 (1.067) | 945.8 (1.057) | 964.2 (1.037) | 964.0 (1.037) |
+| Diez, formados | 812.5 (1.231) -13.3 % | 881.2 (1.135) -6.8 % | 819.7 (1.220) -15.0 % | 886.1 (1.129) -8.1 % |
+| Diez, formandose | 745.3 (1.342) -20.5 % | 864.8 (1.156) -8.6 % | 749.6 (1.334) -22.3 % | 875.2 (1.143) -9.2 % |
+| Propio, formado | +3.0 % | +1.9 % | +1.8 % | +4.0 % |
+| Propio, formandose | -5.4 % | -5.3 % | -3.2 % | -1.1 % |
+
+- **Ruido:** las rondas sin Susanoo se separan hasta un 14 % entre si, asi que Fabric formandose queda pegado al limite del 10 %.
+- **Guia:** `docs/GUIA_MODELOS_SUSANOO.md`, para los proximos modelos del usuario.
+- **Visto en los dos loaders:** de frente y por detras, salir del esqueleto, consumirse, primera persona, pasillo, techo de dos bloques,
+  pared, agacharse, andar, nadar y dos jugadores, con uno que entra tarde. El esqueleto de Sasuke, igual que antes.
+- **Se nota:** el cuerpo es macizo y desde fuera casi no se ve a quien va dentro.
+- **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
+- **Pruebas:** 1364, 0 fallos.
+
+## Susanoo · DJT-530 — El nivel 4 de Itachi, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_blindado_armas.bbmodel`, 1064 cubos, dos brazos, espada y escudo). No se quita ni
+  se cambia ningun cubo. En `tools/modelos/` hay una copia identica.
+- **Tamano:** 6 bloques medidos con el cuerpo, de los pies a la melena. La espada llega a 7,6 y no cuenta.
+- **`SusanooGuardian.ITACHI_ARMOUR`:** del nivel 4 al 6. **`SusanooLook.former`:** el modelo que habia antes, que se consume por donde llega el
+  nuevo. Se dibuja primero el que se va; al reves, el borde del nuevo lo tapaba y se veia un hueco en el pecho.
+- **Armas:** pieza aparte, que se encoge hacia el puno donde no cabe (`SusanooStance.holding`). Solo dibujo.
+- **Pasillos:** el cuerpo mide unos 6 bloques de ancho, asi que tambien encoge entre paredes, no solo bajo un techo.
+- **Una sola textura:** con el doble de cubos costaba lo mismo que el nivel 3, asi que lo caro no eran los cubos. `susanoo_malla.py` junta las
+  cuatro imagenes de Itachi en una, con los mismos pixeles, y dibujar un modelo ya no cambia de textura.
+- **Medidas** (`tools/pruebas/djt530.py fps_`, diez a la vez, 4 rondas):
+
+| Caso | NeoForge, 4 texturas | NeoForge, una | Fabric, 4 texturas | Fabric, una |
+|---|---|---|---|---|
+| Formados | -5.2 % y -7.2 % | -4.3 % | -7.5 % y -4.8 % | -7.4 % |
+| Del esqueleto a la armadura | -9.8 % y -10.7 % | sin medir | -9.6 % y -7.9 % | sin medir |
+| Del nivel 3 al 4 | sin medir | -7.2 % | sin medir | -8.5 % |
+
+- **Ruido:** dos pasadas iguales se separan hasta tres puntos.
+- **Visto en los dos loaders:** de frente, de lado y por detras, del nivel 3 al 4, consumirse, primera persona, pasillo, techos de 3, 5 y 7,
+  pared a cada lado, agacharse, nadar y dos jugadores. Andar, solo en NeoForge.
+- **Sin probar:** montar y planear con este modelo, mods de sombreadores (Iris, Oculus), y un equipo mas modesto.
+- **Pruebas:** 1365, 0 fallos.
+
+## Susanoo · DJT-531 — Itachi, del mismo rojo anaranjado en todas sus fases
+
+- **Por que:** pasaba de rojo rosado (1 y 2) a naranja (3) y a rojo anaranjado (4). El usuario quiso que todas fueran como la 4, que no cambia.
+- **Fases 1 y 2:** `SusanooPalette.ITACHI` pasa de `D8261C` a `E0541C`; el borde claro y las llamas salen de ahi.
+- **Fase 3:** `susanoo_malla.py` gira solo el tono de su textura (`TONOS`). El brillo y la saturacion no cambian, y los ojos quedan amarillos.
+  Sus llamas ya eran del tono de las de la 4. El `.bbmodel` no se toca.
+- **Fases 5 y 6:** ensenan la armadura; no quedaba ningun naranja especial.
+- **Ajuste:** con `DC461E` y un giro mayor, las tres primeras aun se veian mas rosadas que la 4.
+- **Visto en los dos loaders** (`tools/pruebas/djt531.py`): las cuatro fases juntas con el color final, de dia y de noche. Formarse, consumirse,
+  primera persona, niveles 5 y 6 y el esqueleto de Sasuke, sin cambios, se vieron antes de ese ultimo ajuste.
+- **Rendimiento:** sin repetir; no cambia como se dibuja.
+- **Pruebas:** 1366, 0 fallos.
+
+## Susanoo · DJT-532 — Se ve a quien lo lleva, y las fases 1 y 2 de Itachi mas vivas
+
+- **Fases 1 y 2:** el tono salia marron porque el relleno de los huesos tapa la mitad y se mezcla con el fondo. Ahora se pinta dos veces en la
+  misma malla, solo en Itachi (`SusanooPalette.isVivid`), y el tono pasa a `FF5A1E`. No hay piezas nuevas que dibujar.
+- **Fases 3 y 4:** `susanoo_malla.py` guarda en cada esquina cuanto se nota (`CLARO`). Por debajo de unos 2 bloques queda entre un 16 y un 38 %,
+  y sube suave hasta estar entero hacia los 3. Los costados y los brazos bajan mas, porque de lado se suman varias capas.
+- **Caras interiores:** mas de la mitad de las del manto quedan tapadas por otras. Al aclararlo se verian, asi que se calcula con rayos cuales
+  no se ven desde fuera (`a_la_vista`) y esas se borran en la zona baja. No se quita ningun cubo. Tarda un par de minutos y se guarda en `build/`.
+- **No cambian:** manos, armas, llamas, cara, melena ni la primera persona (`SusanooBuffers` no hace caso de esa nota desde dentro).
+- **Medidas** (`tools/pruebas/djt530.py fps_`, diez a la vez): formados -3.0 % en NeoForge y -5.4 % en Fabric; del nivel 3 al 4, -6.5 % y -5.6 %.
+  El ultimo retoque de los costados de la fase 3 es posterior; solo cambia numeros de la malla.
+- **Visto** (`tools/pruebas/djt532.py`): de frente, de lado, por detras y de cerca, de dia y de noche, las cuatro fases juntas, formarse, agacharse
+  y dos jugadores, en los dos loaders. En Fabric, con camara fija, no sale el propio jugador; al otro si se le ve dentro.
+- **Se nota:** por detras, las llamas siguen tapando bastante al jugador.
+- **Pruebas:** 1366, 0 fallos.
+
+## Susanoo · DJT-533 — El nivel 3 de Sasuke, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_morado.bbmodel`, 896 cubos, cuatro brazos, casco y arma de llamas). No se quita ni se
+  cambia ningun cubo. En `tools/modelos/` hay una copia identica.
+- **`SusanooGuardian.SASUKE`:** del nivel 3 al 6. El ojo que no consta cae aqui, como ya hacia el color: asi el Rinne Sharingan sin dueno
+  conocido sigue compartiendo el Susanoo de Sasuke.
+- **Arma:** en la mano izquierda, y sube por encima de el; `isSwordAt` dice en que mano sobra bajo un techo.
+- **Color:** `SASUKE` pasa de `7A3FD1` a `C894FF`, con el borde y las llamas de su modelo y el relleno doble de DJT-532. Los otros seis, igual.
+- **Conversor:** la textura se elige por cara, porque 48 de los 55 cubos de `llamas` llevan la del cuerpo. Las texturas de todos van juntas en
+  `guardians.png`. Las mallas de Itachi salen identicas, byte a byte.
+- **Transparencia:** la de Itachi, menos los brazos de abajo y las manos: caen a los lados, y tan claros como los suyos parecian sueltos.
+- **Medidas** (`tools/pruebas/djt533.py fps_`, diez a la vez, 4 rondas): formados -7.0 % en NeoForge y -6.3 % en Fabric; saliendo del
+  esqueleto, -8.4 % y -8.1 %. La de NeoForge es anterior al ultimo retoque de transparencia, que solo cambia numeros de la malla.
+- **Visto en los dos loaders:** de frente, de lado, por detras y de cerca, de dia y de noche, las tres fases juntas, formarse, consumirse,
+  primera persona, pasillo, techos de 3, 5 y 6, pared a cada lado, nadar, nivel 6 y dos jugadores. Andar y agacharse, solo en NeoForge.
+- **Sin probar:** montar y planear con este modelo, el Rinne Sharingan en el juego, y mods de sombreadores.
+- **Pruebas:** 1367, 0 fallos.

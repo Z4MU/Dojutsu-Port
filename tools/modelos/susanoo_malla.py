@@ -1,0 +1,200 @@
+"""Saca de los .bbmodel del Susanoo del usuario las mallas y las texturas que carga el mod (DJT-529).
+
+Los modelos de Minecraft no admiten cajas giradas en varios ejes, y estos tienen cientos: por eso van como malla propia. Los .bbmodel
+no se cambian. Uso: py -3 tools/modelos/susanoo_malla.py
+"""
+import base64, hashlib, io, json, math, os, struct
+import numpy as np
+from PIL import Image
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RECURSOS = os.path.join(AQUI, "../../common/src/main/resources/assets/dojutsu")
+# archivo, nombre en el mod y alto en bloques, de los pies a la punta del pelo: ni las llamas ni las armas cuentan
+MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0), ("susanoo_morado", "sasuke", 5.0)]
+# Todas las texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
+HOJA = (3072, 2048)
+SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024),
+          "sasuke": (0, 1280), "sasuke_flames": (2048, 1536)}  # las del cuerpo solo ocupan la parte de arriba
+# El nivel 3 viene naranja; el usuario quiere todos los de Itachi del rojo anaranjado del 4 (DJT-531). Solo se gira el tono, en grados, de
+# lo que no son los ojos: el brillo y la saturacion, que hacen el sombreado, se quedan. Su .bbmodel no se toca.
+TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
+ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq", "llama_arma": "arma_sup_izq"}
+HUESO, BORDE = 165, 215          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
+# Por debajo es mas transparente, para ver a quien lo lleva (DJT-532): cuanto queda ahi del cuerpo, de sus costados
+# y de los brazos, que de lado se suman; hasta que altura, y desde cual ya esta entero.
+CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3), "sasuke": (0.36, 0.17, 0.5, 2.0, 3.0)}
+MANOS = {"sasuke": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
+CUBOS_DE_LLAMA = 0.5         # los que rodean la cintura
+RAYOS = 24
+
+
+def giro(r):
+    x, y, z = [math.radians(v) for v in r]
+    c, s = math.cos, math.sin
+    return (np.array([[c(z), -s(z), 0], [s(z), c(z), 0], [0, 0, 1]]) @ np.array([[c(y), 0, s(y)], [0, 1, 0], [-s(y), 0, c(y)]])
+            @ np.array([[1, 0, 0], [0, c(x), -s(x)], [0, s(x), c(x)]]))
+
+
+def caras(e, ancho):
+    a, b, i = np.array(e["from"], float), np.array(e["to"], float), e.get("inflate", 0)
+    (x0, y0, z0), (x1, y1, z1) = a - i, b + i
+    o, m = np.array(e.get("origin", [0, 0, 0]), float), giro(e.get("rotation", [0, 0, 0]))
+    # arriba izquierda, arriba derecha, abajo derecha y abajo izquierda, vistas desde fuera
+    lados = {"north": [(x1, y1, z0), (x0, y1, z0), (x0, y0, z0), (x1, y0, z0)], "south": [(x0, y1, z1), (x1, y1, z1), (x1, y0, z1), (x0, y0, z1)],
+             "east": [(x1, y1, z1), (x1, y1, z0), (x1, y0, z0), (x1, y0, z1)], "west": [(x0, y1, z0), (x0, y1, z1), (x0, y0, z1), (x0, y0, z0)],
+             "up": [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], "down": [(x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0)]}
+    for lado, f in e["faces"].items():
+        if f.get("texture") is None:
+            continue
+        assert not f.get("rotation"), "cara con la textura girada: sin hacer"
+        p = [m @ (np.array(q) - o) + o for q in lados[lado]]
+        u0, v0, u1, v1 = [v / ancho for v in f["uv"]]
+        q = list(zip(p, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]))
+        yield f["texture"], [q[0], q[3], q[2], q[1]]
+
+
+def girar_tono(im, dejar, tonos):
+    hsv = np.array(Image.fromarray(im[..., :3]).convert("RGB"), float) / 255
+    alto, bajo = hsv.max(2), hsv.min(2)
+    gris = np.maximum(alto - bajo, 1e-9)
+    r, g, b = [hsv[..., i] for i in range(3)]
+    tono = 60 * np.where(alto == r, (g - b) / gris % 6, np.where(alto == g, (b - r) / gris + 2, (r - g) / gris + 4))
+    nuevo = np.interp(tono, *tonos)
+    color = np.stack([alto, bajo + (alto - bajo) * nuevo / 60, bajo], 2)  # de 0 a 60 grados, el rojo manda y el azul es el menor
+    cambia = (tono <= 60) & ~dejar
+    im[..., :3] = np.where(cambia[..., None], np.round(color * 255), im[..., :3])
+
+
+def a_la_vista(q, cuales):
+    """Que parte de cada cara se ve desde fuera, de 0 a 1: si no se ve ninguna, por dentro solo estorba."""
+    guardado = os.path.join(AQUI, "../../build/susanoo_vista_%s.npy" % hashlib.sha1(q.tobytes() + cuales.tobytes()).hexdigest()[:16])
+    if os.path.exists(guardado):  # tarda un minuto por modelo
+        return np.load(guardado)
+    i = np.arange(RAYOS) + 0.5
+    y, g = i / RAYOS - 0.25, i * 2.399963
+    rayos = np.stack([np.sqrt(1 - y * y) * np.cos(g), y, np.sqrt(1 - y * y) * np.sin(g)], 1).astype(np.float32)
+    a, b, c = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]).transpose(1, 0, 2)
+    e1, e2 = b - a, c - a
+    n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    total, libres = np.zeros(len(q)), np.zeros(len(q))
+    puntos = np.array([(0.25, 0.25, 0.25, 0.25)] + [np.roll((0.61, 0.13, 0.13, 0.13), v) for v in range(4)], np.float32)
+    for d in rayos:
+        h = np.cross(d, e2)
+        det = (e1 * h).sum(1)
+        ok = np.abs(det) > 1e-9
+        a0, u1, u2, h0, det0 = a[ok], e1[ok], e2[ok], h[ok], det[ok]
+        mira = cuales[n[cuales] @ d > 0.08]
+        for punto in puntos:
+            desde = np.einsum("k,nkj->nj", punto, q[mira]) + n[mira] * 0.004
+            for z in range(0, len(mira), 200):
+                s = desde[z:z + 200, None] - a0[None]
+                u = (s * h0).sum(2) / det0
+                w = np.cross(s, u1[None])
+                v, t = w @ d / det0, (w * u2[None]).sum(2) / det0
+                total[mira[z:z + 200]] += 1
+                libres[mira[z:z + 200]] += ~((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-4)).any(1)
+    vista = (libres / np.maximum(total, 1))[cuales]
+    os.makedirs(os.path.dirname(guardado), exist_ok=True)
+    np.save(guardado, vista)
+    return vista
+
+
+def suave(v, desde, hasta):
+    t = np.clip((v - desde) / (hasta - desde), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def opacidad(nombre, parte, q, manos, planos):
+    """La de cada esquina, de 0 a 1. Las armas, las llamas, las manos y de la cintura para arriba, enteras."""
+    todo = np.ones(q.shape[:2])
+    if parte.startswith("arma_"):
+        return todo
+    cuerpo, costados, brazos, bajo, alto = CLARO[nombre]
+    claro = 1 - suave(q[:, :, 1], bajo, alto)
+    if parte == "llamas":
+        return 1 - claro * np.where(planos, 0, 1 - CUBOS_DE_LLAMA)[:, None]
+    n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    de_lado = suave(np.abs(n[:, 0]) / (np.linalg.norm(n, axis=1) + 1e-12), 0.4, 0.8)
+    capa = cuerpo + (costados - cuerpo) * de_lado if parte == "cuerpo" else np.full(len(q), brazos)
+    cuales = np.where(q[:, :, 1].min(1) < alto)[0]
+    if len(cuales):
+        capa[cuales] *= suave(a_la_vista(q.astype(np.float32), cuales), 0.0, 0.12)
+    if parte != "cuerpo":
+        claro *= 1 - suave(q[:, :, 2], 0.5, 1.3)  # las manos van por delante y no tapan a nadie
+    return np.maximum(1 - claro * (1 - capa[:, None]), np.where(manos, MANOS.get(nombre, 0), 0)[:, None])
+
+
+def convertir(archivo, nombre, alto):
+    d = json.load(open(os.path.join(AQUI, archivo + ".bbmodel"), encoding="utf-8"))
+    ancho = d["resolution"]["width"]
+    cajas = {e["uuid"]: e for e in d["elements"]}
+    grupos = {g["uuid"]: g for g in d["groups"]}
+    partes, ejes = {}, {}
+
+    def recorrer(n, parte, es_mano=False):
+        g = grupos[n["uuid"]]
+        es_mano = es_mano or g["name"].startswith("mano_")
+        assert not any(g.get("rotation", [0])), "grupo girado: sin hacer"
+        if g["name"] == "llamas":
+            parte = "llamas"
+        elif g["name"] in ARMAS:
+            parte = ARMAS[g["name"]]
+        elif g["name"].startswith(("brazo_", "antebrazo_")):  # con un solo par, son los de arriba
+            parte = g["name"] if "_sup_" in g["name"] or "_inf_" in g["name"] else g["name"].replace("brazo_", "brazo_sup_")
+        ejes.setdefault(parte, g["origin"])
+        for h in n["children"]:
+            if isinstance(h, str):
+                partes.setdefault(parte, []).extend((t, c, es_mano) for t, c in caras(cajas[h], ancho))
+            else:
+                recorrer(h, parte, es_mano)
+
+    recorrer(d["outliner"][0], "cuerpo")
+    son_llamas = [t["name"].startswith("llamas") for t in d["textures"]]
+    partes["llamas"] += [(t, c[::-1], False) for t, c, _ in partes["llamas"] if son_llamas[t]]  # los planos se ven por los dos lados
+    y = [p[1] for n, cs in partes.items() if n != "llamas" and not n.startswith("arma_") for _, c, _ in cs for p, _ in c]
+    k, suelo = alto / (max(y) - min(y)), min(y)
+    en_juego = lambda p: (-p[0] * k, (p[1] - suelo) * k, -p[2] * k)  # el modelo mira al norte, y el juego lo quiere al sur
+
+    medidas = {}
+    for t, llama in zip(d["textures"], son_llamas):
+        im = np.array(Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[1]))).convert("RGBA"))
+        if not llama:
+            r, g, b, a = [im[..., i].astype(int) for i in range(4)]
+            ojos = (r > 220) & (g > 200) & (b < 150)
+            borde = (r > 235) & (g > 190) & (b > 130) | (im[..., :3].max(2) < 110) & (b > r)  # claro en Itachi y morado oscuro en Sasuke
+            if nombre in TONOS:
+                girar_tono(im, ojos, TONOS[nombre])
+            im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
+        x, y = SITIOS[nombre + ("_flames" if llama else "")]
+        usado = im[..., 3] > 0
+        im = im[:np.where(usado.any(1))[0].max() + 1]
+        alto_hoja, ancho_hoja = im.shape[:2]
+        assert not hoja[y:y + alto_hoja, x:x + ancho_hoja].any(), "dos texturas se pisan"
+        hoja[y:y + alto_hoja, x:x + ancho_hoja] = im
+        medidas[nombre + ("_flames" if llama else "")] = ancho_hoja, t["height"]
+
+    def en_hoja(uv, textura):
+        return [(SITIOS[textura][i] + uv[i] * medidas[textura][i]) / HOJA[i] for i in (0, 1)]
+
+    salida = io.BytesIO()
+    salida.write(struct.pack(">i", len(partes)))
+    for parte, cs in partes.items():
+        letras = parte.encode()
+        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *en_juego(ejes[parte]), len(cs)))
+        q = np.array([[en_juego(p) for p, _ in c] for _, c, _ in cs])
+        notas_de_caras = opacidad(nombre, parte, q, np.array([m for _, _, m in cs]), np.array([son_llamas[t] for t, _, _ in cs]))
+        for (t, c, _), cara, notas in zip(cs, q, notas_de_caras):
+            for (_, uv), p, nota in zip(c, cara, notas):
+                salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if son_llamas[t] else "")), nota))
+        q = q.reshape(-1, 3)
+        print(nombre, parte, len(cs), "eje", np.round(en_juego(ejes[parte]), 2), q.min(0).round(2), q.max(0).round(2))
+    os.makedirs(os.path.join(RECURSOS, "susanoo"), exist_ok=True)
+    open(os.path.join(RECURSOS, "susanoo", nombre + ".mesh"), "wb").write(salida.getvalue())
+
+
+hoja = np.zeros((HOJA[1], HOJA[0], 4), np.uint8)
+for modelo in MODELOS:
+    convertir(*modelo)
+os.makedirs(os.path.join(RECURSOS, "textures/susanoo"), exist_ok=True)
+Image.fromarray(hoja).save(os.path.join(RECURSOS, "textures/susanoo/guardians.png"), optimize=True)

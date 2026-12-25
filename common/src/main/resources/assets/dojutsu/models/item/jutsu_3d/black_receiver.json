@@ -1,0 +1,76 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/black_receiver",
+		"particle": "dojutsu:item/jutsu_3d/black_receiver"
+	},
+	"elements": [
+		{
+			"name": "hoja",
+			"from": [7.5, 6.5, -3],
+			"to": [8.5, 9.5, 14.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [8.75, 8.75, 9.25, 10.25], "texture": "#0"},
+				"east": {"uv": [0, 8.75, 8.75, 10.25], "texture": "#0"},
+				"south": {"uv": [9.25, 8.75, 9.75, 10.25], "texture": "#0"},
+				"west": {"uv": [1, 0, 9.75, 1.5], "texture": "#0"},
+				"up": {"uv": [0.5, 0, 1, 8.75], "texture": "#0"},
+				"down": {"uv": [0, 0, 0.5, 8.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "bisel_1",
+			"from": [7.5, 6.5, 14.5],
+			"to": [8.5, 8.5, 16.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [11.75, 8.75, 12.25, 9.75], "texture": "#0"},
+				"east": {"uv": [10.75, 8.75, 11.75, 9.75], "texture": "#0"},
+				"south": {"uv": [12.25, 8.75, 12.75, 9.75], "texture": "#0"},
+				"west": {"uv": [9.75, 8.75, 10.75, 9.75], "texture": "#0"},
+				"up": {"uv": [13.25, 8.75, 13.75, 9.75], "texture": "#0"},
+				"down": {"uv": [12.75, 8.75, 13.25, 9.75], "texture": "#0"}
+			}
+		},
+		{
+			"name": "bisel_2",
+			"from": [7.5, 6.5, 16.5],
+			"to": [8.5, 7.5, 18.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [1, 10.25, 1.5, 10.75], "texture": "#0"},
+				"east": {"uv": [0, 10.25, 1, 10.75], "texture": "#0"},
+				"south": {"uv": [1.5, 10.25, 2, 10.75], "texture": "#0"},
+				"west": {"uv": [14.75, 8.75, 15.75, 9.25], "texture": "#0"},
+				"up": {"uv": [14.25, 8.75, 14.75, 9.75], "texture": "#0"},
+				"down": {"uv": [13.75, 8.75, 14.25, 9.75], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"ground": {
+			"scale": [1.5, 1.5, 1.5]
+		}
+	},
+	"groups": [
+		{
+			"name": "hoja",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "bisel",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1, 2]
+		}
+	]
+}

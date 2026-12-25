@@ -11,6 +11,8 @@
   ],
   "client": [
     "client.BodyFlameMixin",
+    "client.ChakraOutlineColourMixin",
+    "client.ChakraOutlineMixin",
     "client.FieldOfViewMixin",
     "client.GenjutsuViewMixin",
     "client.HandRendererMixin",
@@ -18,6 +20,7 @@
     "client.HeldItemLayerMixin",
     "client.HumanoidPoseMixin",
     "client.KeyboardInputMixin",
+    "client.PlayerLiftMixin",
     "client.ScreenFlameMixin"
   ],
   "injectors": {

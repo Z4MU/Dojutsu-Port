@@ -14,6 +14,11 @@ public interface EyeAbility {
     /** Chakra que cuesta lanzarla ({@code d.chakra}); el pipeline lo consume todo-o-nada. */
     int chakraCost();
 
+    /** Lo mismo segun el ojo que la lanza: casi siempre cuesta igual (DJT-502). */
+    default int chakraCost(String eyeId) {
+        return chakraCost();
+    }
+
     /** Fatiga ocular que anade al lanzarla ({@code d.eye_strain}); el pipeline la aplica (0 si el ojo es eterno). */
     int strainCost();
 

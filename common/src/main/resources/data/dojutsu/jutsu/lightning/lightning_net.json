@@ -5,6 +5,7 @@
   "affinity": { "nature": "lightning", "amount": 80 },
   "category": "lightning",
   "effect": "area",
+  "absorbable": true,
   "effectParams": {
     "radius": 8.0, "damage": 6.0,
     "effects": [ { "id": "minecraft:slowness", "seconds": 4, "amplifier": 2 } ]

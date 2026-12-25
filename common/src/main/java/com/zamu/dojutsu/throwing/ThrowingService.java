@@ -81,10 +81,11 @@ public final class ThrowingService {
             return;
         }
         Vec3 at = hit.getLocation();
-        damageNearby(level, at, thrower);
+        ServerPlayer owner = projectile.shooter(thrower); // quien lo desvio, si paso por un Shinra Tensei; la marca sigue siendo de quien lo lanzo
+        damageNearby(level, at, owner);
 
         if (type.explodes()) {
-            level.explode(thrower, at.x, at.y, at.z, ThrowingTable.EXPLOSIVE_POWER, Level.ExplosionInteraction.MOB);
+            level.explode(owner, at.x, at.y, at.z, ThrowingTable.EXPLOSIVE_POWER, Level.ExplosionInteraction.MOB);
             return;
         }
         level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_HIT_GROUND, SoundSource.PLAYERS, 0.6f, 1f);

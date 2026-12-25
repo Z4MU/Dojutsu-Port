@@ -47,6 +47,9 @@ public final class ArnesDePruebas {
         mc.options.keyUp.setDown(t > 12 && (corre || e.nombre().startsWith("andando")));
         mc.options.keySprint.setDown(corre);
         mc.options.keyJump.setDown(t > 12 && e.nombre().contains("salta"));
+        mc.options.keyShift.setDown(t > 12 && (e.nombre().equals("agachado_lado")
+                || e.nombre().startsWith("agachando_") && t - 12 >= 30 && t - 12 < 60));
+        if (e.vista().startsWith("camara")) { mc.player.zza = t > 12 && e.nombre().startsWith("andando") ? 0.98F : 0.0F; } // sin esto no andaria, o no pararia
         traza(mc, e.nombre(), t - 12);
         if (corre || e.nombre().startsWith("andando")) {
             System.out.printf(java.util.Locale.ROOT, "PASO %s %d %.3f atributo %.4f sprint %b%n", e.nombre(), t - 12,
@@ -141,6 +144,9 @@ public final class ArnesDePruebas {
             Escena e = escenas.get(actual);
             for (var otro : mc.level.players()) { if (otro != mc.player) { llamas(mc, otro, e.nombre(), tick - 12); } }
             mc.options.hideGui = !e.nombre().contains("hud");
+            if (e.nombre().contains("golpea") && tick > 74 && mc.player.tickCount % 6 == 0) { // el testigo da golpes sin parar
+                net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.mouse.left"));
+            }
             mc.options.keyShift.setDown(e.nombre().startsWith("agachado"));
             boolean nada = e.nombre().startsWith("nadando") && tick > 110; // dentro del agua, correr es nadar
             mc.options.keySprint.setDown(nada); mc.options.keyUp.setDown(nada);
@@ -174,6 +180,7 @@ public final class ArnesDePruebas {
                 var estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.tsukuyomi());
                 if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.genjutsu()); }
                 if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.grounded()); }
+                if (estado == null) { estado = e.getEffect(com.zamu.dojutsu.registry.ModEffects.entombed()); }
                 s.append(String.format(java.util.Locale.ROOT, " | %s %s %.3f %.3f %.3f vida %.1f atrapado %d", e.getType().toShortString().equals("player")
                         ? e.getScoreboardName() : e.getType().toShortString(), nivel.dimension().location().getPath(), e.getX(), e.getY(), e.getZ(),
                         e.getHealth(), estado == null ? 0 : estado.getDuration()));
@@ -246,7 +253,10 @@ public final class ArnesDePruebas {
                 mc.getWindow().setWindowed(Integer.parseInt(p[1]), Integer.parseInt(p[2]));
                 mc.options.guiScale().set(Integer.parseInt(p[3])); mc.resizeDisplay();
             }
+            case "SINTOPE" -> { mc.options.enableVsync().set(false); mc.options.framerateLimit().set(260); }
+            case "FPS" -> System.out.println("FPS " + escenas.get(actual).nombre() + " " + mc.getFps()); // lo que ha contado el juego en el ultimo segundo
             case "HAZ" -> haz(mc, p);
+            case "CAIDA" -> Runtime.getRuntime().halt(1); // el juego se cae de golpe, sin guardar nada mas
             case "RUEDA" -> mc.screen.mouseScrolled(0, 0, 0, Double.parseDouble(p[1]));
             case "ARRASTRA" -> { // en fraccion de pantalla: x0 y0 x1 y1
                 double[] n = new double[4];
@@ -364,6 +374,26 @@ public final class ArnesDePruebas {
         System.out.println(s + " peorTick=" + peor / 1000000 + "ms");
     }
 
+    /** "SUSANOOS etapa x,z x,z ...": una criatura quieta en cada sitio, a la altura de quien juega, con un Susanoo ya formado; con etapa 0, sin el. */
+    private static void susanoos(net.minecraft.server.level.ServerPlayer p, String[] c) {
+        String[] ojos = {"mangekyo_itachi", "mangekyo_sasuke", "mangekyo_shisui", "mangekyo_madara"};
+        var nivel = p.serverLevel(); String[] cual = c[1].split(":"); int etapa = Integer.parseInt(cual[0]); // "3:sasuke", todos con ese
+        for (int i = 2; i < c.length; i++) {
+            String[] xz = c[i].split(",");
+            var husk = net.minecraft.world.entity.EntityType.HUSK.create(nivel);
+            husk.setNoAi(true); husk.setNoGravity(true); husk.setSilent(true); husk.setPersistenceRequired();
+            husk.moveTo(Double.parseDouble(xz[0]), p.getY(), Double.parseDouble(xz[1]), 180, 0); husk.setYHeadRot(180); husk.setYBodyRot(180);
+            nivel.addFreshEntity(husk);
+            if (etapa == 0) { continue; }
+            var v = com.zamu.dojutsu.entity.JutsuVisual.create(nivel, com.zamu.dojutsu.dojutsu.EyeModels.of("susanoo_ribs"), 1, com.zamu.dojutsu.entity.ProjectileAnimationSpec.DEFAULT,
+                    12000, false, 0, 0, husk.position(), 0, null);
+            String ojo = cual.length > 1 ? "mangekyo_" + cual[1] : etapa < 3 ? ojos[i % 4] : ojos[0]; // de la 3 en adelante, todos con guardian
+            v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(com.zamu.dojutsu.domain.susanoo.SusanooPalette.rgb(ojo),
+                    com.zamu.dojutsu.domain.susanoo.SusanooPalette.rim(ojo), etapa, com.zamu.dojutsu.domain.susanoo.SusanooGuardian.of(ojo, etapa), nivel.getGameTime() - 40));
+            v.follow(husk); v.show();
+        }
+    }
+
     /** "MARCA dimension x y z": pone la marca de Kamui a mano, tambien en un mundo que no existe. */
     private static void marca(net.minecraft.server.level.ServerPlayer p, String[] c) {
         var data = com.zamu.dojutsu.data.NinjaData.get(p);
@@ -382,6 +412,14 @@ public final class ArnesDePruebas {
             if (p != null && comando.startsWith("SITIO")) { sitio(server, p, comando); return; }
             if (p != null && comando.startsWith("MARCA ")) { marca(p, comando.split(" ")); return; }
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
+            if (p != null && comando.equals("FORMAR")) { // todos los Susanoos vuelven a empezar a formarse
+                for (var e : p.serverLevel().getAllEntities()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual v && v.isSusanoo()) {
+                    var antes = v.susanooLook().guardian() == com.zamu.dojutsu.domain.susanoo.SusanooGuardian.ITACHI_ARMOUR ? com.zamu.dojutsu.domain.susanoo.SusanooGuardian.ITACHI : com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE; // la armadura, del nivel 3
+                    var l = v.susanooLook(); long hoy = p.serverLevel().getGameTime(); var sin = com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE;
+                    v.susanoo(l.guardian() == sin ? com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), l.stage(), sin, hoy) // el guardian sale del esqueleto
+                            : com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), antes == sin ? 2 : 3, antes, hoy - 100).at(l.rgb(), l.rim(), l.stage(), l.guardian(), hoy)); } }
+                return; }
+            if (p != null && comando.startsWith("SUSANOOS ")) { susanoos(p, comando.split(" ")); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }
             if (comando.equals("ECHAR")) { server.getPlayerList().getPlayerByName("Testigo").connection.disconnect(
                     net.minecraft.network.chat.Component.literal("prueba")); return; }

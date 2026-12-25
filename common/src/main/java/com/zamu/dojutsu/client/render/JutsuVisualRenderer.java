@@ -2,9 +2,11 @@ package com.zamu.dojutsu.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import com.zamu.dojutsu.entity.ShellLook;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -20,7 +22,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /** Dibuja los modelos de jutsu colocados en el mundo (F11/DJT-303). <b>Solo cliente.</b> */
 public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
@@ -42,11 +47,19 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
     private static final float ABOVE_SEEN = 35.0F;
 
     private final ItemRenderer items;
+    private final SusanooRenderer susanoo;
     private final JutsuModelFrames frames = new JutsuModelFrames();
+
+    /** El cuello de Preta: lo que mide su modelo y a cuanto del pecho acaba. Fotograma 0, la luz; 1, el borde de color. */
+    private final ItemStack neckModel = EyeModels.of("preta_neck");
+    private static final float NECK_LENGTH = 3.0F;
+    private static final float NECK_END = 0.45F;
+    private final JutsuModelFrames neck = new JutsuModelFrames();
 
     public JutsuVisualRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.items = context.getItemRenderer();
+        this.susanoo = new SusanooRenderer(items);
     }
 
     @Override
@@ -55,6 +68,28 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         Minecraft minecraft = Minecraft.getInstance();
         if (visual.model().isEmpty() || minecraft.options.getCameraType().isFirstPerson()
                 && visual.isHiddenFrom(minecraft.getCameraEntity())) {
+            return;
+        }
+        if (visual.isSusanoo()) {
+            LivingEntity host = visual.host();
+            if (host != null && !host.isSpectator()) {
+                poseStack.pushPose();
+                moveToHost(visual, host, partialTick, poseStack);
+                susanoo.draw(visual, host, partialTick, poseStack);
+                poseStack.popPose();
+            }
+            return;
+        }
+        if (visual.isShell()) {
+            drawShell(visual, partialTick, poseStack, buffers);
+            return;
+        }
+        if (visual.isRocks()) {
+            RockSwarmRenderer.draw(visual, partialTick, poseStack, buffers, packedLight, items, frames, entityRenderDispatcher.camera.getPosition());
+            return;
+        }
+        if (visual.isSwallowed()) {
+            drawSwallowed(visual, partialTick, poseStack, buffers);
             return;
         }
         if (visual.follows()) {
@@ -81,17 +116,24 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         }
         poseStack.pushPose();
         poseStack.translate(0.0F, visual.heightLeft(age), 0.0F);
+        if (visual.travels()) {
+            Vec3 left = visual.tripLeft(age);
+            poseStack.translate(left.x, left.y, left.z);
+            scale *= visual.tripSize(age);
+        }
         if (visual.isWheel()) {
             poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
             poseStack.mulPose(Axis.ZP.rotationDegrees(visual.wheelDegrees(age)));
         } else {
             poseStack.mulPose(Axis.YP.rotationDegrees(
                     -(visual.facesViewer() ? yawToViewer(visual) : visual.getYRot()) + ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+            poseStack.mulPose(Axis.XP.rotationDegrees(visual.getXRot())); // lo que se clava inclinado (DJT-512)
         }
         poseStack.scale(scale, scale, scale);
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
-                frames.frame(visual.model(), visual.firstFrame() + visual.ordered(visual.playsOnce()
+                frames.frame(visual.model(),
+                        visual.holdsFrame() ? visual.heldFrame() : visual.firstFrame() + visual.ordered(visual.playsOnce()
                         ? ProjectileAnimation.onceFrameIndex(visual.tickCount, anim.frames(), anim.frameTicks())
                         : ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(),
                                 anim.frames(), anim.frameTicks(), visual.introFrames(), visual.outroFrames()))),
@@ -99,6 +141,82 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
                         : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 ownModel ? new UnshadedBuffers(buffers) : buffers, visual.level(), visual.getId());
         poseStack.popPose();
+    }
+
+    /** Una burbuja (DJT-501): con centro donde este el dibujo, o a media altura de quien sigue. Su escala es su radio en bloques. */
+    private void drawShell(JutsuVisual visual, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
+        LivingEntity host = visual.host();
+        if (visual.follows() && (host == null || host.isSpectator())) {
+            return;
+        }
+        ShellLook look = visual.shellLook();
+        float age = visual.tickCount + partialTick;
+        float strength = look.strength(age, visual.lifetime());
+        float radius = visual.scale() * visual.waveSize(age) * visual.standing(partialTick);
+        if (strength <= 0.01F || radius <= 0.02F) {
+            return;
+        }
+        poseStack.pushPose();
+        if (host != null) {
+            moveToHost(visual, host, partialTick, poseStack);
+            poseStack.translate(0.0F, host.getBbHeight() / 2.0F, 0.0F);
+        }
+        Vector3f centre = poseStack.last().pose().transformPosition(new Vector3f());
+        poseStack.scale(radius, radius, radius);
+        items.renderStatic(visual.model(), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                new ShellBuffers(buffers, look, strength, centre, radius, true), visual.level(), visual.getId());
+        poseStack.popPose();
+    }
+
+    /**
+     * Un jutsu que entra en Preta (DJT-504): se acerca encogiendo, y entre el y quien se lo traga hay un cuello, blanco por dentro y
+     * del color del jutsu por fuera. El modelo del cuello mide tres bloques de largo, con la boca ancha en -Z.
+     */
+    private void drawSwallowed(JutsuVisual visual, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
+        LivingEntity eater = visual.eater();
+        if (eater == null) {
+            return;
+        }
+        float part = Mth.clamp((visual.tickCount + partialTick) / visual.lifetime(), 0.0F, 1.0F);
+        Vector3f heart = eater.getPosition(partialTick).add(0.0D, eater.getBbHeight() * 0.55D, 0.0D).subtract(visual.position()).toVector3f();
+        float distance = heart.length();
+        if (part >= 1.0F || distance < NECK_END + 0.1F) {
+            return;
+        }
+        Vector3f into = new Vector3f(heart).div(distance);
+        Vector3f mouth = new Vector3f(into).mul((distance - NECK_END) * part * part); // por donde va el jutsu
+        Vector3f end = new Vector3f(into).mul(distance - NECK_END);
+        float size = 1.0F - part;
+        poseStack.pushPose();
+        Vector3f middle = new Vector3f(mouth).add(end).div(2.0F);
+        poseStack.translate(middle.x, middle.y, middle.z);
+        poseStack.mulPose(new Quaternionf().rotationTo(new Vector3f(0.0F, 0.0F, 1.0F), into));
+        float open = Math.min(1.0F, part * 4.0F) * (0.35F + 0.65F * size); // se abre deprisa y se cierra al acabar
+        poseStack.scale(open, open, mouth.distance(end) / NECK_LENGTH);
+        for (int layer = 0; layer < 2; layer++) {
+            ShellLook look = new ShellLook(layer == 0 ? 0xFFFFFF : visual.neckTint(), 1.0F, 1.0F, 0, 0);
+            items.renderStatic(neck.frame(neckModel, layer), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                    new ShellBuffers(buffers, look, Math.min(1.0F, size * 2.0F), new Vector3f(), 0.0F, false), visual.level(), visual.getId());
+        }
+        poseStack.popPose();
+        if (!visual.isOnlyNeck()) {
+            poseStack.pushPose();
+            poseStack.translate(mouth.x, mouth.y, mouth.z);
+            poseStack.mulPose(JutsuModelFrames.isWorldModel(visual.model()) ? new Quaternionf().rotationTo(new Vector3f(0.0F, 0.0F, 1.0F), into)
+                    : entityRenderDispatcher.cameraOrientation());
+            float scale = visual.scale() * size;
+            poseStack.scale(scale, scale, scale);
+            items.renderStatic(visual.model(), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                    new UnshadedBuffers(buffers), visual.level(), visual.getId());
+            poseStack.popPose();
+        }
+    }
+
+    /** De donde esta el dibujo, que llega con retraso, a donde se ve a quien sigue. */
+    private static void moveToHost(JutsuVisual visual, LivingEntity host, float partialTick, PoseStack poseStack) {
+        poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
+                Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),
+                Mth.lerp(partialTick, host.zOld, host.getZ()) - Mth.lerp(partialTick, visual.zOld, visual.getZ()));
     }
 
     /**
@@ -119,9 +237,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             return;
         }
         poseStack.pushPose();
-        poseStack.translate(Mth.lerp(partialTick, host.xOld, host.getX()) - Mth.lerp(partialTick, visual.xOld, visual.getX()),
-                Mth.lerp(partialTick, host.yOld, host.getY()) - Mth.lerp(partialTick, visual.yOld, visual.getY()),
-                Mth.lerp(partialTick, host.zOld, host.getZ()) - Mth.lerp(partialTick, visual.zOld, visual.getZ()));
+        moveToHost(visual, host, partialTick, poseStack);
         if (visual.hoversAbove()) {
             drawAbove(visual, host, partialTick, poseStack, buffers);
         } else {

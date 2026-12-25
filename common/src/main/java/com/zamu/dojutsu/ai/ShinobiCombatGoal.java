@@ -118,7 +118,7 @@ public class ShinobiCombatGoal extends Goal {
     private void hurtNearby(ServerLevel level, NinjaProjectile projectile) {
         for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class,
                 projectile.getBoundingBox().inflate(com.zamu.dojutsu.domain.throwing.ThrowingTable.HIT_RADIUS))) {
-            if (victim != shinobi) {
+            if (victim != projectile.shooter(shinobi)) {
                 victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                         net.minecraft.world.effect.MobEffects.HARM, 1,
                         com.zamu.dojutsu.domain.throwing.ThrowingTable.THROWN_DAMAGE_AMPLIFIER));

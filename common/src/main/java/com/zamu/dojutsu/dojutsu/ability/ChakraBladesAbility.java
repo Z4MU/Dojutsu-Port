@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -18,9 +19,10 @@ import net.minecraft.world.phys.Vec3;
  * {@code sharingan/mangekyo/shin/blades/cast} → {@code summon} → {@code run}.
  *
  * <p>Mismo esqueleto que {@link HinokagutsuchiAbility} (proyectil con aura persistente vía
- * {@code withFlightTick}), pero <b>corta en vez de quemar</b>: en {@code distance 0..5} aplica
+ * {@code withFlightTick}), pero <b>corta en vez de quemar</b>: a quien queda a dos bloques y sin pared por medio le aplica
  * {@code instant_damage} amp 0 cada tick de vuelo ({@link MobEffects#HARM}, que cura no-muertos), sin fuego ni
- * detonación final — es una habilidad de <b>hostigamiento rápido</b> (cd 60t, el más corto del roster) frente a
+ * detonación final. El datapack corta a cinco bloques ({@code distance 0..5}), tambien tras una pared: es un desvio
+ * decidido por el usuario (DJT-523). Es una habilidad de <b>hostigamiento rápido</b> (cd 60t, el más corto del roster) frente a
  * los ultimates de Madara/Indra.
  *
  * <p>Coste <b>20 chakra / +6 eye_strain</b> (verificado: {@code blades/cast}; exento con ojo eterno) y
@@ -32,9 +34,12 @@ public final class ChakraBladesAbility implements EyeAbility {
     private static final int STRAIN_COST = 6;
     private static final int COOLDOWN_TICKS = 60; // mangekyo_time 60
 
-    private static final int PROJECTILE_LIFETIME = 40;
-    private static final float PROJECTILE_SPEED = 1.6f;
-    private static final double CUT_RADIUS = 5.0; // distance 0..5 del run
+    /** Los 50 ticks del original menos los tres que pasa quieta al salir: unos 17 bloques (DJT-510). */
+    static final int PROJECTILE_LIFETIME = 47;
+    /** Doce pasos de 0,03 por tick, en {@code blades/move}. */
+    static final float PROJECTILE_SPEED = 0.36f;
+    /** De la bandada al punto mas cercano de la criatura (DJT-523; en el datapack, 5). */
+    static final double CUT_RADIUS = 2.0D;
     private static final int HARM_AMPLIFIER = 0;  // instant_damage amp 0
 
     private static final DustParticleOptions EDGE = EyeFx.dust(0xC4CAD4, 0.5F);
@@ -63,7 +68,9 @@ public final class ChakraBladesAbility implements EyeAbility {
                 .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1))
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(projectile -> cut(caster, projectile));
+                .withThroughEntities(true) // solo la paran los bloques y el agua, como en el original
+                .withStopInWater(true)
+                .withFlightTick(projectile -> cut(projectile.shooter(caster), projectile));
         blades.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(blades);
     }
@@ -73,11 +80,19 @@ public final class ChakraBladesAbility implements EyeAbility {
         if (!(blades.level() instanceof ServerLevel level)) {
             return;
         }
-        Vec3 pos = blades.position();
-        for (LivingEntity target : EyeAbilityEffects.livingAround(level, caster, pos, CUT_RADIUS)) {
+        Vec3 centre = blades.getBoundingBox().getCenter();
+        for (LivingEntity target : EyeAbilityEffects.livingAround(level, caster, centre, CUT_RADIUS)) {
+            if (!reaches(centre, target.getBoundingBox()) || !EyeAbilityEffects.isExposed(level, blades, centre, target)) {
+                continue;
+            }
             target.addEffect(new MobEffectInstance(MobEffects.HARM, 1, HARM_AMPLIFIER)); // vanilla cura no-muertos
         }
         drawGlints(level, blades);
+    }
+
+    /** Si la caja de la criatura queda al alcance del filo. */
+    static boolean reaches(Vec3 centre, AABB box) {
+        return EyeAbilityEffects.closest(box, centre).distanceTo(centre) <= CUT_RADIUS;
     }
 
     /** Destellos de filo que quedan atras; las seis hojas son un modelo (DJT-363). */

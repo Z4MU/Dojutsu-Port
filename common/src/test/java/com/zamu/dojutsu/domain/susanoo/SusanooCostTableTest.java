@@ -18,8 +18,8 @@ class SusanooCostTableTest {
         assertEquals(6, SusanooCostTable.tiers().size());
         assertEquals("Ribcage", SusanooCostTable.tier(1).name());
         assertEquals("Skeletal", SusanooCostTable.tier(2).name());
-        assertEquals("Armored", SusanooCostTable.tier(3).name());
-        assertEquals("Humanoid", SusanooCostTable.tier(4).name());
+        assertEquals("Humanoid", SusanooCostTable.tier(3).name());
+        assertEquals("Armored", SusanooCostTable.tier(4).name());
         assertEquals("Full-Body", SusanooCostTable.tier(5).name());
         assertEquals("Perfect", SusanooCostTable.tier(6).name());
     }

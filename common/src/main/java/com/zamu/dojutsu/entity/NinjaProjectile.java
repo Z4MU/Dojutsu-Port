@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.entity;
 
 import com.mojang.logging.LogUtils;
+import com.zamu.dojutsu.dojutsu.ability.PretaBarrier;
 import com.zamu.dojutsu.core.identity.PlayerRef;
 import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.util.ProjectileMath;
@@ -15,10 +16,12 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
@@ -177,6 +180,8 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     private java.util.function.Consumer<NinjaProjectile> expireCallback;
     private boolean stopInWater;
     private boolean throughEntities;
+    private boolean deflectable = true;
+    private boolean absorbable;
     private UUID ownerUuid;
 
     public NinjaProjectile(EntityType<? extends NinjaProjectile> type, Level level) {
@@ -258,6 +263,32 @@ public class NinjaProjectile extends ThrowableItemProjectile {
     public NinjaProjectile withThroughEntities(boolean through) {
         this.throughEntities = through;
         return this;
+    }
+
+    /** Si Shinra Tensei lo puede desviar (DJT-502); los que no se ven son guias de su habilidad, no proyectiles. */
+    public NinjaProjectile withDeflectable(boolean deflectable) {
+        this.deflectable = deflectable;
+        return this;
+    }
+
+    public boolean deflectable() {
+        return this.deflectable && !this.hidden();
+    }
+
+    /** Si Preta se lo traga (DJT-504). Hay que decirlo: un kunai usa este mismo proyectil. */
+    public NinjaProjectile withAbsorbable(boolean absorbable) {
+        this.absorbable = absorbable;
+        return this;
+    }
+
+    /** De quien es ahora: quien lo lanzo, o quien lo desvio con Shinra Tensei (DJT-502). */
+    public LivingEntity shooter(LivingEntity thrower) {
+        return this.getOwner() instanceof LivingEntity owner ? owner : thrower;
+    }
+
+    /** Lo mismo, para lo que solo lanzan jugadores. */
+    public ServerPlayer shooter(ServerPlayer thrower) {
+        return this.getOwner() instanceof ServerPlayer owner ? owner : thrower;
     }
 
     @Override
@@ -450,6 +481,9 @@ public class NinjaProjectile extends ThrowableItemProjectile {
                 }
                 this.discard();
                 return;
+            }
+            if (this.absorbable && PretaBarrier.absorb(this)) {
+                return; // antes que su aura y que el golpe
             }
             if (this.flightTick != null) {
                 try {

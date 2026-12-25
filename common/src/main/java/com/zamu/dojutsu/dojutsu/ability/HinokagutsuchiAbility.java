@@ -91,8 +91,8 @@ public final class HinokagutsuchiAbility implements EyeAbility {
                 .withAnimation(STROKES)
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(projectile -> scorch(caster, projectile))
-                .withImpactCallback((projectile, hit) -> onImpact(caster, projectile, hit));
+                .withFlightTick(projectile -> scorch(projectile.shooter(caster), projectile))
+                .withImpactCallback((projectile, hit) -> onImpact(projectile.shooter(caster), projectile, hit));
         flame.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(flame);
     }

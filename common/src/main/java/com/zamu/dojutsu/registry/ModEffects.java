@@ -2,6 +2,7 @@ package com.zamu.dojutsu.registry;
 
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.dojutsu.ability.GenjutsuEffect;
+import com.zamu.dojutsu.dojutsu.ability.EntombedEffect;
 import com.zamu.dojutsu.dojutsu.ability.TsukuyomiEffect;
 import com.zamu.dojutsu.jutsu.effect.GroundedEffect;
 import com.zamu.dojutsu.platform.PlatformServices;
@@ -26,6 +27,9 @@ public final class ModEffects {
     private static final RegistryEntry<MobEffect> GROUNDED =
             EFFECTS.register(DojutsuMod.id("grounded"), GroundedEffect::new);
 
+    private static final RegistryEntry<MobEffect> ENTOMBED =
+            EFFECTS.register(DojutsuMod.id("entombed"), EntombedEffect::new);
+
     private ModEffects() {
     }
 
@@ -42,6 +46,11 @@ public final class ModEffects {
     /** No poder saltar (DJT-500). */
     public static Holder<MobEffect> grounded() {
         return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(GROUNDED.get());
+    }
+
+    /** Estar dentro de la bola de Chibaku Tensei (DJT-508). */
+    public static Holder<MobEffect> entombed() {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(ENTOMBED.get());
     }
 
     /** Confirma el registro. Llamar durante la inicializacion del mod. */

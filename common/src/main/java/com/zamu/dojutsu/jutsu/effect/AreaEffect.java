@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.jutsu.effect;
 
+import com.zamu.dojutsu.dojutsu.ability.PretaBarrier;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.entity.WaveGrowth;
@@ -9,6 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -105,8 +107,14 @@ public final class AreaEffect implements JutsuEffect {
         }
         List<LivingEntity> targets = new ArrayList<>(targets(level, caster, params));
         targets.sort(Comparator.comparingDouble(caster::distanceToSqr));
+        boolean paid = false;
         for (int order = 0; order < targets.size(); order++) {
             LivingEntity target = targets.get(order);
+            if (jutsu.absorbable() && PretaBarrier.isActive(target)) {
+                PretaBarrier.absorbArea((ServerPlayer) target, caster, !paid); // no le hace nada; el chakra, solo al mas cercano
+                paid = true;
+                continue;
+            }
             if (params.vfxOn() == VfxOn.TARGETS) {
                 VfxService.playOn(level, jutsu, caster, target);
             } else if (params.vfxOn() == VfxOn.NEAREST && order == 0) {

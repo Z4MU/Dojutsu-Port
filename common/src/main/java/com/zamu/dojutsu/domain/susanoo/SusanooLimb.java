@@ -1,0 +1,40 @@
+package com.zamu.dojutsu.domain.susanoo;
+
+/**
+ * Cuanto se aparta un brazo de la postura en la que esta modelado (DJT-529), en grados. Dominio puro. El antebrazo no hereda el giro del
+ * brazo.
+ *
+ * @param out     cuanto se abre el brazo hacia fuera
+ * @param forward cuanto sube el brazo hacia delante
+ * @param lift    cuanto sube el antebrazo
+ * @param inward  cuanto gira el antebrazo hacia el otro lado
+ */
+public record SusanooLimb(float out, float forward, float lift, float inward) {
+
+    private static final SusanooLimb RESTING = new SusanooLimb(0.0F, 0.0F, 0.0F, 0.0F);
+    private static final SusanooLimb CLOSED = new SusanooLimb(-38.0F, 0.0F, 0.0F, 42.0F);
+    private static final SusanooLimb TUCKED = new SusanooLimb(-36.0F, 0.0F, -80.0F, 0.0F);
+    /** Al agacharse, los de arriba y los de abajo a distinta altura, y el izquierdo algo mas adelante: asi no se atraviesan. */
+    private static final SusanooLimb CROSSED = new SusanooLimb(-22.0F, 12.0F, 0.0F, 62.0F);
+    private static final SusanooLimb CROSSED_LEFT = new SusanooLimb(-22.0F, 34.0F, 0.0F, 62.0F);
+
+    /** Con la armadura: junto a una pared, al nadar y al agacharse, con el escudo por delante. Es solo el gesto. */
+    private static final SusanooLimb ARMOUR_CLOSED = new SusanooLimb(-24.0F, 10.0F, 0.0F, 45.0F);
+    private static final SusanooLimb ARMOUR_TUCKED = new SusanooLimb(-14.0F, 0.0F, -80.0F, 0.0F);
+    private static final SusanooLimb ARMOUR_CROSSED = new SusanooLimb(-8.0F, 0.0F, 0.0F, 14.0F);
+    private static final SusanooLimb ARMOUR_CROSSED_LEFT = new SusanooLimb(-20.0F, 38.0F, 0.0F, 52.0F);
+
+    public static SusanooLimb of(SusanooGuardian guardian, SusanooStance stance, boolean isLeft) {
+        if (guardian == SusanooGuardian.ITACHI_ARMOUR) {
+            return RESTING.mix(ARMOUR_CLOSED, isLeft ? stance.left() : stance.right()).mix(ARMOUR_TUCKED, stance.tucked())
+                    .mix(isLeft ? ARMOUR_CROSSED_LEFT : ARMOUR_CROSSED, stance.crossed());
+        }
+        return RESTING.mix(CLOSED, isLeft ? stance.left() : stance.right()).mix(TUCKED, stance.tucked())
+                .mix(isLeft ? CROSSED_LEFT : CROSSED, stance.crossed());
+    }
+
+    private SusanooLimb mix(SusanooLimb to, float part) {
+        return new SusanooLimb(out + (to.out - out) * part, forward + (to.forward - forward) * part, lift + (to.lift - lift) * part,
+                inward + (to.inward - inward) * part);
+    }
+}

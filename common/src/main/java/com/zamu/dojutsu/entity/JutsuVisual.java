@@ -1,6 +1,7 @@
 package com.zamu.dojutsu.entity;
 
 import com.zamu.dojutsu.domain.eye.FlameFit;
+import com.zamu.dojutsu.domain.susanoo.SusanooReveal;
 import com.zamu.dojutsu.registry.ModEntities;
 import java.util.function.Consumer;
 import net.minecraft.nbt.CompoundTag;
@@ -41,10 +42,13 @@ public class JutsuVisual extends Entity {
             SynchedEntityData.defineId(JutsuVisual.class, EntityDataSerializers.BOOLEAN);
 
     private static final double VISIBLE_BLOCKS = 160.0D;
+    private static final double SUSANOO_BLOCKS = 96.0D;
 
     private int openLight = -1; // lado cliente: la ultima luz con el sitio despejado
     private int witherStart = -1; // edad a la que empezo a menguar
     private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
+    private CompoundTag susanooTag; // la ultima leida, y lo que decia
+    private SusanooLook susanooLook;
 
     public JutsuVisual(EntityType<?> type, Level level) {
         super(type, level);
@@ -195,6 +199,75 @@ public class JutsuVisual extends Entity {
         entityData.set(DATA_ANIMATION, tag);
     }
 
+    /** Ensena ese fotograma y se queda en el, hasta que se le diga otro (DJT-507). */
+    public void showFrame(int frame) {
+        put(tag -> tag.putInt("still", frame));
+    }
+
+    public boolean holdsFrame() {
+        return entityData.get(DATA_ANIMATION).contains("still");
+    }
+
+    public int heldFrame() {
+        return entityData.get(DATA_ANIMATION).getInt("still");
+    }
+
+    /** Nace pequeno a esa distancia de su sitio, espera quieto y va hasta el creciendo (DJT-507). */
+    public void travelFrom(Vec3 offset, float firstSize, int waitTicks, int ticks) {
+        put(tag -> {
+            tag.putDouble("tripX", offset.x);
+            tag.putDouble("tripY", offset.y);
+            tag.putDouble("tripZ", offset.z);
+            tag.putFloat("tripSize", firstSize);
+            tag.putInt("tripWait", waitTicks);
+            tag.putInt("tripTicks", ticks);
+        });
+    }
+
+    public boolean travels() {
+        return entityData.get(DATA_ANIMATION).contains("tripTicks");
+    }
+
+    /** Que parte del viaje lleva hecha, de 0 a 1. */
+    private float trip(float age) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        float part = Math.clamp((age - tag.getInt("tripWait")) / Math.max(1, tag.getInt("tripTicks")), 0.0F, 1.0F);
+        return part * part * (3.0F - 2.0F * part);
+    }
+
+    /** Lo que le falta para llegar a su sitio. */
+    public Vec3 tripLeft(float age) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        return new Vec3(tag.getDouble("tripX"), tag.getDouble("tripY"), tag.getDouble("tripZ")).scale(1.0D - trip(age));
+    }
+
+    public float tripSize(float age) {
+        float first = entityData.get(DATA_ANIMATION).getFloat("tripSize") * Math.min(1.0F, age / 4.0F);
+        return first + (1.0F - first) * trip(age);
+    }
+
+    /** Un punado de rocas sueltas en vez de un modelo solo (DJT-507). */
+    public void rocks(RockSwarm swarm) {
+        put(swarm::write);
+    }
+
+    public boolean isRocks() {
+        return entityData.get(DATA_ANIMATION).contains("rocks");
+    }
+
+    public RockSwarm rockSwarm() {
+        return RockSwarm.read(entityData.get(DATA_ANIMATION));
+    }
+
+    /** Agrieta en el dibujo el suelo que tiene debajo, hasta ese radio (DJT-507). */
+    public void crackGround(float radius) {
+        put(tag -> tag.putFloat("cracks", radius));
+    }
+
+    public float crackRadius() {
+        return entityData.get(DATA_ANIMATION).getFloat("cracks");
+    }
+
     /** Que parte de su tamano tiene por la onda; 1 si no lo es. */
     public float waveSize(float age) {
         CompoundTag tag = entityData.get(DATA_ANIMATION);
@@ -205,7 +278,17 @@ public class JutsuVisual extends Entity {
     /** Cuanto le falta para llegar abajo, en bloques. */
     public float heightLeft(float age) {
         CompoundTag tag = entityData.get(DATA_ANIMATION);
-        return Descent.heightLeft(age, tag.getFloat("fromHeight"), tag.getInt("fallWait"), tag.getInt("fallTicks"));
+        float sunk = tag.contains("sinkTicks")
+                ? Math.clamp(1.0F - (lifetime() - age) / tag.getInt("sinkTicks"), 0.0F, 1.0F) * tag.getFloat("sinkDepth") : 0.0F;
+        return Descent.heightLeft(age, tag.getFloat("fromHeight"), tag.getInt("fallWait"), tag.getInt("fallTicks")) - sunk;
+    }
+
+    /** Al final baja esa altura, para meterse en el suelo (DJT-515). */
+    public void sinkAtEnd(float depth, int ticks) {
+        put(tag -> {
+            tag.putFloat("sinkDepth", depth);
+            tag.putInt("sinkTicks", ticks);
+        });
     }
 
     /** Pegado a una criatura (F11/DJT-370): el cliente lo dibuja sobre ella, con su giro y estirado a su tamano. */
@@ -297,6 +380,93 @@ public class JutsuVisual extends Entity {
         return size;
     }
 
+    /**
+     * Es una burbuja (DJT-501): el cliente redondea el modelo, lo tine y lo deja casi transparente en el centro y mas marcado en
+     * el borde, se mire desde donde se mire.
+     */
+    public void shell(ShellLook look) {
+        put(look::write);
+    }
+
+    public boolean isShell() {
+        return entityData.get(DATA_ANIMATION).contains("shell");
+    }
+
+    public ShellLook shellLook() {
+        return ShellLook.read(entityData.get(DATA_ANIMATION));
+    }
+
+    /**
+     * Preta se lo traga (DJT-504): el modelo encoge y va hacia esa criatura por un cuello de luz.
+     *
+     * @param tint      color del borde del cuello
+     * @param showModel si no, solo se ve el cuello
+     */
+    public void swallowedBy(LivingEntity eater, int tint, boolean showModel) {
+        put(tag -> {
+            tag.putInt("eater", eater.getId());
+            tag.putInt("tint", tint);
+            tag.putBoolean("bare", !showModel);
+        });
+    }
+
+    public boolean isSwallowed() {
+        return entityData.get(DATA_ANIMATION).contains("eater");
+    }
+
+    /** Quien se lo traga, o {@code null} si ya no esta. */
+    public LivingEntity eater() {
+        return level().getEntity(entityData.get(DATA_ANIMATION).getInt("eater")) instanceof LivingEntity eater ? eater : null;
+    }
+
+    public int neckTint() {
+        return entityData.get(DATA_ANIMATION).getInt("tint");
+    }
+
+    public boolean isOnlyNeck() {
+        return entityData.get(DATA_ANIMATION).getBoolean("bare");
+    }
+
+    /** Es el Susanoo de quien sigue (DJT-524): el cliente lo forma, lo tine y lo consume. */
+    public void susanoo(SusanooLook look) {
+        put(look::write);
+    }
+
+    public boolean isSusanoo() {
+        return entityData.get(DATA_ANIMATION).contains("susanoo");
+    }
+
+    public SusanooLook susanooLook() {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        if (tag != susanooTag) { // cada cambio trae otra etiqueta: asi no se lee en cada cuadro
+            susanooTag = tag;
+            susanooLook = SusanooLook.read(tag);
+        }
+        return susanooLook;
+    }
+
+    /** Se apaga: se consume y desaparece solo. */
+    public void endSusanoo() {
+        susanoo(susanooLook().endingAt(level().getGameTime()));
+        entityData.set(DATA_LIFETIME, tickCount + SusanooReveal.TICKS + 2);
+    }
+
+    /** Mientras se ve, quien lanza adopta esa postura durante esos ticks (DJT-501). */
+    public void pose(LivingEntity caster, CasterPose pose, int ticks) {
+        put(tag -> {
+            tag.putInt("poser", caster.getId());
+            tag.putInt("pose", pose.ordinal());
+            tag.putInt("poseTicks", ticks);
+        });
+    }
+
+    private void applyPose() {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        if (tag.contains("poser")) {
+            CasterPose.start(tag.getInt("poser"), CasterPose.byId(tag.getInt("pose")), level().getGameTime(), tag.getInt("poseTicks"));
+        }
+    }
+
     private void put(Consumer<CompoundTag> change) {
         CompoundTag tag = entityData.get(DATA_ANIMATION).copy();
         change.accept(tag);
@@ -349,7 +519,8 @@ public class JutsuVisual extends Entity {
     /** Su caja es minuscula y con la cuenta de vanilla una cupula de doce bloques dejaria de verse a treinta. */
     @Override
     public boolean shouldRenderAtSqrDistance(double distance) {
-        return distance < VISIBLE_BLOCKS * VISIBLE_BLOCKS;
+        double far = isSusanoo() ? SUSANOO_BLOCKS : VISIBLE_BLOCKS;
+        return distance < far * far;
     }
 
     public boolean isHiddenFrom(Entity viewer) {
@@ -371,6 +542,7 @@ public class JutsuVisual extends Entity {
         super.tick();
         if (level().isClientSide && tickCount == 1) {
             snapArriving();
+            applyPose();
         }
         if (!level().isClientSide && tickCount >= lifetime()) {
             discard();

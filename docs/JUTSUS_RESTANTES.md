@@ -446,5 +446,5 @@ Pausa pedida por el usuario: antes se terminan las habilidades del Sharingan. Lo
   partida. Faltan sus tests, las escenas `djt409.json`, la entrada del registro y la prueba en los dos loaders.
 - **Ice Golem (DJT-410), sin empezar:** funciona, con el aspecto del golem de nieve del juego. Su modelo se hace en Blockbench.
 - **Por decidir el usuario:** si Blizzard brilla de noche, como los demás proyectiles, o toma la luz del sitio, como Ice Spear.
-- **Al unir `arte-ojos`:** poner `absorbable` en `blizzard` y `frozen_waste`, y usar `shooter()` en `ProjectileEffect` (DJT-502 y DJT-504).
+- **`arte-ojos` unida (1ccced9):** Preta no absorbe `blizzard` ni `frozen_waste`, como en el datapack, y el daño es de `shooter()`.
 - **Para cerrar la tanda:** fotos de los cinco, de día y de noche, desde quien lanza y desde fuera, y la aprobación del usuario.

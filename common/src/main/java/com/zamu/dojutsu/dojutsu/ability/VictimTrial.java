@@ -18,6 +18,12 @@ public final class VictimTrial {
         TRIALS.put("genjutsu", p -> GenjutsuStunAbility.stun(p.serverLevel(), p));
         TRIALS.put("kotoamatsukami", p -> KotoamatsukamiAbility.begin(p.serverLevel(), p, p));
         TRIALS.put("beams_of_light", p -> BeamsOfLightAbility.strike(p.serverLevel(), p, p));
+        TRIALS.put("chibaku_tensei", p -> {
+            ChibakuAim aim = ChibakuAim.at(p);
+            if (aim.hasRoom() && !ChibakuPrison.holds(p)) {
+                ChibakuPrison.begin(p, aim);
+            }
+        });
         // el mismo viaje, pero al sitio donde ya esta: a otra dimension se va lanzando Amenominaka, que tambien arrastra a quien la lanza
         TRIALS.put("amenominaka", p -> AmenominakaAbility.shift(p.serverLevel(), p, p.serverLevel(), p.position()));
     }

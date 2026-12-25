@@ -36,14 +36,19 @@ public final class TsukuyomiLock {
         InteractionEvent.LEFT_CLICK_BLOCK.register((player, hand, pos, face) -> unlessTrapped(player));
         InteractionEvent.RIGHT_CLICK_BLOCK.register((player, hand, pos, face) -> unlessTrapped(player));
         InteractionEvent.INTERACT_ENTITY.register((player, entity, hand) -> unlessTrapped(player));
-        InteractionEvent.RIGHT_CLICK_ITEM.register((player, hand) -> TsukuyomiEffect.isTrapped(player)
+        InteractionEvent.RIGHT_CLICK_ITEM.register((player, hand) -> isBound(player)
                 ? CompoundEventResult.interruptFalse(player.getItemInHand(hand)) : CompoundEventResult.pass());
         BlockEvent.BREAK.register((level, pos, state, player, xp) -> unlessTrapped(player)); // el que ya estaba a medias
         EntityEvent.LIVING_HURT.register(TsukuyomiLock::onHurt);
     }
 
+    /** Sin manos: en Tsukuyomi, o dentro de la bola de Chibaku Tensei (DJT-508), donde el gesto de golpear si cuenta. */
+    public static boolean isBound(Player player) {
+        return TsukuyomiEffect.isTrapped(player) || EntombedEffect.isEntombed(player);
+    }
+
     private static EventResult unlessTrapped(Player player) {
-        return TsukuyomiEffect.isTrapped(player) ? EventResult.interruptFalse() : EventResult.pass();
+        return isBound(player) ? EventResult.interruptFalse() : EventResult.pass();
     }
 
     /**
@@ -57,10 +62,10 @@ public final class TsukuyomiLock {
 
     /** Si puede lanzar, encender o apagar una tecnica. Si no, se le dice por que. */
     public static boolean canUseTechniques(ServerPlayer player) {
-        if (!TsukuyomiEffect.isTrapped(player)) {
+        if (!isBound(player)) {
             return true;
         }
-        player.displayClientMessage(Component.translatable("ability.dojutsu.trapped").withStyle(ChatFormatting.RED), true);
+        player.displayClientMessage(Component.translatable(EntombedEffect.isEntombed(player) ? "ability.dojutsu.entombed" : "ability.dojutsu.trapped").withStyle(ChatFormatting.RED), true);
         return false;
     }
 

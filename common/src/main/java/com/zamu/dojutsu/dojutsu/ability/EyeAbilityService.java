@@ -70,6 +70,10 @@ public final class EyeAbilityService {
         EyeAbilityRegistry.register("chibaku_tensei", new ChibakuTenseiAbility());    // Rinnegan: gravedad vertical
         EyeAbilityRegistry.register("asura_path", new AsuraPathAbility());        // Rinnegan: misil/proyectil (DJT-119 lote 5)
         EyeAbilityRegistry.register("preta_path", new PretaPathAbility());        // Rinnegan: absorción (defensivo)
+        EyeAbilityRegistry.register("black_receiver", new BlackReceiverAbility()); // Rinnegan: vara clavada (DJT-512)
+        EyeAbilityRegistry.register("animal_path", new AnimalPathAbility()); // Rinnegan: lobo (DJT-513)
+        EyeAbilityRegistry.register("human_path", new HumanPathAbility()); // Rinnegan: arranca el alma (DJT-514)
+        EyeAbilityRegistry.register("naraka_path", new NarakaPathAbility()); // Rinnegan: curacion completa (DJT-515)
         EyeAbilityRegistry.register("truth_seeking_orbs", new TruthSeekingOrbsAbility()); // Tenseigan: HARM en el punto de mira
         EyeAbilityRegistry.register("genjutsu_stun", new GenjutsuStunAbility());  // Sharingan: stun duro (DJT-119 lote 6)
         EyeAbilityRegistry.register("copy_jutsu", new CopyJutsuAbility());        // Sharingan: copia el jutsu visto
@@ -192,7 +196,7 @@ public final class EyeAbilityService {
             return;
         }
         if (ability.paysOnHit()) {
-            if (ChakraService.has(data, ability.chakraCost())) {
+            if (ChakraService.has(data, ability.chakraCost(eyeId))) {
                 READY_AT_TICK.put(new CooldownKey(player.getUUID(), abilityId), now + EyeAbility.MISS_COOLDOWN_TICKS);
                 ability.execute(context);
             }
@@ -213,8 +217,13 @@ public final class EyeAbilityService {
         return pay(player, data, abilityId, ability, data.eye().poweredEye().orElse(""));
     }
 
+    /** Vuelve a contar su espera desde ahora: para lo que descansa al acabar y no al lanzarse (DJT-504). */
+    static void rest(ServerPlayer player, String abilityId, int ticks) {
+        READY_AT_TICK.put(new CooldownKey(player.getUUID(), abilityId), player.serverLevel().getGameTime() + ticks);
+    }
+
     private static boolean pay(ServerPlayer player, PlayerNinjaData data, String abilityId, EyeAbility ability, String eyeId) {
-        if (!ChakraService.consume(data, ability.chakraCost())) {
+        if (!ChakraService.consume(data, ability.chakraCost(eyeId))) {
             return false; // chakra insuficiente: no castea (el datapack tampoco)
         }
         int strain = data.eye().eternal() ? 0 : ability.strainCost(); // EMS exime de fatiga (sasuke/cost)

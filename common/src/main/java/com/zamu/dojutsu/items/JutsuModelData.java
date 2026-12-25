@@ -186,7 +186,20 @@ public final class JutsuModelData {
             Map.entry("hinokagutsuchi", 906),
             Map.entry("kamui_hole", 907),
             Map.entry("kamui_ribbons", 908),
-            Map.entry("genjutsu_tomoe", 909));
+            Map.entry("genjutsu_tomoe", 909),
+            Map.entry("gravity_shell", 910),
+            Map.entry("preta_neck", 911),
+            Map.entry("chibaku_core", 912),
+            Map.entry("chibaku_ball", 913),
+            Map.entry("chibaku_rocks", 914),
+            Map.entry("black_receiver", 915),
+            Map.entry("human_soul", 916),
+            Map.entry("king_of_hell", 917),
+            Map.entry("susanoo_ribs", 918),
+            Map.entry("susanoo_flames", 919),
+            Map.entry("susanoo_spine", 920),
+            Map.entry("susanoo_skull", 921),
+            Map.entry("susanoo_arm", 922));
 
     private JutsuModelData() {
     }

@@ -10,6 +10,7 @@ import com.zamu.dojutsu.entity.ExplosiveTagEntity;
 import com.zamu.dojutsu.entity.MarkerEntity;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.RockBallEntity;
 import com.zamu.dojutsu.platform.PlatformServices;
 import com.zamu.dojutsu.platform.Registrar;
 import com.zamu.dojutsu.platform.RegistryEntry;
@@ -70,6 +71,18 @@ public final class ModEntities {
                             .clientTrackingRange(10)
                             .updateInterval(20)
                             .build("jutsu_visual"));
+
+    /** La caja que se golpea de la bola de Chibaku Tensei (DJT-508). Invisible: el dibujo es un {@link JutsuVisual}. */
+    public static final RegistryEntry<EntityType<RockBallEntity>> ROCK_BALL =
+            ENTITIES.register(DojutsuMod.id("rock_ball"),
+                    () -> EntityType.Builder.<RockBallEntity>of(RockBallEntity::new, MobCategory.MISC)
+                            .sized(RockBallEntity.SIZE, RockBallEntity.SIZE)
+                            .noSave()
+                            .noSummon()
+                            .fireImmune()
+                            .clientTrackingRange(6)
+                            .updateInterval(20)
+                            .build("rock_ball"));
 
     /**
      * Marcador generico transitorio (F4/DJT-071): posicion + caducidad, sin logica. Como el

@@ -1,0 +1,101 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/chibaku_rocks_2",
+		"particle": "dojutsu:item/jutsu_3d/chibaku_rocks_2"
+	},
+	"elements": [
+		{
+			"name": "roca_0",
+			"from": [2.399, 5.567, 3.875],
+			"to": [13.601, 10.433, 12.125],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [2.125, 7.125, 4.875, 8.375], "texture": "#0"},
+				"east": {"uv": [9.75, 7.125, 11.875, 8.375], "texture": "#0"},
+				"south": {"uv": [4.875, 7.125, 7.625, 8.375], "texture": "#0"},
+				"west": {"uv": [7.625, 7.125, 9.75, 8.375], "texture": "#0"},
+				"up": {"uv": [8.75, 3.25, 11.5, 5.375], "texture": "#0"},
+				"down": {"uv": [6, 3.25, 8.75, 5.375], "texture": "#0"}
+			}
+		},
+		{
+			"name": "roca_1",
+			"from": [2.163, 0.185, 5.213],
+			"to": [10.772, 13.184, 10.755],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 2.125, 3.25], "texture": "#0"},
+				"east": {"uv": [5.625, 0, 7, 3.25], "texture": "#0"},
+				"south": {"uv": [2.125, 0, 4.25, 3.25], "texture": "#0"},
+				"west": {"uv": [4.25, 0, 5.625, 3.25], "texture": "#0"},
+				"up": {"uv": [0, 7.125, 2.125, 8.5], "texture": "#0"},
+				"down": {"uv": [12.25, 5.5, 14.375, 6.875], "texture": "#0"}
+			}
+		},
+		{
+			"name": "roca_2",
+			"from": [-0.022, 4.872, 3.059],
+			"to": [11.867, 11.159, 12.075],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [11.5, 3.25, 14.5, 4.875], "texture": "#0"},
+				"east": {"uv": [5.25, 5.5, 7.5, 7.125], "texture": "#0"},
+				"south": {"uv": [0, 5.5, 3, 7.125], "texture": "#0"},
+				"west": {"uv": [3, 5.5, 5.25, 7.125], "texture": "#0"},
+				"up": {"uv": [3, 3.25, 6, 5.5], "texture": "#0"},
+				"down": {"uv": [0, 3.25, 3, 5.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "roca_3",
+			"from": [2.152, 1.038, 6.931],
+			"to": [11.815, 12.753, 12.46],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "x", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [7, 0, 9.375, 2.875], "texture": "#0"},
+				"east": {"uv": [13.125, 0, 14.5, 2.875], "texture": "#0"},
+				"south": {"uv": [9.375, 0, 11.75, 2.875], "texture": "#0"},
+				"west": {"uv": [11.75, 0, 13.125, 2.875], "texture": "#0"},
+				"up": {"uv": [9.875, 5.5, 12.25, 6.875], "texture": "#0"},
+				"down": {"uv": [7.5, 5.5, 9.875, 6.875], "texture": "#0"}
+			}
+		}
+	],
+	"display": {},
+	"groups": [
+		{
+			"name": "cuerpo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "canto_girado",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1]
+		},
+		{
+			"name": "saliente",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [2]
+		},
+		{
+			"name": "pico",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [3]
+		}
+	]
+}

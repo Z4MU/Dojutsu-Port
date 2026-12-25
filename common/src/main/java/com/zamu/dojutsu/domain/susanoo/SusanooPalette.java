@@ -4,28 +4,59 @@ package com.zamu.dojutsu.domain.susanoo;
  * Color del Susanoo de cada personaje (DJT-356). Dominio puro: colores {@code 0xRRGGBB} por id de ojo.
  *
  * <p>El datapack ya lo cambiaba por personaje ({@code effects.mcfunction}), pero con otros tonos; estos son los de la
- * obra. Fugaku y Shin no salen con Susanoo en ella: los suyos son nuestros.
+ * obra. Fugaku y Shin no salen con Susanoo en ella: los suyos son nuestros. No cambian con la etapa: el usuario quiso que los
+ * guardianes sigan del color de sus costillas (DJT-529).
  */
 public final class SusanooPalette {
 
-    private static final int ITACHI_RED = 0xD8261C;
-    private static final int ITACHI_ORANGE = 0xF26A1B;
-    private static final int SASUKE = 0x7A3FD1;
-
-    private static final int HUMANOID = 4;
-    private static final int PERFECT = 6;
+    /** El rojo anaranjado del manto de su armadura: asi todas sus etapas van del mismo tono (DJT-531 y DJT-532). */
+    private static final int ITACHI = 0xFF5A1E;
+    /** El lila de su modelo, con el borde y las llamas de el (DJT-533). */
+    private static final int SASUKE = 0xC894FF;
+    private static final int SASUKE_RIM = 0x2E1656;
+    private static final int SASUKE_FLAMES = 0x9A5CEB;
 
     private SusanooPalette() {
     }
 
     /**
+     * El color del borde (DJT-524): claro en Itachi, Madara, Shisui y Obito; oscuro en los demas, como en la obra.
+     */
+    public static int rim(String eyeId) {
+        int rgb = rgb(eyeId);
+        return switch (eyeId) {
+            case "mangekyo_itachi", "mangekyo_madara", "mangekyo_shisui", "mangekyo_obito" -> mix(rgb, 0xFFFFFF, 0.55F);
+            default -> rgb == SASUKE ? SASUKE_RIM : mix(rgb, 0x000000, 0.62F);
+        };
+    }
+
+    /** Si sus huesos van con el color mas lleno, para no desentonar con los modelos macizos de las etapas siguientes (DJT-532). */
+    public static boolean isVivid(int rgb) {
+        return rgb == ITACHI || rgb == SASUKE;
+    }
+
+    /** El de las llamas de la espalda, a partir del de los huesos. */
+    public static int flames(int rgb) {
+        return rgb == SASUKE ? SASUKE_FLAMES : mix(rgb, 0xFFFFFF, 0.25F);
+    }
+
+    /** De un color a otro, por canales: 0 es el primero y 1 el segundo. */
+    public static int mix(int from, int to, float part) {
+        int mixed = 0;
+        for (int shift = 0; shift <= 16; shift += 8) {
+            int a = from >> shift & 0xFF;
+            mixed |= Math.round(a + ((to >> shift & 0xFF) - a) * part) << shift;
+        }
+        return mixed;
+    }
+
+    /**
      * @param eyeId ojo del que sale el Susanoo. El Rinne Sharingan no es de nadie: se pasa el Mangekyo que desperto
      *              su dueno, como el datapack ({@code get_id}); si no consta, cae en el de Sasuke
-     * @param stage etapa que se ve (1..6): el de Itachi es rojo, menos el humanoide y el completo, que son naranjas
      */
-    public static int rgb(String eyeId, int stage) {
+    public static int rgb(String eyeId) {
         return switch (eyeId) {
-            case "mangekyo_itachi" -> stage == HUMANOID || stage >= PERFECT ? ITACHI_ORANGE : ITACHI_RED;
+            case "mangekyo_itachi" -> ITACHI;
             case "mangekyo_madara" -> 0x2E5BFF;
             case "mangekyo_indra" -> 0xC45BD6;
             case "mangekyo_shisui" -> 0x3FC468;

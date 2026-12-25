@@ -10,7 +10,11 @@
     "amenotejikara",
     "chibaku_tensei",
     "preta_path",
-    "asura_path"
+    "asura_path",
+    "animal_path",
+    "human_path",
+    "naraka_path",
+    "black_receiver"
   ],
   "passiveCost": {
     "rules": [

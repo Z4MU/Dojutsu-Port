@@ -12,7 +12,7 @@ import numpy as np
 import hornear
 import montar
 
-LENGTH = 1.3                            # bloques, de la tobera a la punta
+LENGTH = 1.95                           # bloques, de la tobera a la punta
 # z desde, z hasta, ancho, color
 STEPS = [(-4, -1, 5.0, "tobera"), (-1, 10, 8.0, "atras"), (10, 12, 9.0, "banda"), (12, 23, 8.0, "delante"),
          (23, 25.5, 7.0, "delante"), (25.5, 27, 5.0, "delante"), (27, 28, 2.6, "delante")]
@@ -51,12 +51,12 @@ def colour(p, n, box):
     if kind == "llama":
         along = np.clip((STEPS[0][0] + 1 - p[:, 2]) / (box["tail"] + 1), 0, 1)
         waves = 0.75 + 0.25 * np.sin(p[:, 2] * 1.7 + box["frame"] * 2.1 + np.sign(d[:, 0] + d[:, 1]) * 0.9)
-        width = 4.6 * (1 - along) ** 0.7 * waves
+        width = 3.0 * (1 - along) ** 0.7 * waves
         heat = 1 - r / np.maximum(width, 0.01)
         return np.concatenate([hornear.ramp(FIRE, np.clip(heat * 1.2 * (1 - 0.5 * along), 0, 1)), np.where(heat > 0, 255, 0)[:, None]], 1)
     if kind == "estrella":
         angle = np.arctan2(d[:, 1], d[:, 0]) + box["frame"] * 0.35
-        reach = 3.2 + 3.6 * np.abs(np.cos(angle * 3.5)) ** 5
+        reach = 2.0 + 1.5 * np.abs(np.cos(angle * 3.5)) ** 5      # mas estrecha que el cuerpo: por detras se ve el misil (DJT-522)
         heat = 1 - r / reach
         return np.concatenate([hornear.ramp(FIRE, np.clip(heat * 1.5, 0, 1)), np.where(heat > 0, 255, 0)[:, None]], 1)
     low, mid, high = COLOURS[kind]

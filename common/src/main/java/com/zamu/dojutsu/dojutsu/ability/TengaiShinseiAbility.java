@@ -68,6 +68,7 @@ public final class TengaiShinseiAbility implements EyeAbility {
         NinjaProjectile meteor = NinjaProjectile.create(level, caster)
                 .withDisplayItem(EyeModels.of("tengai_shinsei"))
                 .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1)) // baja quieto, sin latir
+                .withDeflectable(false) // siete bloques de roca cayendo no se apartan
                 .withGravity(0.05)
                 .withLifetime(PROJECTILE_LIFETIME)
                 .withFlightTick(TengaiShinseiAbility::drawDust)

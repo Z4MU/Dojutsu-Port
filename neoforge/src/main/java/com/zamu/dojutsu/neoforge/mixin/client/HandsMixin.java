@@ -25,7 +25,7 @@ public abstract class HandsMixin {
 
     @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
     private void dojutsu$use(CallbackInfo info) {
-        if (TrappedInput.isTrapped()) {
+        if (TrappedInput.cannotUse()) {
             info.cancel();
         }
     }

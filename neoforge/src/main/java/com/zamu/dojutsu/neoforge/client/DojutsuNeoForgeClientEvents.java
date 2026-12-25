@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.neoforge.client;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.client.particle.CopiedSignParticle;
 import com.zamu.dojutsu.client.render.AttachedVisualLayer;
@@ -8,9 +9,12 @@ import com.zamu.dojutsu.client.render.IceGolemRenderer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
 import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
+import com.zamu.dojutsu.client.render.SusanooMeshes;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.registry.ModParticles;
+import java.io.IOException;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
@@ -19,8 +23,12 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Eventos de cliente de NeoForge. Anotada con {@code value = Dist.CLIENT}, por lo que
@@ -33,6 +41,15 @@ public final class DojutsuNeoForgeClientEvents {
     }
 
     @SubscribeEvent
+    static void onClientSetup(FMLClientSetupEvent event) {
+        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent stage) -> { // no es del bus del mod: aqui no vale la anotacion
+            if (stage.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+                SusanooMeshes.drawAll(); // DJT-527
+            }
+        });
+    }
+
+    @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // Toda entidad registrada necesita un renderer (regla 5).
         // El proyectil ninja se dibuja como item lanzado (su display item, sin assets propios).
@@ -41,6 +58,7 @@ public final class DojutsuNeoForgeClientEvents {
         // Ancla y marcador son invisibles (logica de servidor).
         event.registerEntityRenderer(ModEntities.ABILITY_ANCHOR.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.MARKER.get(), NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROCK_BALL.get(), NoopRenderer::new); // su dibujo es un JUTSU_VISUAL (DJT-508)
         // La bestia toma prestada la malla del ravager vanilla; modelos propios en F10 (F7/DJT-160).
         event.registerEntityRenderer(ModEntities.TAILED_BEAST.get(), TailedBeastRenderer::new);
         // El shinobi toma prestado el humanoide del zombi; skins por aldea en F10 (F8/DJT-185).
@@ -49,6 +67,12 @@ public final class DojutsuNeoForgeClientEvents {
         event.registerEntityRenderer(ModEntities.ICE_GOLEM.get(), IceGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
         event.registerEntityRenderer(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), SusanooMeshes.SHADER, DefaultVertexFormat.BLOCK),
+                SusanooMeshes::setShader); // DJT-527
     }
 
     @SubscribeEvent

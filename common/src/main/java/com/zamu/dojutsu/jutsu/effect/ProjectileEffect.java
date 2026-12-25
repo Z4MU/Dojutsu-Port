@@ -2,6 +2,7 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.entity.RockBallEntity;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.entity.ProjectileGrowth;
 import com.zamu.dojutsu.entity.ProjectileSpin;
@@ -163,6 +164,7 @@ public final class ProjectileEffect implements JutsuEffect {
             }
         };
         NinjaProjectile projectile = NinjaProjectile.create(level, caster)
+                .withAbsorbable(jutsu.absorbable())
                 .withGravity(params.gravity())
                 .withLifetime(lifetime)
                 .withDisplayItem(params.displayModel3d()
@@ -190,13 +192,13 @@ public final class ProjectileEffect implements JutsuEffect {
                     }
                 })
                 .withFlightTick(p -> {
-                    flightAura(level, caster, p, params);
+                    flightAura(level, p.shooter(caster), p, params);
                     blocks.ifPresent(trail -> trail.follow(p));
                     params.drag().ifPresent(drag -> drag.tick(level, caster, p));
                     if (params.freezeWater()) {
                         freezeBelow(level, BlockPos.containing(p.getBoundingBox().getCenter()).below());
                     }
-                    List<LivingEntity> hurt = hurtAround(level, caster, p, params);
+                    List<LivingEntity> hurt = hurtAround(level, p.shooter(caster), p, params);
                     if (!hurt.isEmpty() && params.damageOnce()) {
                         end.run();
                         Vec3 at = openingSpot(level, p, hurt);
@@ -210,7 +212,7 @@ public final class ProjectileEffect implements JutsuEffect {
                     end.run();
                     if (params.damage() > 0
                             && hit instanceof net.minecraft.world.phys.EntityHitResult entityHit) {
-                        entityHit.getEntity().hurt(level.damageSources().indirectMagic(p, caster), params.damage());
+                        entityHit.getEntity().hurt(level.damageSources().indirectMagic(p, p.shooter(caster)), params.damage());
                     }
                     if (hit instanceof BlockHitResult blockHit
                             && level.getFluidState(blockHit.getBlockPos()).is(FluidTags.WATER)) {
@@ -283,6 +285,12 @@ public final class ProjectileEffect implements JutsuEffect {
             if (target.isAlive() && params.instakill()
                     .filter(tag -> target.getType().is(TagKey.create(Registries.ENTITY_TYPE, tag))).isPresent()) {
                 target.kill();
+            }
+        }
+        for (RockBallEntity ball : level.getEntitiesOfClass(RockBallEntity.class, AABB.ofSize(center, radius * 2.0D, radius * 2.0D, radius * 2.0D))) {
+            if (ball.invulnerableTime == 0) { // a Chibaku Tensei se le puede romper la bola desde fuera (DJT-508)
+                ball.invulnerableTime = 10;
+                ball.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage());
             }
         }
         return targets;
