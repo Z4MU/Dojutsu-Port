@@ -22,10 +22,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>{@code "cells"} en una {@code structure}: {@code shape} (ver {@link CellShape#byName}) · {@code plate} (bloque de las placas;
  * sin el, todo es del {@code block} de la tecnica) · {@code riseTicks} (def. 12, lo que tarda en estar entera) ·
  * {@code targetRange} (DJT-402, sale bajo el ser vivo mas cercano a esos bloques y lo deja dentro; sin nadie no se lanza. Def. 0,
- * donde esta quien lanza) · {@code model} (DJT-407, un modelo que sube primero: los bloques salen todos juntos en
+ * donde esta quien lanza) · {@code aimed} (DJT-412, bajo aquel a quien se mira y no bajo el mas cercano; def. false) ·
+ * {@code model} (DJT-407, un modelo que sube primero: los bloques salen todos juntos en
  * {@code riseTicks}, al romperse el; ver {@link CellModel}).
  */
-record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, double targetRange, Optional<CellModel> model) {
+record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, double targetRange, boolean aimed,
+        Optional<CellModel> model) {
 
     /** A quien este mas lejos no se le trae de vuelta: se ha teletransportado, no lo han empujado. */
     private static final double PULL_BACK = 3.0D;
@@ -41,11 +43,16 @@ record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, dou
         return Optional.of(new CellStructure(CellShape.byName(GsonHelper.getAsString(json, "shape")),
                 Optional.ofNullable(GsonHelper.getAsString(json, "plate", null)),
                 Math.max(1, GsonHelper.getAsInt(json, "riseTicks", 12)),
-                GsonHelper.getAsDouble(json, "targetRange", 0.0D), CellModel.parse(json)));
+                GsonHelper.getAsDouble(json, "targetRange", 0.0D),
+                GsonHelper.getAsBoolean(json, "aimed", false), CellModel.parse(json)));
     }
 
     boolean needsTarget() {
         return targetRange > 0.0D;
+    }
+
+    Optional<LivingEntity> target(ServerLevel level, LivingEntity caster) {
+        return aimed ? AimedTarget.of(level, caster, targetRange) : NearestTarget.of(level, caster, targetRange);
     }
 
     /** Bajo la victima, sujetandola mientras sube. */

@@ -9058,6 +9058,22 @@ se mira antes. `frozen_waste` sigue sin absorberse: son picos que salen del suel
 
 Escenas en `djt411_dos`, con dos jugadores, vistas en los dos loaders.
 
+## 2026-12-25 · DJT-412 — Los jutsus de hielo se apuntan
+
+Desvio del datapack pedido por el usuario: "los que son disparados no dependen de la punteria del usuario simplemente le dan al mob mas cercano". Los
+disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cinco bloques.
+
+- **`"touch"` (`TouchShape`)**, en vez de `damageRadius`: `blizzard` y `frozen_waste` hieren solo a quien toca lo que se ve, mas 0,3 bloques. No cuenta
+  quien esta detras o justo al lado de quien lanza, ni a traves de un muro. Blizzard, al abrirse, hiere a 2,4 bloques de donde golpea, que es lo que
+  mide abierta; tambien si se abre contra una pared o al final del vuelo.
+- **`"aimed": true` en `cells` (`AimedTarget`)**: `ice_spear` sale bajo aquel a quien se mira, a 10 bloques y sin muros por medio. Sin nadie a la vista no
+  se lanza ni gasta chakra.
+- No cambian dano por golpe, coste, espera ni recorrido. **Se nota:** quien estaba hasta cinco bloques mas alla del recorrido ya no recibe nada, y Frozen
+  Waste solo da dos golpes a quien esta cerca de quien lanza; al final del camino da uno.
+- Siguen como en el datapack `rock_gun`, `rising_water_slicer`, `water_severing_wave`, `wind_torpedo` y `kirin`: lo decide el usuario.
+
+Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
+
 ## 2026-12-24 · DJT-501 — La burbuja comun de Shinra Tensei y Preta
 
 - Un solo modelo (`gravity_shell`, con su `.bbmodel`) para las tres. Es una esfera de cubos; `ShellBuffers` lleva las esquinas a la esfera de verdad,

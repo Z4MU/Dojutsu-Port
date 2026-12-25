@@ -51,7 +51,7 @@ class JutsuEffectParamsTest {
         assertEquals(0.36D, p.speed());
         assertEquals(30, p.lifetimeTicks());
         assertEquals(12.0F, p.damage());
-        assertEquals(5.0D, p.damageRadius());
+        assertEquals(new TouchShape(1.3D, 1.3D, 2.1D, 0.0D, 0.3D, 2.4D, false, false), p.touch().orElseThrow());
         assertTrue(p.damageOnce());
         assertTrue(p.releaseCaster());
         assertTrue(p.stopInWater());
@@ -70,7 +70,7 @@ class JutsuEffectParamsTest {
         assertTrue(p.followGround());
         assertEquals(4.32D, p.speed() * (p.lifetimeTicks() - 1), 1.0E-6D);
         assertEquals(12.0F, p.damage());
-        assertEquals(5.0D, p.damageRadius());
+        assertEquals(new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, false), p.touch().orElseThrow());
         assertFalse(p.damageOnce());
         assertTrue(p.stopInWater());
         assertEquals("minecraft:packed_ice", p.trailBlock().orElseThrow());
@@ -94,6 +94,7 @@ class JutsuEffectParamsTest {
         for (String id : List.of("wind/wind_torpedo", "wind/drilling_air_bullet", "water/water_severing_wave",
                 "water/rising_water_slicer", "earth/rock_gun")) {
             ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams(id));
+            assertTrue(p.touch().isEmpty(), id); // siguen hiriendo alrededor, como el datapack
             assertFalse(p.damageOnce(), id);
             assertFalse(p.freezeWater(), id);
             assertFalse(p.releaseCaster(), id);

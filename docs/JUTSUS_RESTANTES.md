@@ -444,5 +444,7 @@ Los cinco están hechos y vistos en los dos loaders. Falta que el usuario los pr
 - **Frozen Waste (DJT-409):** los picos, en Blockbench. **Ice Golem (DJT-410):** cuerpo propio con púas; levanta el brazo al tirar.
 - **Desvío del datapack, aprobado por el usuario (DJT-411):** Preta absorbe `blizzard` (+100 de chakra) y la ráfaga desaparece entera. En el datapack no la
   absorbe. `frozen_waste` sigue sin absorberse.
+- **Desvío del datapack, pedido por el usuario (DJT-412):** los tres se apuntan. Blizzard y Frozen Waste hieren solo a quien tocan; Ice Spear sale bajo
+  aquel a quien se mira. En el datapack herían a todo lo que hubiera a 5 bloques, y el pincho iba al más cercano.
 - **Decidido por el usuario:** Blizzard brilla de noche, como los demás proyectiles. Ice Spear toma la luz del sitio.
 - **`arte-ojos` unida (1ccced9):** el daño de los proyectiles es de `shooter()`.

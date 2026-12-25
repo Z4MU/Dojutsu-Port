@@ -111,7 +111,7 @@ class CellShapeTest {
         StructureEffect.Params read = read("ice_rock_dome");
         assertEquals("minecraft:packed_ice", read.block());
         assertEquals(0, read.forward());
-        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D, Optional.empty()), read.cells().orElseThrow());
+        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D, false, Optional.empty()), read.cells().orElseThrow());
         assertFalse(read.cells().orElseThrow().needsTarget());
     }
 
@@ -119,7 +119,7 @@ class CellShapeTest {
     void elPinchoSeLeeDelJson() throws IOException {
         StructureEffect.Params read = read("ice_spear");
         assertEquals("minecraft:packed_ice", read.block());
-        assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 6, 10.0D,
+        assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 6, 10.0D, true,
                 Optional.of(new CellModel(2.4F, 11.5F, List.of(2, 4, 6, 7), 3))), read.cells().orElseThrow());
         assertTrue(read.cells().orElseThrow().needsTarget());
     }

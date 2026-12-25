@@ -1,0 +1,571 @@
+{
+ "libres": [
+  "ice/blizzard",
+  "ice/frozen_waste"
+ ],
+ "datapack": {
+  "jutsu/ice/ice_spear.json": {
+   "id": "ice_spear",
+   "chakraCost": 100,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 120
+    },
+    {
+     "nature": "wind",
+     "amount": 120
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "minecraft:packed_ice",
+    "cells": {
+     "shape": "spear",
+     "riseTicks": 6,
+     "targetRange": 10.0,
+     "aimed": true,
+     "model": {
+      "scale": 2.4,
+      "yaw": 11.5,
+      "heights": [
+       2,
+       4,
+       6,
+       7
+      ],
+      "breakFrames": 3
+     }
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "blizzard_dos",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "blizzard_primera",
+   "vista": "primera",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "blizzard_animales",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 1.5 200 0.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.6 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "blizzard_pegado",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 2.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.6 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "blizzard_abre",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 2.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"n\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 4.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=n] unless entity @e[tag=n,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 data get entity @e[tag=n,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "blizzard_muro",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 7.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 6 4 204 6 stone_bricks",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "blizzard_lejos",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 11.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast blizzard",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "frozen_dos",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 4.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 2.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "frozen_primera",
+   "vista": "primera",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 4.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 2.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "frozen_pegado",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 2.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.6 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 2.0 200 0.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "frozen_diagonal",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 45 0",
+    "dojutsuchakra full",
+    "summon husk -2.3 200 3.3 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "frozen_escalon",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 201 4.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 3 4 200 9 stone",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@44 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@44 data get entity @e[tag=m,limit=1] Health",
+    "@44 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "lanza_dos",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast ice_spear",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 ESTADO despues",
+    "@40 execute if block 0 200 8 packed_ice",
+    "@40 execute unless block 3 200 3 packed_ice"
+   ]
+  },
+  {
+   "nombre": "lanza_primera",
+   "vista": "primera",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 8.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast ice_spear",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 ESTADO despues",
+    "@40 execute if block 0 200 8 packed_ice",
+    "@40 execute unless block 3 200 3 packed_ice"
+   ]
+  },
+  {
+   "nombre": "lanza_nadie",
+   "vista": "primera",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 3.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast ice_spear",
+    "@44 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@44 ESTADO despues",
+    "@40 execute unless block 3 200 3 packed_ice"
+   ]
+  },
+  {
+   "nombre": "lanza_muro",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 7.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 4 4 204 4 stone_bricks",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast ice_spear",
+    "@44 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@44 ESTADO despues",
+    "@40 execute unless block 0 200 7 packed_ice"
+   ]
+  },
+  {
+   "nombre": "lanza_lejos",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    14,
+    22,
+    30,
+    47
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 12.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast ice_spear",
+    "@44 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@44 ESTADO despues",
+    "@40 execute unless block 0 200 12 packed_ice"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s"
+   ]
+  }
+ ]
+}

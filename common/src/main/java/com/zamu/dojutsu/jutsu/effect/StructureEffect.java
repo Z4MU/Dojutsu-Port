@@ -44,7 +44,7 @@ public final class StructureEffect implements JutsuEffect {
     @Override
     public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         return Params.parse(jutsu.effectParams().getAsJsonObject()).cells().filter(CellStructure::needsTarget)
-                .map(cells -> NearestTarget.of(level, caster, cells.targetRange()).isPresent()).orElse(true);
+                .map(cells -> cells.target(level, caster).isPresent()).orElse(true);
     }
 
     @Override
@@ -66,8 +66,7 @@ public final class StructureEffect implements JutsuEffect {
         if (params.cells().isPresent()) {
             CellStructure cells = params.cells().get();
             if (cells.needsTarget()) {
-                NearestTarget.of(level, caster, cells.targetRange())
-                        .ifPresent(victim -> cells.raiseUnder(level, jutsu.id(), victim, block));
+                cells.target(level, caster).ifPresent(victim -> cells.raiseUnder(level, jutsu.id(), victim, block));
             } else {
                 cells.raise(level, jutsu.id(), CellStructure.feetOf(caster).relative(facing, params.forward()), block, null);
             }
