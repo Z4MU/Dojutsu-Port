@@ -7,7 +7,6 @@ import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -73,7 +72,7 @@ record ChibakuAim(List<LivingEntity> captives, List<LivingEntity> giants, Vec3 c
         if (!target.isAlive() || target.isSpectator() || target instanceof net.minecraft.world.entity.decoration.ArmorStand || ChibakuPrison.holds(target)) {
             return false;
         }
-        return !(target instanceof Player player) || !player.getAbilities().invulnerable && caster.canHarmPlayer(player);
+        return EyeAbilityEffects.canHurt(caster, target);
     }
 
     private static Vec3 middle(LivingEntity target) {

@@ -32,6 +32,15 @@ class ShortBatchAbilitiesTest {
     }
 
     @Test
+    void elCaminoHumanoCuestaYEsperaLoDelDatapack() {
+        HumanPathAbility human = new HumanPathAbility();
+        assertEquals(1500, human.chakraCost());
+        assertEquals(1200, human.cooldownTicks());
+        assertEquals(50, human.sharedCooldownTicks("rinnegan"));
+        assertEquals(192, 6 << HumanPathAbility.HARM_LEVEL);
+    }
+
+    @Test
     void elAbanicoSeAbreAlosDosLadosYElDelMedioVaRecto() {
         Vec3 look = new Vec3(0.0D, 0.0D, 1.0D); // guinada 0: al sur
         double width = 0.0D;
