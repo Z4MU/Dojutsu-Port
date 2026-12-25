@@ -56,6 +56,11 @@ record ChibakuAim(List<LivingEntity> captives, List<LivingEntity> giants, Vec3 c
         return new ChibakuAim(captives, giants, captives.isEmpty() ? null : room(level, captives.getFirst()));
     }
 
+    /** Solo a ese jugador, para probarlo sin otro ({@link VictimTrial}). */
+    static ChibakuAim at(ServerPlayer victim) {
+        return new ChibakuAim(List.of(victim), List.of(), room(victim.serverLevel(), victim));
+    }
+
     boolean hasTarget() {
         return !captives.isEmpty() || !giants.isEmpty();
     }
