@@ -191,7 +191,8 @@ public final class JutsuModelData {
             Map.entry("preta_neck", 911),
             Map.entry("chibaku_core", 912),
             Map.entry("chibaku_ball", 913),
-            Map.entry("chibaku_rocks", 914));
+            Map.entry("chibaku_rocks", 914),
+            Map.entry("black_receiver", 915));
 
     private JutsuModelData() {
     }

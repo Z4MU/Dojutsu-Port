@@ -15,6 +15,15 @@ class ShortBatchAbilitiesTest {
     }
 
     @Test
+    void elReceptorCuestaYEsperaLoDelDatapack() {
+        BlackReceiverAbility rod = new BlackReceiverAbility();
+        assertEquals(90, rod.chakraCost());
+        assertEquals(0, rod.strainCost());
+        assertEquals(90, rod.cooldownTicks());
+        assertEquals(20, rod.sharedCooldownTicks("rinnegan"));
+    }
+
+    @Test
     void elAbanicoSeAbreAlosDosLadosYElDelMedioVaRecto() {
         Vec3 look = new Vec3(0.0D, 0.0D, 1.0D); // guinada 0: al sur
         double width = 0.0D;

@@ -6,6 +6,8 @@ import java.util.Optional;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.phys.AABB;
@@ -80,6 +82,14 @@ final class EyeAbilityEffects {
         Vec3 flat = new Vec3(to.x - from.x, 0, to.z - from.z);
         Vec3 dir = flat.lengthSqr() < 1.0e-4 ? new Vec3(0, 0, 0) : flat.normalize();
         return new Vec3(dir.x * horizontal, vertical, dir.z * horizontal);
+    }
+
+    /**
+     * El {@code instant_damage} del datapack (6, y el doble por cada nivel), a nombre de quien lanza. A los no-muertos los cura,
+     * como alli.
+     */
+    static void harm(Entity direct, ServerPlayer owner, LivingEntity target, int amplifier) {
+        MobEffects.HARM.value().applyInstantenousEffect(direct, owner, target, amplifier, 1.0D);
     }
 
     /** Daño mágico indirecto atribuido al dueno (mismo patron que las familias de efecto de jutsu). */

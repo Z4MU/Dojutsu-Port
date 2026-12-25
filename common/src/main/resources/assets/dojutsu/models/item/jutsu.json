@@ -174,6 +174,7 @@
     { "predicate": { "custom_model_data": 3912 }, "model": "dojutsu:item/jutsu_3d/chibaku_core" },
     { "predicate": { "custom_model_data": 3913 }, "model": "dojutsu:item/jutsu_3d/chibaku_ball" },
     { "predicate": { "custom_model_data": 3914 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks" },
+    { "predicate": { "custom_model_data": 3915 }, "model": "dojutsu:item/jutsu_3d/black_receiver" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
