@@ -667,6 +667,97 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
 - **Ticket:** DJT-351 ✅
 
+#### Propuesta de la tanda 8 (2026-12-24, sin aprobar)
+
+Sin código ni modelos. Bocetos en la carpeta de notas, `propuesta_tanda8`: desde fuera, desde quien lanza y desde la víctima. Las cifras del datapack salen de leer sus funciones, no de jugarlo.
+
+**Qué hay hoy**
+
+| | Datapack | Mod |
+|---|---|---|
+| Chakra | 600, solo si acierta | 600, **también sin nadie cerca** |
+| Espera | 30 s, más 3 s común | igual |
+| Apuntar | donde miras, unos 65 bloques; coge a todos los que estén a 5 de ese punto | no se apunta: 7 bloques alrededor de ti |
+| Encierro | al instante, en una bola de 7×7×7 (170 bloques) a 20 de altura | no hay |
+| Duración | 5 s | flota 3 s |
+| Daño | 12 al romperse, unos 17 de la caída y quizá unos 10 por asfixia | 12 al empezar, más la caída |
+
+**Fallos del mod:** cobra sin objetivo; **cura** a los no-muertos en vez de dañarlos; no encierra a nadie.
+
+**Fallos del datapack, para no copiarlos:**
+1. La bola se escribe en el mundo y al acabar deja vacío todo ese cubo: borra lo que hubiera a 20 bloques de altura, también una casa o un cofre.
+2. Cada víctima tiene su bola. Si están juntas se pisan, y al acabar una borra parte de la otra.
+3. Cuando acaba una bola, reciben el daño **todos** los encerrados del servidor, también los de otra.
+4. La víctima queda metida en un bloque macizo, así que parece que se asfixia. Con la caída suma unos 39 de daño: muerte segura sin armadura.
+5. No hay salida: la devuelve al centro en cada tick.
+6. Quien se desconecta dentro se libra, pero vuelve con la marca puesta y puede recibir el daño de otra bola.
+
+**Cómo es en la obra** (ficha 3.56 y respuesta del investigador)
+- Se juntan las manos, nace una bolita negra con halo blanco, más pequeña que un puño, y se suelta con un brazo en alto.
+- El suelo se cuartea y se arranca en bloques grandes. La víctima todavía se mueve y ataca mientras sube.
+- La esfera se cierra de golpe, con mucho polvo. Queda quieta en el cielo, con juntas oscuras y un halo amarillo por detrás. Caen piedras por debajo.
+- No acaba sola: solo consta que saliera el zorro de seis colas, rompiéndola por partes desde dentro. Las grietas rojas son del zorro, no de la técnica.
+
+**Cómo quedaría**
+
+| Fase | Cuándo | Qué pasa |
+|---|---|---|
+| 1. Núcleo | 0 a 0,5 s | Manos juntas y luego brazo en alto. La bolita sube a 20 bloques sobre la víctima |
+| 2. Atracción | 0,5 a 2,5 s | Un solo destello corto en la bolita, nunca en la pantalla. Grietas en el suelo; suben rocas y la víctima, que aún puede actuar |
+| 3. Encierro | 2,5 a 7,5 s | Las últimas losas se cierran con un golpe de polvo. La víctima está dentro los 5 s del datapack |
+| 4. Final | 7,5 a 8,5 s | Grietas claras medio segundo y revienta por partes. Daño y caída |
+
+- **Quien lanza** se puede mover todo el rato, como en el datapack. El sonido sigue siendo el actual.
+- **La víctima** ve subir la bolita, luego el suelo alejarse, y dentro, roca oscura con unas rendijas. Las rendijas son un añadido: en la obra no se ven, pero a oscuras del todo parecería un fallo.
+- **Techo:** si no hay 20 bloques libres, la bola se queda más baja. Con menos de 8 no se lanza y no cobra.
+
+**Terreno** (recomendado: que solo lo parezca)
+- Las rocas, las grietas y la bola son dibujo. No se quita ni se pone ningún bloque, así que no hay nada que recuperar, y cofres, minerales, agua y `mobGriefing` no intervienen.
+- Nadie puede quedar enterrado ni caer a un hoyo. La víctima baja por donde subió. Si debajo hay un precipicio, se la devuelve al sitio donde fue cogida.
+
+**Escapar**
+- **Mientras sube (2 s):** puede usar sus técnicas. Shinra Tensei, Kamui o Amenotejikara la sueltan.
+- **Dentro:** no puede usar objetos ni técnicas, pero sí golpear la roca. A los 12 golpes se abre. Un aliado puede romperla desde fuera con 60 de daño.
+- Si se rompe antes de tiempo, no hay daño de la técnica y cae despacio.
+
+**Casos especiales**
+
+| Caso | Qué pasa |
+|---|---|
+| Varios a la vez | Una sola bola para todos, hasta 6. Cada uno cuenta sus golpes, y si uno la abre salen todos |
+| Dos ninjas sobre la misma víctima | La segunda no la coge ni cobra |
+| Muere quien lanza, se desconecta o cambia de dimensión | La bola se abre sin daño y todos caen despacio |
+| Muere la víctima | Sale de la cuenta; si no queda nadie, la bola revienta |
+| La víctima se desconecta | Recibe los 12 al irse y aparece en el suelo, donde fue cogida |
+| La víctima cambia de dimensión | Queda libre |
+| Se cierra el mundo o el servidor | Todos vuelven al suelo antes de guardar. Si se cae de golpe, se hace al volver a entrar |
+| Criaturas muy grandes (Wither, dragón, bestias con cola) | No caben: reciben los 12 y no se las encierra |
+| Creativo y espectador | No les afecta |
+
+**Rendimiento:** cero bloques cambiados. Como mucho 3 dibujos por lanzamiento (núcleo, bola y rocas) y unas 40 partículas por tick a quien esté a menos de 64 bloques. Es código común, igual en los dos loaders. Con bloques de verdad serían 170 por bola, más el hoyo, y guardarlos para devolverlos.
+
+**Modelos, en Blockbench, a la vista y por partes:**
+1. `chibaku_core`: bolita negra con halo blanco. 2 fotogramas.
+2. `chibaku_ball`: 12 a 16 losas angulosas con juntas oscuras, sin relleno. 6 fotogramas: cinco de montaje y uno agrietado.
+3. `chibaku_rocks`: rocas sueltas, para la subida y para el final. 3 formas.
+
+Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada de ProfTechnic.
+
+**Decisiones para el usuario**
+1. **Aspecto** como en los bocetos, con la obra de guía. *Recomiendo sí.*
+2. **Alcance:** apuntar con la mirada hasta 64 bloques y coger a los que estén a 5, como el datapack. *Recomiendo sí.*
+3. **Coste:** 600, y no cobrar si no hay nadie. *Recomiendo sí.*
+4. **Tiempo:** 2,5 s de subida y 5 s encerrado; en el datapack el encierro es inmediato. *Recomiendo sí: se ve la técnica y da ocasión de defenderse.*
+5. **Daño:** 12 al reventar y 6 como mucho por la caída; 18 en total, un jugador sano sobrevive por poco. El datapack mata. *Recomiendo sí.*
+6. **Terreno:** a) solo lo parece; b) hoyo pequeño que se rellena al acabar; c) hoyo para siempre, con las reglas del cráter de Shinra Tensei. *Recomiendo a): el datapack tampoco cava.*
+7. **Escapar:** 12 golpes desde dentro, 60 de daño desde fuera, o que caiga quien lanzó. El datapack no deja. *Recomiendo sí.*
+8. **Dentro no se usan objetos ni técnicas**, solo golpear la roca. *Recomiendo sí.*
+9. **Varios en la misma bola**, hasta 6. *Recomiendo sí.*
+10. **Criaturas enormes:** daño sin encierro. *Recomiendo sí.*
+11. **Versión de los Seis Caminos** (F5: 900 de chakra, bola de 13 a 40 de altura, 24 de daño): va con el modo sabio, que está sin portar para esto. *Recomiendo dejarla para después; valdrán los mismos modelos.*
+
+**Reparto, si se aprueba:** modelos; subida y encierro; escape y casos especiales; daño y final. Un ticket cada uno, desde DJT-506.
+
 ### R5 · Camino Preta (`preta_path`)
 
 - **Ficheros:** `PretaPathAbility` · `rinnegan/six_paths/preta/`
@@ -964,3 +1055,5 @@ su color (tanda 1). El investigador coincide en este orden; solo no incluía la 
 | 2026-12-24 | Usuario, transmitido por el hub | S1, M3, M8, M9, RS1 | «ya los probé, sí a todo». Probado en partida, en NeoForge, sobre `e43347f`: se aplicó los cinco efectos como víctima. **No consta** que lanzara el Genjutsu ni Amenominaka. Cierra DJT-388 a DJT-399. Encontró que Beams of Light le hacía saltar cientos de bloques: DJT-500 |
 | 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «si apruebo todo» a los nueve puntos de la tanda 7, con la recomendación en cada uno. Abre DJT-501 a DJT-505. Los desvíos del datapack están en las fichas R1 y R5 |
 | 2026-12-24 | Usuario, transmitido por el hub | R1, R5 | «sí, haz el cambio del borde, ya se hace el cráter» y después «sí a todo, empieza la propuesta de Chibaku Tensei». Confirma el cráter en partida y aprueba la tanda 7. Cierra DJT-501 a DJT-505. **No consta** qué probó de la versión normal, de Preta ni de los sonidos |
+| 2026-12-24 | Investigador | R4 | Respuesta para la tanda 8: la esfera no acaba sola, la rompe la víctima desde dentro; mientras sube aún pelea; el terreno se arranca en bloques grandes; halo amarillo por detrás. Sin decisión del usuario |
+| 2026-12-24 | Chat de los ojos | R4 | Propuesta de la tanda 8 en la ficha R4, con once decisiones. **Pendiente** del usuario |
