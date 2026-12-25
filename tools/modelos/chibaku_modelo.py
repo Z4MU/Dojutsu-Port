@@ -60,6 +60,8 @@ def assemble(name, els, image, scale, texture=None):
         bb.js("Texture.all[0].name='%s'; 1" % texture)
     for group in dict.fromkeys(e["g"] for e in els):
         part(group, [e for e in els if e["g"] == group])
+    there = bb.js("Cube.all.length")
+    assert there == len(els), "%s: en Blockbench hay %s piezas de %d; vuelve a montarlo" % (name, there, len(els))   # una vez se perdieron grupos
     bb.call("set_display_transform", {"slot": "ground", "scale": [scale] * 3})
     montar.export(name)
     print(name, len(els), "piezas")

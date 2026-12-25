@@ -4,6 +4,9 @@ import com.zamu.dojutsu.dojutsu.EyeFx;
 import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.entity.NinjaProjectile;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,10 +14,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Asura Path (Rinnegan): dispara un <b>misil</b> desde el brazo mecanizado. Es la habilidad de <b>proyectil</b>
+ * Asura Path (Rinnegan): dispara <b>cinco misiles</b> en abanico desde el brazo mecanizado. Es la habilidad de <b>proyectil</b>
  * del catálogo (frente al empuje/atracción/anclas/genjutsu): lanza un {@link NinjaProjectile} real que explota y
  * daña al impactar. Clona la plantilla de {@link AmaterasuAbility}. {@code [S05]},
  * {@code rinnegan/six_paths/asura}.
@@ -29,7 +33,12 @@ public final class AsuraPathAbility implements EyeAbility {
     private static final int STRAIN_COST = 0; // el Rinnegan no añade eye_strain
     private static final int PROJECTILE_LIFETIME = 40;
     private static final float PROJECTILE_SPEED = 2.2f;
-    private static final float IMPACT_DAMAGE = 8.0f;
+    /** Los misiles de cada disparo, en abanico (DJT-511). El datapack lanza uno; lo decidio el usuario. */
+    static final int MISSILES = 5;
+    /** Grados entre uno y el siguiente: a tres, los cinco dan a la misma persona hasta unos 5 bloques. */
+    static final float FAN_DEGREES = 3.0f;
+    /** Lo que hacen entre todos: lo mismo que hacia el unico misil de antes. */
+    static final float TOTAL_DAMAGE = 8.0f;
     private static final int RESISTANCE_TICKS = 40;
 
     @Override
@@ -57,22 +66,32 @@ public final class AsuraPathAbility implements EyeAbility {
         ServerPlayer caster = context.caster();
         ServerLevel level = context.level();
         caster.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, RESISTANCE_TICKS, 0)); // como el datapack
-        NinjaProjectile missile = NinjaProjectile.create(level, caster)
-                .withDisplayItem(EyeModels.of("asura_path"))
-                .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 3, 1))
-                .withGravity(0.0)
-                .withLifetime(PROJECTILE_LIFETIME)
-                .withFlightTick(AsuraPathAbility::drawSmoke)
-                .withImpactCallback((projectile, hit) -> onImpact(projectile.shooter(caster), projectile, hit));
-        missile.launch(caster.getLookAngle(), PROJECTILE_SPEED);
-        level.addFreshEntity(missile);
+        Set<UUID> struck = new HashSet<>(); // a quien ha dado ya este disparo
+        for (int i = 0; i < MISSILES; i++) {
+            NinjaProjectile missile = NinjaProjectile.create(level, caster)
+                    .withDisplayItem(EyeModels.of("asura_path"))
+                    .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 3, 1))
+                    .withGravity(0.0)
+                    .withLifetime(PROJECTILE_LIFETIME)
+                    .withFlightTick(AsuraPathAbility::drawSmoke)
+                    .withImpactCallback((projectile, hit) -> onImpact(projectile.shooter(caster), projectile, hit, struck));
+            missile.launch(fan(caster.getLookAngle(), caster.getYRot(), i), PROJECTILE_SPEED);
+            level.addFreshEntity(missile);
+        }
         for (int i = 0; i < 10; i++) { // fogonazo en la mano
             EyeFx.show(level, ParticleTypes.FLAME, EyeFx.near(level, EyeFx.hand(caster), 0.15D, 0.15D),
                     caster.getLookAngle().scale(0.1D + level.random.nextDouble() * 0.2D));
         }
     }
 
-    private static void onImpact(ServerPlayer caster, NinjaProjectile projectile, net.minecraft.world.phys.HitResult hit) {
+    /** Hacia donde sale cada uno: abierto hacia los lados de quien mira, tambien si mira al suelo o al cielo. */
+    static Vec3 fan(Vec3 look, float yaw, int missile) {
+        double turn = Math.toRadians((missile - (MISSILES - 1) / 2.0D) * FAN_DEGREES);
+        Vec3 side = new Vec3(-Math.cos(Math.toRadians(yaw)), 0.0D, -Math.sin(Math.toRadians(yaw)));
+        return look.scale(Math.cos(turn)).add(side.scale(Math.sin(turn)));
+    }
+
+    private static void onImpact(ServerPlayer caster, NinjaProjectile projectile, HitResult hit, Set<UUID> struck) {
         if (!(projectile.level() instanceof ServerLevel level)) {
             return;
         }
@@ -80,7 +99,10 @@ public final class AsuraPathAbility implements EyeAbility {
         level.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 1, 0, 0, 0, 0);
         if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target
                 && target != caster) {
-            target.hurt(level.damageSources().indirectMagic(caster, caster), IMPACT_DAMAGE);
+            if (!struck.add(target.getUUID())) {
+                target.invulnerableTime = 0; // llegan juntos: si no, solo contaria el primero
+            }
+            target.hurt(level.damageSources().indirectMagic(caster, caster), TOTAL_DAMAGE / MISSILES);
         }
     }
 

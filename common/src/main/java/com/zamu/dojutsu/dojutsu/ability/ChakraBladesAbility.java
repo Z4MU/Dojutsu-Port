@@ -32,8 +32,10 @@ public final class ChakraBladesAbility implements EyeAbility {
     private static final int STRAIN_COST = 6;
     private static final int COOLDOWN_TICKS = 60; // mangekyo_time 60
 
-    private static final int PROJECTILE_LIFETIME = 40;
-    private static final float PROJECTILE_SPEED = 1.6f;
+    /** Los 50 ticks del original menos los tres que pasa quieta al salir: unos 17 bloques (DJT-510). */
+    static final int PROJECTILE_LIFETIME = 47;
+    /** Doce pasos de 0,03 por tick, en {@code blades/move}. */
+    static final float PROJECTILE_SPEED = 0.36f;
     private static final double CUT_RADIUS = 5.0; // distance 0..5 del run
     private static final int HARM_AMPLIFIER = 0;  // instant_damage amp 0
 
@@ -63,6 +65,8 @@ public final class ChakraBladesAbility implements EyeAbility {
                 .withAnimation(new ProjectileAnimationSpec(0.0F, 0.0F, 0.0F, 0.0F, 1, 1))
                 .withGravity(0.0)
                 .withLifetime(PROJECTILE_LIFETIME)
+                .withThroughEntities(true) // solo la paran los bloques y el agua, como en el original
+                .withStopInWater(true)
                 .withFlightTick(projectile -> cut(projectile.shooter(caster), projectile));
         blades.launch(caster.getLookAngle(), PROJECTILE_SPEED);
         level.addFreshEntity(blades);

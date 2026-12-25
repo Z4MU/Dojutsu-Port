@@ -77,8 +77,9 @@ final class EyeAbilitySfx {
             BY_ABILITY.put(id, new Spec(() -> ModSounds.MANGEKYO_ACTIVATE.get(), SoundSource.PLAYERS, 0.1F,
                     1.0F, NinjaSfx.RANGE_10, true));
         }
-        // Rinnegan: 0.5 en 10 bloques, sin puerta (las cuatro porteadas de los Seis Caminos).
-        for (String id : new String[] {"shinra_tensei", "asura_path", "preta_path", "chibaku_tensei"}) {
+        // Rinnegan: 0.5 en 10 bloques, sin puerta (las de los Seis Caminos).
+        for (String id : new String[] {"shinra_tensei", "asura_path", "preta_path", "chibaku_tensei",
+                "animal_path", "human_path", "naraka_path"}) {
             BY_ABILITY.put(id, new Spec(() -> ModSounds.RINNEGAN_ACTIVATE.get(), SoundSource.PLAYERS, 0.5F,
                     1.0F, NinjaSfx.RANGE_10, false));
         }

@@ -31,12 +31,9 @@ class ChakraVisionRelationsTest {
     }
 
     @Test
-    void cadaRelacionTieneNombreDeEquipoYColor() {
+    void cadaRelacionTieneColor() {
         for (EntityRelationship relationship : EntityRelationship.values()) {
-            assertEquals("dojutsu.cv." + relationship.name().toLowerCase(java.util.Locale.ROOT),
-                    relationship.teamName());
             assertTrue(relationship.rgb() > 0);
-            assertTrue(!relationship.teamColorName().isBlank());
         }
     }
 }

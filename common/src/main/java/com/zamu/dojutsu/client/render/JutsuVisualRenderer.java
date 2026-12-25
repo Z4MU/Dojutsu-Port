@@ -114,6 +114,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         } else {
             poseStack.mulPose(Axis.YP.rotationDegrees(
                     -(visual.facesViewer() ? yawToViewer(visual) : visual.getYRot()) + ProjectileAnimation.rollDegrees(age, anim.spinDegreesPerTick())));
+            poseStack.mulPose(Axis.XP.rotationDegrees(visual.getXRot())); // lo que se clava inclinado (DJT-512)
         }
         poseStack.scale(scale, scale, scale);
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
