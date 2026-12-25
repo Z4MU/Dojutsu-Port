@@ -13,8 +13,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
 /**
- * Ver de noche con el ojo encendido (DJT-517), como en {@code dojutsu/basic_nv}: el Sharingan desde dos tomoe, los Mangekyo, el
- * Rinnegan y el Rinne-Sharingan. Se va al apagar el ojo, y con la fatiga al 98, salvo en el Rinne-Sharingan.
+ * Ver de noche con el ojo encendido (DJT-517 y DJT-520), como en {@code dojutsu/basic_nv} y el {@code main} de cada ojo: el
+ * Sharingan desde dos tomoe, los Mangekyo, el Rinnegan, el Rinne-Sharingan, el Byakugan, el Ketsuryugan y el Tenseigan. Se va al apagar el ojo, y con la fatiga al 98, salvo en el Rinne-Sharingan.
  *
  * <p>Es el efecto de Minecraft, sin icono ni particulas. Si ya se tiene de una pocion, no se toca.
  */
@@ -24,6 +24,8 @@ public final class NightVisionService implements PlayerTickSystem {
     /** Por debajo de 200 ticks Minecraft hace parpadear la vista: se renueva antes. */
     static final int TICKS = 220;
     static final int TOO_STRAINED = 98;
+
+    private static final Set<String> ALWAYS = Set.of("rinnegan", "byakugan", "ketsuryugan", "tenseigan");
 
     /** A quien se la ha dado un ojo. */
     private static final Set<ServerPlayer> GIVEN = Collections.newSetFromMap(new WeakHashMap<>());
@@ -56,7 +58,7 @@ public final class NightVisionService implements PlayerTickSystem {
         if (id.equals("rinne_sharingan")) {
             return true;
         }
-        boolean has = id.equals("sharingan") ? EyeAppearance.hasTwoTomoe(eye) : id.startsWith("mangekyo_") || id.equals("rinnegan");
+        boolean has = id.equals("sharingan") ? EyeAppearance.hasTwoTomoe(eye) : id.startsWith("mangekyo_") || ALWAYS.contains(id);
         return has && eye.eyeStrain() < TOO_STRAINED;
     }
 }
