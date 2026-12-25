@@ -18,9 +18,9 @@ class SusanooPaletteTest {
     @Test
     void soloElDeItachiCambiaConLaEtapa() {
         int red = SusanooPalette.rgb("mangekyo_itachi", 1);
-        int orange = SusanooPalette.rgb("mangekyo_itachi", 4);
+        int orange = SusanooPalette.rgb("mangekyo_itachi", 3);
         assertNotEquals(red, orange);
-        assertEquals(red, SusanooPalette.rgb("mangekyo_itachi", 3));
+        assertEquals(red, SusanooPalette.rgb("mangekyo_itachi", 4));
         assertEquals(orange, SusanooPalette.rgb("mangekyo_itachi", 6));
         assertEquals(SusanooPalette.rgb("mangekyo_madara", 1), SusanooPalette.rgb("mangekyo_madara", 6));
     }

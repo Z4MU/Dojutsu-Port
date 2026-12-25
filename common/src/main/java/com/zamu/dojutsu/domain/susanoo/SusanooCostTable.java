@@ -51,8 +51,8 @@ public final class SusanooCostTable {
             // nivel, nombre,       chakra, strain, pulso, resist, fuego, lastra, xp
             new SusanooTier(1, "Ribcage",   6, 3, 20, 0, 0, false, 10),
             new SusanooTier(2, "Skeletal",  4, 2, 20, 1, 1, false, 12),
-            new SusanooTier(3, "Armored",   2, 1, 40, 2, 2, true,  13),
-            new SusanooTier(4, "Humanoid",  1, 1, 50, 3, 3, true,  14),
+            new SusanooTier(3, "Humanoid",  2, 1, 40, 2, 2, true,  13),
+            new SusanooTier(4, "Armored",   1, 1, 50, 3, 3, true,  14),
             new SusanooTier(5, "Full-Body", 1, 1, 60, MAX_RESISTANCE_AMPLIFIER, 4, false, 15),
             new SusanooTier(6, "Perfect",   1, 1, 80, MAX_RESISTANCE_AMPLIFIER, 5, false, 16));
 

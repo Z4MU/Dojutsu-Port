@@ -196,7 +196,10 @@ public final class JutsuModelData {
             Map.entry("human_soul", 916),
             Map.entry("king_of_hell", 917),
             Map.entry("susanoo_ribs", 918),
-            Map.entry("susanoo_flames", 919));
+            Map.entry("susanoo_flames", 919),
+            Map.entry("susanoo_spine", 920),
+            Map.entry("susanoo_skull", 921),
+            Map.entry("susanoo_arm", 922));
 
     private JutsuModelData() {
     }

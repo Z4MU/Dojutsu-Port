@@ -179,6 +179,9 @@
     { "predicate": { "custom_model_data": 3917 }, "model": "dojutsu:item/jutsu_3d/king_of_hell" },
     { "predicate": { "custom_model_data": 3918 }, "model": "dojutsu:item/jutsu_3d/susanoo_ribs" },
     { "predicate": { "custom_model_data": 3919 }, "model": "dojutsu:item/jutsu_3d/susanoo_flames" },
+    { "predicate": { "custom_model_data": 3920 }, "model": "dojutsu:item/jutsu_3d/susanoo_spine" },
+    { "predicate": { "custom_model_data": 3921 }, "model": "dojutsu:item/jutsu_3d/susanoo_skull" },
+    { "predicate": { "custom_model_data": 3922 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -336,6 +339,12 @@
     { "predicate": { "custom_model_data": 19181 }, "model": "dojutsu:item/jutsu_3d/susanoo_ribs_1" },
     { "predicate": { "custom_model_data": 19191 }, "model": "dojutsu:item/jutsu_3d/susanoo_flames_1" },
     { "predicate": { "custom_model_data": 19192 }, "model": "dojutsu:item/jutsu_3d/susanoo_flames_2" },
-    { "predicate": { "custom_model_data": 19193 }, "model": "dojutsu:item/jutsu_3d/susanoo_flames_3" }
+    { "predicate": { "custom_model_data": 19193 }, "model": "dojutsu:item/jutsu_3d/susanoo_flames_3" },
+    { "predicate": { "custom_model_data": 19201 }, "model": "dojutsu:item/jutsu_3d/susanoo_spine_1" },
+    { "predicate": { "custom_model_data": 19211 }, "model": "dojutsu:item/jutsu_3d/susanoo_skull_1" },
+    { "predicate": { "custom_model_data": 19212 }, "model": "dojutsu:item/jutsu_3d/susanoo_skull_2" },
+    { "predicate": { "custom_model_data": 19221 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_1" },
+    { "predicate": { "custom_model_data": 19222 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_2" },
+    { "predicate": { "custom_model_data": 19223 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_3" }
   ]
 }

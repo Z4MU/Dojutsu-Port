@@ -12,7 +12,8 @@ public final class SusanooPalette {
     private static final int ITACHI_ORANGE = 0xF26A1B;
     private static final int SASUKE = 0x7A3FD1;
 
-    private static final int HUMANOID = 4;
+    /** Antes que la armadura, como en la obra: desvio del datapack decidido por el usuario (DJT-525). */
+    private static final int HUMANOID = 3;
     private static final int PERFECT = 6;
 
     private SusanooPalette() {

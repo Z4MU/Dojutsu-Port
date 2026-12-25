@@ -9098,3 +9098,23 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   partida en cuadritos.
 - **Morir lo apaga**, como `main/respawn` del datapack: `RespawnHandler` se lo saltaba y seguia encendido, y cobrando, al reaparecer.
 - Los seis niveles ensenan de momento las costillas. Escenas en `tools/pruebas/djt524.py`. Visto en NeoForge y Fabric con un solo jugador.
+
+---
+
+## Susanoo · DJT-525 — El esqueleto, y subir de etapa
+
+- **Que:** a partir de la etapa 2 el Susanoo es un esqueleto de 4 bloques. Sale de abajo arriba en 20 ticks mientras las costillas se
+  van por donde el va llegando. De la 3 a la 6, el mismo con una capa mas de llamas por etapa. Todo se apaga en 10 ticks.
+- **Modelos** (Blockbench, `tools/modelos/susanoo_modelo.py torax|calavera|brazo`): `susanoo_spine` (920), `susanoo_skull` (921; el
+  fotograma 2 son los ojos y los dientes) y `susanoo_arm` (922; 0 y 1 el izquierdo, 2 y 3 el derecho). Van sueltos porque no caben
+  juntos en un modelo de item y porque los brazos se mecen; donde van lo dice `SusanooRenderer`.
+- **`SusanooLook`** lleva ahora la etapa y el tick en que empezo a salir el esqueleto: subir mas no repite la animacion y quien entra
+  despues lo ve formado. `SusanooReveal` trabaja con alturas (`front`) en vez de con partes, para que costillas y esqueleto compartan
+  el mismo borde.
+- **Primera persona:** mas visible arriba y a los lados; abajo queda igual. Para que no se noten cantos no se dibujan los topes de las
+  piezas y las puntas se funden, porque donde se pisaban dos se veia un recuadro mas oscuro.
+- **Desvio del datapack, decidido por el usuario:** el nivel 3 es el humanoide y el 4 la armadura. Cambian el nombre y el color de
+  Itachi, no el coste ni la proteccion.
+- **Pruebas:** `tools/pruebas/djt525.py`, en los dos loaders: etapas, tiempos, apagar a medias, visual perdido, nadar, planear, y dos
+  jugadores a la vez, tambien uno que se va y vuelve. Suite: 1359 pruebas, 0 fallos.
+- **Visto de paso:** con camara fija, una escena que siga a otra en la que se anda sigue andando; las quietas van antes.

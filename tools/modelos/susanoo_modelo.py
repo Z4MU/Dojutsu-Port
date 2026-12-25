@@ -1,10 +1,11 @@
-"""Modelos del Susanoo, primera parte (DJT-524): costillas y llamas.
+"""Modelos del Susanoo, primera parte: costillas y llamas (DJT-524) y esqueleto (DJT-525).
 
-    py -3 tools/modelos/susanoo_modelo.py costillas|llamas <foto.png>      (Blockbench abierto y con el turno)
+    py -3 tools/modelos/susanoo_modelo.py costillas|llamas|torax|calavera|brazo <foto.png>      (Blockbench abierto y con el turno)
 
 Hechos desde cero con la ficha 3.52 de INVESTIGACION_VISUAL_NARUTO.md. Van en gris: el juego los tine con el color de cada
 personaje. `susanoo_ribs` es el hueso y `susanoo_ribs_1`, con las mismas piezas, solo el borde, que lleva otro color.
-Un bloque son 16 unidades; los pies de quien lo lleva quedan en Y -12 y mira a +Z.
+Un bloque son 16 unidades; mira a +Z. Los pies de quien lo lleva quedan en Y -12 en las costillas y las llamas, y en Y -16 en el
+torax. La calavera y el brazo tienen su propio origen: donde van lo dice `SusanooRenderer`.
 """
 import sys
 
@@ -22,18 +23,18 @@ PAIRS = ((6.5, 12.6, 11.5, 11.2), (13.8, 14.6, 12.5, 12.4), (21.0, 15.6, 13.0, 1
 CORNER, TURN = 5.5, 4.0                                      # lo que se come cada esquina a 45 grados, detras y delante
 
 
-def ribs():
+def ribs(pairs=PAIRS, feet=FEET, tall_by=(3.4, 3.4, 3.2, 2.9, 2.4)):
     """Cinco pares flotando, sin columna. Cada costilla son cinco tramos en C, cada uno un poco mas bajo y mas fino."""
     boxes = []
-    for level, (y, wide, back, front) in enumerate(PAIRS):
+    for level, (y, wide, back, front) in enumerate(pairs):
         for sign, side in ((1, "izq"), (-1, "der")):
             tip = wide * 0.36
             path = ((1.8, -back), (wide - CORNER, -back), (wide, CORNER - back), (wide, front - TURN), (wide - TURN, front), (tip, front))
             for k, name in enumerate(("espalda", "esquina", "costado", "vuelta", "punta")):
                 (x0, z0), (x1, z1) = path[k], path[k + 1]
-                tall, thick = (3.4, 3.4, 3.2, 2.9, 2.4)[k], (1.7, 1.7, 1.6, 1.5, 1.3)[k]
+                tall, thick = tall_by[k], (1.7, 1.7, 1.6, 1.5, 1.3)[k]
                 length = np.hypot(x1 - x0, z1 - z0) + (0.5 if k < 4 else 0.0)
-                centre = np.array([MID + sign * (x0 + x1) / 2, FEET + y - 0.62 * k, MID + (z0 + z1) / 2])
+                centre = np.array([MID + sign * (x0 + x1) / 2, feet + y - 0.62 * k, MID + (z0 + z1) / 2])
                 along = 2 if name == "costado" else 0        # el costado va a lo largo; los demas, a lo ancho
                 half = np.array([thick, tall, length] if along == 2 else [length, tall, thick]) / 2
                 ends = {"espalda": ("west",) if sign > 0 else ("east",), "punta": ("west",) if sign > 0 else ("east",)}.get(name, ())
@@ -49,7 +50,9 @@ def edge_of(p, n, box):
     """Lo que falta hasta el borde de la cara, sin contar las juntas entre tramos."""
     d, m = p - box["centre"], n
     if box["rot"]:
-        d, m = hornear.turn(d, "y", -box["rot"][1]), hornear.turn(n, "y", -box["rot"][1])
+        d = p - np.array(box["rot"][2])                      # el giro puede no ser por su centro
+        d, m = hornear.turn(d, box["rot"][0], -box["rot"][1]), hornear.turn(n, box["rot"][0], -box["rot"][1])
+        d = d + np.array(box["rot"][2]) - box["centre"]
     face = int(np.argmax(np.abs(m)))
     gaps = [box["half"][k] - np.abs(d[:, k]) for k in range(3) if k != face and k != box["along"]]
     return np.min(gaps, 0)
@@ -68,6 +71,115 @@ def rim(p, n, box):
     """Solo el contorno."""
     alpha = np.where(edge_of(p, n, box) < 0.5, 205, 0)
     return np.stack([np.full(len(p), 255.0)] * 3 + [alpha], 1)
+
+
+# ---------------------------------------------------------------- esqueleto (DJT-525): de cintura para arriba
+
+def piece(name, group, low, high, rot=None, kind="hueso"):
+    low, high = np.array(low, float), np.array(high, float)
+    return {"name": name, "g": group, "from": list(low), "to": list(high), "half": (high - low) / 2, "centre": (high + low) / 2, "along": -1, "rot": rot, "kind": kind}
+
+
+CHEST = ((9.9, 13.1, 13.2, 13.0), (15.7, 16.0, 13.4, 13.6), (21.4, 17.9, 13.5, 13.8), (27.2, 18.9, 13.5, 13.8), (33.0, 17.9, 13.4, 13.4), (38.4, 14.7, 13.0, 12.2))
+
+
+def chest():
+    """Columna de vertebras gordas, seis pares de costillas, claviculas y omoplatos."""
+    feet = -16.0
+    boxes = []
+    for i in range(9):
+        y = feet + 5.2 + 4.95 * i
+        boxes.append(piece("vertebra_%d" % (i + 1), "columna", (MID - 2.4, y - 1.8, MID - 16.0), (MID + 2.4, y + 1.8, MID - 11.8)))
+        boxes.append(piece("espina_%d" % (i + 1), "columna", (MID - 0.8, y - 1.4, MID - 18.6), (MID + 0.8, y + 0.8, MID - 16.0)))
+    boxes += ribs(CHEST, feet, (2.8, 2.8, 2.7, 2.5, 2.2))
+    for sign, side in ((1, "izq"), (-1, "der")):
+        def span(name, x0, x1, y0, y1, z0, z1, turn):
+            pivot = (MID + sign * x0, (y0 + y1) / 2 + feet, MID + (z0 + z1) / 2)
+            boxes.append(piece(name + "_" + side, "hombros", (min(MID + sign * x0, MID + sign * x1), feet + y0, MID + z0),
+                               (max(MID + sign * x0, MID + sign * x1), feet + y1, MID + z1), ("y", turn * sign, pivot)))
+
+        span("clavicula", 1.6, 18.6, 43.4, 45.9, 4.4, 6.9, 22.5)
+        span("omoplato", 4.6, 15.0, 39.6, 46.4, -17.2, -15.8, -22.5)
+    return boxes
+
+
+SKULL = [("craneo", "craneo", 7.2, 12.8, 19.2, -8.8, 6.2), ("coronilla", "craneo", 5.5, 19.2, 21.1, -7.0, 4.8), ("nuca", "craneo", 5.6, 5.9, 11.4, -8.3, 0.6),
+         ("sien", "craneo", 7.4, 11.4, 12.8, -8.3, 4.6), ("ceja", "cara", 7.2, 12.4, 14.3, 6.2, 7.6), ("maxilar", "cara", 4.6, 5.2, 6.9, 3.4, 6.9),
+         ("tabique", "cara", 1.0, 8.4, 12.4, 5.4, 7.3), ("mandibula", "mandibula", 4.6, 0.2, 2.0, 2.4, 7.0), ("cuello", "cuello", 2.2, 1.6, 5.9, -11.0, -6.6)]
+
+
+def skull():
+    """La calavera, con el cuello. Su origen, abajo, va a 2,7 bloques de los pies."""
+    boxes = [piece(name, group, (MID - w, y0, MID + z0), (MID + w, y1, MID + z1)) for name, group, w, y0, y1, z0, z1 in SKULL]
+    boxes.append(piece("nariz", "cara", (MID - 0.9, 6.9, MID + 5.4), (MID + 0.9, 8.4, MID + 6.4), kind="hueco"))
+    for sign, side in ((1, "izq"), (-1, "der")):
+        def part(name, group, x0, x1, y0, y1, z0, z1, kind="hueso"):
+            a, b = sorted((MID + sign * x0, MID + sign * x1))
+            boxes.append(piece(name + "_" + side, group, (a, y0, MID + z0), (b, y1, MID + z1), kind=kind))
+
+        part("pomulo", "cara", 4.9, 7.4, 7.6, 11.4, 2.6, 7.2)
+        part("cuenca", "ojos", 1.0, 4.9, 8.4, 12.4, 4.9, 5.4, "hueco")
+        part("ojo", "ojos", 1.8, 4.3, 9.3, 11.3, 5.5, 6.0, "ojo")
+        part("rama", "mandibula", 5.0, 6.6, 0.8, 7.6, -1.6, 2.6)
+    for row, y0, y1 in (("arriba", 3.5, 5.2), ("abajo", 2.0, 3.4)):
+        for i in range(6):
+            x = MID - 3.6 + 1.44 * i
+            boxes.append(piece("diente_%s_%d" % (row, i + 1), "dientes", (x - 0.5, y0, MID + 5.6), (x + 0.5, y1, MID + 6.8), kind="diente"))
+    boxes.append(piece("boca", "dientes", (MID - 4.4, 2.0, MID + 4.6), (MID + 4.4, 5.2, MID + 5.2), kind="hueco"))
+    return boxes
+
+
+def arm(sign):
+    """Un brazo en dos tramos y la mano, de seis dedos. Su origen es el hombro."""
+    side = "izq" if sign > 0 else "der"
+    joint = np.array([MID, 26.0, MID])
+    elbow = joint + np.array([sign * 6.5, -15.7, 0.0])
+    boxes = []
+
+    def bone_of(name, group, origin, x0, x1, y0, y1, z0, z1, rot=None):
+        a, b = sorted((sign * x0, sign * x1))
+        kind = "dedo" if name.startswith(("dedo", "garra")) else "hueso"      # tan finos que el borde los taparia
+        boxes.append(piece(name, group + "_" + side, origin + (a, y0, z0), origin + (b, y1, z1), rot and (rot[0], rot[1], tuple(origin)), kind))
+
+    bone_of("hombro", "brazo", joint, -2.7, 2.7, -2.7, 2.7, -2.7, 2.7)
+    bone_of("humero", "brazo", joint, -1.6, 1.6, -14.4, -2.7, -1.6, 1.6, ("z", 22.5 * sign))
+    bone_of("codo", "brazo", elbow, -2.1, 2.1, -2.1, 2.1, -2.1, 2.1)
+    down = ("x", -45)
+    bone_of("radio", "antebrazo", elbow, -2.1, -0.5, -15.0, -2.4, -0.8, 0.8, down)
+    bone_of("cubito", "antebrazo", elbow, 0.5, 2.1, -15.0, -2.4, -0.8, 0.8, down)
+    bone_of("palma", "mano", elbow, -2.9, 2.9, -19.6, -15.0, -1.2, 1.2, down)
+    c = np.sqrt(0.5)
+    for i in range(5):
+        x, long = -2.35 + 1.175 * i, (3.0, 3.6, 3.8, 3.5, 2.8)[i]
+        bone_of("dedo_%d" % (i + 1), "mano", elbow, x - 0.45, x + 0.45, -19.6 - long, -19.6, -0.5, 0.5, down)
+        knuckle = elbow + np.array([sign * x, -(19.6 + long) * c, (19.6 + long) * c])
+        bone_of("garra_%d" % (i + 1), "mano", knuckle, -0.4, 0.4, -2.6, 0.1, -0.45, 0.45, ("x", -22.5))
+    bone_of("dedo_6", "mano", elbow, -4.7, -2.9, -18.4, -17.0, -0.5, 0.5, down)
+    bone_of("garra_6", "mano", elbow, -4.7, -3.8, -20.8, -18.4, -0.45, 0.45, down)
+    return boxes
+
+
+def bones(p, n, box):
+    """Hueso, y los huecos de la calavera."""
+    kind = box.get("kind", "hueso")
+    out = bone(p, n, box)
+    if kind == "hueco":
+        out[:, :3], out[:, 3] = 38, 215
+    elif kind == "dedo":                                                      # no llevan borde: algo mas marcados
+        out[:, 3] = 165
+    return out
+
+
+def rims(p, n, box):
+    return rim(p, n, box) if box.get("kind", "hueso") == "hueso" else np.zeros((len(p), 4))
+
+
+def eyes(p, n, box):
+    """Lo unico opaco, dos luces sin pupila; y los dientes, igual de claros pero translucidos."""
+    out = np.full((len(p), 4), 255.0)
+    if box["kind"] == "diente":
+        out[:, :3], out[:, 3] = 225, 165
+    return out
 
 
 # ---------------------------------------------------------------- llamas: por la espalda y los costados, nunca por delante
@@ -119,6 +231,20 @@ if __name__ == "__main__":
         for name, paint in (("susanoo_ribs_1", rim), ("susanoo_ribs", bone)):
             assemble(name, *hornear.bake(pieces, paint, 256, 2), 1.0)
         montar.shots(photo, around(1, ((0, 8, 75), (55, 16, 50), (75, 6, 0), (-50, 30, -55))), crop=.45)
+    elif what == "torax":
+        for name, paint in (("susanoo_spine_1", rims), ("susanoo_spine", bones)):
+            assemble(name, *hornear.bake(chest(), paint, 512, 2), 1.0)
+        montar.shots(photo, around(1, ((0, 8, 85), (62, 18, 56), (85, 6, 0), (-56, 34, -62))), crop=.45)
+    elif what == "calavera":
+        lights = [b for b in skull() if b["kind"] in ("ojo", "diente")]
+        rest = [b for b in skull() if b["kind"] not in ("ojo", "diente")]
+        for name, boxes, paint in (("susanoo_skull_2", lights, eyes), ("susanoo_skull_1", rest, rims), ("susanoo_skull", rest, bones)):
+            assemble(name, *hornear.bake(boxes, paint, 256, 2), 1.0)
+        montar.shots(photo, around(1, ((0, 6, 45), (30, 10, 32), (45, 4, 0))), crop=.45)
+    elif what == "brazo":
+        for name, sign, paint in (("susanoo_arm_3", -1, rims), ("susanoo_arm_2", -1, bones), ("susanoo_arm_1", 1, rims), ("susanoo_arm", 1, bones)):
+            assemble(name, *hornear.bake(arm(sign), paint, 256, 2), 1.0)
+        montar.shots(photo, around(1, ((0, 4, 65), (46, 10, 46), (65, 4, 0))), crop=.45)
     elif what == "llamas":
         for f in (3, 2, 1, 0):
             assemble("susanoo_flames" + ("_%d" % f if f else ""), *flames(f), 1.0)

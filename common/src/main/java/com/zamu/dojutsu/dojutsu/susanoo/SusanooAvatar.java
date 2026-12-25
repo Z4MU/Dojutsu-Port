@@ -19,7 +19,8 @@ import net.minecraft.server.level.ServerPlayer;
  * <p><b>Corrige el armor stand del datapack (RA-3)</b>, que quedaba colgado si su limpieza no corria: este se quita solo si su
  * dueno muere, cambia de dimension o se desconecta.
  *
- * <p>De momento los seis niveles ensenan las costillas; el esqueleto viene despues.
+ * <p>La etapa 1 son las costillas; las demas, el esqueleto (DJT-525), con mas llamas cuanto mas altas. El humanoide y lo que sigue
+ * vienen despues.
  */
 final class SusanooAvatar {
 
@@ -49,14 +50,14 @@ final class SusanooAvatar {
         }
         if (visual == null || visual.isRemoved() || visual.level() != owner.level()) {
             discard(visual);
-            return create(owner, stage, owner.level().getGameTime() - SusanooReveal.TICKS);
+            return create(owner, stage, owner.level().getGameTime() - SusanooReveal.SKELETON_TICKS);
         }
         if (visual.position().distanceToSqr(owner.position()) > LEASH * LEASH) {
             visual.setPos(owner.position());
         }
         String eye = characterEye(owner);
         SusanooLook look = visual.susanooLook();
-        SusanooLook now = look.coloured(SusanooPalette.rgb(eye, stage), SusanooPalette.rim(eye, stage));
+        SusanooLook now = look.at(SusanooPalette.rgb(eye, stage), SusanooPalette.rim(eye, stage), stage, owner.level().getGameTime());
         if (!now.equals(look)) {
             visual.susanoo(now);
         }
@@ -74,7 +75,7 @@ final class SusanooAvatar {
         String eye = characterEye(owner);
         JutsuVisual visual = JutsuVisual.create(owner.level(), EyeModels.of("susanoo_ribs"), 1.0F, ProjectileAnimationSpec.DEFAULT, LIFETIME_TICKS,
                 false, 0, 0, owner.position(), 0.0F, null);
-        visual.susanoo(new SusanooLook(SusanooPalette.rgb(eye, stage), SusanooPalette.rim(eye, stage), born, SusanooLook.ALIVE));
+        visual.susanoo(SusanooLook.starting(SusanooPalette.rgb(eye, stage), SusanooPalette.rim(eye, stage), stage, born));
         visual.follow(owner);
         visual.show();
         return visual;

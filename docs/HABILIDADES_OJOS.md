@@ -507,6 +507,8 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Apagar | otra pulsación al llegar al tope, quedarse sin el ojo (DJT-368) o morir (DJT-524) | opción propia, quedarse sin el ojo o morir |
 
 - **Se ve hoy (DJT-524):** costillas en 3D del color del personaje, en los seis niveles. Se forman y se consumen de abajo arriba en medio segundo. En primera persona solo asoman, muy tenues, por los bordes.
+- **Se ve hoy (DJT-525):** la etapa 1 son las costillas. Al subir a la 2 sale un esqueleto de 4 bloques, de abajo arriba y en 1 segundo: tórax con columna, dos brazos con seis dedos y calavera con dientes. Los ojos son lo único opaco. Acaba en la cintura y quien lo lleva queda dentro del pecho. Al andar mece los brazos. Los niveles 3 a 6 enseñan el mismo esqueleto, con una capa más de llamas por nivel. Todo se apaga en medio segundo. En primera persona se nota más que antes, arriba y a los lados; abajo sigue igual y la mira, libre.
+- **Orden de los niveles 3 y 4 (DJT-525):** ya van como en la obra, humanoide y luego armadura (decisión 2). Solo cambian el nombre y el color de Itachi, naranja en el 3 y rojo en el 4; el coste y la protección de cada nivel son los del datapack.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
 - **Falta de cómo se ve:** el esqueleto y las etapas siguientes. Hasta entonces, subir de etapa no cambia el dibujo.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
@@ -549,7 +551,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅ hecho, pendiente de que lo vea el usuario
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas) ✅; DJT-525 (esqueleto) ✅ hecho, pendiente de que lo vea el usuario
 
 #### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 
@@ -563,8 +565,8 @@ El **nivel** es lo que dominas: sube con 32000 ticks de uso (unos 27 minutos) y 
 |---|---|---|---|---|---|---|
 | 1 | Costillas | 6 + 3 cada 20 ticks | 20 % | 20 % | no | un modelo |
 | 2 | Esqueleto | 4 + 2 cada 20 | 40 % | 40 % | no | un modelo |
-| 3 | Armadura | 2 + 1 cada 40 | 60 % | 60 % | sí | un modelo |
-| 4 | Humanoide | 1 + 1 cada 50 | 80 % | no se alcanza | sí | nada |
+| 3 | Humanoide (en el datapack, Armadura) | 2 + 1 cada 40 | 60 % | 60 % | sí | un modelo |
+| 4 | Armadura (en el datapack, Humanoide) | 1 + 1 cada 50 | 80 % | no se alcanza | sí | nada |
 | 5 | Cuerpo entero | 1 + 1 cada 60 | 80 % | no se alcanza | no | nada |
 | 6 | Completo | 1 + 1 cada 80 | 80 % | no se alcanza | no | nada |
 
@@ -1220,3 +1222,5 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Este chat | M12 | Propuesta del Susanoo en 3D, primera parte (costillas y esqueleto), con seis hojas de bocetos y doce decisiones. Sin código ni modelos; espera al usuario |
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los bocetos: «So a todo con los huesos más tenues» (sí a todo). Aprueba las doce decisiones; los huesos, más tenues en primera persona. Empieza DJT-524 |
 | 2026-12-25 | Este chat | M12 | DJT-524: costillas en 3D, con encender y apagar. Dos cambios sobre lo escrito: morir lo apaga, como en el datapack, y al cambiar de dimensión sigue puesto. Falta que lo vea el usuario |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-524, con sus dos cambios: morir lo apaga y al cambiar de dimensión sigue puesto. En primera persona, un poco más visibles arriba y a los lados; abajo, igual. Empieza DJT-525, el esqueleto |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-525: esqueleto en 3D, subida de etapa en 1 segundo, primera persona más visible y orden humanoide-armadura. Probado en NeoForge y Fabric, con dos jugadores, nadando y planeando. Falta que lo vea el usuario |

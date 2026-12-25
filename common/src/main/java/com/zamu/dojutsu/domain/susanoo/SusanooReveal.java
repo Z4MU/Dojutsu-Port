@@ -7,10 +7,16 @@ package com.zamu.dojutsu.domain.susanoo;
  */
 public final class SusanooReveal {
 
-    /** Lo que tardan las costillas en formarse y en consumirse. */
+    /** Lo que tardan las costillas en formarse, y todo en consumirse. */
     public static final int TICKS = 10;
+    /** Lo que tarda el esqueleto en formarse. */
+    public static final int SKELETON_TICKS = 20;
 
-    private static final float TOP = 2.6F;
+    /** Hasta donde llegan las costillas y el esqueleto. */
+    public static final float RIBS_TOP = 2.6F;
+    public static final float SKELETON_TOP = 4.1F;
+
+    private static final float FAR = 1000.0F;
     /** Lo que ocupa el borde por donde va apareciendo, y lo que alcanza su brillo. */
     private static final float SOFT = 0.3F;
     private static final float GLOW = 0.55F;
@@ -19,27 +25,35 @@ public final class SusanooReveal {
     private static final float CLEAR_DEGREES = 27.0F;
     private static final float SHOWN_DEGREES = 65.0F;
     /** Lo mas que se nota en primera persona, y lo que queda de eso en la parte baja, junto a la barra de objetos. */
-    private static final float OWN = 0.22F;
-    private static final float OWN_LOW = 0.25F;
-    private static final float LOW_FROM_DEGREES = 4.0F;
+    private static final float OWN = 0.50F;
+    private static final float OWN_LOW = 0.11F;
+    private static final float LOW_FROM_DEGREES = 2.0F;
     private static final float LOW_TO_DEGREES = 26.0F;
 
     private SusanooReveal() {
     }
 
     /**
-     * @param grown que parte se ha formado, de 0 a 1
-     * @param gone  que parte se ha consumido, de 0 a 1
+     * La altura por la que va el borde. Antes de empezar queda muy por debajo, y al acabar, muy por encima.
+     *
+     * @param part que parte se ha hecho, de 0 a 1
+     * @param top  hasta donde llega lo que se forma o se consume
      */
-    public static float shown(float height, float grown, float gone) {
-        return clamp((edge(grown) - height) / SOFT) * clamp((height - edge(gone)) / SOFT + 1.0F);
+    public static float front(float part, float top) {
+        return part <= 0.0F ? -FAR : part >= 1.0F ? FAR : part * (top + SOFT);
+    }
+
+    /**
+     * @param formed   hasta que altura se ha formado
+     * @param consumed hasta que altura se ha consumido
+     */
+    public static float shown(float height, float formed, float consumed) {
+        return clamp((formed - height) / SOFT) * clamp((height - consumed) / SOFT + 1.0F);
     }
 
     /** Lo encendido que esta el borde: solo cerca de por donde va, mientras se forma o se consume. */
-    public static float glow(float height, float grown, float gone) {
-        float up = grown >= 1.0F ? 0.0F : clamp(1.0F - Math.abs(edge(grown) - SOFT - height) / GLOW);
-        float down = gone <= 0.0F ? 0.0F : clamp(1.0F - Math.abs(edge(gone) - height) / GLOW);
-        return Math.max(up, down);
+    public static float glow(float height, float formed, float consumed) {
+        return Math.max(clamp(1.0F - Math.abs(formed - SOFT - height) / GLOW), clamp(1.0F - Math.abs(consumed - height) / GLOW));
     }
 
     /**
@@ -52,10 +66,6 @@ public final class SusanooReveal {
         float out = clamp((degrees - CLEAR_DEGREES) / (SHOWN_DEGREES - CLEAR_DEGREES));
         float low = clamp((below - LOW_FROM_DEGREES) / (LOW_TO_DEGREES - LOW_FROM_DEGREES));
         return OWN * out * out * (3.0F - 2.0F * out) * (1.0F - (1.0F - OWN_LOW) * low);
-    }
-
-    private static float edge(float part) {
-        return part * (TOP + SOFT);
     }
 
     private static float clamp(float value) {

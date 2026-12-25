@@ -10,15 +10,20 @@ class SusanooRevealTest {
 
     @Test
     void seFormaDeAbajoArribaYSeConsumeDeAbajoArriba() {
-        assertEquals(0.0F, SusanooReveal.shown(0.0F, 0.0F, 0.0F));
-        assertEquals(1.0F, SusanooReveal.shown(0.4F, 0.5F, 0.0F));
-        assertEquals(0.0F, SusanooReveal.shown(2.0F, 0.5F, 0.0F));
-        assertEquals(0.0F, SusanooReveal.shown(0.4F, 1.0F, 0.5F));
-        assertEquals(1.0F, SusanooReveal.shown(2.0F, 1.0F, 0.5F));
-        for (float height = 0.0F; height <= 2.5F; height += 0.1F) {
-            assertEquals(1.0F, SusanooReveal.shown(height, 1.0F, 0.0F), 1.0E-4F);
-            assertEquals(0.0F, SusanooReveal.shown(height, 1.0F, 1.0F), 1.0E-4F);
-            assertEquals(0.0F, SusanooReveal.glow(height, 1.0F, 0.0F));
+        for (float top : new float[] {SusanooReveal.RIBS_TOP, SusanooReveal.SKELETON_TOP}) {
+            float none = SusanooReveal.front(0.0F, top);
+            float half = SusanooReveal.front(0.5F, top);
+            float all = SusanooReveal.front(1.0F, top);
+            assertEquals(1.0F, SusanooReveal.shown(0.4F, half, none));
+            assertEquals(0.0F, SusanooReveal.shown(top - 0.2F, half, none));
+            assertEquals(0.0F, SusanooReveal.shown(0.4F, all, half));
+            assertEquals(1.0F, SusanooReveal.shown(top - 0.2F, all, half));
+            for (float height = 0.0F; height <= top; height += 0.1F) {
+                assertEquals(0.0F, SusanooReveal.shown(height, none, none));
+                assertEquals(1.0F, SusanooReveal.shown(height, all, none));
+                assertEquals(0.0F, SusanooReveal.shown(height, all, all));
+                assertEquals(0.0F, SusanooReveal.glow(height, all, none));
+            }
         }
     }
 
@@ -27,8 +32,8 @@ class SusanooRevealTest {
         for (float degrees = 0.0F; degrees <= 27.0F; degrees++) {
             assertEquals(0.0F, SusanooReveal.own(degrees, 0.0F));
         }
-        assertTrue(SusanooReveal.own(80.0F, 0.0F) < 0.35F);
-        assertTrue(SusanooReveal.own(50.0F, 30.0F) < SusanooReveal.own(50.0F, 0.0F) / 3.0F);
+        assertTrue(SusanooReveal.own(80.0F, 0.0F) < 0.55F);
+        assertTrue(SusanooReveal.own(50.0F, 30.0F) < SusanooReveal.own(50.0F, 0.0F) / 6.0F);
     }
 
     @Test
