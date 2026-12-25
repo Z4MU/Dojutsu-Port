@@ -24,11 +24,10 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.inventory.InventoryMenu;
 import org.joml.Matrix4f;
-import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
+import org.lwjgl.opengl.GL13;
 
 /**
  * Las piezas del Susanoo, guardadas en la tarjeta grafica (DJT-527). Cada una se pinta una vez por color y lado desde el
@@ -53,6 +52,7 @@ public final class SusanooMeshes {
     private static AbstractUniform upward;
     private static AbstractUniform front;
     private static AbstractUniform arms;
+    private static AbstractUniform shoulders;
     private static AbstractUniform flames;
     private static AbstractUniform flare;
 
@@ -86,12 +86,13 @@ public final class SusanooMeshes {
      * Por donde va lo que se esta formando o consumiendo.
      *
      * @param heights  da la altura de un punto del mundo sobre los pies de quien lo lleva, con el tamano del Susanoo
-     * @param arms     lo que se balancean el brazo izquierdo y el derecho, en radianes, en las piezas que los llevan puestos
+     * @param arms     lo que se balancean el brazo izquierdo y el derecho, y los de abajo, en radianes, en las piezas que los llevan puestos
+     * @param shoulders la y, z de los hombros de arriba y la de los de abajo, en esas piezas
      * @param flames   lo que miden las llamas, o {@code null} en lo demas
      * @param formed   hasta que altura se ha formado
      * @param consumed hasta que altura se ha consumido
      */
-    record Forming(Vector4f heights, Vector2f arms, FlameSize flames, float formed, float consumed) {
+    record Forming(Vector4f heights, Vector4f arms, Vector4f shoulders, FlameSize flames, float formed, float consumed) {
     }
 
     /**
@@ -102,7 +103,7 @@ public final class SusanooMeshes {
     }
 
     /** @param forming {@code null} si ya esta formado */
-    private record Shot(Piece piece, Matrix4f pose, Kind kind, Forming forming, float distance, Painter painter) {
+    private record Shot(Piece piece, Matrix4f pose, Kind kind, Forming forming, float distance, ResourceLocation texture, Painter painter) {
         private boolean needsOwnShader() {
             return kind == Kind.INSIDE || forming != null;
         }
@@ -113,9 +114,10 @@ public final class SusanooMeshes {
      *
      * @param forming por donde va, o {@code null} si ya esta formada
      * @param centre  por donde cae la pieza, para ordenarlas de lejos a cerca
+     * @param texture la de los modelos de objeto o una propia
      */
-    static void add(Piece piece, Matrix4f pose, Kind kind, Forming forming, Vector3f centre, Painter painter) {
-        SHOTS.add(new Shot(piece, new Matrix4f(pose), kind, forming, pose.transformPosition(centre).lengthSquared(), painter));
+    static void add(Piece piece, Matrix4f pose, Kind kind, Forming forming, Vector3f centre, ResourceLocation texture, Painter painter) {
+        SHOTS.add(new Shot(piece, new Matrix4f(pose), kind, forming, pose.transformPosition(centre, new Vector3f()).lengthSquared(), texture, painter));
     }
 
     /** Lo llama cada loader al acabar de dibujar las criaturas. */
@@ -129,13 +131,13 @@ public final class SusanooMeshes {
         for (Shot shot : SHOTS) {
             meshes.add(mesh(shot));
         }
-        RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         ShaderInstance shader = null;
+        ResourceLocation texture = null;
         boolean isShared = false;
         Matrix4f fromView = new Matrix4f(view).invert();
         Forming last = null;
@@ -144,6 +146,14 @@ public final class SusanooMeshes {
             Shot shot = SHOTS.get(i);
             // Los dos van sin luces ni sombras, pero con niebla.
             ShaderInstance needed = shot.needsOwnShader() ? ownShader : GameRenderer.getRendertypeBeaconBeamShader();
+            if (!shot.texture.equals(texture)) {
+                texture = shot.texture;
+                RenderSystem.setShaderTexture(0, texture);
+                if (isShared && needed == shader) { // volver a preparar el sombreador por esto cuesta mucho mas
+                    RenderSystem.activeTexture(GL13.GL_TEXTURE0);
+                    RenderSystem.bindTexture(RenderSystem.getShaderTexture(0));
+                }
+            }
             if (needed != shader) {
                 if (isShared) {
                     shader.clear();
@@ -188,9 +198,15 @@ public final class SusanooMeshes {
         }
         if (last == null || last.heights != forming.heights) { // otro Susanoo
             upward.set(new Vector4f(forming.heights).mulTranspose(fromView));
-            arms.set(forming.arms.x, forming.arms.y);
             send(upward, isInUse);
+        }
+        if (last == null || last.arms != forming.arms) {
+            arms.set(forming.arms);
             send(arms, isInUse);
+        }
+        if (last == null || last.shoulders != forming.shoulders) { // otro cuerpo
+            shoulders.set(forming.shoulders);
+            send(shoulders, isInUse);
         }
         if (last != forming) {
             front.set(forming.formed, forming.consumed, inside);
@@ -228,10 +244,10 @@ public final class SusanooMeshes {
         shader.safeGetUniform("Strength").set(SusanooReveal.OWN, SusanooReveal.OWN_LOW);
         shader.safeGetUniform("Edge").set(SusanooReveal.SOFT, SusanooReveal.GLOW);
         shader.safeGetUniform("Lit").set(LIT);
-        shader.safeGetUniform("Shoulder").set(SusanooRenderer.SHOULDER_SIDE, SusanooRenderer.SHOULDER_HEIGHT, -SusanooRenderer.SHOULDER_BACK);
         upward = shader.safeGetUniform("Upward");
         front = shader.safeGetUniform("Front");
         arms = shader.safeGetUniform("Arms");
+        shoulders = shader.safeGetUniform("Shoulders");
         flames = shader.safeGetUniform("Flames");
         flare = shader.safeGetUniform("Flare");
         ownShader = shader;

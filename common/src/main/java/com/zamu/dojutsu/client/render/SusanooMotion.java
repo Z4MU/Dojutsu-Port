@@ -1,5 +1,6 @@
 package com.zamu.dojutsu.client.render;
 
+import com.zamu.dojutsu.domain.susanoo.SusanooGuardian;
 import com.zamu.dojutsu.domain.susanoo.SusanooStance;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import java.util.Map;
@@ -20,22 +21,22 @@ final class SusanooMotion {
     private static final double AHEAD_TICKS = 6.0D;
     private static final double AHEAD_BLOCKS = 2.0D;
 
-    /** Hasta donde mira a los lados, y a que alturas: la mano y el hombro. */
-    private static final double SIDE_BLOCKS = 2.2D;
-    private static final double[] SIDE_HEIGHTS = {0.9D, 2.3D};
+    /** Hasta donde mira a los lados, pasado lo que alcanza el brazo, y a que alturas, por partes de la suya: la mano y el hombro. */
+    private static final double SIDE_MORE = 0.1D;
+    private static final double[] SIDE_HEIGHTS = {0.22D, 0.56D};
 
     private final Map<JutsuVisual, Track> tracks = new WeakHashMap<>();
 
     /** @param height lo que mide sin encoger */
-    SusanooStance of(JutsuVisual visual, LivingEntity host, float height, float partialTick) {
+    SusanooStance of(JutsuVisual visual, LivingEntity host, SusanooGuardian guardian, float height, float partialTick) {
         long tick = visual.level().getGameTime();
         Track track = tracks.get(visual);
         if (track == null || tick < track.tick || tick - track.tick > LONGEST_GAP) {
-            SusanooStance goal = goal(host, height);
+            SusanooStance goal = goal(host, guardian, height);
             track = new Track(tick, goal, goal);
             tracks.put(visual, track);
         } else if (tick > track.tick) {
-            SusanooStance goal = goal(host, height);
+            SusanooStance goal = goal(host, guardian, height);
             while (track.tick < tick) {
                 track.before = track.now;
                 track.now = track.now.toward(goal);
@@ -45,24 +46,24 @@ final class SusanooMotion {
         return track.before.mix(track.now, partialTick);
     }
 
-    private static SusanooStance goal(LivingEntity host, float height) {
+    private static SusanooStance goal(LivingEntity host, SusanooGuardian guardian, float height) {
         boolean lying = host.isFallFlying() || host.isVisuallySwimming();
         if (lying) {
             return new SusanooStance(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F);
         }
         float scale = host.getScale();
-        return new SusanooStance(host.isCrouching() ? 1.0F : 0.0F, 0.0F, SusanooStance.closedBy(wall(host, 1) / scale),
-                SusanooStance.closedBy(wall(host, -1) / scale), SusanooStance.shrunkBy(ceiling(host, height * scale), height * scale),
+        return new SusanooStance(host.isCrouching() ? 1.0F : 0.0F, 0.0F, guardian.closedBy(wall(host, guardian, 1) / scale),
+                guardian.closedBy(wall(host, guardian, -1) / scale), SusanooStance.shrunkBy(ceiling(host, height * scale), height * scale),
                 host.isPassenger() ? 1.0F : 0.0F);
     }
 
     /** A que distancia del centro hay pared por ese lado: 1, la izquierda; -1, la derecha. */
-    private static float wall(LivingEntity host, int side) {
+    private static float wall(LivingEntity host, SusanooGuardian guardian, int side) {
         double yaw = Math.toRadians(host.yBodyRot);
-        Vec3 toward = new Vec3(Math.cos(yaw), 0.0D, Math.sin(yaw)).scale(side * SIDE_BLOCKS * host.getScale());
+        Vec3 toward = new Vec3(Math.cos(yaw), 0.0D, Math.sin(yaw)).scale(side * (guardian.reach() + SIDE_MORE) * host.getScale());
         double nearest = Double.MAX_VALUE;
-        for (double height : SIDE_HEIGHTS) {
-            Vec3 from = host.position().add(0.0D, height * host.getScale(), 0.0D);
+        for (double part : SIDE_HEIGHTS) {
+            Vec3 from = host.position().add(0.0D, part * guardian.top() * host.getScale(), 0.0D);
             nearest = Math.min(nearest, free(host, from, from.add(toward)));
         }
         return (float) nearest;

@@ -10,7 +10,7 @@ class SusanooRevealTest {
 
     @Test
     void elBordeSubeYAcabaPorEncimaDeTodo() {
-        for (float top : new float[] {SusanooReveal.RIBS_TOP, SusanooReveal.SKELETON_TOP}) {
+        for (float top : new float[] {SusanooReveal.RIBS_TOP, SusanooReveal.SKELETON_TOP, SusanooGuardian.ITACHI.top()}) {
             assertTrue(SusanooReveal.front(0.0F, top) < 0.0F);
             assertEquals((top + SusanooReveal.SOFT) / 2.0F, SusanooReveal.front(0.5F, top), 0.001F);
             assertTrue(SusanooReveal.front(0.99F, top) > top);
@@ -21,10 +21,10 @@ class SusanooRevealTest {
     @Test
     void elBordeEsClaroUOscuroSegunElPersonaje() {
         for (String name : new String[] {"itachi", "madara", "shisui", "obito"}) {
-            assertTrue(light(SusanooPalette.rim("mangekyo_" + name, 1)) > light(SusanooPalette.rgb("mangekyo_" + name, 1)), name);
+            assertTrue(light(SusanooPalette.rim("mangekyo_" + name)) > light(SusanooPalette.rgb("mangekyo_" + name)), name);
         }
         for (String name : new String[] {"sasuke", "indra", "fugaku", "shin"}) {
-            assertTrue(light(SusanooPalette.rim("mangekyo_" + name, 1)) < light(SusanooPalette.rgb("mangekyo_" + name, 1)), name);
+            assertTrue(light(SusanooPalette.rim("mangekyo_" + name)) < light(SusanooPalette.rgb("mangekyo_" + name)), name);
         }
     }
 

@@ -387,9 +387,9 @@ public final class ArnesDePruebas {
             if (etapa == 0) { continue; }
             var v = com.zamu.dojutsu.entity.JutsuVisual.create(nivel, com.zamu.dojutsu.dojutsu.EyeModels.of("susanoo_ribs"), 1, com.zamu.dojutsu.entity.ProjectileAnimationSpec.DEFAULT,
                     12000, false, 0, 0, husk.position(), 0, null);
-            String ojo = ojos[i % 4];
-            v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(com.zamu.dojutsu.domain.susanoo.SusanooPalette.rgb(ojo, etapa),
-                    com.zamu.dojutsu.domain.susanoo.SusanooPalette.rim(ojo, etapa), etapa, nivel.getGameTime() - 40));
+            String ojo = etapa < 3 ? ojos[i % 4] : ojos[0]; // de la 3 en adelante, todos con guardian
+            v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(com.zamu.dojutsu.domain.susanoo.SusanooPalette.rgb(ojo),
+                    com.zamu.dojutsu.domain.susanoo.SusanooPalette.rim(ojo), etapa, com.zamu.dojutsu.domain.susanoo.SusanooGuardian.of(ojo, etapa), nivel.getGameTime() - 40));
             v.follow(husk); v.show();
         }
     }
@@ -414,7 +414,9 @@ public final class ArnesDePruebas {
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
             if (p != null && comando.equals("FORMAR")) { // todos los Susanoos vuelven a empezar a formarse
                 for (var e : p.serverLevel().getAllEntities()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual v && v.isSusanoo()) {
-                    var l = v.susanooLook(); v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), l.stage(), p.serverLevel().getGameTime())); } }
+                    var l = v.susanooLook(); long hoy = p.serverLevel().getGameTime(); var sin = com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE;
+                    v.susanoo(l.guardian() == sin ? com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), l.stage(), sin, hoy) // el guardian sale del esqueleto
+                            : com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), 2, sin, hoy - 100).at(l.rgb(), l.rim(), l.stage(), l.guardian(), hoy)); } }
                 return; }
             if (p != null && comando.startsWith("SUSANOOS ")) { susanoos(p, comando.split(" ")); return; }
             if (comando.equals("APAGAR")) { com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); return; }

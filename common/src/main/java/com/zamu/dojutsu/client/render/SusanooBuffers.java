@@ -9,11 +9,11 @@ import org.joml.Vector3f;
  * Tine una pieza gris del Susanoo al guardarla en {@link SusanooMeshes} (DJT-524). Cuanto se nota cada punto lo pone luego el
  * sombreador. Ninguna cara se sombrea, como en {@link UnshadedBuffers}.
  *
- * @param arm    1 si es del brazo izquierdo y lo balancea el sombreador, -1 si es del derecho y 0 si no es de ninguno
+ * @param arm    1 si es del brazo izquierdo y lo balancea el sombreador, -1 si es del derecho y 0 si no es de ninguno; los de abajo, la mitad
  * @param layer  si es de las llamas, la marca de su capa para el sombreador: {@link #layer} o {@link #FLARE}; si no, 0
  * @param inside si se mira desde dentro: entonces cada cara va en trozos, porque el sombreador calcula por esquinas
  */
-record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, int arm, float layer) implements MultiBufferSource {
+record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, float arm, float layer) implements MultiBufferSource {
 
     /** La llamarada de los pies. */
     static final float FLARE = -1.0F;
@@ -32,7 +32,7 @@ record SusanooBuffers(MultiBufferSource buffers, int rgb, boolean inside, int ar
         return new SusanooBuffers(buffers, colour, inside, arm, layer);
     }
 
-    SusanooBuffers ofArm(int which) {
+    SusanooBuffers ofArm(float which) {
         return new SusanooBuffers(buffers, rgb, inside, which, layer);
     }
 

@@ -507,11 +507,12 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 | Apagar | otra pulsación al llegar al tope, quedarse sin el ojo (DJT-368) o morir (DJT-524) | opción propia, quedarse sin el ojo o morir |
 
 - **Se ve hoy (DJT-524):** costillas en 3D del color del personaje, en los seis niveles. Se forman y se consumen de abajo arriba en medio segundo. En primera persona solo asoman, muy tenues, por los bordes.
-- **Se ve hoy (DJT-525):** la etapa 1 son las costillas. Al subir a la 2 sale un esqueleto de 4 bloques, de abajo arriba y en 1 segundo: tórax con columna, dos brazos con seis dedos y calavera con dientes. Los ojos son lo único opaco. Acaba en la cintura y quien lo lleva queda dentro del pecho. Al andar mece los brazos. Los niveles 3 a 6 enseñan el mismo esqueleto, con una capa más de llamas por nivel. Todo se apaga en medio segundo. En primera persona se nota más que antes, arriba y a los lados; abajo sigue igual y la mira, libre.
+- **Se ve hoy (DJT-525):** la etapa 1 son las costillas. Al subir a la 2 sale un esqueleto de 4 bloques, de abajo arriba y en 1 segundo: tórax con columna, dos brazos con seis dedos y calavera con dientes. Los ojos son lo único opaco. Acaba en la cintura y quien lo lleva queda dentro del pecho. Al andar mece los brazos. Los niveles 3 a 6 enseñan el mismo esqueleto, con una capa más de llamas por nivel, menos en Itachi. Todo se apaga en medio segundo. En primera persona se nota más que antes, arriba y a los lados; abajo sigue igual y la mira, libre.
+- **Se ve hoy (DJT-529), solo Itachi:** al subir al nivel 3 sale el modelo **hecho por el usuario**, `susanoo_itachi`: 5 bloques, mitad hueso y mitad músculo, con cuatro brazos, melena y sus propias llamas. Crece desde el suelo en 1 segundo y el esqueleto se va por donde él llega. Los niveles 4 a 6 enseñan el mismo hasta que tengan el suyo. Al agacharse cruza los cuatro brazos.
 - **Se mueve (DJT-526):** al agacharse cruza los brazos delante del pecho; al nadar y planear los pega al cuerpo; junto a una pared recoge el brazo de ese lado, y en un pasillo los dos; bajo un techo encoge lo justo para caber, hasta un 60 %; al montar sube a la cintura del jinete. Al correr, las llamas se inclinan hacia atrás. Todo cambia poco a poco, y empieza a encoger un poco antes de llegar al techo. Es solo dibujo.
-- **Orden de los niveles 3 y 4 (DJT-525):** ya van como en la obra, humanoide y luego armadura (decisión 2). Solo cambian el nombre y el color de Itachi, naranja en el 3 y rojo en el 4; el coste y la protección de cada nivel son los del datapack.
+- **Orden de los niveles 3 y 4 (DJT-525):** ya van como en la obra, humanoide y luego armadura (decisión 2). Solo cambia el nombre; el rojo de las costillas y del esqueleto de Itachi es el mismo en los seis niveles (DJT-529), porque el modelo del nivel 3 trae sus colores. El coste y la protección de cada nivel son los del datapack.
 - **Se oye hoy:** Sonido del Susanoo (de ProfTechnic) al encender y apagar.
-- **Falta de cómo se ve:** las etapas 3 a 6. Hasta entonces enseñan el esqueleto, con más llamas.
+- **Falta de cómo se ve:** la etapa 3 de los demás y de la 4 a la 6 de todos. **Los modelos los hace el usuario** (guía en `GUIA_MODELOS_SUSANOO.md`); hasta entonces se ve el más alto que tenga cada uno, o el esqueleto.
 - **Desvío en cómo se juega:** **la invulnerabilidad de los niveles 5 y 6** es consecuencia de quitar el tope. Llegar al 5 cuesta unas 1.8 horas de uso.
 - **Piezas:** Su arte sigue pendiente por decisión del usuario. El color por personaje se puede hacer ya, sin modelos.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.52) modelos **propios**, hechos desde cero, translúcidos y con llamas. El investigador lo veía como la mejor inversión cuando contaba con los modelos originales; **ya no vale**.
@@ -681,7 +682,9 @@ Son unas 10 piezas comunes y de 3 a 5 por personaje: unas 40 en total. La B y la
 
 **Reparto:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
 
-#### Propuesta del Susanoo en 3D, segunda parte, tanda A: dos guardianes propios (2026-12-25, diseño sin aprobar)
+#### Propuesta del Susanoo en 3D, segunda parte, tanda A: dos guardianes propios (2026-12-25, cancelada)
+
+**Cancelada por el usuario:** no le gustaron los diseños. Los modelos de los niveles 3 a 6 los hace él. Lo de abajo queda solo como registro.
 
 Sustituye a la propuesta anterior, que copiaba demasiado de cerca los diseños de Naruto. Sus hojas (`propuesta_susanoo_2`) quedan descartadas. Las nuevas están en las notas, en `propuesta_susanoo_3`: 1 Tomori, 2 Narukaze, 3 de cerca, 4 tamaños, 5 primera persona, 6 formarse, 7 situaciones.
 
@@ -1308,3 +1311,6 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | «apruebo»: arreglar primero el tirón al formarse y rehacer después los bocetos con guerreros originales basados en la mitología japonesa, con esos tamaños y movimientos |
 | 2026-12-25 | Chat de habilidades oculares | M12 | DJT-528: diez formándose a la vez pasan de -91 % a -9,8 % en el peor caso (etapa 6, NeoForge) |
 | 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta nueva de la tanda A con dos guardianes propios, Tomori y Narukaze. Sustituye a la anterior. Diseño sin aprobar |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Cancela Tomori y Narukaze: no le gustan los diseños. Los modelos del Susanoo los hace él; aquí se adaptan al mod |
+| 2026-12-25 | Usuario | M12 | Entrega `susanoo_itachi.bbmodel` y confirma, por el hub, que es el nivel 3 de Itachi. También entrega el nivel 4 (`susanoo_blindado_armas`), que va en otro ticket. Los niveles 5 y 6, al final |
+| 2026-12-25 | Chat de habilidades oculares | M12 | DJT-529: el nivel 3 de Itachi, con los 502 cubos del usuario. Diez a la vez, en el peor caso: -8,6 % en NeoForge y -9,2 % en Fabric. Falta que lo vea el usuario |

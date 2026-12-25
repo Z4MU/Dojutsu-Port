@@ -21,15 +21,6 @@ public record SusanooStance(float crossed, float tucked, float left, float right
     private static final float GROW_PACE = 0.12F;
     private static final float CLOSE_ENOUGH = 0.004F;
 
-    /** A esta distancia del centro, en bloques, una pared empieza a recoger el brazo, y a la otra ya lo tiene recogido. */
-    private static final float ARM_REACH = 2.1F;
-    private static final float ARM_CLOSED = 1.5F;
-
-    /** Que parte del brazo se recoge con la pared a esa distancia. */
-    public static float closedBy(float wall) {
-        return Math.clamp((ARM_REACH - wall) / (ARM_REACH - ARM_CLOSED), 0.0F, 1.0F);
-    }
-
     /** Cuanto encoge algo de esa altura para caber bajo ese techo. */
     public static float shrunkBy(float ceiling, float height) {
         return Math.clamp((1.0F - ceiling / height) / (1.0F - SMALLEST), 0.0F, 1.0F);

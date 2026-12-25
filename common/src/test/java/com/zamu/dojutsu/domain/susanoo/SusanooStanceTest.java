@@ -20,8 +20,10 @@ class SusanooStanceTest {
 
     @Test
     void enUnPasilloDeUnoCierraLosBrazosYAlAireLibreNo() {
-        assertEquals(1.0F, SusanooStance.closedBy(0.5F));
-        assertEquals(0.0F, SusanooStance.closedBy(Float.MAX_VALUE));
+        for (SusanooGuardian guardian : SusanooGuardian.values()) {
+            assertEquals(1.0F, guardian.closedBy(0.5F));
+            assertEquals(0.0F, guardian.closedBy(Float.MAX_VALUE));
+        }
     }
 
     @Test
@@ -43,6 +45,8 @@ class SusanooStanceTest {
         SusanooStance wallAtLeft = new SusanooStance(0.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F);
         assertEquals(SusanooArm.of(FREE, false), SusanooArm.of(wallAtLeft, false));
         assertTrue(SusanooArm.of(wallAtLeft, true).out() < SusanooArm.of(FREE, true).out());
+        assertEquals(SusanooLimb.of(FREE, false), SusanooLimb.of(wallAtLeft, false));
+        assertTrue(SusanooLimb.of(wallAtLeft, true).out() < SusanooLimb.of(FREE, true).out());
     }
 
     private static float size(float ceiling) {

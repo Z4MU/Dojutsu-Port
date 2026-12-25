@@ -4,6 +4,7 @@ import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.data.state.EyeState;
 import com.zamu.dojutsu.dojutsu.EyeModels;
 import com.zamu.dojutsu.domain.eye.EyeFamily;
+import com.zamu.dojutsu.domain.susanoo.SusanooGuardian;
 import com.zamu.dojutsu.domain.susanoo.SusanooPalette;
 import com.zamu.dojutsu.domain.susanoo.SusanooReveal;
 import com.zamu.dojutsu.entity.JutsuVisual;
@@ -19,8 +20,8 @@ import net.minecraft.server.level.ServerPlayer;
  * <p><b>Corrige el armor stand del datapack (RA-3)</b>, que quedaba colgado si su limpieza no corria: este se quita solo si su
  * dueno muere, cambia de dimension o se desconecta.
  *
- * <p>La etapa 1 son las costillas; las demas, el esqueleto (DJT-525), con mas llamas cuanto mas altas. El humanoide y lo que sigue
- * vienen despues.
+ * <p>La etapa 1 son las costillas; la 2, el esqueleto (DJT-525), y desde la 3, el guardian de quien lo tenga (DJT-529); los demas
+ * siguen con el esqueleto. Cuanto mas alta, mas llamas.
  */
 final class SusanooAvatar {
 
@@ -57,7 +58,8 @@ final class SusanooAvatar {
         }
         String eye = characterEye(owner);
         SusanooLook look = visual.susanooLook();
-        SusanooLook now = look.at(SusanooPalette.rgb(eye, stage), SusanooPalette.rim(eye, stage), stage, owner.level().getGameTime());
+        SusanooLook now = look.at(SusanooPalette.rgb(eye), SusanooPalette.rim(eye), stage, SusanooGuardian.of(eye, stage),
+                owner.level().getGameTime());
         if (!now.equals(look)) {
             visual.susanoo(now);
         }
@@ -75,7 +77,7 @@ final class SusanooAvatar {
         String eye = characterEye(owner);
         JutsuVisual visual = JutsuVisual.create(owner.level(), EyeModels.of("susanoo_ribs"), 1.0F, ProjectileAnimationSpec.DEFAULT, LIFETIME_TICKS,
                 false, 0, 0, owner.position(), 0.0F, null);
-        visual.susanoo(SusanooLook.starting(SusanooPalette.rgb(eye, stage), SusanooPalette.rim(eye, stage), stage, born));
+        visual.susanoo(SusanooLook.starting(SusanooPalette.rgb(eye), SusanooPalette.rim(eye), stage, SusanooGuardian.of(eye, stage), born));
         visual.follow(owner);
         visual.show();
         return visual;

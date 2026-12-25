@@ -5,7 +5,7 @@
 in vec3 Position;
 in vec4 Color;
 in vec2 UV0;
-// No hay luces. La x dice si es del brazo izquierdo, 1, del derecho, -1, o de ninguno. La z, si es de la llamarada de los pies, -1,
+// No hay luces. La x dice si es del brazo izquierdo, 1, del derecho, -1, o de ninguno; si hay cuatro, los de abajo son 0.5 y -0.5. La z, si es de la llamarada de los pies, -1,
 // de una capa de llamas, (capa + 1) / 8, o de ninguna.
 in vec3 Normal;
 
@@ -15,8 +15,8 @@ uniform vec4 Clear;
 uniform vec2 Strength;
 uniform vec2 Edge;   // lo que ocupa el borde por donde va apareciendo, y lo que alcanza su brillo
 uniform vec3 Lit;    // el color de ese brillo
-uniform vec3 Shoulder; // el hombro izquierdo; el derecho es su reflejo, y al girar hacia delante la x no cambia
-uniform vec2 Arms;   // lo que se balancean el izquierdo y el derecho, en radianes
+uniform vec4 Shoulders; // la y, z de los hombros de arriba y la de los de abajo; al girar hacia delante la x no cambia
+uniform vec4 Arms;   // lo que se balancean el izquierdo y el derecho, y los mismos de abajo, en radianes
 uniform vec3 Flames; // ancho y alto de las llamas, y lo que crece cada capa
 uniform vec3 Flare;  // ancho y alto de la llamarada, y cuanto se nota
 uniform vec4 Upward; // con el, la altura de cada punto desde los pies
@@ -47,12 +47,15 @@ vec3 grow(vec3 point) {
 }
 
 vec3 swing(vec3 point) {
-    if (abs(Normal.x) < 0.5) {
+    if (abs(Normal.x) < 0.25) {
         return point;
     }
-    float angle = Normal.x > 0.0 ? Arms.x : Arms.y;
-    vec2 from = point.yz - Shoulder.yz;
-    return vec3(point.x, Shoulder.yz + vec2(from.x * cos(angle) - from.y * sin(angle), from.x * sin(angle) + from.y * cos(angle)));
+    bool low = abs(Normal.x) < 0.75;
+    vec2 pair = low ? Arms.zw : Arms.xy;
+    float angle = Normal.x > 0.0 ? pair.x : pair.y;
+    vec2 shoulder = low ? Shoulders.zw : Shoulders.xy;
+    vec2 from = point.yz - shoulder;
+    return vec3(point.x, shoulder + vec2(from.x * cos(angle) - from.y * sin(angle), from.x * sin(angle) + from.y * cos(angle)));
 }
 
 void main() {

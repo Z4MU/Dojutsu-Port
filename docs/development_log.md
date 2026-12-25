@@ -9195,3 +9195,32 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
 - **Visto de paso:** en Fabric, con camara fija, no sale el propio jugador; pasa tambien sin Susanoo y en pasadas anteriores.
 - **Pruebas:** 1362, 0 fallos. Una menos: dos comprobaban cuentas que ahora hace el sombreador, y hay una nueva.
+
+## Susanoo · DJT-529 — El nivel 3 de Itachi, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_itachi.bbmodel`, 502 cubos, cuatro brazos). Aqui solo se adapta: no se quita ni se
+  cambia ningun cubo. En `tools/modelos/` hay una copia identica.
+- **Malla propia:** 391 cubos giran en varios ejes y los modelos de Minecraft no lo admiten. `susanoo_malla.py` saca la malla y las texturas,
+  y `SusanooModel` las carga. El cuerpo se hace translucido al sacar la textura; los ojos quedan opacos.
+- **`SusanooGuardian`:** quien tiene cuerpo propio, desde que nivel, su alto y a que distancia de una pared recoge los brazos. Itachi, del 3 al 6.
+- **`SusanooLimb`:** posturas de sus brazos, como giros desde la postura en que estan modelados.
+- **Una sola pieza:** al principio iba en seis y costaba hasta un 22 %. Ahora cuerpo y brazos van juntos y el sombreador mece los cuatro; si
+  alguno se dobla, vuelven a ir por separado. Cambiar de textura ya no obliga a preparar otra vez el sombreador.
+- **Color de Itachi:** rojo en los seis niveles. Antes el esqueleto se volvia naranja en el 3 y en el 6; ahora el naranja lo trae el modelo.
+- **Medidas** (`tools/pruebas/djt529.py fps_`, diez a la vez, 4 rondas; entre parentesis, ms por fotograma):
+
+| Caso | NeoForge en seis piezas | NeoForge | Fabric en seis piezas | Fabric |
+|---|---|---|---|---|
+| Sin ellos | 937.2 (1.067) | 945.8 (1.057) | 964.2 (1.037) | 964.0 (1.037) |
+| Diez, formados | 812.5 (1.231) -13.3 % | 881.2 (1.135) -6.8 % | 819.7 (1.220) -15.0 % | 886.1 (1.129) -8.1 % |
+| Diez, formandose | 745.3 (1.342) -20.5 % | 864.8 (1.156) -8.6 % | 749.6 (1.334) -22.3 % | 875.2 (1.143) -9.2 % |
+| Propio, formado | +3.0 % | +1.9 % | +1.8 % | +4.0 % |
+| Propio, formandose | -5.4 % | -5.3 % | -3.2 % | -1.1 % |
+
+- **Ruido:** las rondas sin Susanoo se separan hasta un 14 % entre si, asi que Fabric formandose queda pegado al limite del 10 %.
+- **Guia:** `docs/GUIA_MODELOS_SUSANOO.md`, para los proximos modelos del usuario.
+- **Visto en los dos loaders:** de frente y por detras, salir del esqueleto, consumirse, primera persona, pasillo, techo de dos bloques,
+  pared, agacharse, andar, nadar y dos jugadores, con uno que entra tarde. El esqueleto de Sasuke, igual que antes.
+- **Se nota:** el cuerpo es macizo y desde fuera casi no se ve a quien va dentro.
+- **Sin probar:** con mods de sombreadores (Iris, Oculus), y en un equipo mas modesto.
+- **Pruebas:** 1364, 0 fallos.
