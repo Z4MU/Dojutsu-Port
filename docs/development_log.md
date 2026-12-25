@@ -8988,3 +8988,8 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 
 - Encontrado en partida: al lanzar la grande dentro de una casa, el crater quitaba la fila alta de los muros. Ahora, por encima de los pies de quien lanza, solo cuenta
   como suelo el terreno natural (una cuesta); un muro o un tejado hacen que esa columna no se toque.
+
+## 2026-12-24 · DJT-501 — burbuja y cuello montados en Blockbench
+
+- `gravity_shell` (16 anillos con nombre), `preta_neck` y `preta_neck_1` (boca, medio y punta) se han montado en Blockbench, cada uno en su pestana, con la textura
+  pintada alli, y se exportan desde alli. Sustituyen a los borradores. `gravity_shell_modelo.py` solo guarda las medidas.

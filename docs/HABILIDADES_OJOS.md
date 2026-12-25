@@ -582,7 +582,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Decisión del usuario:** espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
 - **Hoy, tras la tanda 7:** dos versiones. Rinnegan: 750 de chakra, 10 bloques, 10 de daño hasta 4 bloques y 6 hasta el borde, sin romper nada. Rinne-Sharingan: 600, 12 bloques, de 30 a 8, con cráter. Las dos lanzan hacia fuera los proyectiles, que pasan a ser de quien los desvía.
 - **Distinto del datapack, aprobado:** daño menor de cerca (allí hasta unos 35 y 46); desvía proyectiles; la normal no rompe terreno; la grande abre un cráter propio que no suelta bloques, no toca cofres ni agua y respeta `mobGriefing`, en vez de 54 vagonetas de TNT.
-- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅; DJT-501, DJT-502 y DJT-503, a falta de montar la burbuja en Blockbench y de probarlo
+- **Ticket:** DJT-351 ✅; DJT-357 (polvo) ✅; DJT-501, DJT-502 y DJT-503, a falta de que el usuario lo pruebe
 
 ### R2 · Bansho Ten'in (`bansho_tenin`)
 
@@ -693,7 +693,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Tanda 7 aprobada entera el 2026-12-24.
 - **Hoy, tras la tanda 7:** diez segundos absorbiendo a 5 bloques los jutsus marcados `"absorbable": true` (+100 de chakra cada uno, sin pasar del máximo) y robando hasta 100 de chakra por golpe. Sin Absorción ni Resistencia. No para golpes, flechas ni explosiones.
 - **Distinto del datapack, aprobado:** cobra los 150; descansa 10 segundos después de acabar; roba a quien se golpea, y no más de lo que tiene; lo absorbido desaparece siempre; no absorbe los jutsus propios. Como en el datapack, no absorbe el Rasenshuriken, Laser Circus, la ola de arena de hierro, Honoikazuchi, C1 ni Truth Seeking Scorched Earth.
-- **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505, a falta de montar la burbuja y el cuello en Blockbench y de probarlo
+- **Ticket:** DJT-351 ✅; DJT-501, DJT-504 y DJT-505, a falta de que el usuario lo pruebe
 
 ### R6 · Camino Asura (`asura_path`)
 
