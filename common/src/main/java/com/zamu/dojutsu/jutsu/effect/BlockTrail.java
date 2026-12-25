@@ -106,17 +106,28 @@ final class BlockTrail {
         float yaw = TrailModel.yaw(way, order);
         sprouts.add(new Sprout(cell, size, yaw,
                 rising.sprout(level, jutsuId, cell, size, yaw, order, lifetime + TrailModel.HOLD_TICKS)));
+        // Por encima de donde saldra el bloque: los copos que quedan dentro de el se ven negros.
+        if (awayFromCaster(foot)) {
+            level.sendParticles(ParticleTypes.SNOWFLAKE, foot.x, foot.y + 1.3D + size * 0.5D, foot.z, 3, 0.35D, 0.2D, 0.35D, 0.02D);
+        }
         playPlaced(cell);
     }
 
     private void shatter(Sprout sprout) {
         model.orElseThrow().shatter(level, jutsuId, sprout.cell(), sprout.size(), sprout.yaw());
         Vec3 foot = Vec3.atBottomCenterOf(sprout.cell());
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block), foot.x, foot.y + sprout.size(), foot.z, 8,
-                0.4D, 0.4D, 0.4D, 0.1D);
+        if (awayFromCaster(foot)) {
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, block), foot.x, foot.y + 1.5D, foot.z, 8,
+                    0.4D, 0.2D, 0.4D, 0.1D);
+        }
         SoundType sound = block.getSoundType();
         level.playSound(null, sprout.cell(), sound.getBreakSound(), SoundSource.PLAYERS, 0.5F,
                 sound.getPitch() * (0.8F + level.random.nextFloat() * 0.2F));
+    }
+
+    /** Mas cerca, las particulas le saldrian en la cara a quien lanza. */
+    private boolean awayFromCaster(Vec3 foot) {
+        return foot.subtract(origin).horizontalDistance() > 2.5D;
     }
 
     private void playPlaced(BlockPos cell) {
