@@ -681,129 +681,80 @@ Son unas 10 piezas comunes y de 3 a 5 por personaje: unas 40 en total. La B y la
 
 **Reparto:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
 
-#### Propuesta del Susanoo en 3D, segunda parte, tanda A: humanoide y armadura de Itachi y Sasuke (2026-12-25, sin aprobar)
+#### Propuesta del Susanoo en 3D, segunda parte, tanda A: dos guardianes propios (2026-12-25, diseño sin aprobar)
 
-Sin código ni modelos. Siete hojas de bocetos en la carpeta de notas, `propuesta_susanoo_2`: 1 Itachi, 2 Sasuke, 3 caras y armas de cerca, 4 tamaños, 5 primera persona, 6 subir de etapa, 7 situaciones. **(idea)** marca lo que no tiene fuente.
+Sustituye a la propuesta anterior, que copiaba demasiado de cerca los diseños de Naruto. Sus hojas (`propuesta_susanoo_2`) quedan descartadas. Las nuevas están en las notas, en `propuesta_susanoo_3`: 1 Tomori, 2 Narukaze, 3 de cerca, 4 tamaños, 5 primera persona, 6 formarse, 7 situaciones.
 
-No cambia nada de cómo se juega: coste, protección, freno, espera y sonidos son los de hoy.
+Los dos son inventados para este mod. Toman ideas sueltas del folclore japonés, no un personaje concreto. Sin código ni modelos.
 
-**Qué se ve**
+**Ya aprobado por el usuario:** 5 y 6 bloques, un segundo por nivel, encoger en sitios estrechos, objetos solo como dibujo, y los otros seis con el esqueleto hasta su tanda. No cambian coste, protección, freno, espera ni sonidos.
 
-| | Itachi | Sasuke |
+**Los dos guardianes**
+
+| | Tomori, el guardián del farol | Narukaze, la bestia de la tormenta |
 |---|---|---|
-| **Nivel 3 · Humanoide**, 5 bloques | Naranja, borde claro. Mechones a los lados y barba de faraón | Morado, borde oscuro, cara rosada. Cuernos, sonrisa con dientes y barba larga |
-| **Nivel 4 · Armadura**, 6 bloques | Rojo. Manto hasta el suelo y capucha de tengu de nariz larga, con pendientes | Morado. El mismo manto, mangas de plumas y capucha con pico de cuervo y joya en la frente |
-| Mano derecha | Espada Totsuka: un chorro de llama amarilla, sin hoja sólida | Orbe |
-| Mano de más, en el antebrazo derecho | Calabaza de sake | Sable |
-| Brazo izquierdo | Espejo Yata, de 3 bloques | Arco, sujeto a la muñeca |
+| Lo lleva | El Mangekyō de Itachi | El Mangekyō de Sasuke y el Rinne-Sharingan sin dueño conocido |
+| De dónde sale | Los faroles de piedra y las campanas de los templos | La bestia del trueno y los tambores de la tormenta |
+| Cabeza | Un farol con tejado; mira por las ventanas, con la brasa dentro | Máscara de tejón, orejas redondas y dos franjas |
+| Cuerpo, nivel 3 | Pilar de piedra con una brasa en el pecho | Nube en capas, melena, un rayo en el pecho y dos colas |
+| Nivel 4 | Faldón de campana, hombreras de tejado, cuerda con papeles y doble tejado | Falda de nube, solapas, cinto, cresta de rayo y arco con cuatro tambores |
+| Objeto | Mazo de templo | Dos baquetas |
+| Colores | Bronce verde, borde dorado y brasa | Azul de tormenta, borde claro y rayo amarillo |
 
-- **El cuerpo** acaba en pliegues y llamas a ras de suelo, sin piernas. Quien lo lleva se ve teñido, de pie en la parte baja. En la armadura, los ojos brillan dentro de la boca del tengu.
-- **Tamaño:** 5 y 6 bloques, sin contar los cuernos. En la obra mide de 6 a 8 personas; aquí va reducido, siguiendo la escalera ya aprobada: 2,5, 4, 5 y 6.
-- **Un cambio sobre lo que dije:** hablé de cuatro brazos. Propongo dos y una mano de más. En estas dos etapas el investigador no ha visto los cuatro enteros a la vez, y en Itachi la segunda mano derecha nace del antebrazo. En Sasuke se ven tres manos, pero no de dónde sale la tercera **(idea: también del antebrazo)**.
-- **Sin ver en la obra:** cómo acaba por abajo el humanoide de Itachi y la armadura de Sasuke. Les pongo lo mismo que al otro **(idea)**.
+- **Brazos:** dos cada uno. Desaparece la mano de más.
+- **Quien lo lleva** va de pie en la parte baja y se ve teñido, como hoy.
 
-**Piezas y cajas**
+**Cajas** (contadas en los bocetos; el borde es una copia de cada pieza, como ahora)
 
-Contadas en los bocetos; el modelo final puede variar un poco. El borde es una segunda copia de cada pieza, como ahora.
-
-| Pieza | Cajas | Para quién |
+| Pieza | Tomori 3 / 4 | Narukaze 3 / 4 |
 |---|---|---|
-| Cuerpo humanoide, con hombros y pliegues | 26 | los ocho |
-| Dos brazos con sus manos | 20 | los ocho |
-| Mano de más | 8 | Itachi y Sasuke; los demás, cuando toque |
-| Manto y cuello | 27 | los ocho |
-| Dos mangas con sus manos | 20 | los ocho |
-| Llamas de abajo | unas 8 láminas | los ocho, en el humanoide |
-| Itachi: cara / capucha | 19 / 31 | solo él |
-| Itachi: Totsuka / calabaza / Yata | 13 / 4 / 24 | solo él |
-| Sasuke: cara / capucha | 28 / 40 | solo él |
-| Sasuke: arco / orbe / sable | 13 / 2 / 6 | solo él |
-| Sasuke: plumas de las mangas | 12 | solo él |
+| Parte baja | 24 / 60 | 22 / 42 |
+| Pecho | 7 / 7 | 7 / 10 |
+| Brazos y manos | 14 / 14 | 14 / 14 |
+| Cabeza | 20 / 28 | 18 / 23 |
+| Hombreras | – / 10 | – / 10 |
+| Melena y colas | – | 17 / 17 |
+| Cuerda / arco de tambores | – / 19 | – / 36 |
+| Mazo / baquetas | 6 / 6 | 6 / 6 |
+| **Total** | **71 / 144** | **84 / 158** |
 
-- **Común:** unas 101 cajas. **Propio:** 91 Itachi y 101 Sasuke.
-- **A la vista:** entre 103 y 114 el humanoide, y 127 o 128 la armadura, sin contar las llamas. El esqueleto de hoy tiene 135.
-- Todo en Blockbench, a la vista, con piezas con nombre y desde cero. Nada de ProfTechnic; sus sonidos se quedan por ahora.
+El esqueleto de hoy tiene 135. Casi todo es propio de cada uno; lo común es la colocación de los brazos y el código. Los modelos se harán en Blockbench, a la vista, con piezas con nombre y desde cero.
 
-**Cómo se sube de etapa**
-
-| Paso | Qué pasa | Aquí | En la obra |
-|---|---|---|---|
-| Esqueleto a humanoide | Los huesos crecen un poco, el músculo los envuelve de abajo arriba **(idea: el sentido)** y salen la cara y las armas. En Itachi, con el borde encendido; en Sasuke, sin él | 1 s | unos 3 y 8 s |
-| Humanoide a armadura | El manto sube desde el suelo **(idea)** y la capucha se cierra, hasta dejar los ojos dentro de la boca. En Itachi, entre llamas | 1 s | unos 1,5 y 4 s |
-| Apagar | Se consume de abajo arriba, como hoy | 0,5 s | Sasuke: jirones, esqueleto y bruma, unos 6 s |
-
-La protección cambia al momento, sin esperar al dibujo. Quien llega tarde lo ve ya formado.
-
-**Cómo se comporta en lo ya aprobado** (todo idea nuestra, menos lo de andar)
+**Cómo se forma y cómo se mueve**
 
 | Situación | Qué hace |
 |---|---|
-| Andar y correr | Igual que el esqueleto: brazos con vaivén, ahora más corto porque llevan armas, y llamas hacia atrás |
-| Agacharse | Itachi pone el espejo Yata delante; Sasuke cruza los brazos. Es un gesto: no protege más |
-| Junto a una pared | Recoge ese brazo, y su arma se desvanece |
-| Pasillo estrecho | Recoge los dos brazos, desvanece las armas y encoge hasta unos 3 bloques, aunque no haya techo |
-| Techo bajo | Encoge hasta unos 3 bloques. Es el 60 % del humanoide, como lo aprobado, pero el **50 % de la armadura**: con el 60 % mediría 3,6 y atravesaría un techo de 3 |
-| Nadar y planear | Tumbado, brazos pegados y sin armas |
-| Montar | Sale de la cintura del jinete; el manto cae sobre el lomo |
-| Primera persona | Como hoy: la mira libre y todo tenue por los bordes, sin contornos ni solapas |
-
-Con un techo de menos de 3 bloques, lo que sobra queda dentro del techo, como ya pasa con el esqueleto.
-
-**Qué hacen las armas**
-
-Por defecto, **nada: son un dibujo**. Es lo decidido: el Susanoo solo defiende. Tampoco tienen golpe ni choque.
-
-Atacar con ellas sería otra propuesta. Cambiaría el equilibrio: hoy protege hasta un 80 % a cambio de no pegar. No lo recomiendo ahora (decisión 8).
-
-**Mientras tanto, los demás**
-
-| | Nivel 3 | Nivel 4 | Niveles 5 y 6 |
-|---|---|---|---|
-| Itachi | humanoide | armadura | su armadura, con más llamas; en el 6, naranja |
-| Sasuke y el Rinne-Sharingan sin dueño conocido | humanoide | armadura | su armadura, con más llamas |
-| Madara, Indra, Shisui, Obito, Fugaku y Shin | esqueleto, como hoy | esqueleto, como hoy | esqueleto, como hoy |
-
-El cuerpo común ya serviría para los otros seis, pero sin cara ni arma propias parecería un error, y habría que rehacerlo al llegar su tanda.
+| Subir al nivel 3 | El guardián crece desde el suelo y el esqueleto se va por donde él llega, como ya hacen las costillas |
+| Subir al nivel 4 | El faldón rodea la base, luego hombros y pecho, y al final el remate y los objetos |
+| Agacharse | Cruza los brazos; Tomori, con el mazo delante. No protege más |
+| Pared, pasillo o techo | Recoge los brazos y desvanece los objetos; encoge hasta unos 3 bloques. **En un pasillo de 1 de ancho hay que estrecharlo además a un tercio**, porque los faldones son anchos |
+| Nadar y planear | Tumbado, brazos pegados, sin objetos |
+| Montar | Sale de la cintura del jinete |
+| Primera persona | La mira libre, sin contornos, y tenue por los bordes |
 
 **Rendimiento**
 
-*Ya formado:* diez esqueletos bajan hoy un 7,5 % en NeoForge y un 8,5 % en Fabric. Lo que cuesta es cuántas piezas se mueven por separado, no cuántas cajas tienen: las costillas, con 50 cajas, cuestan casi lo mismo que el esqueleto, con 135. Aquí serían las mismas cuatro piezas, con cada arma pegada a su brazo. **Previsión: entre un 7 y un 10 %, muy cerca del límite.** El propio, en primera persona, menos de un 2 %. Si se pasa, se recorta antes de darlo por bueno.
+- **Formarse:** resuelto en DJT-528. Diez a la vez, en el peor caso: -9,8 % en NeoForge y -8,8 % en Fabric.
+- **Lo nuevo:** el coste depende sobre todo de cuántas piezas se mueven sueltas. Serían las mismas que en el esqueleto: el objeto va pegado a su mano, y las colas y los tambores, al cuerpo. Espero números parecidos, pero **casi no queda margen**. Se mide en cada ticket, y si pasa del 10 % se recorta antes de darlo por bueno.
 
-*Mientras se forma:* lo he medido hoy por primera vez, haciendo que se formen sin parar. Dos rondas por caso; entre paréntesis, milisegundos de más por fotograma.
-
-| Formándose | NeoForge | Fabric |
-|---|---|---|
-| Diez, costillas | -68 % (+1,9) | -65 % (+1,7) |
-| Diez, esqueleto | **-91 % (+8,8)** | **-90 % (+7,8)** |
-| El propio, costillas | -6 % (+0,04) | sin diferencia medible |
-| El propio, esqueleto | **-22 % (+0,2)** | **-16 % (+0,1)** |
-
-- Dura medio segundo en las costillas y uno en el esqueleto, pero **no cumple el 10 %**. En un PC más modesto, diez a la vez se notarían como un tirón.
-- El humanoide lo empeoraría: hueso y músculo se ven a la vez, casi el doble de cajas.
-- **Arreglo que propongo, antes de los modelos:** que la tarjeta gráfica calcule también cómo se forma y se consume, igual que ya hace con la vista desde dentro. Sin cambiar lo que se ve. Espero acercarlo a lo que cuesta ya formado; no lo sabré hasta medirlo.
+**Mientras tanto:** los niveles 5 y 6 de estos dos enseñan su nivel 4 con más llamas. Los otros seis siguen con el esqueleto.
 
 **Reparto en tickets**
 
 | Ticket | Qué |
 |---|---|
-| DJT-528 | Formarse y consumirse en la tarjeta gráfica, medido con diez a la vez. No cambia el aspecto |
-| DJT-529 | Cuerpo humanoide común y el de Itachi, con sus armas y el paso desde el esqueleto |
-| DJT-530 | Humanoide de Sasuke, con sus armas |
-| DJT-531 | Manto común y armadura de Itachi, con el cierre de la capucha |
-| DJT-532 | Armadura de Sasuke |
-| DJT-533 | Agacharse, pasillos, techos, nadar y montar con las dos etapas, y medida final en los dos loaders |
-
-Uno cada vez, con fotos o vídeo para el usuario antes de pasar al siguiente.
+| DJT-528 | ✅ Formarse y consumirse en la tarjeta gráfica |
+| DJT-529 | Tomori, nivel 3, y el paso desde el esqueleto |
+| DJT-530 | Narukaze, nivel 3 |
+| DJT-531 | Tomori, nivel 4 |
+| DJT-532 | Narukaze, nivel 4 |
+| DJT-533 | Agacharse, pasillos, techos, nadar y montar con los dos, y medida final en los dos loaders |
 
 **Decisiones para el usuario**
-1. **Aspecto y tamaño** como en los bocetos: 5 y 6 bloques. *Recomiendo sí.*
-2. **Brazos:** dos y una mano de más, en vez de cuatro. *Recomiendo sí: es lo que se ve en la obra.*
-3. **Subir de etapa** en un segundo por paso, con el músculo y la capucha como en la hoja 6. *Recomiendo sí.*
-4. **Sitios estrechos:** las armas se desvanecen y el cuerpo encoge hasta unos 3 bloques; la armadura, al 50 %. *Recomiendo sí.*
-5. **Agacharse:** Itachi pone el Yata delante y Sasuke cruza los brazos, sin proteger más. *Recomiendo sí.*
-6. **Los otros seis** siguen con el esqueleto hasta su tanda, y los niveles 5 y 6 de Itachi y Sasuke enseñan su armadura. *Recomiendo sí.*
-7. **Empezar por DJT-528**, el tirón al formarse, antes de los modelos. *Recomiendo sí.*
-8. **Aparte: que las armas hagan algo.** *Recomiendo no por ahora. Si lo quieres, mejor con su propia propuesta cuando estén los ocho.*
+1. **Diseño:** Tomori y Narukaze, como en las hojas 1 a 3. *Recomiendo sí.*
+2. **Colores:** cada guardián con los suyos. Las costillas y el esqueleto siguen rojos y morados, así que el color cambia al subir al nivel 3, durante ese segundo. *Recomiendo sí: verde y azul son parte del diseño. Si el salto no gusta al verlo en el juego, la otra opción es teñir también las dos primeras etapas; no lo haría sin tu permiso.*
+3. **Agacharse:** los dos cruzan los brazos, Tomori con el mazo delante. *Recomiendo sí.*
+4. **Pasillos de 1 de ancho:** estrecharlos además de encogerlos. *Recomiendo sí; sin eso, atraviesan las paredes.*
 
 ## 7. Rinnegan y Rinne-Sharingan
 
@@ -1356,3 +1307,4 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta de la segunda parte, tanda A: humanoide y armadura de Itachi y Sasuke. Sin aprobar |
 | 2026-12-25 | Usuario, transmitido por el hub | M12 | «apruebo»: arreglar primero el tirón al formarse y rehacer después los bocetos con guerreros originales basados en la mitología japonesa, con esos tamaños y movimientos |
 | 2026-12-25 | Chat de habilidades oculares | M12 | DJT-528: diez formándose a la vez pasan de -91 % a -9,8 % en el peor caso (etapa 6, NeoForge) |
+| 2026-12-25 | Chat de habilidades oculares | M12 | Propuesta nueva de la tanda A con dos guardianes propios, Tomori y Narukaze. Sustituye a la anterior. Diseño sin aprobar |
