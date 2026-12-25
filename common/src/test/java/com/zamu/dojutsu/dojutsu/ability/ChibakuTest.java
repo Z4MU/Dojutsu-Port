@@ -47,6 +47,12 @@ class ChibakuTest {
     }
 
     @Test
+    void laCaidaNoQuitaMasDeSeis() {
+        assertEquals(12.0F, ChibakuFall.DAMAGE);
+        assertTrue(Mth.ceil(ChibakuFall.MAX_FALL + 1.6F - 3.0F) <= 6); // 1,6: lo mas que se cae en un tick desde 20 bloques
+    }
+
+    @Test
     void recuerdaDeDondeSalio() {
         ChibakuReturns returns = new ChibakuReturns();
         UUID id = new UUID(1L, 2L);

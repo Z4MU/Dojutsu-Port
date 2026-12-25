@@ -1,0 +1,18 @@
+{
+ "escenas": [
+  {
+   "nombre": "vict_reabrir",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "SITIO al_volver",
+    "ESTADO al_volver",
+    "execute unless entity @s[nbt={active_effects:[{id:'dojutsu:entombed'}]}]"
+   ]
+  }
+ ]
+}

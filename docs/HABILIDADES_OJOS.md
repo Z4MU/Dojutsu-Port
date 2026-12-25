@@ -642,7 +642,13 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 ### R4 · Chibaku Tensei (`chibaku_tensei`)
 
 - **Ficheros:** `ChibakuTenseiAbility` · `rinnegan/chibaku_tensei/`
-- **Qué hace hoy:** hace flotar y daña a los que estén a 7 bloques de ti.
+- **Qué hace hoy (DJT-506 a DJT-509):** apuntas con la mirada, hasta 64 bloques, y coge a los que estén a 5 de ese punto (6 como mucho). Suben a 20 bloques, se encierran 5 segundos en una bola de roca y al reventar reciben 12, más 6 como mucho por la caída. Cuesta 600 y no cobra si no hay a quién coger o no hay sitio encima.
+- **Salidas:** Shinra Tensei, Kamui o Amenotejikara mientras sube; 12 golpes desde dentro; 60 de daño directo desde fuera (quemar no cuenta); o que caiga quien la lanzó. Entonces no hay daño y se baja despacio.
+- **Terreno:** no pone ni quita ningún bloque. Las rocas y las grietas son dibujo.
+- **Ficheros nuevos:** `ChibakuAim` (a quién coge), `ChibakuPrison` (la bola y sus casos), `ChibakuFall` (cómo se baja), `ChibakuReturns` (de dónde salió cada uno, guardado con el mundo), `ChibakuFx` (lo que se ve), `EntombedEffect`, `RockBallEntity`.
+- **Pruebas:** `tools/pruebas/djt506_dos.py`.
+
+Lo que sigue es el análisis de antes de hacerla.
 
 | | Mod | Datapack |
 |---|---|---|
@@ -665,7 +671,7 @@ Ninguna de las seis primeras tiene espera en el mod. En el datapack hay una espe
 - **Ajuste del investigador (envío 6):** núcleo negro con halo blanco y 12 a 16 losas que aparecen por fotogramas. No copiar la estructura `.nbt`.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
-- **Ticket:** DJT-351 ✅
+- **Ticket:** DJT-351 ✅ · DJT-506 a DJT-509, hechos; falta que el usuario la pruebe
 
 #### Propuesta de la tanda 8 (2026-12-24, aprobada entera)
 

@@ -53,7 +53,11 @@ final class ChibakuFall {
 
     /** El golpe, tambien a los no-muertos: alli los curaba. No empuja: se cae en vertical, donde se ha mirado que hay suelo. */
     static void strike(ServerPlayer caster, LivingEntity target) {
-        // DJT-509
+        target.invulnerableTime = 0; // uno recibido justo antes se lo comeria
+        Vec3 motion = target.getDeltaMovement();
+        target.hurt(target.level().damageSources().indirectMagic(caster, caster), DAMAGE);
+        target.setDeltaMovement(motion);
+        target.hurtMarked = true;
     }
 
     /** Cae, con el dano limitado. */
@@ -140,7 +144,7 @@ final class ChibakuFall {
                     entity.removeEffect(MobEffects.SLOW_FALLING);
                 }
             } else {
-                entity.resetFallDistance(); // DJT-509
+                entity.fallDistance = Math.min(entity.fallDistance, MAX_FALL);
             }
         }
     }

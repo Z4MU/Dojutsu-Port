@@ -9033,3 +9033,11 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 - `ChibakuReturns` guarda con el mundo de donde salio cada uno. Desconectarse dentro: se vuelve al suelo con los 12 de dano. Cerrar el mundo: al suelo y sin dano.
 - La bola que se golpea es `RockBallEntity`, una caja invisible de 7 bloques; los jutsus de dano en zona tambien la rompen.
 - Trampa de las pruebas: con la camara fuera del jugador, su cliente no manda su posicion; quien juega tiene que hacer de victima en primera persona.
+
+## 2026-12-24 · DJT-509 — dano y caida de Chibaku Tensei
+
+- 12 al reventar, tambien a los no-muertos (antes los curaba), y 6 como mucho por la caida: se limita lo acumulado en cada tick. Las criaturas enormes reciben los 12 sin encierro.
+- El golpe no empuja: en la primera prueba movia a la victima cuatro bloques, que junto a un precipicio era tirarla. Si debajo no hay suelo firme se la devuelve a donde la
+  cogieron, y si ese suelo ya no esta, al sitio firme mas cercano.
+- Probado con dos jugadores en NeoForge y Fabric (`djt506_dos.py`, `djt506_reabrir.json`): cifras, no cobrar, techo, precipicio, varios, dos ninjas, escape, desconexion,
+  muerte, dimension y cierre del mundo con gente dentro. El juego caido de golpe, solo en NeoForge: ese codigo es comun.
