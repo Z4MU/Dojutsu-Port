@@ -51,7 +51,7 @@ class JutsuEffectParamsTest {
         assertEquals(0.36D, p.speed());
         assertEquals(30, p.lifetimeTicks());
         assertEquals(12.0F, p.damage());
-        assertEquals(new TouchShape(1.3D, 1.3D, 2.1D, 0.0D, 0.3D, 2.4D, false, false), p.touch().orElseThrow());
+        assertEquals(new TouchShape(1.3D, 1.3D, 2.1D, 0.0D, 0.3D, 2.4D, false, false, 0.0F, 0.0D), p.touch().orElseThrow());
         assertTrue(p.damageOnce());
         assertTrue(p.releaseCaster());
         assertTrue(p.stopInWater());
@@ -69,14 +69,37 @@ class JutsuEffectParamsTest {
         ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams("ice/frozen_waste"));
         assertTrue(p.followGround());
         assertEquals(4.32D, p.speed() * (p.lifetimeTicks() - 1), 1.0E-6D);
-        assertEquals(12.0F, p.damage());
-        assertEquals(new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, false), p.touch().orElseThrow());
+        assertEquals(24.0F, p.damage());
+        assertEquals(new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, true, 0.0F, 0.0D), p.touch().orElseThrow());
         assertFalse(p.damageOnce());
         assertTrue(p.stopInWater());
         assertEquals("minecraft:packed_ice", p.trailBlock().orElseThrow());
         assertTrue(p.victimEffects().isEmpty());
         assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
         assertTrue(p.releaseCaster());
+    }
+
+    /** Lo medido en el juego antes de poder apuntar, golpes sumados (DJT-413): cada uno llega ahora de una vez. */
+    @Test
+    void elTotalDeUnTiroAcertadoEsElDeAntes() {
+        String[] ids = {"ice/blizzard", "ice/frozen_waste", "wind/wind_torpedo", "water/rising_water_slicer", "water/water_severing_wave", "earth/rock_gun"};
+        float[][] nearAndFar = {{12, 12}, {24, 24}, {12, 18}, {12, 18}, {6, 6}, {6, 6}};
+        for (int i = 0; i < ids.length; i++) {
+            ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams(ids[i]));
+            assertEquals(nearAndFar[i][0], p.touch().orElseThrow().damageAt(1.0D, p.damage()), ids[i]);
+            assertEquals(nearAndFar[i][1], p.touch().orElseThrow().damageAt(6.0D, p.damage()), ids[i]);
+        }
+    }
+
+    @Test
+    void elKirinCaeSobreQuienSeMira() {
+        AreaEffect.Params p = AreaEffect.Params.parse(effectParams("lightning/kirin"));
+        assertTrue(p.aimed());
+        assertEquals(5.0D, p.aimedSpread());
+        assertEquals(20.0D, p.radius());
+        assertEquals(24.0F, p.damage());
+        assertEquals(20, p.damageDelayTicks());
+        assertFalse(AreaEffect.Params.parse(effectParams("lightning/lightning_net")).aimed());
     }
 
     @Test
@@ -94,7 +117,9 @@ class JutsuEffectParamsTest {
         for (String id : List.of("wind/wind_torpedo", "wind/drilling_air_bullet", "water/water_severing_wave",
                 "water/rising_water_slicer", "earth/rock_gun")) {
             ProjectileEffect.Params p = ProjectileEffect.Params.parse(effectParams(id));
-            assertTrue(p.touch().isEmpty(), id); // siguen hiriendo alrededor, como el datapack
+            // hieren solo a quien tocan, menos la bala, que choca con uno y se para
+            assertEquals(!id.equals("wind/drilling_air_bullet"), p.touch().filter(TouchShape::oncePerVictim).isPresent(), id);
+            assertEquals(0.0D, p.damageRadius(), id);
             assertFalse(p.damageOnce(), id);
             assertFalse(p.freezeWater(), id);
             assertFalse(p.releaseCaster(), id);

@@ -6,7 +6,7 @@
   "category": "earth",
   "effect": "projectile",
   "absorbable": true,
-  "effectParams": { "stopInWater": true, "speed": 1.2, "gravity": 0.0, "lifetimeTicks": 100, "lifetimeByAffinity": true, "damage": 6.0, "damageRadius": 5, "displayItem": "minecraft:cobblestone",
+  "effectParams": { "stopInWater": true, "speed": 1.2, "gravity": 0.0, "lifetimeTicks": 100, "lifetimeByAffinity": true, "damage": 6.0, "touch": { "radius": 0.9, "oncePerVictim": true }, "displayItem": "minecraft:cobblestone",
     "displayModel3d": true, "hitboxSize": 0.6, "growTo": 3, "growTicks": 2, "growDelay": 2, "trail": "earth",
     "animation": { "spin": 4, "pulseAmplitude": 0, "overshoot": 0.1 } }
 }

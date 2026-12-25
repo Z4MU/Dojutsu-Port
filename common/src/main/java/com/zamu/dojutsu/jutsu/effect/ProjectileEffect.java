@@ -20,6 +20,7 @@ import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -221,7 +222,7 @@ public final class ProjectileEffect implements JutsuEffect {
                         }
                         path.add(stepOf(p, params, origin));
                     });
-                    List<LivingEntity> hurt = hurtAround(level, p.shooter(caster), p, params, path, spent);
+                    List<LivingEntity> hurt = hurtAround(level, p.shooter(caster), p, params, path, spent, origin);
                     if (!hurt.isEmpty() && params.damageOnce()) {
                         end.run();
                         Vec3 at = openingSpot(level, p, hurt);
@@ -296,7 +297,7 @@ public final class ProjectileEffect implements JutsuEffect {
      * @return a quienes ha alcanzado
      */
     private static List<LivingEntity> hurtAround(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params,
-            List<TouchShape.Step> path, Set<UUID> spent) {
+            List<TouchShape.Step> path, Set<UUID> spent, Vec3 origin) {
         if (params.touch().isPresent()) {
             TouchShape touch = params.touch().get();
             Vec3 shooter = caster.getEyePosition();
@@ -304,6 +305,7 @@ public final class ProjectileEffect implements JutsuEffect {
             AABB search = path.stream().map(step -> new AABB(step.at(), step.at()).inflate(touch.span()))
                     .reduce(AABB::minmax).orElseThrow();
             return hurt(level, caster, projectile, params, search, touch.oncePerVictim() ? spent : null,
+                    e -> touch.damageAt(e.position().subtract(origin).horizontalDistance(), params.damage()),
                     e -> TouchShape.isAhead(shooter, way, e.getBoundingBox())
                     && path.stream().anyMatch(step -> touch.touches(step, e.getBoundingBox())
                             && inSight(level, touch.heart(step), e, projectile)));
@@ -313,7 +315,7 @@ public final class ProjectileEffect implements JutsuEffect {
             return List.of();
         }
         Vec3 center = projectile.getBoundingBox().getCenter();
-        return hurt(level, caster, projectile, params, AABB.ofSize(center, radius * 2.0D, radius * 2.0D, radius * 2.0D), null,
+        return hurt(level, caster, projectile, params, AABB.ofSize(center, radius * 2.0D, radius * 2.0D, radius * 2.0D), null, e -> params.damage(),
                 e -> e instanceof RockBallEntity || e.getBoundingBox().getCenter().distanceToSqr(center) <= radius * radius);
     }
 
@@ -327,7 +329,7 @@ public final class ProjectileEffect implements JutsuEffect {
         Vec3 from = projectile.getBoundingBox().getCenter(); // y no "at", que puede estar en la pared
         Vec3 shooter = caster.getEyePosition();
         Vec3 way = projectile.getDeltaMovement().normalize();
-        return hurt(level, caster, projectile, params, new AABB(at, at).inflate(touch.burstRadius() + touch.margin()), null,
+        return hurt(level, caster, projectile, params, new AABB(at, at).inflate(touch.burstRadius() + touch.margin()), null, e -> params.damage(),
                 e -> !already.contains(e) && touch.bursts(at, e.getBoundingBox())
                         && TouchShape.isAhead(shooter, way, e.getBoundingBox()) && inSight(level, from, e, projectile));
     }
@@ -356,7 +358,7 @@ public final class ProjectileEffect implements JutsuEffect {
 
     /** @param spent quien ya ha recibido su golpe y no recibe mas, o null: uno cada medio segundo */
     private static List<LivingEntity> hurt(ServerLevel level, LivingEntity caster, NinjaProjectile projectile, Params params, AABB search,
-            Set<UUID> spent, Predicate<Entity> reached) {
+            Set<UUID> spent, ToDoubleFunction<Entity> damage, Predicate<Entity> reached) {
         if (params.damage() <= 0) {
             return List.of();
         }
@@ -366,7 +368,7 @@ public final class ProjectileEffect implements JutsuEffect {
                         && (spent == null || !spent.contains(e.getUUID())) && reached.test(e));
         for (LivingEntity target : targets) {
             Vec3 motion = target.getDeltaMovement();
-            if (target.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage()) && spent != null) {
+            if (target.hurt(level.damageSources().indirectMagic(projectile, caster), (float) damage.applyAsDouble(target)) && spent != null) {
                 spent.add(target.getUUID()); // si aun es inmune por otro golpe, se vuelve a intentar
             }
             target.setDeltaMovement(motion);
@@ -377,7 +379,7 @@ public final class ProjectileEffect implements JutsuEffect {
             }
         }
         for (RockBallEntity ball : level.getEntitiesOfClass(RockBallEntity.class, search, reached)) {
-            if (ball.invulnerableTime == 0) { // a Chibaku Tensei se le puede romper la bola desde fuera (DJT-508)
+            if (ball.invulnerableTime == 0 && (spent == null || spent.add(ball.getUUID()))) { // a Chibaku Tensei se le puede romper la bola desde fuera (DJT-508)
                 ball.invulnerableTime = 10;
                 ball.hurt(level.damageSources().indirectMagic(projectile, caster), params.damage());
             }

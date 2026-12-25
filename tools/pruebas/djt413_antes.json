@@ -1,0 +1,997 @@
+{
+ "datapack": {
+  "jutsu/ice/viejo_blizzard.json": {
+   "id": "viejo_blizzard",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 80
+    },
+    {
+     "nature": "wind",
+     "amount": 80
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "projectile",
+   "absorbable": true,
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 0.36,
+    "lifetimeTicks": 30,
+    "damage": 12.0,
+    "damageRadius": 5,
+    "damageOnce": true,
+    "releaseCaster": true,
+    "victimEffects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 1,
+      "amplifier": 6
+     },
+     {
+      "id": "minecraft:mining_fatigue",
+      "seconds": 1,
+      "amplifier": 3
+     },
+     {
+      "id": "dojutsu:grounded",
+      "seconds": 1,
+      "amplifier": 0
+     }
+    ],
+    "casterEffects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 1,
+      "amplifier": 6
+     }
+    ],
+    "instakill": "dojutsu:ice_instakill",
+    "freezeWater": true,
+    "displayModel3d": true,
+    "hitboxSize": 0.0625,
+    "growTo": 4,
+    "growDelay": 4,
+    "growTicks": 13,
+    "trail": "snow",
+    "trailRadius": 1.1,
+    "trailDensity": 0.4,
+    "animation": {
+     "spin": 7,
+     "pulseAmplitude": 0.0,
+     "frames": 6,
+     "frameTicks": 1
+    },
+    "impactModel3d": true,
+    "impactScale": 1.0,
+    "impactLifetimeTicks": 12,
+    "impactOpensFrom": 0.7,
+    "impactAnimation": {
+     "spin": 3,
+     "pulseAmplitude": 0.0,
+     "frames": 4,
+     "frameTicks": 3
+    }
+   }
+  },
+  "jutsu/ice/viejo_frozen_waste.json": {
+   "id": "viejo_frozen_waste",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 60
+    },
+    {
+     "nature": "wind",
+     "amount": 60
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "projectile",
+   "absorbable": false,
+   "effectParams": {
+    "stopInWater": true,
+    "followGround": true,
+    "speed": 0.36,
+    "lifetimeTicks": 13,
+    "damage": 12.0,
+    "damageRadius": 5,
+    "casterEffects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 1,
+      "amplifier": 6
+     }
+    ],
+    "releaseCaster": true,
+    "trailBlock": "minecraft:packed_ice",
+    "trailModel": {
+     "scale": 2.4,
+     "frames": 3,
+     "variants": 2,
+     "breakFrames": 3,
+     "nearSize": 0.5,
+     "fullAt": 3.5
+    },
+    "displayItem": "minecraft:snowball"
+   }
+  },
+  "jutsu/wind/viejo_wind_torpedo.json": {
+   "id": "viejo_wind_torpedo",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "wind",
+    "amount": 50
+   },
+   "category": "wind",
+   "effect": "projectile",
+   "absorbable": true,
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 0.36,
+    "lifetimeTicks": 100,
+    "lifetimeByAffinity": true,
+    "damage": 6.0,
+    "damageRadius": 5,
+    "displayItem": "minecraft:phantom_membrane",
+    "launchGust": true,
+    "impactGust": true,
+    "displayModel3d": true,
+    "hitboxSize": 0.23,
+    "growTo": 2.4,
+    "growTicks": 15,
+    "trail": "wind",
+    "trailDensity": 0.15,
+    "animation": {
+     "pulseAmplitude": 0.0
+    }
+   }
+  },
+  "jutsu/water/viejo_rising_water_slicer.json": {
+   "id": "viejo_rising_water_slicer",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 100
+   },
+   "category": "water",
+   "effect": "projectile",
+   "absorbable": true,
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 0.36,
+    "lifetimeTicks": 100,
+    "lifetimeByAffinity": true,
+    "damage": 6,
+    "damageRadius": 5,
+    "displayItem": "minecraft:prismarine_shard",
+    "displayModel3d": true,
+    "hitboxSize": 0.6,
+    "trail": "water",
+    "followGround": true,
+    "growTo": 2.3,
+    "growTicks": 20,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "overshoot": 0
+    }
+   }
+  },
+  "jutsu/water/viejo_water_severing_wave.json": {
+   "id": "viejo_water_severing_wave",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "water",
+    "amount": 160
+   },
+   "category": "water",
+   "effect": "projectile",
+   "absorbable": true,
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 1.0,
+    "lifetimeTicks": 100,
+    "lifetimeByAffinity": true,
+    "damage": 6,
+    "damageRadius": 5,
+    "displayItem": "minecraft:prismarine_shard",
+    "displayModel3d": true,
+    "hitboxSize": 0.375,
+    "trail": "water",
+    "animation": {
+     "spin": 5,
+     "pulseAmplitude": 0.02,
+     "pulseRate": 1.2,
+     "overshoot": 0
+    }
+   }
+  },
+  "jutsu/earth/viejo_rock_gun.json": {
+   "id": "viejo_rock_gun",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "earth",
+    "amount": 30
+   },
+   "category": "earth",
+   "effect": "projectile",
+   "absorbable": true,
+   "effectParams": {
+    "stopInWater": true,
+    "speed": 1.2,
+    "gravity": 0.0,
+    "lifetimeTicks": 100,
+    "lifetimeByAffinity": true,
+    "damage": 6.0,
+    "damageRadius": 5,
+    "displayItem": "minecraft:cobblestone",
+    "displayModel3d": true,
+    "hitboxSize": 0.6,
+    "growTo": 3,
+    "growTicks": 2,
+    "growDelay": 2,
+    "trail": "earth",
+    "animation": {
+     "spin": 4,
+     "pulseAmplitude": 0,
+     "overshoot": 0.1
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice",
+    "dojutsunatures grant earth",
+    "dojutsunatures aff earth 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "viejo_blizzard__a3",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_blizzard",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_blizzard__a6",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_blizzard",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_blizzard__a10",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 10.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_blizzard",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_blizzard__pegado",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 1.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_blizzard",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_blizzard__grande",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon ravager 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_blizzard",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_frozen_waste__a1_5",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 2.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_frozen_waste",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_frozen_waste__a3",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_frozen_waste",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_frozen_waste__a4",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 4.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_frozen_waste",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_frozen_waste__a5",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 5.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_frozen_waste",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_frozen_waste__pegado",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 1.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_frozen_waste",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_frozen_waste__grande",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon ravager 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_frozen_waste",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__a1_5",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 2.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__a2",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 2.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__a2_5",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__a3",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__a6",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__a10",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 10.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__pegado",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 1.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_wind_torpedo__grande",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon ravager 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_wind_torpedo",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__a2",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 2.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__a3",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__a3_5",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 4.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__a4",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 4.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__a6",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__a10",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 10.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__pegado",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 1.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rising_water_slicer__grande",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon ravager 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rising_water_slicer",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_water_severing_wave__a3",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_water_severing_wave",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_water_severing_wave__a6",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_water_severing_wave",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_water_severing_wave__a10",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 10.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_water_severing_wave",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_water_severing_wave__pegado",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 1.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_water_severing_wave",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_water_severing_wave__grande",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon ravager 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_water_severing_wave",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rock_gun__a3",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rock_gun",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rock_gun__a6",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rock_gun",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rock_gun__a10",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 10.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rock_gun",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rock_gun__pegado",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon husk 0.5 200 1.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rock_gun",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  },
+  {
+   "nombre": "viejo_rock_gun__grande",
+   "vista": "primera",
+   "fotos": [
+    64
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "summon ravager 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:400}],Health:400f}",
+    "@9 dojutsujutsu cast viejo_rock_gun",
+    "@62 data get entity @e[tag=m,limit=1] Health"
+   ]
+  }
+ ]
+}

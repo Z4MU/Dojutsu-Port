@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 /** A quien toca un proyectil de hielo (DJT-412). Quien lanza esta en 0, 0 mirando a +z, con los ojos a 1.6. */
 class TouchShapeTest {
 
-    private static final TouchShape BLIZZARD = new TouchShape(1.3D, 1.3D, 2.1D, 0.0D, 0.3D, 2.4D, false, false);
-    private static final TouchShape FROZEN_WASTE = new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, false);
+    private static final TouchShape BLIZZARD = new TouchShape(1.3D, 1.3D, 2.1D, 0.0D, 0.3D, 2.4D, false, false, 0.0F, 0.0D);
+    private static final TouchShape FROZEN_WASTE = new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, true, 0.0F, 0.0D);
     private static final ProjectileGrowth GROWTH = new ProjectileGrowth(4.0F, 13, 4);
     private static final TrailModel SPIKES = new TrailModel(2.4F, 3, 2, 3, 0.5F, 3.5F);
     private static final Vec3 NORTH = new Vec3(0.0D, 0.0D, 1.0D);
@@ -100,11 +100,24 @@ class TouchShapeTest {
 
     @Test
     void theTailHitsButNeverStartsBehindTheCaster() {
-        TouchShape wave = new TouchShape(0.3D, 0.5D, 4.0D, 0.0D, 0.3D, 0.0D, false, true);
+        TouchShape wave = new TouchShape(0.3D, 0.5D, 4.0D, 0.0D, 0.3D, 0.0D, false, true, 0.0F, 0.0D);
         AABB target = person(0.0D, 3.0D);
         Vec3 far = new Vec3(0.0D, 1.5D, 6.0D);
         assertTrue(wave.touches(new TouchShape.Step(far, NORTH, 1.0D, 6.0D), target));
         assertFalse(wave.touches(new TouchShape.Step(far, NORTH, 1.0D, 1.0D), target));
+    }
+
+    @Test
+    void nobodySlipsBetweenTwoTicksOfTheFastOnes() {
+        TouchShape rock = new TouchShape(0.9D, 0.9D, 0.9D, 0.0D, 0.3D, 0.0D, false, true, 0.0F, 0.0D);
+        for (double z = 2.0D; z < 6.0D; z += 0.05D) {
+            AABB target = person(0.0D, z);
+            boolean hit = false;
+            for (int age = 0; age < 8; age++) {
+                hit |= rock.touches(new TouchShape.Step(new Vec3(0.0D, 1.5D, 1.2D * age), NORTH, 1.0D, 1.2D * age), target);
+            }
+            assertTrue(hit, "z=" + z);
+        }
     }
 
     @Test

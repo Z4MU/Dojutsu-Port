@@ -446,5 +446,7 @@ Los cinco están hechos y vistos en los dos loaders. Falta que el usuario los pr
   absorbe. `frozen_waste` sigue sin absorberse.
 - **Desvío del datapack, pedido por el usuario (DJT-412):** los tres se apuntan. Blizzard y Frozen Waste hieren solo a quien tocan; Ice Spear sale bajo
   aquel a quien se mira. En el datapack herían a todo lo que hubiera a 5 bloques, y el pincho iba al más cercano.
+- **Lo mismo en `rock_gun`, `rising_water_slicer`, `water_severing_wave`, `wind_torpedo` y `kirin` (DJT-413):** se apuntan, con el daño total de antes. La
+  tabla está en `development_log.md`.
 - **Decidido por el usuario:** Blizzard brilla de noche, como los demás proyectiles. Ice Spear toma la luz del sitio.
 - **`arte-ojos` unida (1ccced9):** el daño de los proyectiles es de `shooter()`.

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
@@ -28,6 +29,7 @@ import net.minecraft.world.entity.LivingEntity;
  * suena en cada victima a la vez que el dano; si no, una vez en quien lanza.
  * {@code vfxWave} ({@link WaveGrowth}, DJT-342): el modelo crece como una onda y a cada victima le pasa todo cuando le llega;
  * {@code vfxTarget} pone entonces otro modelo a sus pies, y el sonido suena en ella.
+ * {@code aimed} (DJT-413, solo a quien se mira, a {@code radius} bloques, y a los que tenga a {@code aimedSpread}; def. false).
  * El caster nunca se incluye. Requiere al menos un objetivo ({@code canApply} — el
  * "Nothing nearby" del datapack se valida antes de cobrar).
  */
@@ -51,7 +53,8 @@ public final class AreaEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double radius, double launchY, float damage, List<MobEffectSpec> effects,
-            int skyBolts, VfxOn vfxOn, int damageDelayTicks, int boltStagger, Optional<WaveGrowth> wave, EffectSfx sfx) {
+            int skyBolts, VfxOn vfxOn, int damageDelayTicks, int boltStagger, Optional<WaveGrowth> wave, EffectSfx sfx,
+            boolean aimed, double aimedSpread) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -64,7 +67,8 @@ public final class AreaEffect implements JutsuEffect {
                     Math.max(0, GsonHelper.getAsInt(json, "damageDelayTicks", 0)),
                     Math.max(0, GsonHelper.getAsInt(json, "boltStagger", 0)),
                     WaveGrowth.parse(json),
-                    EffectSfx.parse(json));
+                    EffectSfx.parse(json), GsonHelper.getAsBoolean(json, "aimed", false),
+                    GsonHelper.getAsDouble(json, "aimedSpread", 0.0D));
         }
 
         /** Cuando le llega la onda a quien esta a esa distancia; 0 si no hay onda. */
@@ -105,8 +109,7 @@ public final class AreaEffect implements JutsuEffect {
                 params.sfx().play(level, caster.getX(), caster.getY(), caster.getZ());
             }
         }
-        List<LivingEntity> targets = new ArrayList<>(targets(level, caster, params));
-        targets.sort(Comparator.comparingDouble(caster::distanceToSqr));
+        List<LivingEntity> targets = targets(level, caster, params);
         boolean paid = false;
         for (int order = 0; order < targets.size(); order++) {
             LivingEntity target = targets.get(order);
@@ -176,11 +179,24 @@ public final class AreaEffect implements JutsuEffect {
         }
     }
 
+    /** Primero aquel sobre el que cae: el mas cercano o, con {@code aimed}, a quien se mira. */
     private static List<LivingEntity> targets(ServerLevel level, LivingEntity caster, Params params) {
-        return level.getEntitiesOfClass(LivingEntity.class,
-                caster.getBoundingBox().inflate(params.radius()),
+        if (params.aimed()) {
+            return AimedTarget.of(level, caster, params.radius())
+                    .map(aimed -> around(level, caster, aimed, params.aimedSpread(), e -> e == aimed || e.distanceTo(aimed) <= params.aimedSpread()))
+                    .orElse(List.of());
+        }
+        return around(level, caster, caster, params.radius(), e -> true);
+    }
+
+    private static List<LivingEntity> around(ServerLevel level, LivingEntity caster, LivingEntity center, double reach,
+            Predicate<LivingEntity> filter) {
+        List<LivingEntity> found = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
+                center.getBoundingBox().inflate(reach),
                 // ArmorStand ES LivingEntity: el datapack los excluia via #dojutsu:ignore.
                 e -> e != caster && e.isAlive() && !e.isSpectator()
-                        && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand));
+                        && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand) && filter.test(e)));
+        found.sort(Comparator.comparingDouble(center::distanceToSqr));
+        return found;
     }
 }

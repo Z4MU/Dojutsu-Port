@@ -6,7 +6,7 @@
   "category": "lightning",
   "effect": "area",
   "effectParams": { "requiresThunder": true, "skyBolts": 1, "boltStagger": 1,
-    "radius": 20.0, "damage": 24.0, "damageDelayTicks": 20,
+    "radius": 20.0, "aimed": true, "aimedSpread": 5.0, "damage": 24.0, "damageDelayTicks": 20,
     "vfxOn": "nearest", "vfxFaceViewer": true, "vfxDescend": { "height": 8, "waitTicks": 12, "ticks": 8 },
     "vfxModel3d": true, "vfxModelScale": 5.0, "vfxModelOffsetY": 7.5, "vfxLifetimeTicks": 36, "vfxGrow": false,
     "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 9, "frameTicks": 4 }

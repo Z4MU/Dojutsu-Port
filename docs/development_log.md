@@ -9068,11 +9068,33 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
   mide abierta; tambien si se abre contra una pared o al final del vuelo.
 - **`"aimed": true` en `cells` (`AimedTarget`)**: `ice_spear` sale bajo aquel a quien se mira, a 10 bloques y sin muros por medio. Sin nadie a la vista no
   se lanza ni gasta chakra.
-- No cambian dano por golpe, coste, espera ni recorrido. **Se nota:** quien estaba hasta cinco bloques mas alla del recorrido ya no recibe nada, y Frozen
-  Waste solo da dos golpes a quien esta cerca de quien lanza; al final del camino da uno.
-- Siguen como en el datapack `rock_gun`, `rising_water_slicer`, `water_severing_wave`, `wind_torpedo` y `kirin`: lo decide el usuario.
+- No cambian coste, espera ni recorrido; el dano total, tampoco (DJT-413). **Se nota:** quien estaba hasta cinco bloques mas alla del recorrido ya no
+  recibe nada.
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
+
+## 2026-12-25 · DJT-413 — Los otros cinco tambien se apuntan, con el mismo dano
+
+Desvio del datapack pedido por el usuario.
+
+- `rock_gun`, `rising_water_slicer`, `water_severing_wave` y `wind_torpedo` usan `"touch"` (DJT-412): hieren solo a quien tocan. Las medidas son las del
+  dibujo; en los largos cuenta tambien la cola.
+- `kirin`: `"aimed"` y `"aimedSpread": 5` en `AreaEffect`. Cae sobre quien se mira, a 20 bloques y sin muros por medio, y hiere a quien este a 5 de el. Sin
+  mirar a nadie no se lanza ni cobra. En el datapack caia un rayo sobre cada uno de los que hubiera a 20 bloques.
+- **El total no cambia.** Al herir solo al tocar se perdian golpes, asi que `"oncePerVictim"` da uno solo a cada uno, con lo que antes sumaban todos. No
+  puede pasarse, ni a quemarropa ni con un blanco grande. `"nearDamage"` guarda lo que ya daban de menos muy de cerca.
+
+| Jutsu | Antes: golpes × daño = total | Ahora: golpes × daño = total |
+|---|---|---|
+| Wind Torpedo | 3 × 6 = 18 (a menos de 2,5 bloques, 2 × 6 = 12) | 1 × 18 = 18 (a menos de 2,5 bloques, 1 × 12) |
+| Rising Water Slicer | 3 × 6 = 18 (a menos de 3,5 bloques, 2 × 6 = 12) | 1 × 18 = 18 (a menos de 3,5 bloques, 1 × 12) |
+| Frozen Waste | 2 × 12 = 24 | 1 × 24 = 24 |
+| Blizzard | 1 × 12 = 12 | igual |
+| Water Severing Wave | 1 × 6 = 6 | igual |
+| Rock Gun | 1 × 6 = 6 | igual |
+| Kirin | 1 × 24 a todos los que hubiera a 20 bloques | 1 × 24 al mirado y a quien esté a 5 bloques de él |
+
+Medido en el juego con `djt413_dano`, 37 casos, en los dos loaders. Escenas de punteria en `djt413`.
 
 ## 2026-12-24 · DJT-501 — La burbuja comun de Shinra Tensei y Preta
 

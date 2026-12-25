@@ -1,0 +1,572 @@
+{
+ "libres": [
+  "earth/rock_gun",
+  "water/rising_water_slicer",
+  "water/water_severing_wave",
+  "wind/wind_torpedo"
+ ],
+ "datapack": {
+  "jutsu/lightning/kirin.json": {
+   "id": "kirin",
+   "chakraCost": 300,
+   "cooldownTicks": 0,
+   "affinity": {
+    "nature": "lightning",
+    "amount": 500
+   },
+   "category": "lightning",
+   "effect": "area",
+   "effectParams": {
+    "requiresThunder": true,
+    "skyBolts": 1,
+    "boltStagger": 1,
+    "radius": 20.0,
+    "aimed": true,
+    "aimedSpread": 5.0,
+    "damage": 24.0,
+    "damageDelayTicks": 20,
+    "vfxOn": "nearest",
+    "vfxFaceViewer": true,
+    "vfxDescend": {
+     "height": 8,
+     "waitTicks": 12,
+     "ticks": 8
+    },
+    "vfxModel3d": true,
+    "vfxModelScale": 5.0,
+    "vfxModelOffsetY": 7.5,
+    "vfxLifetimeTicks": 36,
+    "vfxGrow": false,
+    "animation": {
+     "spin": 0,
+     "pulseAmplitude": 0,
+     "frames": 9,
+     "frameTicks": 4
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant lightning",
+    "dojutsunatures aff earth 500",
+    "dojutsunatures aff lightning 500"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "rock_gun_dos",
+   "vista": "camara:-7,207,1,-55,30",
+   "fotos": [
+    13,
+    15,
+    17,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.8 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast rock_gun",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "rock_gun_primera",
+   "vista": "primera",
+   "fotos": [
+    13,
+    15,
+    17,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast rock_gun",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "rock_gun_muro",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 7.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 6 4 204 6 stone_bricks",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast rock_gun",
+    "@47 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@47 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "rising_water_slicer_dos",
+   "vista": "camara:-7,207,1,-55,30",
+   "fotos": [
+    22,
+    32,
+    42,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.8 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast rising_water_slicer",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "rising_water_slicer_primera",
+   "vista": "primera",
+   "fotos": [
+    22,
+    32,
+    42,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast rising_water_slicer",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "rising_water_slicer_muro",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 7.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 6 4 204 6 stone_bricks",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast rising_water_slicer",
+    "@47 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@47 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "water_severing_wave_dos",
+   "vista": "camara:-7,207,1,-55,30",
+   "fotos": [
+    13,
+    15,
+    17,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.8 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast water_severing_wave",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "water_severing_wave_primera",
+   "vista": "primera",
+   "fotos": [
+    13,
+    15,
+    17,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast water_severing_wave",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "water_severing_wave_muro",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 7.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 6 4 204 6 stone_bricks",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast water_severing_wave",
+    "@47 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@47 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "wind_torpedo_dos",
+   "vista": "camara:-7,207,1,-55,30",
+   "fotos": [
+    22,
+    32,
+    42,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 0.5 200 -0.8 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"d\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast wind_torpedo",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=d,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "wind_torpedo_primera",
+   "vista": "primera",
+   "fotos": [
+    22,
+    32,
+    42,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 9.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast wind_torpedo",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "wind_torpedo_muro",
+   "vista": "camara:-6,205,1,-55,28",
+   "fotos": [
+    50
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 7.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "fill -4 200 6 4 204 6 stone_bricks",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast wind_torpedo",
+    "@47 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@47 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "tormenta",
+   "vista": "primera",
+   "fotos": [
+    125
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "weather thunder"
+   ]
+  },
+  {
+   "nombre": "kirin_dos",
+   "vista": "camara:-14,207,6,-75,12",
+   "fotos": [
+    14,
+    24,
+    31,
+    40,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 12.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 4.5 200 12.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"n\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 4.0 200 5.0 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast kirin",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=n] unless entity @e[tag=n,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 data get entity @e[tag=n,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "kirin_primera",
+   "vista": "primera",
+   "fotos": [
+    14,
+    24,
+    31,
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 12.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast kirin",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "kirin_lejos",
+   "vista": "primera",
+   "fotos": [
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 19.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast kirin",
+    "@50 execute if entity @e[tag=m] unless entity @e[tag=m,nbt={Health:200f}]",
+    "@50 data get entity @e[tag=m,limit=1] Health",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "kirin_demasiado",
+   "vista": "primera",
+   "fotos": [
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 0.5 200 22.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"m\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast kirin",
+    "@50 execute if entity @e[tag=m,nbt={Health:200f}]",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "kirin_nadie",
+   "vista": "primera",
+   "fotos": [
+    53
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "time set day",
+    "tp @s 0.5 200 0.5 0 0",
+    "dojutsuchakra full",
+    "summon husk 3.0 200 3.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"o\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@7 ESTADO antes",
+    "@9 dojutsujutsu cast kirin",
+    "@50 execute if entity @e[tag=o,nbt={Health:200f}]",
+    "@50 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "weather clear"
+   ]
+  }
+ ]
+}

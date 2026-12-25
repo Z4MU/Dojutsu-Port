@@ -6,7 +6,7 @@
   "category": "water",
   "effect": "projectile",
   "absorbable": true,
-  "effectParams": { "stopInWater": true, "speed": 0.36, "lifetimeTicks": 100, "lifetimeByAffinity": true, "damage": 6, "damageRadius": 5, "displayItem": "minecraft:prismarine_shard",
+  "effectParams": { "stopInWater": true, "speed": 0.36, "lifetimeTicks": 100, "lifetimeByAffinity": true, "damage": 18, "touch": { "radius": 1.15, "ahead": 1.8, "behind": 2.2, "height": 3.0, "oncePerVictim": true, "nearDamage": 12, "nearWithin": 3.5 }, "displayItem": "minecraft:prismarine_shard",
     "displayModel3d": true, "hitboxSize": 0.6, "trail": "water", "followGround": true, "growTo": 2.3, "growTicks": 20,
     "animation": { "spin": 0, "pulseAmplitude": 0, "overshoot": 0 } }
 }

@@ -14,10 +14,11 @@ import net.minecraft.world.phys.Vec3;
  * sobresale de su centro hacia delante y hacia atras; def. el radio) · {@code height} (para lo que sale del suelo: lo que mide de alto) ·
  * {@code margin} (def. 0.3, lo que se perdona) · {@code burstRadius} (con {@code damageOnce}, a quien hiere al abrirse, alrededor de
  * donde golpea) · {@code keepsPath} (sigue hiriendo donde ya ha pasado; def. false) · {@code oncePerVictim} (DJT-413, un solo golpe a cada
- * uno, por mucho que tarde en pasar; def. false: uno cada medio segundo). Entre un tick y el siguiente no puede avanzar mas de lo que mide.
+ * uno, por mucho que tarde en pasar; def. false: uno cada medio segundo) · {@code nearDamage} y {@code nearWithin} (DJT-413, el dano a quien
+ * esta a menos de esos bloques de donde se lanzo; def. el mismo). Entre un tick y el siguiente no puede avanzar mas de lo que mide.
  */
 public record TouchShape(double radius, double ahead, double behind, double height, double margin, double burstRadius, boolean keepsPath,
-        boolean oncePerVictim) {
+        boolean oncePerVictim, float nearDamage, double nearWithin) {
 
     private static final double SAMPLE = 0.25D;
 
@@ -40,7 +41,8 @@ public record TouchShape(double radius, double ahead, double behind, double heig
         return Optional.of(new TouchShape(radius, GsonHelper.getAsDouble(json, "ahead", radius), GsonHelper.getAsDouble(json, "behind", radius),
                 GsonHelper.getAsDouble(json, "height", 0.0D), GsonHelper.getAsDouble(json, "margin", 0.3D),
                 GsonHelper.getAsDouble(json, "burstRadius", 0.0D), GsonHelper.getAsBoolean(json, "keepsPath", false),
-                GsonHelper.getAsBoolean(json, "oncePerVictim", false)));
+                GsonHelper.getAsBoolean(json, "oncePerVictim", false),
+                GsonHelper.getAsFloat(json, "nearDamage", 0.0F), GsonHelper.getAsDouble(json, "nearWithin", 0.0D)));
     }
 
     /** El margen crece con el dibujo: recien salido, tocaria a quien esta al lado de quien lanza. */
@@ -61,6 +63,11 @@ public record TouchShape(double radius, double ahead, double behind, double heig
             }
         }
         return false;
+    }
+
+    /** El dano a quien esta a esa distancia de donde se lanzo. */
+    float damageAt(double distance, float damage) {
+        return distance < nearWithin ? nearDamage : damage;
     }
 
     boolean bursts(Vec3 at, AABB target) {
