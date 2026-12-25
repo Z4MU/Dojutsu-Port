@@ -101,9 +101,9 @@ las otras familias, 11 sonidos de jutsus y los iconos de `textures/item` y `text
 | Shin | Chakra Blades, Phase Shift, Susanoo | Igual (Susanoo rojo, el del autor) |
 | ProfTechnic | No existe | Bakuhatsu, Yatagarasu, Susanoo. Es el ojo personal del autor: descartado |
 | Naka | Vacío (`implemented: false`) | También es un hueco sin técnicas propias |
-| Rinnegan | Shinra Tensei, Bansho Ten'in, Amenotejikara, Chibaku Tensei, Preta, Asura | Los **seis** caminos, estatua, receptor negro, Chibaku y Bansho; Amenotejikara solo con 6 tomoe |
+| Rinnegan | Shinra Tensei, Bansho Ten'in, Amenotejikara, Chibaku Tensei, los otros cinco caminos y receptor negro | Los **seis** caminos, estatua, receptor negro, Chibaku y Bansho; Amenotejikara solo con 6 tomoe |
 | Rinnegan variantes 2, 3 y 4 | No existen | Una técnica extra: origami, Gyokko o Inukai |
-| Rinne-Sharingan | Shinra, Amenominaka (4), Bansho, Amenotejikara, Chibaku, Preta, Asura, Copiar, Genjutsu, Susanoo | Shinra (versión grande), Amenominaka, los seis caminos, Copiar, Susanoo y **las técnicas de tu Mangekyō** |
+| Rinne-Sharingan | Shinra, Amenominaka (4), Bansho, Amenotejikara, Chibaku, los otros cinco caminos, Copiar, Genjutsu, Susanoo | Shinra (versión grande), Amenominaka, los seis caminos, Copiar, Susanoo y **las técnicas de tu Mangekyō** |
 
 En el mod, todos los Mangekyō conservan la visión de chakra. En el datapack también pueden copiar jutsus; en el mod ya no.
 El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho, Amenotejikara, Chibaku y Genjutsu.
@@ -168,24 +168,24 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### S3 · Visión de chakra y visión nocturna (pasiva)
 
 - **Ficheros:** `vision/ChakraVisionService` · `chakra_vision`
-- **Qué hace hoy:** resalta criaturas a 30 bloques con un contorno de color según sean amigas, neutrales u hostiles.
+- **Qué hace hoy (DJT-516 y DJT-517):** quien lleva el ojo ve el contorno de las criaturas a 30 bloques, a través de las paredes, con los cuatro colores del datapack. Nadie más lo ve. Además ve de noche: Sharingan desde 2 tomoe, Mangekyō, Rinnegan y Rinne-Sharingan. La vista nocturna se va al apagar el ojo o con la fatiga al 98, salvo en el Rinne-Sharingan. En el datapack también la dan el Byakugan, el Ketsuryugan y el Tenseigan, que no son de este chat.
 
 | | Mod | Datapack |
 |---|---|---|
 | Radio | 30 | 30 |
 | Sharingan | desde 3 tomoe | desde 3 tomoe |
 
-- **Se ve hoy:** contorno brillante de Minecraft.
+- **Se ve hoy:** contorno de Minecraft, solo en la pantalla del dueño.
 - **Se oye hoy:** Nada.
-- **Desvío en cómo se ve:** el datapack usa partículas de color que **solo ve el dueño** del ojo; el contorno del mod lo ven todos (decisión ya anotada en el código).
-- **Desvío en cómo se juega:** en multijugador, tu visión delata a los demás. **Falta la visión nocturna**: el original la da con el Sharingan (desde 2 tomoe), el Mangekyō, el Rinnegan de 6 tomoe y el Rinne-Sharingan; en el código no aparece.
+- **Desvío en cómo se ve (corregido):** el datapack usa partículas de color que **solo ve el dueño** del ojo; el contorno del mod lo veían todos (decisión ya anotada en el código).
+- **Desvío en cómo se juega (corregido):** en multijugador, tu visión delataba a los demás. **Faltaba la visión nocturna**: el original la da con el Sharingan (desde 2 tomoe), el Mangekyō, el Rinnegan de 6 tomoe y el Rinne-Sharingan; en el código no aparece.
 - **Piezas:** Un contorno privado por jugador sería código compartido nuevo.
 - **Propuesta del investigador — cómo se ve:** un contorno que solo vea el dueño, con el color del chakra en vez de amigo o enemigo; es idea suya. Si no, volver a las partículas privadas del datapack (baja).
   - **Cotejo:** el contorno privado es código compartido nuevo. Las partículas se pueden hacer ya, pero deshacen la mejora de rendimiento por la que se cambió: hay que medirlo.
 - **Propuesta del investigador — cómo se juega:** añadir la visión nocturna del datapack. Lo importante es dejar de delatar a los demás.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Decisión del usuario:** contorno privado y visión nocturna, aprobados.
+- **Ticket:** DJT-516 y DJT-517, hechos; falta que el usuario la pruebe
 
 ## 6. Mangekyō Sharingan
 
@@ -443,27 +443,27 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### M10 · Chakra Blades (`chakra_blades`) — Shin
 
 - **Ficheros:** `ChakraBladesAbility` · `shin/blades/`
-- **Qué hace hoy:** cuchillas que cortan todo a 5 bloques de su paso.
+- **Qué hace hoy (DJT-510):** cuchillas que avanzan despacio y cortan todo a 5 bloques de su paso, una y otra vez. Cruzan a las criaturas; solo las paran los bloques y el agua, como en el datapack.
 
 | | Mod | Datapack |
 |---|---|---|
 | Chakra / fatiga | 20 / 6 | 20 / 6 |
 | Espera | 60 ticks | 60 |
-| Vuelo | 1.6 por tick: unos 64 bloques | 0.36 por tick: unos 17 bloques, **muy lento** |
+| Vuelo | 0.36 por tick: unos 17 bloques (DJT-510) | 0.36 por tick: unos 17 bloques, **muy lento** |
 | Daño | 6 repetido | 6 repetido |
 
 - **Se ve hoy:** **bola de nieve** con chispas de crítico.
 - **Se oye hoy:** El sonido del Mangekyō, muy bajo (0.1, 10 bloques), igual que el datapack.
 - **Desvío en cómo se ve:** el original usa trozos de netherita: metal oscuro.
-- **Desvío en cómo se juega:** vuela unas 4 veces más rápido y más lejos, así que pega menos veces a cada uno.
+- **Desvío en cómo se juega (corregido):** volaba unas 4 veces más rápido y más lejos, así que pegaba menos veces a cada uno.
 - **Piezas:** Existe + C1.
 - **Propuesta del investigador — cómo se ve:** (ficha 3.50) un solo modelo con 6 a 8 hojas de **metal**, unos 3 bloques, que salen de detrás del lanzador y giran. Al acabar se clavan un momento. Baja o media.
   - **Cotejo:** se puede con lo que existe más C1. El datapack también usa metal.
 - **Propuesta del investigador — cómo se juega:** ningún cambio. **Cotejo:** queda por decidir la velocidad, 4 veces mayor que la original.
 - **Ajuste del investigador (envío 6):** cuchilla de 5 cajas, seis en abanico. No usar el `chakra_blade` que ya tiene el mod: su textura es de ProfTechnic.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/activate`.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** DJT-359 (metal) ✅; DJT-363 ✅
+- **Decisión del usuario:** a la velocidad del datapack.
+- **Ticket:** DJT-359 (metal) ✅; DJT-363 ✅; DJT-510, hecho; falta que el usuario la pruebe
 
 ### M11 · Phase Shift (`phase_shift`) — Shin
 
@@ -671,7 +671,7 @@ Lo que sigue es el análisis de antes de hacerla.
 - **Ajuste del investigador (envío 6):** núcleo negro con halo blanco y 12 a 16 losas que aparecen por fotogramas. No copiar la estructura `.nbt`.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
 - **Decisión del usuario:** que se juegue como en el datapack. Espera, aprobada. Lo visual, en su tanda.
-- **Ticket:** DJT-351 ✅ · DJT-506 a DJT-509, hechos; falta que el usuario la pruebe
+- **Ticket:** DJT-351 ✅ · DJT-506 a DJT-509 ✅
 
 #### Propuesta de la tanda 8 (2026-12-24, aprobada entera)
 
@@ -795,7 +795,7 @@ Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada 
 ### R6 · Camino Asura (`asura_path`)
 
 - **Ficheros:** `AsuraPathAbility` · `rinnegan/six_paths/asura/`
-- **Qué hace hoy:** dispara un proyectil recto.
+- **Qué hace hoy (DJT-511):** dispara cinco misiles a la vez, separados 3 grados. Cada uno hace 1,6: los cinco suman 8. A menos de unos 5 bloques dan todos a la misma persona; de lejos, uno o tres.
 
 | | Mod | Datapack |
 |---|---|---|
@@ -818,8 +818,8 @@ Las grietas del suelo, el polvo y el halo amarillo se dibujan por código. Nada 
 - **Ajuste del investigador (envío 5):** recuperar la espera. Si se quieren las tres armas, mejor elegirla que al azar; la energía azul claro coincide con el anime.
 - **Ajuste del investigador (envío 6):** misil gordo de punta redonda, cuatro veces más largo que ancho, sin aletas, mitad delantera clara y trasera oscura. Unas 8 cajas. Baja.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `rinnegan/activate`.
-- **Decisión del usuario:** espera, aprobada. Lo demás, en su tanda.
-- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅
+- **Decisión del usuario:** espera, aprobada; varios misiles en abanico con el mismo daño total, aprobado. **Distinto del datapack**, que lanza uno y elige arma al azar.
+- **Ticket:** DJT-351 ✅; DJT-359 (misil) ✅; DJT-362 ✅; DJT-511, hecho; falta que el usuario la pruebe
 
 ### RS1 · Amenominaka (`amenominaka_*`) — Rinne-Sharingan
 
@@ -859,8 +859,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** C3 para mostrar el alma saliendo.
 - **Propuesta del investigador — cómo se ve:** una mano en la cabeza y un alma morada translúcida que sale del cuerpo. Media.
 - **Propuesta del investigador — cómo se juega:** a **uno** y tocándolo. **Cotejo:** el datapack daña a todos a 6 bloques.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-514):** a 3 bloques, a quien miras. 192 de daño; a los no-muertos los cura, como en el datapack. Sin nadie, o con alguien en creativo, no cobra. Se ven jirones violetas que salen del cuerpo y se encogen hasta la mano.
+- **Decisión del usuario:** portarlo, tocando a **uno solo**. **Distinto del datapack**, que daña a todos a 6 bloques.
+- **Ticket:** DJT-514, hecho; falta que el usuario la pruebe
 
 ### F2 · Camino Animal
 
@@ -870,8 +871,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Existe (lobo de Minecraft). Un animal propio sería entidad nueva.
 - **Propuesta del investigador — cómo se ve:** bestias gigantes con Rinnegan y varas clavadas. Alta.
 - **Propuesta del investigador — cómo se juega:** invocar esas bestias en vez de un lobo. **Cotejo:** exige criaturas nuevas.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-513):** invoca un lobo domado, entre humo blanco. Si ya hay uno invocado a 10 bloques o menos, sea de quien sea, no se lanza ni cobra, como en el datapack.
+- **Decisión del usuario:** con el lobo, como en el datapack.
+- **Ticket:** DJT-513, hecho; falta que el usuario la pruebe
 
 ### F3 · Camino Naraka
 
@@ -881,8 +883,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Existe + C1.
 - **Propuesta del investigador — cómo se ve:** el Rey del Infierno: una cabeza enorme sale del suelo con llamas moradas y restaura al que entra. Media o alta. No urgente.
 - **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-515):** quita la fatiga del ojo y la de las Ocho Puertas, borra los efectos malos de la lista del datapack y cura 40 de vida en 2 segundos. El Rey del Infierno sale del suelo delante de ti, abre la boca, te restaura y se hunde. Es un dibujo: no se choca con él.
+- **Decisión del usuario:** portarlo.
+- **Ticket:** DJT-515, hecho; falta que el usuario la pruebe
 
 ### F4 · Receptor negro
 
@@ -893,8 +896,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo **propio** y muy sencillo. Baja: el investigador la portaría la primera.
 - **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
 - **Ajuste del investigador (envío 6):** vara negra mate, 3 o 4 cajas. Baja.
-- **Decisión del usuario:** _pendiente_
-- **Ticket:** _sin asignar_
+- **Qué hace hoy (DJT-512):** lanza una vara negra que cruza a quien encuentra. Hiere con 6, una sola vez, a cada uno que quede a 3 bloques, y se clava 6 segundos en el primer bloque.
+- **Decisión del usuario:** portarlo, como en el datapack. Frenar el chakra no está aprobado.
+- **Ticket:** DJT-512, hecho; falta que el usuario la pruebe
 
 ### F5 · Chibaku Tensei de los Seis Caminos
 
@@ -992,7 +996,7 @@ Une el orden del investigador con los fallos encontrados aquí.
 | **5. Ojos propios** ✅ | Redibujar 23 ojos. Los sonidos, en otra etapa. Antes de la 6, que enseña ojos en pantalla | todas | No | Media: poca dificultad, mucha cantidad |
 | **6. Efectos en pantalla** | P3 | M3, S1, M8, M9, RS1 | C4 | Alta la primera vez |
 | **7. Burbuja** ✅ | P5 | R1, R5 | C1, dibujo translúcido, absorción | Media-alta |
-| **8. Chibaku Tensei** | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
+| **8. Chibaku Tensei** ✅ | Bola de roca propia, por fotogramas | R4, F5 | C1 | Alta |
 | **9. Susanoo, primera parte** | Costillas y esqueleto comunes, teñidos por personaje. | M12 | C1, dibujo translúcido | Media |
 | **10. Susanoo, resto** | Humanoide y armadura de Itachi y Sasuke, después Madara y los demás; el completo, al final | M12 | C1, dibujo translúcido | **Alta, y mucha cantidad** |
 
@@ -1000,7 +1004,7 @@ La antigua tanda 1 («Arte que ya existe») desaparece por la norma del usuario.
 decisión del usuario, partido en dos: primero las costillas y el esqueleto, que sirven para los ocho Mangekyō. Mientras tanto lleva solo
 su color (tanda 1). El investigador coincide en este orden; solo no incluía la 5 (ojos).
 
-### Tanda corta, aprobada y sin empezar (2026-12-24)
+### Tanda corta, hecha (DJT-510 a DJT-517); falta que el usuario la pruebe (2026-12-24)
 
 Va después de Chibaku Tensei y antes del Susanoo.
 
@@ -1028,10 +1032,10 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 
 1. Cuánto daño hace Amaterasu (antes de aplicarlo).
 2. ~~Si los genjutsus (S1, M3) exigen mirar a la víctima.~~ Sí; ella no tiene que mirar.
-3. Si Obito, Fugaku y Shin conservan el Susanoo, y si el humanoide va antes que la armadura.
+3. ~~Si Obito, Fugaku y Shin conservan el Susanoo~~ (sí, como está), y si el humanoide va antes que la armadura.
 4. ~~Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.~~ Sí: completo, reducido o apagado (DJT-388).
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
-6. Qué se porta de §8.
+6. ~~Qué se porta de §8.~~ F1 a F4 (tanda corta); F5, después.
 7. ~~Si Amaterasu y Tsukuyomi recuperan su espera (5 y 30 segundos).~~ Sí (DJT-366). La de Tsukuyomi solo
    frena a Tsukuyomi: **decisión del usuario, distinta del datapack**, donde frena a casi todo el Mangekyō.
 8. ~~Si Amenominaka busca un sitio seguro al llegar al Nether.~~ Sí (DJT-367). La vuelta al Overworld sigue usando tus coordenadas.
@@ -1080,3 +1084,5 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-24 | Chat de los ojos | R4 | Propuesta de la tanda 8 en la ficha R4, con once decisiones. **Pendiente** del usuario |
 | 2026-12-24 | Usuario, transmitido por el hub | R4 | «si los apruebo» a las once decisiones de la tanda 8 con lo recomendado (6: solo parece que se rompe el terreno; 11: la de los Seis Caminos, después), más dos cambios en la bola: losas desiguales con juntas finas, y rendijas más estrechas. Abre DJT-506 a DJT-509 |
 | 2026-12-24 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10, M12 | Aprobada una tanda corta para después de Chibaku. Orden: Chibaku, tanda corta y, al final, Susanoo. Ver §9 |
+| 2026-12-24 | Usuario | R4 | «ya lo probé, empieza la tanda corta». Probado en partida. Cierra DJT-506 a DJT-509 y abre DJT-510 a DJT-517 |
+| 2026-12-24 | Investigador | F1, F3, F4 | El Rey del Infierno, descrito para hacerlo desde cero; el alma son jirones violetas hasta la mano, no una figura de persona |

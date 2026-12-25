@@ -9041,3 +9041,22 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
   cogieron, y si ese suelo ya no esta, al sitio firme mas cercano.
 - Probado con dos jugadores en NeoForge y Fabric (`djt506_dos.py`, `djt506_reabrir.json`): cifras, no cobrar, techo, precipicio, varios, dos ninjas, escape, desconexion,
   muerte, dimension y cierre del mundo con gente dentro. El juego caido de golpe, solo en NeoForge: ese codigo es comun.
+
+## 2026-12-24 · DJT-510 a DJT-517 — tanda corta de los ojos
+
+El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda corta»), asi que DJT-506 a DJT-509 quedan cerrados.
+
+- **DJT-510, Chakra Blades:** 0,36 por tick y 47 ticks, unos 17 bloques. A esa velocidad ya no podian pararse en la primera criatura: ahora las cruzan y solo
+  las frenan los bloques y el agua, como en el datapack.
+- **DJT-511, Camino Asura:** cinco misiles a 3 grados, de 1,6 cada uno. Llegan en el mismo tick, y Minecraft solo cuenta el primer golpe: a quien ya ha recibido uno
+  de ese disparo se le quita la invulnerabilidad para que cuenten los demas.
+- **DJT-512, receptor negro:** `BlackReceiverAbility`. Hiere una vez a cada uno a tres bloques y se clava. `JutsuVisual` ya respeta la inclinacion de la entidad.
+- **DJT-513, Camino Animal:** lobo domado con la etiqueta `dojutsu.animal_path`.
+- **DJT-514, Camino Humano:** el mismo `instant_damage` 5 del datapack (192), pero a uno y a tres bloques. `EyeAbilityEffects.harm` lo aplica a nombre de quien lanza.
+- **DJT-515, Camino Naraka:** los efectos de `full_heals`. El Rey del Infierno son cuatro fotogramas (boca cerrada y abierta, dos llamas); sale del suelo y se hunde.
+- **DJT-516, vision de chakra:** el servidor solo dice a cada jugador si la tiene; el contorno lo pone su cliente con dos mixins por loader. Se quita el efecto
+  brillante y se borran de los mundos guardados los equipos `dojutsu.cv.*`.
+- **DJT-517, vision nocturna:** el efecto de Minecraft, sin icono, renovado antes de los 200 ticks para que no parpadee. No toca la de una pocion.
+- Modelos nuevos, hechos en Blockbench desde cero con la ficha 3.60: `black_receiver`, `human_soul` y `king_of_hell`. Una vez el montaje perdio grupos enteros sin
+  avisar: ahora se cuentan las piezas antes de exportar.
+- Probado con dos jugadores en NeoForge y Fabric (`djt510_dos.py`).
