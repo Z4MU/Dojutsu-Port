@@ -167,8 +167,8 @@ public final class DojutsuLifecycle {
         dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.ability.KamuiArrival()); // DJT-378
         dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.ability.KamuiMarkSight()); // DJT-380
 
-        // EP-VISION: chakra vision (TickPhase.DOJUTSU). Resalta las entidades cercanas con el glow nativo,
-        // coloreado por relacion (equipos de scoreboard), reescaneando por intervalo (no cada tick, RB-3).
+        // EP-VISION: chakra vision (TickPhase.DOJUTSU). Dice a cada jugador si la tiene; el contorno de las criaturas,
+        // coloreado por relacion, lo dibuja solo su cliente (DJT-516).
         // Activa por defecto con un ojo que la da; la tecla C la silencia. DJT-125.
         dispatcher.pipeline().register(new ChakraVisionService());
         ChakraVisionService.register(); // payload C2S de alternar la vision
@@ -277,6 +277,7 @@ public final class DojutsuLifecycle {
         LifecycleEvent.SERVER_LEVEL_LOAD.register(DojutsuLifecycle::onLevelLoad);
         // Una sola cola global reparte los encuentros con los Sabios entre todos los conectados (F9/DJT-200).
         LifecycleEvent.SERVER_STARTED.register(SageEncounterService::scheduleQueue);
+        LifecycleEvent.SERVER_STARTED.register(ChakraVisionService::removeOldTeams); // DJT-516
         // Las jaulas que quedaron en pie al cerrar el mundo siguen contando (F11/DJT-306).
         LifecycleEvent.SERVER_STARTED.register(com.zamu.dojutsu.jutsu.effect.PrisonCages::resume);
         // Los Arboles Divinos crecen con el mundo, no con una entidad transitoria (F9/DJT-215).
@@ -298,7 +299,6 @@ public final class DojutsuLifecycle {
             com.zamu.dojutsu.dojutsu.ability.PretaBarrier.clear();
             com.zamu.dojutsu.dojutsu.ability.ChibakuPrison.closeAll(server); // nadie se guarda en el aire (DJT-508)
             com.zamu.dojutsu.dojutsu.ability.BlackFlameService.clear(); // quien ardia, ardia en ese mundo (DJT-369)
-            ChakraVisionService.clear(); // olvida los resaltados (los equipos viven en el scoreboard del mundo)
             DropCraftingService.reset(); // el contador del barrido tampoco cruza partidas (F9/DJT-206)
             DropUseService.reset(); // los items vigilados son del mundo que se cierra (F10/DJT-225)
             NinjaSfx.clear(); // la puerta de sonido guarda ticks del mundo que se cierra (F10/DJT-227)

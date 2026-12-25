@@ -11,6 +11,8 @@
   ],
   "client": [
     "client.BodyFlameMixin",
+    "client.ChakraOutlineColourMixin",
+    "client.ChakraOutlineMixin",
     "client.FieldOfViewMixin",
     "client.GenjutsuViewMixin",
     "client.HandRendererMixin",

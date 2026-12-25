@@ -142,6 +142,7 @@ public final class DojutsuMod {
             EyeAlignment.forgetServer();
             ClientAttachedVisuals.clear();
             com.zamu.dojutsu.client.ClientKamuiMarks.clear();
+            com.zamu.dojutsu.client.ClientChakraVision.clear();
             com.zamu.dojutsu.client.render.TsukuyomiView.clear();
             com.zamu.dojutsu.client.render.VictimView.clear();
         });
