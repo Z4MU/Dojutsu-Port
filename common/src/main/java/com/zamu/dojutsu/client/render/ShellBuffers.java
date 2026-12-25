@@ -20,6 +20,9 @@ record ShellBuffers(MultiBufferSource buffers, ShellLook look, float strength, V
         return new Rounded(buffers.getBuffer(type));
     }
 
+    /** Se borra a menos de estos bloques de la camara: al pasarle por encima a alguien no le pone un velo delante. */
+    private static final float NEAR = 4.0F;
+
     private final class Rounded implements VertexConsumer {
 
         private final VertexConsumer target;
@@ -38,7 +41,7 @@ record ShellBuffers(MultiBufferSource buffers, ShellLook look, float strength, V
             Vector3f out = new Vector3f(x, y, z).sub(centre).normalize();
             Vector3f at = new Vector3f(out).mul(radius).add(centre);
             float distance = at.length();
-            alpha = look.alpha(distance < 1.0E-3F ? 1.0F : out.dot(at) / distance);
+            alpha = look.alpha(distance < 1.0E-3F ? 1.0F : out.dot(at) / distance) * Math.min(1.0F, distance / Math.min(NEAR, radius / 2.0F));
             target.addVertex(at.x, at.y, at.z);
             return this;
         }

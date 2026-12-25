@@ -103,13 +103,14 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinnegan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
   {
    "nombre": "normal_fuera_day",
-   "vista": "camara:110.5,203,20.5,-90,12",
+   "vista": "camara:106.5,206,20.5,-90,16",
    "yaw": 0,
    "pitch": 0,
    "fotos": [
@@ -146,7 +147,8 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinnegan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
@@ -190,7 +192,8 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinne_sharingan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
@@ -235,7 +238,8 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinne_sharingan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
@@ -246,10 +250,11 @@
    "pitch": 0,
    "fotos": [
     30,
-    41,
-    43,
-    46,
-    50,
+    48,
+    52,
+    55,
+    58,
+    62,
     218
    ],
    "comandos": [
@@ -291,11 +296,13 @@
    "pitch": 0,
    "fotos": [
     30,
-    42,
-    44,
-    46,
-    48,
-    51
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    63
    ],
    "comandos": [
     "gamemode survival @a",
@@ -411,13 +418,14 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinnegan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
   {
    "nombre": "normal_fuera_midnight",
-   "vista": "camara:110.5,203,20.5,-90,12",
+   "vista": "camara:106.5,206,20.5,-90,16",
    "yaw": 0,
    "pitch": 0,
    "fotos": [
@@ -454,7 +462,8 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinnegan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinnegan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
@@ -498,7 +507,8 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinne_sharingan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
@@ -543,7 +553,8 @@
     "execute as Testigo at @s run dojutsudojutsu strain 0",
     "execute as Testigo at @s run dojutsudojutsu use rinne_sharingan 216000",
     "execute as Testigo at @s run dojutsudojutsu activate rinne_sharingan",
-    "summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "summon pig 118.5 200 14.5 {NoAI:1b,Health:200f,attributes:[{id:\"generic.max_health\",base:200}],Tags:[\"v\"]}",
+    "effect give Testigo resistance 30 4 true",
     "@20 dojutsudojutsu cast shinra_tensei"
    ]
   },
@@ -554,10 +565,11 @@
    "pitch": 0,
    "fotos": [
     30,
-    41,
-    43,
-    46,
-    50,
+    48,
+    52,
+    55,
+    58,
+    62,
     218
    ],
    "comandos": [
@@ -599,11 +611,13 @@
    "pitch": 0,
    "fotos": [
     30,
-    42,
-    44,
-    46,
-    48,
-    51
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    63
    ],
    "comandos": [
     "gamemode survival @a",

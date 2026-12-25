@@ -34,10 +34,10 @@ def shell():
 
 
 def neck(grow):
-    """Tres tramos, cada vez mas finos. Dos modelos: la luz de dentro y el borde, mas ancho, que coge el color del jutsu."""
+    """Un cono en doce tramos, cuatro por grupo; el de dentro va tapado por delante para que quien lanza no vea huecos. Dos modelos: la luz de dentro y el borde, algo mas ancho, que coge el color del jutsu."""
     out = []
-    for i, half in enumerate((6.0, 3.4, 1.6)):
-        h = half + grow
-        out.append({"name": "tramo_%d" % i, "from": [8 - h, 8 - h, -16 + 16 * i], "to": [8 + h, 8 + h, 16 * i], "shade": False,
-                    "faces": {s: {"uv": [0, 0, 16, 16], "texture": "#0"} for s in ("east", "west", "up", "down")}})
+    for i in range(12):
+        h = 6.0 - 0.46 * i + grow
+        out.append({"name": "tramo_%02d" % (i + 1), "from": [round(8 - h, 2)] * 2 + [-16 + 4 * i], "to": [round(8 + h, 2)] * 2 + [-12 + 4 * i], "shade": False,
+                    "faces": {s: {"uv": [0, 0, 16, 16], "texture": "#0"} for s in ("east", "west", "up", "down") + (("south",) if grow == 0 else ())}})
     return out

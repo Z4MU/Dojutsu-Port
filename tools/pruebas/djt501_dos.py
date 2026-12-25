@@ -37,18 +37,19 @@ def escena(nombre, comandos, fotos, yo="120.5 200 20.5 0 0", otro="120.5 200 26.
 
 SHINRA, PRETA = "dojutsudojutsu cast shinra_tensei", "dojutsudojutsu cast preta_path"
 FUERA = "camara:%s"
-LADO, LEJOS = FUERA % "110.5,203,20.5,-90,12", FUERA % "100.5,212,8.5,-55,28"
+LADO, LEJOS = FUERA % "106.5,206,20.5,-90,16", FUERA % "100.5,212,8.5,-55,28"
 CERCA = FUERA % "115.5,202,22.5,-90,8"
 CERDO = 'summon pig 124.5 200 20.5 {NoAI:1b,Health:200f,attributes:[{id:"generic.max_health",base:200}],Tags:["v"]}'
 
 # --- aspecto, de dia y de noche: quien lanza (o fuera) y, a la vez, el testigo como victima
+DETRAS, VIVE = CERDO.replace("124.5 200 20.5", "118.5 200 14.5"), "effect give Testigo resistance 30 4 true"
 for hora in ("day", "midnight"):
-    escena("normal_lanza_" + hora, [CERDO, "@20 " + SHINRA], [22, 24, 27, 32], hora=hora)
-    escena("normal_fuera_" + hora, [CERDO, "@20 " + SHINRA], [22, 24, 27, 32], hora=hora, vista=LADO)
-    escena("grande_lanza_" + hora, [CERDO, "@20 " + SHINRA], [21, 24, 30, 38, 60], hora=hora, ojo=RINNE)
-    escena("grande_fuera_" + hora, [CERDO, "@20 " + SHINRA], [21, 24, 30, 38, 60, 110], hora=hora, ojo=RINNE, vista=LEJOS)
-    escena("preta_lanza_" + hora, ["@20 " + PRETA, "@40 " + testigo("dojutsujutsu cast fire_bullet")], [30, 41, 43, 46, 50, 218], otro="120.5 200 34.5 180 0", hora=hora)
-    escena("preta_fuera_" + hora, ["@20 " + PRETA, "@40 " + testigo("dojutsujutsu cast fire_bullet")], [30, 42, 44, 46, 48, 51], otro="120.5 200 34.5 180 0", hora=hora, vista=CERCA)
+    escena("normal_lanza_" + hora, [DETRAS, VIVE, "@20 " + SHINRA], [22, 24, 27, 32], hora=hora)
+    escena("normal_fuera_" + hora, [DETRAS, VIVE, "@20 " + SHINRA], [22, 24, 27, 32], hora=hora, vista=LADO)
+    escena("grande_lanza_" + hora, [DETRAS, VIVE, "@20 " + SHINRA], [21, 24, 30, 38, 60], hora=hora, ojo=RINNE)
+    escena("grande_fuera_" + hora, [DETRAS, VIVE, "@20 " + SHINRA], [21, 24, 30, 38, 60, 110], hora=hora, ojo=RINNE, vista=LEJOS)
+    escena("preta_lanza_" + hora, ["@20 " + PRETA, "@40 " + testigo("dojutsujutsu cast fire_bullet")], [30, 48, 52, 55, 58, 62, 218], otro="120.5 200 34.5 180 0", hora=hora)
+    escena("preta_fuera_" + hora, ["@20 " + PRETA, "@40 " + testigo("dojutsujutsu cast fire_bullet")], [30, 50, 52, 54, 56, 58, 60, 63], otro="120.5 200 34.5 180 0", hora=hora, vista=CERCA)
     escena("robo_fuera_" + hora, ["@20 " + PRETA, "@40 HAZ GOLPEA"], [42, 46, 50, 54], otro="120.5 200 22.8 180 0", hora=hora, vista=CERCA)
 
 # --- cuanto: chakra, vida y espera

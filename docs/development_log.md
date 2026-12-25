@@ -8993,3 +8993,11 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 
 - `gravity_shell` (16 anillos con nombre), `preta_neck` y `preta_neck_1` (boca, medio y punta) se han montado en Blockbench, cada uno en su pestana, con la textura
   pintada alli, y se exportan desde alli. Sustituyen a los borradores. `gravity_shell_modelo.py` solo guarda las medidas.
+
+## 2026-12-24 · DJT-501 — retoques tras verlo en partida
+
+- El cuello de Preta era un tubo de tres escalones; ahora es un cono de doce tramos, blanco, como en el boceto. Corregido en sus pestanas de Blockbench. El de dentro lleva
+  una tapa por tramo: sin ella, quien lanza veia huecos.
+- La burbuja se borra a menos de 4 bloques de la camara: al pasar por encima de la victima le ponia un velo gris.
+- Probado con dos jugadores en NeoForge y Fabric (`djt501_dos.py`): cifras, desvio, crater (cofres, agua, cueva, precipicio, isla, casa, gente dentro, `mobGriefing`),
+  absorcion, robo, maximo de chakra, dos Preta a la vez, muerte, dimension, desconexion y quitarse el ojo.
