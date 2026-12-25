@@ -1,8 +1,12 @@
 package com.zamu.dojutsu.dojutsu.ability;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.zamu.dojutsu.util.RaycastHelper;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
@@ -21,6 +25,26 @@ class ShortBatchAbilitiesTest {
         assertEquals(0, rod.strainCost());
         assertEquals(90, rod.cooldownTicks());
         assertEquals(20, rod.sharedCooldownTicks("rinnegan"));
+    }
+
+    @Test
+    void desdeLaManoSeLlegaAdondeApuntaLaMira() {
+        Vec3 look = new Vec3(0.0D, 0.0D, 1.0D);
+        Vec3 hand = new Vec3(-0.35D, -0.4D, 0.6D);
+        Vec3 aim = new Vec3(0.0D, 0.0D, 10.0D);
+        Vec3 way = EyeAbilityEffects.towards(hand, aim, look);
+        assertEquals(1.0D, way.length(), 1.0E-6D);
+        assertEquals(0.0D, hand.add(way.scale(aim.distanceTo(hand))).distanceTo(aim), 1.0E-6D);
+        assertEquals(look, EyeAbilityEffects.towards(hand, new Vec3(0.0D, 0.0D, 0.5D), look), "con el blanco encima, de frente");
+    }
+
+    @Test
+    void elReceptorRozaAQuienTocaYNoAUnBloqueYMedio() {
+        Vec3 from = new Vec3(0.0D, 1.0D, 0.0D);
+        Vec3 to = new Vec3(0.0D, 1.0D, 1.78D);
+        AABB near = new AABB(0.2D, 0.0D, 0.5D, 1.1D, 1.4D, 1.4D);
+        assertNotNull(RaycastHelper.touchPoint(near.inflate(BlackReceiverAbility.MARGIN), from, to));
+        assertNull(RaycastHelper.touchPoint(near.move(1.3D, 0.0D, 0.0D).inflate(BlackReceiverAbility.MARGIN), from, to));
     }
 
     @Test

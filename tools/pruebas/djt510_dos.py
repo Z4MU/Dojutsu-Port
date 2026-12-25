@@ -1,4 +1,4 @@
-"""Escribe djt510_dos.json: la tanda corta (DJT-510 a DJT-517).
+"""Escribe djt510_dos.json: la tanda corta (DJT-510 a DJT-520).
 
     py -3 tools/pruebas/djt510_dos.py [palabras] && py -3 tools/pruebas/probar.py tools/pruebas/djt510_dos.json --loader neoforge --dos
 
@@ -11,7 +11,7 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 E = [json.load(open(os.path.join(AQUI, "djt390_dos.json"), encoding="utf-8"))["escenas"][0]]
-SUELO = ["fill 100 190 0 140 215 40 air", "fill 100 197 0 140 198 40 dirt", "fill 100 199 0 140 199 40 grass_block"]
+SUELO = ["fill 100 190 0 140 202 40 air", "fill 100 203 0 140 215 40 air", "fill 100 197 0 140 198 40 dirt", "fill 100 199 0 140 199 40 grass_block"]
 
 
 def testigo(orden):
@@ -64,8 +64,8 @@ escena("vict_humano_creativo", ["gamemode creative Testigo", "@10 " + lanza("hum
 MAL = ["dojutsudojutsu strain 60", "@4 damage @s 12 magic", "effect give @s poison 60 0", "effect give @s slowness 60 1", "effect give @s speed 60 0"]
 escena("vict_naraka", MAL + ["@8 ESTADO antes", "@10 " + lanza("naraka_path"), "@60 ESTADO curado", "@60 execute if entity @s[nbt={active_effects:[{id:'minecraft:speed'}]}]",
                              "@60 execute unless entity @s[nbt={active_effects:[{id:'minecraft:poison'}]}]", "@60 execute unless entity @s[nbt={active_effects:[{id:'minecraft:slowness'}]}]"],
-       [14, 19, 30, 45, 66, 74, 84])
-escena("naraka_lado", ["@10 " + lanza("naraka_path")], [14, 18, 30, 50, 74, 80], vista="camara:127.5,202.5,10,97,2")
+       [14, 27, 30, 33, 45, 57, 60, 63, 67, 84])
+escena("naraka_lado", ["@10 " + lanza("naraka_path")], [18, 27, 30, 33, 45, 57, 60, 63, 67, 74], vista="camara:127.5,202.5,10,97,2")
 escena("naraka_noche_muro", ["fill 112 200 12 128 208 12 stone", "@10 " + lanza("naraka_path")], [35], hora="midnight")
 # --- DJT-516 y 517. Quien juega lleva el ojo; el testigo, no: mira lo mismo y no ve nada
 CORRAL = [bicho(118.5, 18.5), bicho(120.5, 18.5, "zombie", 20, ',ArmorItems:[{},{},{},{id:"stone",count:1}]'), bicho(122.5, 18.5, "villager", 20), bicho(124.5, 18.5, "enderman", 40),
@@ -79,6 +79,10 @@ escena("vision_ojo_apagado", CORRAL + ["@30 " + VE, "@32 dojutsudojutsu toggle",
 escena("vision_un_tomoe", CORRAL + ["dojutsudojutsu use sharingan 100000", "@50 " + NO_VE], [51], hora="midnight", ojo="sharingan")
 escena("vision_dos_tomoe", CORRAL + ["dojutsudojutsu use sharingan 150000", "@50 " + VE], [51], hora="midnight", ojo="sharingan")
 escena("vision_pocion", CORRAL + ["effect give @s night_vision 600", "@30 dojutsudojutsu toggle", "@60 " + VE], [61], hora="midnight")
+
+for otro_ojo in ("byakugan", "ketsuryugan", "tenseigan"):                    # DJT-520
+    escena("vision_" + otro_ojo, CORRAL + ["@30 " + VE, "@32 dojutsudojutsu strain 98", "@50 " + NO_VE, "@52 dojutsudojutsu strain 0", "@72 " + VE,
+                                           "@74 dojutsudojutsu toggle", "@92 " + NO_VE], [31, 51, 73, 93], hora="midnight", ojo=otro_ojo)
 
 if len(sys.argv) > 1:
     E = E[:1] + [e for e in E[1:] if any(p in e["nombre"] for p in sys.argv[1:])]

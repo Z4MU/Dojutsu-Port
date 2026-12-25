@@ -226,7 +226,7 @@ def king(opened, flicker, tongue=None):
 if __name__ == "__main__":
     what, photo = sys.argv[1], sys.argv[2]
     if what == "receptor":
-        assemble("black_receiver", *receiver(), 1.0)
+        assemble("black_receiver", *receiver(), 1.5)                 # unos dos bloques de largo (DJT-521)
         montar.shots(photo, around(1, ((30, 14, 20), (40, 0, 0), (4, 5, 34))), crop=.45)
     elif what == "alma":
         for f in (2, 1, 0):

@@ -52,7 +52,11 @@
 			}
 		}
 	],
-	"display": {},
+	"display": {
+		"ground": {
+			"scale": [1.5, 1.5, 1.5]
+		}
+	},
 	"groups": [
 		{
 			"name": "hoja",

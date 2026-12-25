@@ -106,7 +106,7 @@ public final class RaycastHelper {
     }
 
     /** Donde toca el tramo a la caja: su principio si ya empieza dentro, o {@code null} si no la toca. */
-    static Vec3 touchPoint(AABB target, Vec3 from, Vec3 to) {
+    public static Vec3 touchPoint(AABB target, Vec3 from, Vec3 to) {
         return target.contains(from) ? from : target.clip(from, to).orElse(null);
     }
 }
