@@ -24,6 +24,14 @@ class ShortBatchAbilitiesTest {
     }
 
     @Test
+    void elLoboCuestaYEsperaLoDelDatapack() {
+        AnimalPathAbility animal = new AnimalPathAbility();
+        assertEquals(300, animal.chakraCost());
+        assertEquals(600, animal.cooldownTicks());
+        assertEquals(40, animal.sharedCooldownTicks("rinnegan"));
+    }
+
+    @Test
     void elAbanicoSeAbreAlosDosLadosYElDelMedioVaRecto() {
         Vec3 look = new Vec3(0.0D, 0.0D, 1.0D); // guinada 0: al sur
         double width = 0.0D;

@@ -201,6 +201,8 @@
   "ability.dojutsu.chibaku_tensei.inside": "Punch the rock to break free: %s/%s",
   "ability.dojutsu.preta_path": "Preta Path",
   "ability.dojutsu.asura_path": "Asura Path",
+  "ability.dojutsu.animal_path": "Animal Path",
+  "ability.dojutsu.animal_path.already": "Your wolf is already here",
   "ability.dojutsu.black_receiver": "Black Receiver",
   "ability.dojutsu.tenseigan_chakra_mode": "Tenseigan Chakra Mode",
   "ability.dojutsu.truth_seeking_orbs": "Truth-Seeking Orbs",

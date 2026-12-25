@@ -60,7 +60,7 @@ class EyeAbilitySfxTest {
     @Test
     void lasDelKetsuryuganYLasDelRinnegonSuenan() {
         for (String id : new String[] {"blood_eruption", "iron_blood_fist", "rising_blood_spear",
-                "exploding_human", "shinra_tensei", "asura_path", "preta_path", "chibaku_tensei"}) {
+                "exploding_human", "shinra_tensei", "asura_path", "preta_path", "chibaku_tensei", "animal_path"}) {
             assertTrue(EyeAbilitySfx.hasSound(id), id);
         }
     }
