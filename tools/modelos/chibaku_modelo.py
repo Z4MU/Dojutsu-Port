@@ -124,7 +124,7 @@ def slabs():
         add(g, axis, side, angle, reach, 6.5, w, h, u=u, v=v, spin=spin)
     # las medianas: unas salen mucho y otras quedan hundidas
     for g, axis, side, angle, spin, reach, w, h, u, v in (
-            ("losas_cintura", "x", 1, 45, "y", 20.2, 20, 12, 1, 0), ("losas_cintura", "x", 1, -45, "y", 22.0, 13, 17, -2, 1),
+            ("losas_cintura", "x", 1, 45, "y", 20.2, 20, 12, 1, 0), ("losas_cintura", "x", 1, -45, "y", 22.0, 14.2, 17, -1.35, 1),
             ("losas_cintura", "x", -1, 45, "y", 21.6, 15, 14, 2, -1), ("losas_cintura", "x", -1, -45, "y", 19.8, 21, 17, 0, 1),
             ("losas_altas", "y", 1, 45, "x", 21.9, 12, 18, 1, -1), ("losas_altas", "y", 1, -45, "x", 20.0, 17, 21, -1, 2),
             ("losas_altas", "y", 1, 45, "z", 19.7, 20, 13, 1, -1), ("losas_altas", "y", 1, -45, "z", 21.7, 14, 17, -1, 2),

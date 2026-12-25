@@ -9014,3 +9014,12 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
   fotograma con rayos), `chibaku_ball` (26 losas desiguales y 11 piedras clavadas; cinco fotogramas de montaje y uno agrietado) y `chibaku_rocks` (tres rocas).
 - Las juntas se calculan donde una losa toca a otra, asi que son finas y siguen a las losas. Desde dentro se mide cuanto cielo se ve: un 0,5 %, en rendijas.
 - Hechos desde cero con la ficha 3.56. El plugin de Blockbench rechaza el codigo con dos barras seguidas, tambien dentro de una imagen en base64: van escapadas.
+
+## 2026-12-24 · DJT-507 — como se ve Chibaku Tensei
+
+- `ChibakuFx`: la bolita negra nace entre las palmas y sube, un unico destello, grietas en el suelo, rocas que suben, la bola que se cierra por losas con polvo, las grietas
+  claras y el final por partes. Como mucho tres dibujos a la vez y unas 16 particulas por tick, con golpes sueltos al cerrarse y al reventar. No cambia ningun bloque.
+- `RockSwarm`: todas las rocas en un solo dibujo; cada cliente calcula donde esta cada una con cuentas puras. `GroundCracks`: rayas quebradas que siguen la altura del suelo.
+- `JutsuVisual` gana tres cosas: ensenar un fotograma hasta que se le diga otro, viajar desde otro sitio creciendo, y agrietar el suelo. Dos posturas: palmas juntas y brazo en alto.
+- Visto en partida: quedaba un hueco de 25 por 7 grados, mas ventana que rendija. Una losa estirada en Blockbench lo deja en 3 grados; en total se ve un 0,24 % del cielo.
+  Con varios dentro, se juntan mas al centro por lo mismo.

@@ -149,6 +149,11 @@ public final class AttachedVisualRenderer {
         } else if (pose == CasterPose.CROSS) {
             model.rightArm.setRotation(0.0F, 0.0F, Mth.HALF_PI);
             model.leftArm.setRotation(0.0F, 0.0F, -Mth.HALF_PI);
+        } else if (pose == CasterPose.CLASP) {
+            model.rightArm.setRotation(-1.25F, -0.55F, 0.0F);
+            model.leftArm.setRotation(-1.25F, 0.55F, 0.0F);
+        } else if (pose == CasterPose.RAISE) {
+            (holder.getMainArm() == HumanoidArm.RIGHT ? model.rightArm : model.leftArm).setRotation(-2.85F, 0.0F, 0.0F);
         }
     }
 

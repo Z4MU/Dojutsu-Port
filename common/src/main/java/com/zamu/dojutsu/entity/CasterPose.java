@@ -11,7 +11,11 @@ public enum CasterPose {
     /** Una palma al frente. */
     PALM,
     /** Brazos en cruz y algo elevado. */
-    CROSS;
+    CROSS,
+    /** Las palmas juntas ante el pecho (DJT-507). */
+    CLASP,
+    /** Un brazo en alto. */
+    RAISE;
 
     /** Cuanto sube quien se eleva, en bloques. */
     private static final float LIFT = 1.2F;

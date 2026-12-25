@@ -186,6 +186,75 @@ public class JutsuVisual extends Entity {
         entityData.set(DATA_ANIMATION, tag);
     }
 
+    /** Ensena ese fotograma y se queda en el, hasta que se le diga otro (DJT-507). */
+    public void showFrame(int frame) {
+        put(tag -> tag.putInt("still", frame));
+    }
+
+    public boolean holdsFrame() {
+        return entityData.get(DATA_ANIMATION).contains("still");
+    }
+
+    public int heldFrame() {
+        return entityData.get(DATA_ANIMATION).getInt("still");
+    }
+
+    /** Nace pequeno a esa distancia de su sitio, espera quieto y va hasta el creciendo (DJT-507). */
+    public void travelFrom(Vec3 offset, float firstSize, int waitTicks, int ticks) {
+        put(tag -> {
+            tag.putDouble("tripX", offset.x);
+            tag.putDouble("tripY", offset.y);
+            tag.putDouble("tripZ", offset.z);
+            tag.putFloat("tripSize", firstSize);
+            tag.putInt("tripWait", waitTicks);
+            tag.putInt("tripTicks", ticks);
+        });
+    }
+
+    public boolean travels() {
+        return entityData.get(DATA_ANIMATION).contains("tripTicks");
+    }
+
+    /** Que parte del viaje lleva hecha, de 0 a 1. */
+    private float trip(float age) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        float part = Math.clamp((age - tag.getInt("tripWait")) / Math.max(1, tag.getInt("tripTicks")), 0.0F, 1.0F);
+        return part * part * (3.0F - 2.0F * part);
+    }
+
+    /** Lo que le falta para llegar a su sitio. */
+    public Vec3 tripLeft(float age) {
+        CompoundTag tag = entityData.get(DATA_ANIMATION);
+        return new Vec3(tag.getDouble("tripX"), tag.getDouble("tripY"), tag.getDouble("tripZ")).scale(1.0D - trip(age));
+    }
+
+    public float tripSize(float age) {
+        float first = entityData.get(DATA_ANIMATION).getFloat("tripSize") * Math.min(1.0F, age / 4.0F);
+        return first + (1.0F - first) * trip(age);
+    }
+
+    /** Un punado de rocas sueltas en vez de un modelo solo (DJT-507). */
+    public void rocks(RockSwarm swarm) {
+        put(swarm::write);
+    }
+
+    public boolean isRocks() {
+        return entityData.get(DATA_ANIMATION).contains("rocks");
+    }
+
+    public RockSwarm rockSwarm() {
+        return RockSwarm.read(entityData.get(DATA_ANIMATION));
+    }
+
+    /** Agrieta en el dibujo el suelo que tiene debajo, hasta ese radio (DJT-507). */
+    public void crackGround(float radius) {
+        put(tag -> tag.putFloat("cracks", radius));
+    }
+
+    public float crackRadius() {
+        return entityData.get(DATA_ANIMATION).getFloat("cracks");
+    }
+
     /** Que parte de su tamano tiene por la onda; 1 si no lo es. */
     public float waveSize(float age) {
         CompoundTag tag = entityData.get(DATA_ANIMATION);

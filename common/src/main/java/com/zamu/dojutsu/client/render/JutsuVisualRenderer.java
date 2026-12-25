@@ -71,6 +71,10 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             drawShell(visual, partialTick, poseStack, buffers);
             return;
         }
+        if (visual.isRocks()) {
+            RockSwarmRenderer.draw(visual, partialTick, poseStack, buffers, packedLight, items, frames, entityRenderDispatcher.camera.getPosition());
+            return;
+        }
         if (visual.isSwallowed()) {
             drawSwallowed(visual, partialTick, poseStack, buffers);
             return;
@@ -99,6 +103,11 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         }
         poseStack.pushPose();
         poseStack.translate(0.0F, visual.heightLeft(age), 0.0F);
+        if (visual.travels()) {
+            Vec3 left = visual.tripLeft(age);
+            poseStack.translate(left.x, left.y, left.z);
+            scale *= visual.tripSize(age);
+        }
         if (visual.isWheel()) {
             poseStack.mulPose(entityRenderDispatcher.cameraOrientation());
             poseStack.mulPose(Axis.ZP.rotationDegrees(visual.wheelDegrees(age)));
@@ -110,7 +119,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         boolean ownModel = JutsuModelFrames.isWorldModel(visual.model());
         items.renderStatic(
                 frames.frame(visual.model(),
-                        visual.firstFrame() + visual.ordered(ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(),
+                        visual.holdsFrame() ? visual.heldFrame() : visual.firstFrame() + visual.ordered(ProjectileAnimation.placedFrameIndex(visual.tickCount, visual.lifetime(),
                                 anim.frames(), anim.frameTicks(), visual.introFrames(), visual.outroFrames()))),
                 ItemDisplayContext.GROUND, visual.usesWorldLight() ? visual.visibleLight(packedLight)
                         : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
