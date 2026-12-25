@@ -21,6 +21,13 @@ class ShortBatchAbilitiesTest {
     }
 
     @Test
+    void lasCuchillasCortanADosBloques() {
+        AABB pig = new AABB(-0.45D, 0.0D, -0.45D, 0.45D, 0.9D, 0.45D);
+        assertTrue(ChakraBladesAbility.reaches(new Vec3(0.0D, 0.5D, -2.4D), pig));
+        assertTrue(!ChakraBladesAbility.reaches(new Vec3(0.0D, 0.5D, -2.5D), pig));
+    }
+
+    @Test
     void elReceptorCuestaYEsperaLoDelDatapack() {
         BlackReceiverAbility rod = new BlackReceiverAbility();
         assertEquals(90, rod.chakraCost());

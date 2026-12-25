@@ -9077,3 +9077,10 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   de largo: cuando uno da a alguien, los que pasan a 2 bloques de el estallan en su punto mas cercano. Por detras, la llama tapaba el misil: ahora es mas estrecha.
 - Con la camara fuera, el arnes no manda la inclinacion de quien juega: en las escenas de lado va en el `tp`.
 - `djt510_dos.py video_` saca una foto por tick, para montar videos a velocidad real.
+
+## 2026-12-25 · DJT-523 — Chakra Blades corta a dos bloques
+
+- El usuario cierra DJT-510 a DJT-522 tras ver los videos y las fotos.
+- **DJT-523:** desvio del datapack decidido por el usuario: `CUT_RADIUS` pasa de 5 a 2, medido del centro de la bandada al punto mas cercano de la criatura. Ya no
+  corta a traves de un bloque (`EyeAbilityEffects.isExposed`, que tambien usa Asura). Velocidad, alcance y golpes repetidos, igual.
+- Visto en NeoForge y Fabric: a 1,5 bloques recibe 6; a 3,5 bloques, nada; a menos de 2 pero tras un muro, nada. Asura sigue dando 8 y nada tras el muro.

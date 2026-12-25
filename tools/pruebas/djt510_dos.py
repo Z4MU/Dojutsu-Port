@@ -102,6 +102,7 @@ escena("vict_r_pegado", [uno("a", 120.5, 9.4), "@10 " + lanza("black_receiver")]
 for lejos, pitch in ((4, 14), (10, 5.8), (20, 2.9)):
     escena("vict_a_solo%d" % lejos, [uno("a", 120.5, 8.5 + lejos), "@10 " + lanza("asura_path")]  + ["@60 ESTADO 8_en_total"], [16, 61], pitch=pitch)
 escena("vict_a_pared", ["fill 116 200 14 126 203 14 stone", uno("a", 120.5, 15.6), "@10 " + lanza("asura_path")] + tocan({}, "a") + ["@60 execute unless block 120 200 14 air", "@60 ESTADO nadie_y_muro_entero"], [20, 61], pitch=9)
+escena("vict_c_pared", ["fill 116 200 13 119 203 20 stone", "fill 116 200 14 118 203 20 air", uno("a", 118.3, 16.5), uno("b", 122.5, 16.5), uno("c", 124.5, 16.5), "@10 " + lanza("chakra_blades"), "@80 ESTADO solo_b_herido"], [30, 81], ojo="mangekyo_shin")
 escena("vict_a_pies", ["@10 " + lanza("asura_path"), "@60 ESTADO quien_lanza_20"], [13, 16], pitch=80)
 
 # --- Videos para el usuario: una foto por tick, sin --dos

@@ -157,8 +157,7 @@ public final class AsuraPathAbility implements EyeAbility {
         for (LivingEntity target : EyeAbilityEffects.livingAround(level, shooter, centre, BLAST)) {
             Vec3 near = EyeAbilityEffects.closest(target.getBoundingBox(), centre);
             if (near.distanceTo(centre) > BLAST || !EyeAbilityEffects.canHurt(shooter, target)
-                    || !EyeAbilityEffects.isClear(level, missile, centre, near)
-                    && !EyeAbilityEffects.isClear(level, missile, centre, target.getEyePosition())) {
+                    || !EyeAbilityEffects.isExposed(level, missile, centre, target)) {
                 continue;
             }
             if (!volley.struck().add(target.getUUID())) {

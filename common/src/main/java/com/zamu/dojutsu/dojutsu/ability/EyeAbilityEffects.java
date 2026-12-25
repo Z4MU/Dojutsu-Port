@@ -116,6 +116,11 @@ final class EyeAbilityEffects {
         return clearUntil(level, who, from, to).distanceToSqr(to) < 1.0E-6D;
     }
 
+    /** Si desde ahi se llega a su punto mas cercano o a sus ojos sin cruzar un bloque. */
+    static boolean isExposed(ServerLevel level, Entity who, Vec3 from, LivingEntity target) {
+        return isClear(level, who, from, closest(target.getBoundingBox(), from)) || isClear(level, who, from, target.getEyePosition());
+    }
+
     /** El punto de la caja mas cercano a {@code to}. */
     static Vec3 closest(AABB box, Vec3 to) {
         return new Vec3(Math.clamp(to.x, box.minX, box.maxX), Math.clamp(to.y, box.minY, box.maxY), Math.clamp(to.z, box.minZ, box.maxZ));
