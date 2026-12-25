@@ -77,7 +77,8 @@ final class Crater {
         }
         for (int dy = SEARCH - 1; dy >= -SEARCH; dy--) {
             if (!isOpen(column.above(dy))) {
-                return column.above(dy);
+                // por encima de sus pies, solo una cuesta: el muro o el tejado de una casa se dejan enteros
+                return dy < 0 || isCommon(level.getBlockState(column.above(dy))) ? column.above(dy) : null;
             }
         }
         return null;

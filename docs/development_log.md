@@ -8983,3 +8983,8 @@ lanzaba Kinrin Tensei Baku (255) subia 900.
 
 - `gravity_shell`, `preta_neck` y `preta_neck_1` salieron de un script. El usuario quiere que los modelos se monten en Blockbench, por partes, para verlos mientras se hacen.
   Quedan como borradores hasta montarlos alli. El script ya no pisa los `.bbmodel`.
+
+## 2026-12-24 · DJT-503 — el crater deja enteras las casas
+
+- Encontrado en partida: al lanzar la grande dentro de una casa, el crater quitaba la fila alta de los muros. Ahora, por encima de los pies de quien lanza, solo cuenta
+  como suelo el terreno natural (una cuesta); un muro o un tejado hacen que esa columna no se toque.
