@@ -17,16 +17,19 @@ from chibaku_modelo import around, assemble, noise
 # ---------------------------------------------------------------- receptor negro: +Z es la punta
 
 def receiver():
-    def rod(name, group, half, z0, z1):
-        return {"name": name, "g": group, "from": [8 - half, 8 - half, z0], "to": [8 + half, 8 + half, z1]}
+    """Hoja plana (3x1), de canto a 45 grados para que se vea igual de lado que desde arriba; la punta, en bisel."""
+    def blade(name, group, low, high, z0, z1):
+        return {"name": name, "g": group, "from": [7.5, 8 + low, z0], "to": [8.5, 8 + high, z1], "rot": ("z", 45, (8, 8, 8))}
 
-    boxes = [rod("vara", "vara", 1.0, -3, 14.5), rod("punta_1", "punta", 0.7, 14.5, 17), rod("punta_2", "punta", 0.35, 17, 19)]
+    boxes = [blade("hoja", "hoja", -1.5, 1.5, -3, 14.5), blade("bisel_1", "bisel", -1.5, 0.5, 14.5, 16.5),
+             blade("bisel_2", "bisel", -1.5, -0.5, 16.5, 18.5)]
 
     def colour(p, n, box):
-        half = (box["to"][0] - box["from"][0]) / 2
-        edge = np.sort(np.abs(p - 8)[:, :2], 1)[:, 0] > half - 0.3          # el canto, apenas mas claro; nada de brillo
-        base = np.where(edge[:, None], np.array([0x2E, 0x2E, 0x34]), np.array([0x17, 0x17, 0x1A]))
-        return hornear.opaque(base * (1 + 0.10 * noise(p, 0.5))[:, None])
+        d, n = hornear.turn(p - 8, "z", -45), hornear.turn(n, "z", -45)      # como si no estuviera girada
+        ridge = (np.abs(n[0]) > 0.5) & (np.abs(d[:, 1] - 0.25) < 0.26)       # la arista, a lo largo de cada cara
+        rgb = np.where(ridge[:, None], np.array([0x3A, 0x3A, 0x40]), np.array([0x17, 0x17, 0x1A]))
+        rgb = np.where((np.abs(n[0]) < 0.5) & ~ridge[:, None], np.array([0x24, 0x24, 0x29]), rgb)            # los cantos; nada de brillo
+        return hornear.opaque(rgb * (1 + 0.10 * noise(p, 0.5))[:, None])
 
     return hornear.bake(boxes, colour, 64, 2)
 

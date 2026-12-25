@@ -7,62 +7,62 @@
 	},
 	"elements": [
 		{
-			"name": "vara",
-			"from": [7, 7, -3],
-			"to": [9, 9, 14.5],
+			"name": "hoja",
+			"from": [7.5, 6.5, -3],
+			"to": [8.5, 9.5, 14.5],
 			"shade": false,
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
 			"faces": {
-				"north": {"uv": [8.75, 8.75, 9.75, 9.75], "texture": "#0"},
-				"east": {"uv": [0, 8.75, 8.75, 9.75], "texture": "#0"},
-				"south": {"uv": [9.75, 8.75, 10.75, 9.75], "texture": "#0"},
-				"west": {"uv": [3.5, 0, 12.25, 1], "texture": "#0"},
-				"up": {"uv": [1, 0, 2, 8.75], "texture": "#0"},
-				"down": {"uv": [0, 0, 1, 8.75], "texture": "#0"}
+				"north": {"uv": [8.75, 8.75, 9.25, 10.25], "texture": "#0"},
+				"east": {"uv": [0, 8.75, 8.75, 10.25], "texture": "#0"},
+				"south": {"uv": [9.25, 8.75, 9.75, 10.25], "texture": "#0"},
+				"west": {"uv": [1, 0, 9.75, 1.5], "texture": "#0"},
+				"up": {"uv": [0.5, 0, 1, 8.75], "texture": "#0"},
+				"down": {"uv": [0, 0, 0.5, 8.75], "texture": "#0"}
 			}
 		},
 		{
-			"name": "punta_1",
-			"from": [7.3, 7.3, 14.5],
-			"to": [8.7, 8.7, 17],
+			"name": "bisel_1",
+			"from": [7.5, 6.5, 14.5],
+			"to": [8.5, 8.5, 16.5],
 			"shade": false,
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
 			"faces": {
-				"north": {"uv": [13.75, 8.75, 14.5, 9.5], "texture": "#0"},
-				"east": {"uv": [12.5, 8.75, 13.75, 9.5], "texture": "#0"},
-				"south": {"uv": [14.5, 8.75, 15.25, 9.5], "texture": "#0"},
-				"west": {"uv": [11.25, 8.75, 12.5, 9.5], "texture": "#0"},
-				"up": {"uv": [2.75, 0, 3.5, 1.25], "texture": "#0"},
-				"down": {"uv": [2, 0, 2.75, 1.25], "texture": "#0"}
+				"north": {"uv": [11.75, 8.75, 12.25, 9.75], "texture": "#0"},
+				"east": {"uv": [10.75, 8.75, 11.75, 9.75], "texture": "#0"},
+				"south": {"uv": [12.25, 8.75, 12.75, 9.75], "texture": "#0"},
+				"west": {"uv": [9.75, 8.75, 10.75, 9.75], "texture": "#0"},
+				"up": {"uv": [13.25, 8.75, 13.75, 9.75], "texture": "#0"},
+				"down": {"uv": [12.75, 8.75, 13.25, 9.75], "texture": "#0"}
 			}
 		},
 		{
-			"name": "punta_2",
-			"from": [7.65, 7.65, 17],
-			"to": [8.35, 8.35, 19],
+			"name": "bisel_2",
+			"from": [7.5, 6.5, 16.5],
+			"to": [8.5, 7.5, 18.5],
 			"shade": false,
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
 			"faces": {
-				"north": {"uv": [2, 9.75, 2.25, 10], "texture": "#0"},
-				"east": {"uv": [1, 9.75, 2, 10], "texture": "#0"},
-				"south": {"uv": [2.25, 9.75, 2.5, 10], "texture": "#0"},
-				"west": {"uv": [0, 9.75, 1, 10], "texture": "#0"},
-				"up": {"uv": [11, 8.75, 11.25, 9.75], "texture": "#0"},
-				"down": {"uv": [10.75, 8.75, 11, 9.75], "texture": "#0"}
+				"north": {"uv": [1, 10.25, 1.5, 10.75], "texture": "#0"},
+				"east": {"uv": [0, 10.25, 1, 10.75], "texture": "#0"},
+				"south": {"uv": [1.5, 10.25, 2, 10.75], "texture": "#0"},
+				"west": {"uv": [14.75, 8.75, 15.75, 9.25], "texture": "#0"},
+				"up": {"uv": [14.25, 8.75, 14.75, 9.75], "texture": "#0"},
+				"down": {"uv": [13.75, 8.75, 14.25, 9.75], "texture": "#0"}
 			}
 		}
 	],
 	"display": {},
 	"groups": [
 		{
-			"name": "vara",
+			"name": "hoja",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
 			"children": [0]
 		},
 		{
-			"name": "punta",
+			"name": "bisel",
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
