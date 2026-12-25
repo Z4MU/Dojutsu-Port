@@ -86,7 +86,36 @@ X = 8.0
 KING_SCALE = 1.6
 
 
-def king(opened, flicker):
+# La lengua en cada fotograma: hasta donde llega (Z), largo y giro de los brazos, y alto del antebrazo con la mano
+TONGUES = {4: (12.5, 2.0, 22.5, 4.0), 5: (16.5, 4.5, 45, 7.0), 6: (20.0, 6.5, 45, 8.5), 7: (20.0, 6.5, 45, 8.5)}
+
+
+def arms_of_the_tongue(box, reach, arm, spread, fore, sway):
+    """La lengua morada sale de la garganta, cae un poco y se parte en dos brazos con las manos abiertas (ficha 3.60)."""
+    box("lengua", "lengua_raiz", -3.4, 3.4, -9.5, -6.0, 7.4, min(13.5, reach))
+    if reach > 13.5:
+        box("lengua", "lengua_caida", -3.0, 3.0, -11.0, -7.8, 12.5, reach)
+    base = -10.6 if reach > 13.5 else -9.2                   # por donde salen los brazos
+    box("lengua", "lengua_punta", -3.6, 3.6, base - 0.5, base + 2.9, reach - 1.5, reach + 1.0)
+    turn = np.radians(spread)
+    for sign, side in ((1, "izq"), (-1, "der")):
+        def limb(name, x0, x1, y0, y1, z0, z1, rot):
+            box("brazos", name + "_" + side, min(x0, x1), max(x0, x1), y0, y1, z0, z1, kind="lengua", rot=rot)
+
+        root = (sign * 2.2, base + 1.2, reach)
+        limb("brazo", root[0] - 1.1, root[0] + 1.1, base, base + 2.2, reach - 0.6, reach + arm, ("y", spread * sign, (X + root[0], root[1], root[2])))
+        ex, ez = root[0] + sign * arm * np.sin(turn), reach + arm * np.cos(turn)       # el codo
+        lean = ("x", 22.5, (X + ex, base, ez))
+        top = base + fore * 0.62 + sway
+        limb("antebrazo", ex - 1.0, ex + 1.0, base - 0.3, top, ez - 1.0, ez + 0.9, lean)
+        limb("palma", ex - 1.5, ex + 1.5, top - 0.2, top + 2.2, ez - 0.6, ez + 0.6, lean)
+        long = fore * 0.30
+        for i, (x, tall) in enumerate(((-1.5, 0.8), (-0.7, 1.0), (0.1, 0.95), (0.9, 0.75))):
+            limb("dedo_%d" % i, ex + x, ex + x + 0.6, top + 2.2, top + 2.2 + long * tall, ez - 0.3, ez + 0.5, lean)
+        limb("pulgar", ex - sign * 1.5, ex - sign * 2.4, top + 0.6, top + 2.4, ez - 0.3, ez + 0.5, lean)
+
+
+def king(opened, flicker, tongue=None):
     boxes = []
 
     def box(group, name, x0, x1, y0, y1, z0, z1, kind=None, **more):
@@ -114,6 +143,8 @@ def king(opened, flicker):
             box("dientes", "diente_%d" % i, x, x + 2.1, top - 3.0, top, 13.6, 15.0)
             box("dientes", "punta_%d" % i, x + 0.55, x + 1.55, top - 4.6, top - 3.0, 13.8, 14.8)
         pair("solapa", "solapa", 7.2, 10.6, -15.5, 3.5, 16.4, 17.4)      # plegada a los lados
+        if tongue:
+            arms_of_the_tongue(box, *tongue, sway=0.5 * flicker)
     else:
         box("solapa", "solapa", -6.2, 6.2, -16, 6.2, 15.4, 16.6)
     box("nariz", "nariz", -3.6, 3.6, 8.0, 12.0, 16.0, 19.0, kind="gris")
@@ -140,7 +171,7 @@ def king(opened, flicker):
 
     TONES = {"cuello_rojo": (0x3E0D14, 0x7E1B24, 0xA93038), "cabeza": (0x1E1230, 0x3A2452, 0x553A74), "gris": (0x4C5668, 0x76839A, 0x9BA8BC),
              "solapa": (0x8E8778, 0xC2BAA6, 0xE2DCC9), "dientes": (0xB9B7AC, 0xE9E7DC, 0xFFFFFF), "cejas": (0xBFC0C8, 0xECECF0, 0xFFFFFF),
-             "panos": (0x7F7159, 0xB6A588, 0xD6C8AC), "gorro": (0x08080C, 0x15151C, 0x2A2A36), "plumas": (0xB4B6C2, 0xEDEEF4, 0xFFFFFF)}
+             "lengua": (0x4A1040, 0x85267A, 0xB2479C), "panos": (0x7F7159, 0xB6A588, 0xD6C8AC), "gorro": (0x08080C, 0x15151C, 0x2A2A36), "plumas": (0xB4B6C2, 0xEDEEF4, 0xFFFFFF)}
 
     def stroke(x, y, x0, x1, y0, y1):
         return (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)
@@ -178,6 +209,8 @@ def king(opened, flicker):
             lit = lit - 0.25 * (np.abs(np.mod(np.arctan2(y + 3, x) * 9, 1.0) - 0.5) < 0.09) + 0.35 * (r > 20.3) * (n[2] > 0.5)
         if kind in ("solapa", "panos"):
             lit = lit - 0.20 * (np.abs(np.mod(x, 3.0) - 0.4) < 0.35)
+        if kind == "lengua":                                 # humeda: surco en medio y un brillo a lo largo
+            lit = lit - 0.22 * ((np.abs(x) < 0.4) & (n[1] > 0.5)) + 0.22 * (np.abs(np.abs(x) - 1.6) < 0.3) * (n[1] > 0.5) - 0.12 * (np.mod(z, 3.0) < 0.5)
         if kind == "cejas":
             lit = lit - 0.18 * (np.mod(np.floor(x) + np.floor(y), 3) == 0)
         rgb = hornear.ramp([(0, low), (0.5, mid), (1, high)], np.round(np.clip(lit, 0, 1) * 10) / 10)
@@ -199,8 +232,8 @@ if __name__ == "__main__":
         for f in (2, 1, 0):
             assemble("human_soul" + ("_%d" % f if f else ""), *soul(f), 1.0)
         montar.shots(photo, around(1, ((44, 0, 6), (30, 18, 34), (0, 3, 48))), crop=.45)
-    elif what == "rey":                                      # 0 y 1 con la boca cerrada, 2 y 3 abierta; cambian las llamas
-        for f in [int(sys.argv[3])] if len(sys.argv) > 3 else (0, 1, 3, 2):
-            assemble("king_of_hell" + ("_%d" % f if f else ""), *king(f > 1, f % 2), KING_SCALE)
-            if f != 1:
+    elif what == "rey":                                      # 0 y 1 con la boca cerrada, 2 y 3 abierta, 4 a 7 con la lengua fuera; cambian las llamas
+        for f in [int(sys.argv[3])] if len(sys.argv) > 3 else range(8):
+            assemble("king_of_hell" + ("_%d" % f if f else ""), *king(f > 1, f % 2, TONGUES.get(f)), KING_SCALE)
+            if f % 2 == 0 or f == 5:
                 montar.shots(photo.replace(".png", "_%d.png" % f), around(1, ((0, 2, 105), (62, 12, 70), (-80, 20, 30))), crop=.45)

@@ -326,6 +326,10 @@
     { "predicate": { "custom_model_data": 19162 }, "model": "dojutsu:item/jutsu_3d/human_soul_2" },
     { "predicate": { "custom_model_data": 19171 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_1" },
     { "predicate": { "custom_model_data": 19172 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_2" },
-    { "predicate": { "custom_model_data": 19173 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_3" }
+    { "predicate": { "custom_model_data": 19173 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_3" },
+    { "predicate": { "custom_model_data": 19174 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_4" },
+    { "predicate": { "custom_model_data": 19175 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_5" },
+    { "predicate": { "custom_model_data": 19176 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_6" },
+    { "predicate": { "custom_model_data": 19177 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_7" }
   ]
 }

@@ -9060,3 +9060,11 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - Modelos nuevos, hechos en Blockbench desde cero con la ficha 3.60: `black_receiver`, `human_soul` y `king_of_hell`. Una vez el montaje perdio grupos enteros sin
   avisar: ahora se cuentan las piezas antes de exportar.
 - Probado con dos jugadores en NeoForge y Fabric (`djt510_dos.py`).
+
+## 2026-12-24 · DJT-518 a DJT-520 — retoques de la tanda corta
+
+- **DJT-518, receptor negro:** hoja plana de 3x1 con la punta en bisel, girada 45 grados para que no desaparezca vista de canto.
+- **DJT-519, Rey del Infierno:** cuatro fotogramas mas (4 a 7) con la lengua que acaba en dos brazos. `NarakaPathAbility.frame` la saca despues de abrir la boca y
+  la recoge antes de cerrarla.
+- **DJT-520, vision nocturna:** tambien el Byakugan, el Ketsuryugan y el Tenseigan, encendidos y con menos de 98 de fatiga, como en su `main` del datapack.
+- Falta verlo en el juego: se deja para cuando el usuario acabe de probar.

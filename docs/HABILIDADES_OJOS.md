@@ -168,7 +168,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 ### S3 · Visión de chakra y visión nocturna (pasiva)
 
 - **Ficheros:** `vision/ChakraVisionService` · `chakra_vision`
-- **Qué hace hoy (DJT-516 y DJT-517):** quien lleva el ojo ve el contorno de las criaturas a 30 bloques, a través de las paredes, con los cuatro colores del datapack. Nadie más lo ve. Además ve de noche: Sharingan desde 2 tomoe, Mangekyō, Rinnegan y Rinne-Sharingan. La vista nocturna se va al apagar el ojo o con la fatiga al 98, salvo en el Rinne-Sharingan. En el datapack también la dan el Byakugan, el Ketsuryugan y el Tenseigan, que no son de este chat.
+- **Qué hace hoy (DJT-516 y DJT-517):** quien lleva el ojo ve el contorno de las criaturas a 30 bloques, a través de las paredes, con los cuatro colores del datapack. Nadie más lo ve. Además ve de noche: Sharingan desde 2 tomoe, Mangekyō, Rinnegan y Rinne-Sharingan. La vista nocturna se va al apagar el ojo o con la fatiga al 98, salvo en el Rinne-Sharingan. También la dan el Byakugan, el Ketsuryugan y el Tenseigan, con el mismo límite de fatiga (DJT-520).
 
 | | Mod | Datapack |
 |---|---|---|
@@ -185,7 +185,7 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Propuesta del investigador — cómo se juega:** añadir la visión nocturna del datapack. Lo importante es dejar de delatar a los demás.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: ninguno suyo.
 - **Decisión del usuario:** contorno privado y visión nocturna, aprobados.
-- **Ticket:** DJT-516 y DJT-517, hechos; falta que el usuario la pruebe
+- **Ticket:** DJT-516, DJT-517 y DJT-520, hechos; falta que el usuario la pruebe
 
 ## 6. Mangekyō Sharingan
 
@@ -883,9 +883,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Piezas:** Existe + C1.
 - **Propuesta del investigador — cómo se ve:** el Rey del Infierno: una cabeza enorme sale del suelo con llamas moradas y restaura al que entra. Media o alta. No urgente.
 - **Propuesta del investigador — cómo se juega:** ningún cambio propuesto.
-- **Qué hace hoy (DJT-515):** quita la fatiga del ojo y la de las Ocho Puertas, borra los efectos malos de la lista del datapack y cura 40 de vida en 2 segundos. El Rey del Infierno sale del suelo delante de ti, abre la boca, te restaura y se hunde. Es un dibujo: no se choca con él.
+- **Qué hace hoy (DJT-515):** quita la fatiga del ojo y la de las Ocho Puertas, borra los efectos malos de la lista del datapack y cura 40 de vida en 2 segundos. El Rey del Infierno sale del suelo delante de ti, abre la boca, saca una lengua morada que acaba en dos brazos (DJT-519), te restaura, la recoge y se hunde. Es un dibujo: no se choca con él.
 - **Decisión del usuario:** portarlo.
-- **Ticket:** DJT-515, hecho; falta que el usuario la pruebe
+- **Ticket:** DJT-515 y DJT-519, hechos; falta que el usuario la pruebe
 
 ### F4 · Receptor negro
 
@@ -896,9 +896,9 @@ Comprobado: no hay ninguna en el código. `black_receiver` existe en el datapack
 - **Propuesta del investigador — cómo se ve:** vara negra mate que sale de la palma y se clava. Modelo **propio** y muy sencillo. Baja: el investigador la portaría la primera.
 - **Propuesta del investigador — cómo se juega:** que quede clavada unos segundos frenando el uso de chakra. **Cotejo:** lanzarla es del datapack; frenar el chakra es un añadido.
 - **Ajuste del investigador (envío 6):** vara negra mate, 3 o 4 cajas. Baja.
-- **Qué hace hoy (DJT-512):** lanza una vara negra que cruza a quien encuentra. Hiere con 6, una sola vez, a cada uno que quede a 3 bloques, y se clava 6 segundos en el primer bloque.
+- **Qué hace hoy (DJT-512):** lanza una hoja negra y plana, con la punta en bisel (DJT-518), que cruza a quien encuentra. Hiere con 6, una sola vez, a cada uno que quede a 3 bloques, y se clava 6 segundos en el primer bloque.
 - **Decisión del usuario:** portarlo, como en el datapack. Frenar el chakra no está aprobado.
-- **Ticket:** DJT-512, hecho; falta que el usuario la pruebe
+- **Ticket:** DJT-512 y DJT-518, hechos; falta que el usuario la pruebe
 
 ### F5 · Chibaku Tensei de los Seis Caminos
 
@@ -1086,3 +1086,4 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-24 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10, M12 | Aprobada una tanda corta para después de Chibaku. Orden: Chibaku, tanda corta y, al final, Susanoo. Ver §9 |
 | 2026-12-24 | Usuario | R4 | «ya lo probé, empieza la tanda corta». Probado en partida. Cierra DJT-506 a DJT-509 y abre DJT-510 a DJT-517 |
 | 2026-12-24 | Investigador | F1, F3, F4 | El Rey del Infierno, descrito para hacerlo desde cero; el alma son jirones violetas hasta la mano, no una figura de persona |
+| 2026-12-24 | Usuario, transmitido por el hub | S3, F3, F4 | «sí a las tres»: receptor plano, lengua con brazos en el Rey y visión nocturna en el Byakugan, el Ketsuryugan y el Tenseigan (DJT-518 a DJT-520) |

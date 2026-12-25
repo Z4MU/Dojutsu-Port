@@ -49,6 +49,21 @@ class ShortBatchAbilitiesTest {
     }
 
     @Test
+    void elReySacaLaLenguaConLaBocaAbiertaYLaRecogeAntesDeCerrarla() {
+        int[] order = new int[24]; // el dibujo cambia cada tres ticks
+        for (int i = 0; i < order.length; i++) {
+            int frame = NarakaPathAbility.frame(i * 3);
+            order[i] = frame < 4 ? frame / 2 : frame < 6 ? frame - 2 : 4; // cerrada, abierta, asoma, a medias, fuera
+        }
+        for (int i = 1; i < order.length; i++) {
+            assertTrue(Math.abs(order[i] - order[i - 1]) <= 1, "salto en el tick " + i * 3);
+        }
+        assertEquals(0, order[4]);
+        assertEquals(4, order[10]);
+        assertEquals(0, order[18]);
+    }
+
+    @Test
     void elAbanicoSeAbreAlosDosLadosYElDelMedioVaRecto() {
         Vec3 look = new Vec3(0.0D, 0.0D, 1.0D); // guinada 0: al sur
         double width = 0.0D;

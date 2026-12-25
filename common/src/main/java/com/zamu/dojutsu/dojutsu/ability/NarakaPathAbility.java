@@ -25,7 +25,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code rinnegan/six_paths/naraka} y {@code main/internal/full_heals}.
  *
  * <p>Cura como el datapack: quita la fatiga del ojo y la de las Ocho Puertas, borra los efectos malos de su lista y da dos
- * segundos de regeneracion y saturacion a tope, 40 de vida. El Rey es solo un dibujo.
+ * segundos de regeneracion y saturacion a tope, 40 de vida. El Rey es solo un dibujo; con la boca abierta saca la lengua, que
+ * acaba en dos brazos, y la recoge antes de cerrarla (DJT-519).
  */
 public final class NarakaPathAbility implements EyeAbility {
 
@@ -100,7 +101,7 @@ public final class NarakaPathAbility implements EyeAbility {
         EyeFx.overTicks(level, caster, LIFE, step -> {
             boolean open = step >= RISE && step < CLOSES;
             if (step % 3 == 0) {
-                king.showFrame((open ? 2 : 0) + step / 3 % 2);
+                king.showFrame(frame(step));
             }
             if (step < RISE || step > LIFE - SINK) { // el suelo se levanta a su paso
                 Vec3 chip = EyeFx.near(level, ground, 1.8D, 0.0D);
@@ -113,6 +114,16 @@ public final class NarakaPathAbility implements EyeAbility {
                 EyeFx.show(level, PALE, EyeFx.near(level, caster.position().add(0.0D, 1.0D, 0.0D), 0.6D, 0.9D), new Vec3(0.0D, 0.04D, 0.0D));
             }
         });
+    }
+
+    /** Fotograma del Rey: 0 y 1, boca cerrada; 2 y 3, abierta; 4 y 5, la lengua a medias; 6 y 7, fuera del todo. */
+    static int frame(int step) {
+        int flicker = step / 3 % 2;
+        if (step < RISE || step >= CLOSES) {
+            return flicker;
+        }
+        int out = Math.min(step - RISE, CLOSES - 1 - step) / 3; // lo que falta para la boca cerrada, de tres en tres ticks
+        return out == 0 ? 2 + flicker : out <= 2 ? 3 + out : 6 + flicker;
     }
 
     /** A que distancia cabe: si hay una pared cerca, delante de ella. */
