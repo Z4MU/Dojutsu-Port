@@ -9118,3 +9118,5 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **Pruebas:** `tools/pruebas/djt525.py`, en los dos loaders: etapas, tiempos, apagar a medias, visual perdido, nadar, planear, y dos
   jugadores a la vez, tambien uno que se va y vuelve. Suite: 1359 pruebas, 0 fallos.
 - **Visto de paso:** con camara fija, una escena que siga a otra en la que se anda sigue andando; las quietas van antes.
+- **Retoque de las manos** (pedido por el usuario al aprobarlo): palma mas ancha, dedos separados y con borde propio, de la mitad de ancho
+  que el de los demas huesos (`line` en `susanoo_modelo.py`); el brazo va a 4 pixeles por unidad.

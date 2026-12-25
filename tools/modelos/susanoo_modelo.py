@@ -63,13 +63,13 @@ def bone(p, n, box):
     out = np.sign((p - MID)[:, 0] * n[0] + (p - MID)[:, 2] * n[2])
     light = 0.74 + 0.14 * n[1] + 0.08 * out + 0.05 * noise(p, 1.0) + 0.10 * noise(p * (1, 0.5, 1), 2.0)
     grey = np.round(np.clip(light, 0.45, 1.0) * 12) / 12 * 255
-    alpha = np.where(edge_of(p, n, box) < 0.5, 90, 152)
+    alpha = np.where(edge_of(p, n, box) < box.get("line", 0.5), 90, 152)
     return np.stack([grey, grey, grey, alpha], 1)
 
 
 def rim(p, n, box):
     """Solo el contorno."""
-    alpha = np.where(edge_of(p, n, box) < 0.5, 205, 0)
+    alpha = np.where(edge_of(p, n, box) < box.get("line", 0.5), 205, 0)
     return np.stack([np.full(len(p), 255.0)] * 3 + [alpha], 1)
 
 
@@ -138,8 +138,9 @@ def arm(sign):
 
     def bone_of(name, group, origin, x0, x1, y0, y1, z0, z1, rot=None):
         a, b = sorted((sign * x0, sign * x1))
-        kind = "dedo" if name.startswith(("dedo", "garra")) else "hueso"      # tan finos que el borde los taparia
-        boxes.append(piece(name, group + "_" + side, origin + (a, y0, z0), origin + (b, y1, z1), rot and (rot[0], rot[1], tuple(origin)), kind))
+        boxes.append(piece(name, group + "_" + side, origin + (a, y0, z0), origin + (b, y1, z1), rot and (rot[0], rot[1], tuple(origin))))
+        if name.startswith(("dedo", "garra")):
+            boxes[-1]["line"] = 0.25                         # los dedos son finos: con el borde normal no se veria hueso
 
     bone_of("hombro", "brazo", joint, -2.7, 2.7, -2.7, 2.7, -2.7, 2.7)
     bone_of("humero", "brazo", joint, -1.6, 1.6, -14.4, -2.7, -1.6, 1.6, ("z", 22.5 * sign))
@@ -147,15 +148,15 @@ def arm(sign):
     down = ("x", -45)
     bone_of("radio", "antebrazo", elbow, -2.1, -0.5, -15.0, -2.4, -0.8, 0.8, down)
     bone_of("cubito", "antebrazo", elbow, 0.5, 2.1, -15.0, -2.4, -0.8, 0.8, down)
-    bone_of("palma", "mano", elbow, -2.9, 2.9, -19.6, -15.0, -1.2, 1.2, down)
+    bone_of("palma", "mano", elbow, -4.1, 4.1, -19.6, -15.0, -1.2, 1.2, down)
     c = np.sqrt(0.5)
     for i in range(5):
-        x, long = -2.35 + 1.175 * i, (3.0, 3.6, 3.8, 3.5, 2.8)[i]
-        bone_of("dedo_%d" % (i + 1), "mano", elbow, x - 0.45, x + 0.45, -19.6 - long, -19.6, -0.5, 0.5, down)
+        x, long = -3.5 + 1.75 * i, (3.0, 3.6, 3.8, 3.5, 2.8)[i]
+        bone_of("dedo_%d" % (i + 1), "mano", elbow, x - 0.6, x + 0.6, -19.6 - long, -19.6, -0.6, 0.6, down)
         knuckle = elbow + np.array([sign * x, -(19.6 + long) * c, (19.6 + long) * c])
-        bone_of("garra_%d" % (i + 1), "mano", knuckle, -0.4, 0.4, -2.6, 0.1, -0.45, 0.45, ("x", -22.5))
-    bone_of("dedo_6", "mano", elbow, -4.7, -2.9, -18.4, -17.0, -0.5, 0.5, down)
-    bone_of("garra_6", "mano", elbow, -4.7, -3.8, -20.8, -18.4, -0.45, 0.45, down)
+        bone_of("garra_%d" % (i + 1), "mano", knuckle, -0.5, 0.5, -2.6, 0.1, -0.5, 0.5, ("x", -22.5))
+    bone_of("dedo_6", "mano", elbow, -6.4, -4.1, -18.4, -17.1, -0.6, 0.6, down)
+    bone_of("garra_6", "mano", elbow, -6.4, -5.4, -21.0, -18.4, -0.5, 0.5, down)
     return boxes
 
 
@@ -165,8 +166,6 @@ def bones(p, n, box):
     out = bone(p, n, box)
     if kind == "hueco":
         out[:, :3], out[:, 3] = 38, 215
-    elif kind == "dedo":                                                      # no llevan borde: algo mas marcados
-        out[:, 3] = 165
     return out
 
 
@@ -243,7 +242,7 @@ if __name__ == "__main__":
         montar.shots(photo, around(1, ((0, 6, 45), (30, 10, 32), (45, 4, 0))), crop=.45)
     elif what == "brazo":
         for name, sign, paint in (("susanoo_arm_3", -1, rims), ("susanoo_arm_2", -1, bones), ("susanoo_arm_1", 1, rims), ("susanoo_arm", 1, bones)):
-            assemble(name, *hornear.bake(arm(sign), paint, 256, 2), 1.0)
+            assemble(name, *hornear.bake(arm(sign), paint, 256, 4), 1.0)
         montar.shots(photo, around(1, ((0, 4, 65), (46, 10, 46), (65, 4, 0))), crop=.45)
     elif what == "llamas":
         for f in (3, 2, 1, 0):
