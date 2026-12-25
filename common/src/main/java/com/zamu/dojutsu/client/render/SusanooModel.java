@@ -28,6 +28,9 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
     /** Con los brazos, que los mece el sombreador. */
     static final String WHOLE = "entero";
     private static final String FLAMES = "llamas";
+    /** Lo que se anade al nombre del arma para sus dos modos; de brazos quietos, el arco. */
+    static final String BOW = "_arco";
+    static final String SHIELD = "_escudo";
 
     private static final int CORNERS = 4;
     private static final int NUMBERS = 6;
@@ -68,7 +71,7 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
     /** La y, z de los hombros de arriba y la de los de abajo. */
     private static Vector4f shoulders(Map<String, Part> parts) {
         Vector3f high = parts.get("brazo_sup_izq").pivot;
-        Part low = parts.get("brazo_inf_izq");
+        Part low = parts.getOrDefault("brazo_inf_izq", parts.get("brazo_inf_der"));
         return low == null ? new Vector4f(high.y, high.z, 0.0F, 0.0F) : new Vector4f(high.y, high.z, low.pivot.y, low.pivot.z);
     }
 
@@ -78,8 +81,8 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
             return;
         }
         parts.forEach((each, part) -> {
-            if (!each.equals(FLAMES)) {
-                float side = each.equals(BODY) ? 0.0F : each.endsWith("_izq") ? 1.0F : -1.0F;
+            if (!each.equals(FLAMES) && !each.endsWith(SHIELD)) {
+                float side = each.equals(BODY) ? 0.0F : each.contains("_izq") ? 1.0F : -1.0F;
                 part.paint(target.ofArm(each.contains("_inf_") ? side / 2.0F : side).getBuffer(null));
             }
         });

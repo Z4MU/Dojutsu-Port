@@ -9296,3 +9296,23 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   primera persona, pasillo, techos de 3, 5 y 6, pared a cada lado, nadar, nivel 6 y dos jugadores. Andar y agacharse, solo en NeoForge.
 - **Sin probar:** montar y planear con este modelo, el Rinne Sharingan en el juego, y mods de sombreadores.
 - **Pruebas:** 1367, 0 fallos.
+
+## Susanoo · DJT-534 — El nivel 4 de Sasuke, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario. Llego en dos archivos, `susanoo_morado_blindado_arco` y `_escudo`, comparados cubo a cubo: los
+  mismos 1328, con las mismas texturas; solo cambia que modo viene oculto. Hay una sola malla, `sasuke_armour`, con los dos.
+- **Arco y escudo:** `SusanooStance.bow()` y `shield()` salen del gesto de agacharse: hasta el 42 % se pliega el arco en el puno y despues se
+  abre el escudo. Nunca coinciden. Es solo dibujo; el servidor no sabe nada de ello.
+- **Postura, sin tocar cubos:** el antebrazo de la espada sube 20 grados, porque la punta se clavaba 0,6 bloques en el suelo, y al abrirse el
+  escudo se desliza para quedar centrado en el puno.
+- **Armas negras:** casi opacas y con su borde violeta, para que se distingan de noche.
+- **`guardians.png`** crece a 3072 x 3840. Los otros tres modelos conservan posiciones y transparencias; solo cambian sus coordenadas de textura.
+- **Del 3 al 4:** los cuatro brazos se consumen por donde sube la armadura, como en Itachi.
+- **Medidas** (`tools/pruebas/djt534.py fps_`, diez a la vez, 4 rondas): formados -7.4 % en NeoForge y -5.3 % en Fabric; del 3 al 4, -9.4 % y
+  -8.9 %. La de NeoForge es anterior a centrar el escudo, que solo actua al agacharse. No se midio con diez agachados, que van por piezas.
+- **Visto en los dos loaders:** las cuatro fases juntas y los cuatro lados, de dia y de noche, el cambio de arco a escudo, del 3 al 4, pasillo,
+  techos, paredes, nadar, nivel 6 y dos jugadores. Andar, solo en NeoForge.
+- **Ojo con las fotos de Fabric:** con la camara fija del arnes no sale el jugador propio, y ya pasaba en tandas anteriores, tambien en
+  DJT-533. Dentro del Susanoo se ha visto alli al otro jugador, a las criaturas y al propio al nadar.
+- **Sin probar:** montar, planear, el Rinne Sharingan en el juego y mods de sombreadores.
+- **Pruebas:** 1370, 0 fallos.

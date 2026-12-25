@@ -10,21 +10,28 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RECURSOS = os.path.join(AQUI, "../../common/src/main/resources/assets/dojutsu")
 # archivo, nombre en el mod y alto en bloques, de los pies a la punta del pelo: ni las llamas ni las armas cuentan
-MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0), ("susanoo_morado", "sasuke", 5.0)]
+MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0), ("susanoo_morado", "sasuke", 5.0),
+           ("susanoo_morado_blindado_arco", "sasuke_armour", 6.0)]  # el del escudo es el mismo, con el otro modo a la vista: sobra convertirlo
 # Todas las texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
-HOJA = (3072, 2048)
+HOJA = (3072, 3840)
 SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024),
-          "sasuke": (0, 1280), "sasuke_flames": (2048, 1536)}  # las del cuerpo solo ocupan la parte de arriba
+          "sasuke": (0, 1280), "sasuke_flames": (2048, 1536), "sasuke_armour": (0, 2048), "sasuke_armour_flames": (2048, 2048)}  # las del cuerpo solo ocupan la parte de arriba
 # El nivel 3 viene naranja; el usuario quiere todos los de Itachi del rojo anaranjado del 4 (DJT-531). Solo se gira el tono, en grados, de
 # lo que no son los ojos: el brillo y la saturacion, que hacen el sombreado, se quedan. Su .bbmodel no se toca.
 TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
-ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq", "llama_arma": "arma_sup_izq"}
-HUESO, BORDE = 165, 215          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
+ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq", "llama_arma": "arma_sup_izq",
+         "llama_negra": "arma_sup_der", "espada_negra": "arma_inf_der", "escudo_arco": "arma_sup_izq",
+         "modo_arco": "arma_sup_izq_arco", "modo_escudo": "arma_sup_izq_escudo"}  # los dos modos, vengan ocultos o no: el mod ensena uno
+NEGRAS = ("arma_sup_der", "arma_inf_der")  # las de sasuke_armour: casi opacas y con el borde entero, o de noche no se verian
+HUESO, BORDE, NEGRO = 165, 215, 245          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
 # Por debajo es mas transparente, para ver a quien lo lleva (DJT-532): cuanto queda ahi del cuerpo, de sus costados
 # y de los brazos, que de lado se suman; hasta que altura, y desde cual ya esta entero.
-CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3), "sasuke": (0.36, 0.17, 0.5, 2.0, 3.0)}
-MANOS = {"sasuke": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
+CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3), "sasuke": (0.36, 0.17, 0.5, 2.0, 3.0),
+         "sasuke_armour": (0.38, 0.38, 0.5, 1.9, 3.3)}
+MANOS = {"sasuke": 0.85, "sasuke_armour": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
 CUBOS_DE_LLAMA = 0.5         # los que rodean la cintura
+# Con el cuerpo en el suelo, la punta de la espada negra se clavaba 0,6 bloques: el antebrazo sube estos grados, por el codo. Es solo postura.
+SUBIDO = {("sasuke_armour", "antebrazo_inf_der"): 20, ("sasuke_armour", "arma_inf_der"): 20}
 RAYOS = 24
 
 
@@ -129,11 +136,11 @@ def convertir(archivo, nombre, alto):
     d = json.load(open(os.path.join(AQUI, archivo + ".bbmodel"), encoding="utf-8"))
     ancho = d["resolution"]["width"]
     cajas = {e["uuid"]: e for e in d["elements"]}
-    grupos = {g["uuid"]: g for g in d["groups"]}
+    grupos = {g["uuid"]: g for g in d.get("groups", [])}  # segun la version de Blockbench, o van dentro del arbol
     partes, ejes = {}, {}
 
     def recorrer(n, parte, es_mano=False):
-        g = grupos[n["uuid"]]
+        g = grupos.get(n["uuid"], n)
         es_mano = es_mano or g["name"].startswith("mano_")
         assert not any(g.get("rotation", [0])), "grupo girado: sin hacer"
         if g["name"] == "llamas":
@@ -141,7 +148,11 @@ def convertir(archivo, nombre, alto):
         elif g["name"] in ARMAS:
             parte = ARMAS[g["name"]]
         elif g["name"].startswith(("brazo_", "antebrazo_")):  # con un solo par, son los de arriba
-            parte = g["name"] if "_sup_" in g["name"] or "_inf_" in g["name"] else g["name"].replace("brazo_", "brazo_sup_")
+            parte = g["name"]
+            if parte.endswith("_inf"):
+                parte = parte[:-4].replace("brazo_", "brazo_inf_")
+            elif "_sup_" not in parte and "_inf_" not in parte:
+                parte = parte.replace("brazo_", "brazo_sup_")
         ejes.setdefault(parte, g["origin"])
         for h in n["children"]:
             if isinstance(h, str):
@@ -166,6 +177,12 @@ def convertir(archivo, nombre, alto):
             if nombre in TONOS:
                 girar_tono(im, ojos, TONOS[nombre])
             im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
+            for parte in NEGRAS if nombre == "sasuke_armour" else ():
+                for t_cara, c, _ in partes[parte]:
+                    if d["textures"][t_cara] is t:
+                        u, v = [sorted(uv[i] * ancho for _, uv in c) for i in (0, 1)]
+                        trozo = im[int(v[0]):math.ceil(v[3]), int(u[0]):math.ceil(u[3])]
+                        trozo[..., 3] = np.where(trozo[..., 3] > 0, NEGRO, 0)
         x, y = SITIOS[nombre + ("_flames" if llama else "")]
         usado = im[..., 3] > 0
         im = im[:np.where(usado.any(1))[0].max() + 1]
@@ -181,14 +198,18 @@ def convertir(archivo, nombre, alto):
     salida.write(struct.pack(">i", len(partes)))
     for parte, cs in partes.items():
         letras = parte.encode()
-        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *en_juego(ejes[parte]), len(cs)))
+        eje = np.array(en_juego(ejes[parte]))
         q = np.array([[en_juego(p) for p, _ in c] for _, c, _ in cs])
+        if (nombre, parte) in SUBIDO:
+            codo, m = np.array(en_juego(ejes[parte.replace("arma_", "antebrazo_")])), giro([-SUBIDO[nombre, parte], 0, 0])
+            q, eje = (q - codo) @ m.T + codo, m @ (eje - codo) + codo
+        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *eje, len(cs)))
         notas_de_caras = opacidad(nombre, parte, q, np.array([m for _, _, m in cs]), np.array([son_llamas[t] for t, _, _ in cs]))
         for (t, c, _), cara, notas in zip(cs, q, notas_de_caras):
             for (_, uv), p, nota in zip(c, cara, notas):
                 salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if son_llamas[t] else "")), nota))
         q = q.reshape(-1, 3)
-        print(nombre, parte, len(cs), "eje", np.round(en_juego(ejes[parte]), 2), q.min(0).round(2), q.max(0).round(2))
+        print(nombre, parte, len(cs), "eje", np.round(eje, 2), q.min(0).round(2), q.max(0).round(2))
     os.makedirs(os.path.join(RECURSOS, "susanoo"), exist_ok=True)
     open(os.path.join(RECURSOS, "susanoo", nombre + ".mesh"), "wb").write(salida.getvalue())
 

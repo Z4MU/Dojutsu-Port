@@ -21,8 +21,10 @@ class SusanooStanceTest {
     @Test
     void enUnPasilloDeUnoCierraLosBrazosYAlAireLibreNo() {
         for (SusanooGuardian guardian : SusanooGuardian.values()) {
-            assertEquals(1.0F, guardian.closedBy(0.5F));
-            assertEquals(0.0F, guardian.closedBy(Float.MAX_VALUE));
+            for (boolean isLeft : new boolean[] {true, false}) {
+                assertEquals(1.0F, guardian.closedBy(0.5F, isLeft));
+                assertEquals(0.0F, guardian.closedBy(Float.MAX_VALUE, isLeft));
+            }
         }
     }
 
@@ -45,7 +47,7 @@ class SusanooStanceTest {
         SusanooStance wallAtLeft = new SusanooStance(0.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F);
         assertEquals(SusanooArm.of(FREE, false), SusanooArm.of(wallAtLeft, false));
         assertTrue(SusanooArm.of(wallAtLeft, true).out() < SusanooArm.of(FREE, true).out());
-        for (SusanooGuardian guardian : new SusanooGuardian[] {SusanooGuardian.ITACHI, SusanooGuardian.ITACHI_ARMOUR}) {
+        for (SusanooGuardian guardian : new SusanooGuardian[] {SusanooGuardian.ITACHI, SusanooGuardian.ITACHI_ARMOUR, SusanooGuardian.SASUKE_ARMOUR}) {
             assertEquals(SusanooLimb.of(guardian, FREE, false), SusanooLimb.of(guardian, wallAtLeft, false));
             assertTrue(SusanooLimb.of(guardian, wallAtLeft, true).out() < SusanooLimb.of(guardian, FREE, true).out());
         }
@@ -67,5 +69,36 @@ class SusanooStanceTest {
         assertEquals(1.0F, SusanooGuardian.ITACHI_ARMOUR.squeezedBy(0.5F));
         assertEquals(0.0F, SusanooGuardian.ITACHI_ARMOUR.squeezedBy(Float.MAX_VALUE));
         assertEquals(0.0F, SusanooGuardian.NONE.squeezedBy(0.5F));
+    }
+
+    @Test
+    void elArcoYElEscudoNuncaSeVenALaVez() {
+        for (int part = 0; part <= 100; part++) {
+            SusanooStance stance = new SusanooStance(part / 100.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+            assertEquals(0.0F, stance.bow() * stance.shield());
+        }
+        assertEquals(1.0F, FREE.bow());
+        assertEquals(0.0F, FREE.shield());
+        assertEquals(0.0F, ALL.bow());
+        assertEquals(1.0F, ALL.shield());
+    }
+
+    @Test
+    void elCambioEsCortoEnLosDosSentidos() {
+        SusanooStance crouched = new SusanooStance(1.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
+        SusanooStance down = FREE;
+        SusanooStance up = crouched;
+        for (int tick = 0; tick < 10; tick++) {
+            down = down.toward(crouched);
+            up = up.toward(FREE);
+        }
+        assertEquals(1.0F, down.shield());
+        assertTrue(up.bow() > 0.85F);
+    }
+
+    @Test
+    void elArcoNecesitaMasSitioQueElOtroLado() {
+        assertTrue(SusanooGuardian.SASUKE_ARMOUR.closedBy(4.5F, true) > 0.0F);
+        assertEquals(0.0F, SusanooGuardian.SASUKE_ARMOUR.closedBy(4.5F, false));
     }
 }

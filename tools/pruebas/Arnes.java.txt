@@ -48,7 +48,7 @@ public final class ArnesDePruebas {
         mc.options.keySprint.setDown(corre);
         mc.options.keyJump.setDown(t > 12 && e.nombre().contains("salta"));
         mc.options.keyShift.setDown(t > 12 && (e.nombre().equals("agachado_lado")
-                || e.nombre().startsWith("agachando_") && t - 12 >= 30 && t - 12 < 60));
+                || e.nombre().startsWith("agachando_") && t - 12 >= (e.nombre().contains("formado") ? 60 : 30) && t - 12 < (e.nombre().contains("formado") ? 90 : 60)));
         if (e.vista().startsWith("camara")) { mc.player.zza = t > 12 && e.nombre().startsWith("andando") ? 0.98F : 0.0F; } // sin esto no andaria, o no pararia
         traza(mc, e.nombre(), t - 12);
         if (corre || e.nombre().startsWith("andando")) {
@@ -414,7 +414,7 @@ public final class ArnesDePruebas {
             if (p != null && comando.startsWith("FUEGOS")) { System.out.println("DATO " + escenas.get(actual).nombre() + " " + comando + fuegos(p.serverLevel())); return; }
             if (p != null && comando.equals("FORMAR")) { // todos los Susanoos vuelven a empezar a formarse
                 for (var e : p.serverLevel().getAllEntities()) { if (e instanceof com.zamu.dojutsu.entity.JutsuVisual v && v.isSusanoo()) {
-                    var antes = v.susanooLook().guardian() == com.zamu.dojutsu.domain.susanoo.SusanooGuardian.ITACHI_ARMOUR ? com.zamu.dojutsu.domain.susanoo.SusanooGuardian.ITACHI : com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE; // la armadura, del nivel 3
+                    var antes = v.susanooLook().guardian().earlier(); // la armadura, del nivel 3
                     var l = v.susanooLook(); long hoy = p.serverLevel().getGameTime(); var sin = com.zamu.dojutsu.domain.susanoo.SusanooGuardian.NONE;
                     v.susanoo(l.guardian() == sin ? com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), l.stage(), sin, hoy) // el guardian sale del esqueleto
                             : com.zamu.dojutsu.entity.SusanooLook.starting(l.rgb(), l.rim(), antes == sin ? 2 : 3, antes, hoy - 100).at(l.rgb(), l.rim(), l.stage(), l.guardian(), hoy)); } }

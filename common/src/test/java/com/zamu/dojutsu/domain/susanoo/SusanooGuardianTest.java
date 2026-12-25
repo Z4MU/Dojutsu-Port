@@ -19,7 +19,8 @@ class SusanooGuardianTest {
     void elDeSasukeSaleDesdeElNivelTresYTambienSiNoConstaElDueno() {
         for (int stage = 1; stage <= 6; stage++) {
             for (String eye : new String[] {"mangekyo_sasuke", "rinne_sharingan", ""}) {
-                assertEquals(stage < 3 ? SusanooGuardian.NONE : SusanooGuardian.SASUKE, SusanooGuardian.of(eye, stage));
+                SusanooGuardian expected = stage < 3 ? SusanooGuardian.NONE : stage == 3 ? SusanooGuardian.SASUKE : SusanooGuardian.SASUKE_ARMOUR;
+                assertEquals(expected, SusanooGuardian.of(eye, stage));
             }
         }
     }

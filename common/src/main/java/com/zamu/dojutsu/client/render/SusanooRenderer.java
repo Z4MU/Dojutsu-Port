@@ -62,6 +62,7 @@ final class SusanooRenderer {
     private static final float MIDDLE = 2.0F;
 
     private static final float CROUCH = 0.2F;
+    private static final float SHIELD_SLIDE = 1.1F;
 
     private static final Vector4f SHOULDERS = new Vector4f(SHOULDER_HEIGHT, -SHOULDER_BACK, 0.0F, 0.0F);
 
@@ -96,6 +97,7 @@ final class SusanooRenderer {
         models.put(SusanooGuardian.ITACHI, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "itachi"));
         models.put(SusanooGuardian.ITACHI_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "itachi_armour"));
         models.put(SusanooGuardian.SASUKE, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke"));
+        models.put(SusanooGuardian.SASUKE_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke_armour"));
         SusanooMeshes.forget();
     }
 
@@ -193,7 +195,7 @@ final class SusanooRenderer {
                 poseStack.pushPose();
                 poseStack.translate(shoulder.x, shoulder.y, shoulder.z);
                 poseStack.mulPose(Axis.XP.rotationDegrees(armSwing(side, pair, age, swing)));
-                bendLimb(model, name, SusanooLimb.of(guardian, stance, side == 0), side == 0 ? 1 : -1, stance.holding(guardian, side == 0), guardian, inside, forming, poseStack);
+                bendLimb(model, name, SusanooLimb.of(guardian, stance, side == 0), side == 0 ? 1 : -1, stance.holding(guardian, side == 0), stance, guardian, inside, forming, poseStack);
                 poseStack.popPose();
             }
         }
@@ -204,8 +206,8 @@ final class SusanooRenderer {
     }
 
     /** Con el origen en el hombro. */
-    private static void bendLimb(SusanooModel model, String name, SusanooLimb limb, int out, float holding, SusanooGuardian guardian, boolean inside,
-            SusanooMeshes.Forming forming, PoseStack poseStack) {
+    private static void bendLimb(SusanooModel model, String name, SusanooLimb limb, int out, float holding, SusanooStance stance, SusanooGuardian guardian,
+            boolean inside, SusanooMeshes.Forming forming, PoseStack poseStack) {
         Vector3f shoulder = model.part("brazo_" + name).pivot();
         Quaternionf upper = Axis.ZP.rotationDegrees(out * limb.out()).mul(Axis.XP.rotationDegrees(-limb.forward()));
         poseStack.pushPose();
@@ -224,10 +226,30 @@ final class SusanooRenderer {
         SusanooModel.Part weapon = model.part("arma_" + name);
         if (weapon != null && holding > 0.0F) { // encoge hacia el puno
             poseStack.translate(weapon.pivot().x, weapon.pivot().y, weapon.pivot().z);
-            poseStack.scale(holding, holding, holding);
-            poseStack.translate(-weapon.pivot().x, -weapon.pivot().y, -weapon.pivot().z);
-            addPart(model, "arma_" + name, guardian, inside, forming, poseStack);
+            poseStack.mulPose(Axis.YP.rotationDegrees(out * limb.wrist()));
+            if (guardian.hasBow()) { // al abrirse el escudo, el puno pasa de su borde a su centro
+                poseStack.translate(-out * SHIELD_SLIDE * stance.shield() * holding, 0.0F, 0.0F);
+            }
+            addWeapon(model, "arma_" + name, holding, guardian, inside, forming, poseStack);
+            if (model.part("arma_" + name + SusanooModel.BOW) != null) {
+                addWeapon(model, "arma_" + name + SusanooModel.BOW, holding * stance.bow(), guardian, inside, forming, poseStack);
+                addWeapon(model, "arma_" + name + SusanooModel.SHIELD, holding * stance.shield(), guardian, inside, forming, poseStack);
+            }
         }
+        poseStack.popPose();
+    }
+
+    /** Con el origen en el puno, por donde encoge. */
+    private static void addWeapon(SusanooModel model, String name, float size, SusanooGuardian guardian, boolean inside, SusanooMeshes.Forming forming,
+            PoseStack poseStack) {
+        if (size <= 0.0F) {
+            return;
+        }
+        Vector3f fist = model.part(name).pivot();
+        poseStack.pushPose();
+        poseStack.scale(size, size, size);
+        poseStack.translate(-fist.x, -fist.y, -fist.z);
+        addPart(model, name, guardian, inside, forming, poseStack);
         poseStack.popPose();
     }
 

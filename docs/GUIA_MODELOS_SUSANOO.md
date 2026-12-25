@@ -39,6 +39,8 @@ El mod busca estos nombres para mover los brazos. Lo demás puede llamarse como 
 - **El punto de giro es lo más importante.** Si no está en el hombro o en el codo, el brazo se separa del cuerpo al moverse.
 - `der` e `izq` son los lados del Susanoo, no los de quien lo mira.
 - Cada arma, en un grupo propio. Dime cómo se llama el grupo y a qué mano va.
+- Si un arma tiene dos formas, un grupo para cada una y otro para lo común, como `modo_arco`, `modo_escudo` y `cuerpo_escudo`. Basta un archivo: da igual cuál dejes oculta.
+- Con el cuerpo apoyado en el suelo, mira que ningún arma baje por debajo de los pies, o se clavará en la tierra.
 - Un cuerpo muy ancho encoge en los pasillos. El nivel 4 de Itachi mide unos 6 bloques de ancho sin armas.
 - Deja los brazos en la postura normal. El mod los recoge junto a una pared, al agacharse y al nadar.
 
@@ -64,10 +66,12 @@ El límite es perder un 10 % de fotogramas con diez Susanoos a la vez.
 | Nivel 4 de Itachi, Fabric | 1064 | −7,4 % | −8,5 % |
 | Nivel 3 de Sasuke, NeoForge | 896 | −7,0 % | −8,4 % |
 | Nivel 3 de Sasuke, Fabric | 896 | −6,3 % | −8,1 % |
+| Nivel 4 de Sasuke, NeoForge | 1328 (1258 a la vista) | −7,4 % | −9,4 % |
+| Nivel 4 de Sasuke, Fabric | 1328 (1258 a la vista) | −5,3 % | −8,9 % |
 
 - El nivel 4 se midió ya con las texturas en una sola imagen; el 3, antes. Por eso el 4 sale mejor con el doble de cubos.
 - «Formándose» es, en el 3, salir del esqueleto, y en el 4, salir del 3, con los dos modelos a la vez.
-- **Consejo: hasta unos 1000 cubos** por modelo. Más puede valer, pero no está medido.
+- **Consejo: hasta unos 1000 cubos** por modelo. Con unos 1260 a la vista todavía cumple, pero ya casi sin margen: no pases de ahí.
 - Pesa más en cuántas piezas sueltas se dibuja que el número de cubos: no hace falta que recortes detalle.
 - Si un modelo se pasa, lo primero es el pelo, la espalda y lo que queda tapado por dentro. Se pregunta antes de quitar nada.
 

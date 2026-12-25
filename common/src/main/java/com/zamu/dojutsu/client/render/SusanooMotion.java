@@ -57,14 +57,14 @@ final class SusanooMotion {
         float tallest = Math.max(height, guardian.tallest());
         float room = ceiling(host, tallest * scale) / scale;
         float shrunk = Math.max(SusanooStance.shrunkBy(room, height), guardian.squeezedBy(Math.min(left, right)));
-        return new SusanooStance(host.isCrouching() ? 1.0F : 0.0F, 0.0F, guardian.closedBy(left), guardian.closedBy(right), shrunk,
+        return new SusanooStance(host.isCrouching() ? 1.0F : 0.0F, 0.0F, guardian.closedBy(left, true), guardian.closedBy(right, false), shrunk,
                 host.isPassenger() ? 1.0F : 0.0F, room < tallest ? 1.0F : 0.0F);
     }
 
     /** A que distancia del centro hay pared por ese lado: 1, la izquierda; -1, la derecha. */
     private static float wall(LivingEntity host, SusanooGuardian guardian, int side) {
         double yaw = Math.toRadians(host.yBodyRot);
-        Vec3 toward = new Vec3(Math.cos(yaw), 0.0D, Math.sin(yaw)).scale(side * (guardian.reach() + SIDE_MORE) * host.getScale());
+        Vec3 toward = new Vec3(Math.cos(yaw), 0.0D, Math.sin(yaw)).scale(side * (guardian.reach(side > 0) + SIDE_MORE) * host.getScale());
         double nearest = Double.MAX_VALUE;
         for (double part : SIDE_HEIGHTS) {
             Vec3 from = host.position().add(0.0D, part * guardian.top() * host.getScale(), 0.0D);

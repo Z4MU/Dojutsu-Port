@@ -22,6 +22,10 @@ public record SusanooStance(float crossed, float tucked, float left, float right
     private static final float GROW_PACE = 0.12F;
     private static final float CLOSE_ENOUGH = 0.004F;
 
+    /** Por que parte del gesto de agacharse va el cambio del arco al escudo. */
+    private static final float BOW_FOLDED = 0.42F;
+    private static final float SHIELD_OPEN = 0.88F;
+
     /** Cuanto encoge algo de esa altura para caber bajo ese techo. */
     public static float shrunkBy(float ceiling, float height) {
         return Math.clamp((1.0F - ceiling / height) / (1.0F - SMALLEST), 0.0F, 1.0F);
@@ -35,6 +39,16 @@ public record SusanooStance(float crossed, float tucked, float left, float right
     /** Cuanto queda del arma de esa mano: donde no cabe, se desvanece. */
     public float holding(SusanooGuardian guardian, boolean isLeft) {
         return 1.0F - Math.max(tucked, Math.max(shrunk, Math.max(isLeft ? left : right, guardian.isSwordAt(isLeft) ? low : 0.0F)));
+    }
+
+    /** Cuanto queda del arco: al agacharse se pliega en el puno, y despues se abre el escudo. Nunca se ven los dos a la vez. */
+    public float bow() {
+        return Math.clamp(1.0F - crossed / BOW_FOLDED, 0.0F, 1.0F);
+    }
+
+    /** Cuanto se ha abierto el escudo. */
+    public float shield() {
+        return Math.clamp((crossed - BOW_FOLDED) / (SHIELD_OPEN - BOW_FOLDED), 0.0F, 1.0F);
     }
 
     public float size() {

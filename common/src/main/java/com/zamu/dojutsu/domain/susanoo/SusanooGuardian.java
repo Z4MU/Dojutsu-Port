@@ -10,10 +10,14 @@ public enum SusanooGuardian {
     /** Tambien del usuario (DJT-530): la armadura, con dos brazos, espada y escudo. */
     ITACHI_ARMOUR(6.0F, 4.7F, 3.4F, 3.1F, 7.6F, false),
     /** El de Sasuke, tambien del usuario (DJT-533): cuatro brazos y un arma de llamas en la mano izquierda de arriba. */
-    SASUKE(5.0F, 2.9F, 2.2F, 0.0F, 6.2F, true);
+    SASUKE(5.0F, 2.9F, 2.2F, 0.0F, 6.2F, true),
+    /** Su armadura, tambien del usuario (DJT-534): tres brazos, con la llama y la espada negras y un arco que se hace escudo. */
+    SASUKE_ARMOUR(6.0F, 3.6F, 2.8F, 2.8F, 6.0F, true);
 
     private static final int FIRST_STAGE = 3;
     private static final int ARMOUR_STAGE = 4;
+    /** Lo que alcanza el arco hacia su lado. */
+    private static final float BOW_REACH = 6.3F;
 
     private final float top;
     private final float reach;
@@ -47,7 +51,7 @@ public enum SusanooGuardian {
         return switch (eyeId) {
             case "mangekyo_itachi" -> stage < ARMOUR_STAGE ? ITACHI : ITACHI_ARMOUR;
             case "mangekyo_madara", "mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin" -> NONE;
-            default -> SASUKE;
+            default -> stage < ARMOUR_STAGE ? SASUKE : SASUKE_ARMOUR;
         };
     }
 
@@ -55,13 +59,31 @@ public enum SusanooGuardian {
         return top;
     }
 
-    public float reach() {
-        return reach;
+    public float reach(boolean isLeft) {
+        return isLeft && hasBow() ? BOW_REACH : reach;
     }
 
     /** Cuanto encoge para caber con la pared a esa distancia. */
     public float squeezedBy(float wall) {
         return halfWidth == 0.0F ? 0.0F : SusanooStance.shrunkBy(wall, halfWidth);
+    }
+
+    /** Si lleva un arco en la mano izquierda, que al agacharse se hace escudo. Es solo el dibujo. */
+    public boolean hasBow() {
+        return this == SASUKE_ARMOUR;
+    }
+
+    public boolean isArmour() {
+        return this == ITACHI_ARMOUR || this == SASUKE_ARMOUR;
+    }
+
+    /** El que lleva en el nivel de antes. */
+    public SusanooGuardian earlier() {
+        return switch (this) {
+            case ITACHI_ARMOUR -> ITACHI;
+            case SASUKE_ARMOUR -> SASUKE;
+            default -> NONE;
+        };
     }
 
     public boolean hasWeapons() {
@@ -79,7 +101,7 @@ public enum SusanooGuardian {
     }
 
     /** Que parte del brazo se recoge con la pared a esa distancia. */
-    public float closedBy(float wall) {
-        return Math.clamp((reach - wall) / (reach - closed), 0.0F, 1.0F);
+    public float closedBy(float wall, boolean isLeft) {
+        return Math.clamp((reach(isLeft) - wall) / (reach(isLeft) - closed), 0.0F, 1.0F);
     }
 }
