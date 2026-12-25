@@ -9,7 +9,8 @@ package com.zamu.dojutsu.domain.susanoo;
  */
 public final class SusanooPalette {
 
-    private static final int ITACHI = 0xD8261C;
+    /** El rojo anaranjado del manto de su armadura: asi todas sus etapas van del mismo tono (DJT-531). */
+    private static final int ITACHI = 0xE0541C;
     private static final int SASUKE = 0x7A3FD1;
 
     private SusanooPalette() {

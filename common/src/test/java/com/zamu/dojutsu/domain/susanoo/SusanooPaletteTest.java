@@ -15,6 +15,13 @@ class SusanooPaletteTest {
     }
 
     @Test
+    void itachiEsRojoAnaranjadoYConElBordeClaro() {
+        int rgb = SusanooPalette.rgb("mangekyo_itachi");
+        assertEquals(0xE0541C, rgb);
+        assertEquals(SusanooPalette.mix(rgb, 0xFFFFFF, 0.55F), SusanooPalette.rim("mangekyo_itachi"));
+    }
+
+    @Test
     void sinPersonajeConocidoCaeEnElDeSasuke() {
         assertEquals(SusanooPalette.rgb("mangekyo_sasuke"), SusanooPalette.rgb("rinne_sharingan"));
     }

@@ -9249,3 +9249,16 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   pared a cada lado, agacharse, nadar y dos jugadores. Andar, solo en NeoForge.
 - **Sin probar:** montar y planear con este modelo, mods de sombreadores (Iris, Oculus), y un equipo mas modesto.
 - **Pruebas:** 1365, 0 fallos.
+
+## Susanoo · DJT-531 — Itachi, del mismo rojo anaranjado en todas sus fases
+
+- **Por que:** pasaba de rojo rosado (1 y 2) a naranja (3) y a rojo anaranjado (4). El usuario quiso que todas fueran como la 4, que no cambia.
+- **Fases 1 y 2:** `SusanooPalette.ITACHI` pasa de `D8261C` a `E0541C`; el borde claro y las llamas salen de ahi.
+- **Fase 3:** `susanoo_malla.py` gira solo el tono de su textura (`TONOS`). El brillo y la saturacion no cambian, y los ojos quedan amarillos.
+  Sus llamas ya eran del tono de las de la 4. El `.bbmodel` no se toca.
+- **Fases 5 y 6:** ensenan la armadura; no quedaba ningun naranja especial.
+- **Ajuste:** con `DC461E` y un giro mayor, las tres primeras aun se veian mas rosadas que la 4.
+- **Visto en los dos loaders** (`tools/pruebas/djt531.py`): las cuatro fases juntas con el color final, de dia y de noche. Formarse, consumirse,
+  primera persona, niveles 5 y 6 y el esqueleto de Sasuke, sin cambios, se vieron antes de ese ultimo ajuste.
+- **Rendimiento:** sin repetir; no cambia como se dibuja.
+- **Pruebas:** 1366, 0 fallos.

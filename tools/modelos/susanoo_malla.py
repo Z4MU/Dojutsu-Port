@@ -14,6 +14,9 @@ MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi
 # Las cuatro texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
 HOJA = (3072, 2048)
 SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024)}
+# El nivel 3 viene naranja; el usuario quiere todos los de Itachi del rojo anaranjado del 4 (DJT-531). Solo se gira el tono, en grados, de
+# lo que no son los ojos: el brillo y la saturacion, que hacen el sombreado, se quedan. Su .bbmodel no se toca.
+TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
 ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq"}
 HUESO, BORDE = 165, 215          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
 
@@ -41,6 +44,18 @@ def caras(e, ancho):
         u0, v0, u1, v1 = [v / ancho for v in f["uv"]]
         q = list(zip(p, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]))
         yield [q[0], q[3], q[2], q[1]]
+
+
+def girar_tono(im, dejar, tonos):
+    hsv = np.array(Image.fromarray(im[..., :3]).convert("RGB"), float) / 255
+    alto, bajo = hsv.max(2), hsv.min(2)
+    gris = np.maximum(alto - bajo, 1e-9)
+    r, g, b = [hsv[..., i] for i in range(3)]
+    tono = 60 * np.where(alto == r, (g - b) / gris % 6, np.where(alto == g, (b - r) / gris + 2, (r - g) / gris + 4))
+    nuevo = np.interp(tono, *tonos)
+    color = np.stack([alto, bajo + (alto - bajo) * nuevo / 60, bajo], 2)  # de 0 a 60 grados, el rojo manda y el azul es el menor
+    cambia = (tono <= 60) & ~dejar
+    im[..., :3] = np.where(cambia[..., None], np.round(color * 255), im[..., :3])
 
 
 def convertir(archivo, nombre, alto):
@@ -80,6 +95,8 @@ def convertir(archivo, nombre, alto):
             r, g, b, a = [im[..., i].astype(int) for i in range(4)]
             ojos = (r > 220) & (g > 200) & (b < 150)
             borde = (r > 235) & (g > 190) & (b > 130)
+            if nombre in TONOS:
+                girar_tono(im, ojos, TONOS[nombre])
             im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
         x, y = SITIOS[nombre + ("_flames" if son_llamas else "")]
         hoja[y:y + im.shape[0], x:x + im.shape[1]] = im

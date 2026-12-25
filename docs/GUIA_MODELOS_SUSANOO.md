@@ -45,7 +45,8 @@ El mod busca estos nombres para mover los brazos. Lo demás puede llamarse como 
 ## Texturas
 
 - Una para el cuerpo y otra para las llamas. En el nivel 3 miden 1024 y 256; en el 4, 2048 y 512. El mod las junta en una sola imagen.
-- **Con sus colores.** El mod no las tiñe.
+- **Con sus colores.** El mod no las tiñe, salvo que lo pidas: al nivel 3 de Itachi se le giró el naranja hacia el rojo anaranjado del 4 (DJT-531).
+- Usa el mismo tono en todos los niveles de un personaje.
 - **Pinta el cuerpo opaco:** el mod lo hace translúcido. Los ojos amarillos se quedan opacos y los bordes claros, casi.
 - Las llamas sí llevan su propia transparencia.
 - El borde, dibujado en la textura. No dupliques cubos para hacerlo: cuestan el doble.
