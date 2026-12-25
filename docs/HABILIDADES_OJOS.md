@@ -549,9 +549,9 @@ El Rinne-Sharingan del mod añade cuatro que su menú original no tenía: Bansho
 - **Ajuste del investigador (envío 6):** recomienda poner el humanoide antes que la armadura, como en la obra. **Cotejo:** cierto, en `SusanooCostTable` el nivel 3 es Armored y el 4 Humanoid; ese orden viene del datapack, así que cambiarlo es un desvío que decide el usuario. Con el tope de nivel 3 cambiaría la última etapa que se ve.
 - **Arte de ProfTechnic en uso, por sustituir:** ninguno; el ojo ya es propio. Sonido: `sharingan/mangekyo/susanoo/activate_1`.
 - **Decisión del usuario:** 6 niveles, quitando como mucho el 80 % del daño. Ahora, solo el color de cada personaje; el 3D, al final.
-- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, sin aprobar
+- **Ticket:** DJT-352 (tope del 80 %) ✅; DJT-356 (color) ✅. El 3D: propuesta de abajo, aprobada; DJT-524 (costillas), en marcha
 
-#### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, sin aprobar)
+#### Propuesta del Susanoo en 3D, primera parte: costillas y esqueleto (2026-12-25, aprobada entera)
 
 Sin código ni modelos. Bocetos en la carpeta de notas, `propuesta_susanoo`: desde fuera, colores, primera persona, situaciones, y cómo aparece y se va. Las cifras del datapack salen de leer sus funciones, no de jugarlo.
 
@@ -673,7 +673,9 @@ Son unas 10 piezas comunes y de 3 a 5 por personaje: unas 40 en total. La B y la
 11. **Con poción de invisibilidad** el Susanoo se sigue viendo, como hoy. *Recomiendo sí.*
 12. **Calavera igual para todos** en esta parte. *Recomiendo sí; los cuernos de Sasuke y los ojos de Indra, en la segunda.*
 
-**Reparto, si se aprueba:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
+**Aprobadas las doce como se recomiendan** (opción A en la 7), con un cambio del usuario: en primera persona los huesos van **más tenues que en la hoja 4**, sobre todo los de abajo, junto a la barra de objetos. Sin cajas ni bordes marcados, y la mira libre.
+
+**Reparto:** costillas, con encender y apagar; esqueleto, con subir de etapa; movimientos, pasillos y primera persona; y la prueba con diez a la vez. Un ticket cada uno, desde DJT-524.
 
 ## 7. Rinnegan y Rinne-Sharingan
 
@@ -1157,7 +1159,7 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 
 1. Cuánto daño hace Amaterasu (antes de aplicarlo).
 2. ~~Si los genjutsus (S1, M3) exigen mirar a la víctima.~~ Sí; ella no tiene que mirar.
-3. ~~Si Obito, Fugaku y Shin conservan el Susanoo~~ (sí, como está), y si el humanoide va antes que la armadura.
+3. ~~Si Obito, Fugaku y Shin conservan el Susanoo, y si el humanoide va antes que la armadura.~~ Sí a las dos. El orden del datapack es el contrario: **decisión del usuario**.
 4. ~~Si se quieren efectos en la pantalla del que los sufre, reducibles en opciones.~~ Sí: completo, reducido o apagado (DJT-388).
 5. Si Control de llama gana la barrera de picos (habilidad nueva).
 6. ~~Qué se porta de §8.~~ F1 a F4 (tanda corta); F5, después.
@@ -1215,3 +1217,4 @@ Fuera por ahora: Origami, Gyokko e Inukai Takeru; la Estatua Demoníaca, con las
 | 2026-12-24 | Usuario, transmitido por el hub | F4, R6 | «sí a los cinco cambios»: el receptor hiere solo a quien toca, sale de la mano y es algo mayor; los misiles de Asura, más lentos, más grandes y separados, con estallidos menores que hieren a 2 bloques, 8 como mucho por persona (DJT-521 y DJT-522) |
 | 2026-12-25 | Usuario, transmitido por el hub | F1 a F4, S3, R6, M10 | Vistos los vídeos y las fotos: «sí a todo, y súbelo a github». Cierra DJT-510 a DJT-522; vale también que estallen los misiles de Asura que pasan a 2 bloques de alguien a quien ya dio otro. Chakra Blades corta a 2 bloques en vez de a 5 (DJT-523) |
 | 2026-12-25 | Este chat | M12 | Propuesta del Susanoo en 3D, primera parte (costillas y esqueleto), con seis hojas de bocetos y doce decisiones. Sin código ni modelos; espera al usuario |
+| 2026-12-25 | Usuario, transmitido por el hub | M12 | Vistos los bocetos: «So a todo con los huesos más tenues» (sí a todo). Aprueba las doce decisiones; los huesos, más tenues en primera persona. Empieza DJT-524 |
