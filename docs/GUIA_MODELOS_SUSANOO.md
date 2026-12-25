@@ -33,7 +33,7 @@ El mod busca estos nombres para mover los brazos. Lo demás puede llamarse como 
 | `antebrazo_sup_der`, `antebrazo_sup_izq` | Del codo a la mano, con la mano | En el codo |
 | `brazo_inf_…` y `antebrazo_inf_…` | Lo mismo, para los dos brazos de abajo | Igual |
 | `brazo_der`, `brazo_izq`, `antebrazo_der`… | Si solo hay dos brazos, valen sin `sup` | Igual |
-| El arma, dentro de su mano (`espada_totsuka`, `escudo_yata`) | Solo el arma | En el puño: hacia ahí se encoge donde no cabe |
+| El arma, dentro de su mano (`espada_totsuka`, `escudo_yata`, `llama_arma`) | Solo el arma | En el puño: hacia ahí se encoge donde no cabe |
 | `llamas` | Planos de llama; se ven por los dos lados | Da igual |
 
 - **El punto de giro es lo más importante.** Si no está en el hombro o en el codo, el brazo se separa del cuerpo al moverse.
@@ -62,6 +62,8 @@ El límite es perder un 10 % de fotogramas con diez Susanoos a la vez.
 | Nivel 3 de Itachi, Fabric | 502 | −8,1 % | −9,2 % |
 | Nivel 4 de Itachi, NeoForge | 1064 | −4,3 % | −7,2 % |
 | Nivel 4 de Itachi, Fabric | 1064 | −7,4 % | −8,5 % |
+| Nivel 3 de Sasuke, NeoForge | 896 | −7,0 % | −8,4 % |
+| Nivel 3 de Sasuke, Fabric | 896 | −6,3 % | −8,1 % |
 
 - El nivel 4 se midió ya con las texturas en una sola imagen; el 3, antes. Por eso el 4 sale mejor con el doble de cubos.
 - «Formándose» es, en el 3, salir del esqueleto, y en el 4, salir del 3, con los dos modelos a la vez.

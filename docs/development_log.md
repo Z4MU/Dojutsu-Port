@@ -9278,3 +9278,21 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   y dos jugadores, en los dos loaders. En Fabric, con camara fija, no sale el propio jugador; al otro si se le ve dentro.
 - **Se nota:** por detras, las llamas siguen tapando bastante al jugador.
 - **Pruebas:** 1366, 0 fallos.
+
+## Susanoo · DJT-533 — El nivel 3 de Sasuke, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_morado.bbmodel`, 896 cubos, cuatro brazos, casco y arma de llamas). No se quita ni se
+  cambia ningun cubo. En `tools/modelos/` hay una copia identica.
+- **`SusanooGuardian.SASUKE`:** del nivel 3 al 6. El ojo que no consta cae aqui, como ya hacia el color: asi el Rinne Sharingan sin dueno
+  conocido sigue compartiendo el Susanoo de Sasuke.
+- **Arma:** en la mano izquierda, y sube por encima de el; `isSwordAt` dice en que mano sobra bajo un techo.
+- **Color:** `SASUKE` pasa de `7A3FD1` a `C894FF`, con el borde y las llamas de su modelo y el relleno doble de DJT-532. Los otros seis, igual.
+- **Conversor:** la textura se elige por cara, porque 48 de los 55 cubos de `llamas` llevan la del cuerpo. Las texturas de todos van juntas en
+  `guardians.png`. Las mallas de Itachi salen identicas, byte a byte.
+- **Transparencia:** la de Itachi, menos los brazos de abajo y las manos: caen a los lados, y tan claros como los suyos parecian sueltos.
+- **Medidas** (`tools/pruebas/djt533.py fps_`, diez a la vez, 4 rondas): formados -7.0 % en NeoForge y -6.3 % en Fabric; saliendo del
+  esqueleto, -8.4 % y -8.1 %. La de NeoForge es anterior al ultimo retoque de transparencia, que solo cambia numeros de la malla.
+- **Visto en los dos loaders:** de frente, de lado, por detras y de cerca, de dia y de noche, las tres fases juntas, formarse, consumirse,
+  primera persona, pasillo, techos de 3, 5 y 6, pared a cada lado, nadar, nivel 6 y dos jugadores. Andar y agacharse, solo en NeoForge.
+- **Sin probar:** montar y planear con este modelo, el Rinne Sharingan en el juego, y mods de sombreadores.
+- **Pruebas:** 1367, 0 fallos.

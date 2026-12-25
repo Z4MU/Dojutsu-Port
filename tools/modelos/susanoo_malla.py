@@ -10,18 +10,21 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RECURSOS = os.path.join(AQUI, "../../common/src/main/resources/assets/dojutsu")
 # archivo, nombre en el mod y alto en bloques, de los pies a la punta del pelo: ni las llamas ni las armas cuentan
-MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0)]
-# Las cuatro texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
+MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0), ("susanoo_morado", "sasuke", 5.0)]
+# Todas las texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
 HOJA = (3072, 2048)
-SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024)}
+SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024),
+          "sasuke": (0, 1280), "sasuke_flames": (2048, 1536)}  # las del cuerpo solo ocupan la parte de arriba
 # El nivel 3 viene naranja; el usuario quiere todos los de Itachi del rojo anaranjado del 4 (DJT-531). Solo se gira el tono, en grados, de
 # lo que no son los ojos: el brillo y la saturacion, que hacen el sombreado, se quedan. Su .bbmodel no se toca.
 TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
-ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq"}
+ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq", "llama_arma": "arma_sup_izq"}
 HUESO, BORDE = 165, 215          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
 # Por debajo es mas transparente, para ver a quien lo lleva (DJT-532): cuanto queda ahi del cuerpo, de sus costados
 # y de los brazos, que de lado se suman; hasta que altura, y desde cual ya esta entero.
-CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3)}
+CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3), "sasuke": (0.36, 0.17, 0.5, 2.0, 3.0)}
+MANOS = {"sasuke": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
+CUBOS_DE_LLAMA = 0.5         # los que rodean la cintura
 RAYOS = 24
 
 
@@ -47,7 +50,7 @@ def caras(e, ancho):
         p = [m @ (np.array(q) - o) + o for q in lados[lado]]
         u0, v0, u1, v1 = [v / ancho for v in f["uv"]]
         q = list(zip(p, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]))
-        yield [q[0], q[3], q[2], q[1]]
+        yield f["texture"], [q[0], q[3], q[2], q[1]]
 
 
 def girar_tono(im, dejar, tonos):
@@ -102,13 +105,15 @@ def suave(v, desde, hasta):
     return t * t * (3 - 2 * t)
 
 
-def opacidad(nombre, parte, q):
+def opacidad(nombre, parte, q, manos, planos):
     """La de cada esquina, de 0 a 1. Las armas, las llamas, las manos y de la cintura para arriba, enteras."""
     todo = np.ones(q.shape[:2])
-    if parte == "llamas" or parte.startswith("arma_"):
+    if parte.startswith("arma_"):
         return todo
     cuerpo, costados, brazos, bajo, alto = CLARO[nombre]
     claro = 1 - suave(q[:, :, 1], bajo, alto)
+    if parte == "llamas":
+        return 1 - claro * np.where(planos, 0, 1 - CUBOS_DE_LLAMA)[:, None]
     n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
     de_lado = suave(np.abs(n[:, 0]) / (np.linalg.norm(n, axis=1) + 1e-12), 0.4, 0.8)
     capa = cuerpo + (costados - cuerpo) * de_lado if parte == "cuerpo" else np.full(len(q), brazos)
@@ -117,7 +122,7 @@ def opacidad(nombre, parte, q):
         capa[cuales] *= suave(a_la_vista(q.astype(np.float32), cuales), 0.0, 0.12)
     if parte != "cuerpo":
         claro *= 1 - suave(q[:, :, 2], 0.5, 1.3)  # las manos van por delante y no tapan a nadie
-    return 1 - claro * (1 - capa[:, None])
+    return np.maximum(1 - claro * (1 - capa[:, None]), np.where(manos, MANOS.get(nombre, 0), 0)[:, None])
 
 
 def convertir(archivo, nombre, alto):
@@ -127,8 +132,9 @@ def convertir(archivo, nombre, alto):
     grupos = {g["uuid"]: g for g in d["groups"]}
     partes, ejes = {}, {}
 
-    def recorrer(n, parte):
+    def recorrer(n, parte, es_mano=False):
         g = grupos[n["uuid"]]
+        es_mano = es_mano or g["name"].startswith("mano_")
         assert not any(g.get("rotation", [0])), "grupo girado: sin hacer"
         if g["name"] == "llamas":
             parte = "llamas"
@@ -139,30 +145,34 @@ def convertir(archivo, nombre, alto):
         ejes.setdefault(parte, g["origin"])
         for h in n["children"]:
             if isinstance(h, str):
-                partes.setdefault(parte, []).extend(caras(cajas[h], ancho))
+                partes.setdefault(parte, []).extend((t, c, es_mano) for t, c in caras(cajas[h], ancho))
             else:
-                recorrer(h, parte)
+                recorrer(h, parte, es_mano)
 
     recorrer(d["outliner"][0], "cuerpo")
-    partes["llamas"] += [c[::-1] for c in partes["llamas"]]  # se ven por los dos lados
-    y = [p[1] for n, cs in partes.items() if n != "llamas" and not n.startswith("arma_") for c in cs for p, _ in c]
+    son_llamas = [t["name"].startswith("llamas") for t in d["textures"]]
+    partes["llamas"] += [(t, c[::-1], False) for t, c, _ in partes["llamas"] if son_llamas[t]]  # los planos se ven por los dos lados
+    y = [p[1] for n, cs in partes.items() if n != "llamas" and not n.startswith("arma_") for _, c, _ in cs for p, _ in c]
     k, suelo = alto / (max(y) - min(y)), min(y)
     en_juego = lambda p: (-p[0] * k, (p[1] - suelo) * k, -p[2] * k)  # el modelo mira al norte, y el juego lo quiere al sur
 
     medidas = {}
-    for t in d["textures"]:
+    for t, llama in zip(d["textures"], son_llamas):
         im = np.array(Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[1]))).convert("RGBA"))
-        son_llamas = t["name"].startswith("llamas")
-        if not son_llamas:
+        if not llama:
             r, g, b, a = [im[..., i].astype(int) for i in range(4)]
             ojos = (r > 220) & (g > 200) & (b < 150)
-            borde = (r > 235) & (g > 190) & (b > 130)
+            borde = (r > 235) & (g > 190) & (b > 130) | (im[..., :3].max(2) < 110) & (b > r)  # claro en Itachi y morado oscuro en Sasuke
             if nombre in TONOS:
                 girar_tono(im, ojos, TONOS[nombre])
             im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
-        x, y = SITIOS[nombre + ("_flames" if son_llamas else "")]
-        hoja[y:y + im.shape[0], x:x + im.shape[1]] = im
-        medidas[nombre + ("_flames" if son_llamas else "")] = im.shape[1], im.shape[0]
+        x, y = SITIOS[nombre + ("_flames" if llama else "")]
+        usado = im[..., 3] > 0
+        im = im[:np.where(usado.any(1))[0].max() + 1]
+        alto_hoja, ancho_hoja = im.shape[:2]
+        assert not hoja[y:y + alto_hoja, x:x + ancho_hoja].any(), "dos texturas se pisan"
+        hoja[y:y + alto_hoja, x:x + ancho_hoja] = im
+        medidas[nombre + ("_flames" if llama else "")] = ancho_hoja, t["height"]
 
     def en_hoja(uv, textura):
         return [(SITIOS[textura][i] + uv[i] * medidas[textura][i]) / HOJA[i] for i in (0, 1)]
@@ -172,10 +182,11 @@ def convertir(archivo, nombre, alto):
     for parte, cs in partes.items():
         letras = parte.encode()
         salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *en_juego(ejes[parte]), len(cs)))
-        q = np.array([[en_juego(p) for p, _ in c] for c in cs])
-        for c, cara, notas in zip(cs, q, opacidad(nombre, parte, q)):
+        q = np.array([[en_juego(p) for p, _ in c] for _, c, _ in cs])
+        notas_de_caras = opacidad(nombre, parte, q, np.array([m for _, _, m in cs]), np.array([son_llamas[t] for t, _, _ in cs]))
+        for (t, c, _), cara, notas in zip(cs, q, notas_de_caras):
             for (_, uv), p, nota in zip(c, cara, notas):
-                salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if parte == "llamas" else "")), nota))
+                salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if son_llamas[t] else "")), nota))
         q = q.reshape(-1, 3)
         print(nombre, parte, len(cs), "eje", np.round(en_juego(ejes[parte]), 2), q.min(0).round(2), q.max(0).round(2))
     os.makedirs(os.path.join(RECURSOS, "susanoo"), exist_ok=True)
@@ -186,4 +197,4 @@ hoja = np.zeros((HOJA[1], HOJA[0], 4), np.uint8)
 for modelo in MODELOS:
     convertir(*modelo)
 os.makedirs(os.path.join(RECURSOS, "textures/susanoo"), exist_ok=True)
-Image.fromarray(hoja).save(os.path.join(RECURSOS, "textures/susanoo/itachi.png"), optimize=True)
+Image.fromarray(hoja).save(os.path.join(RECURSOS, "textures/susanoo/guardians.png"), optimize=True)

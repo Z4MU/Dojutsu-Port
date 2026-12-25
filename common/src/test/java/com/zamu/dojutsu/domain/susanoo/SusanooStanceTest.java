@@ -49,8 +49,8 @@ class SusanooStanceTest {
             assertEquals(SusanooLimb.of(guardian, FREE, false), SusanooLimb.of(guardian, wallAtLeft, false));
             assertTrue(SusanooLimb.of(guardian, wallAtLeft, true).out() < SusanooLimb.of(guardian, FREE, true).out());
         }
-        assertEquals(0.0F, wallAtLeft.holding(true)); // solo se desvanece el arma de ese lado
-        assertEquals(1.0F, wallAtLeft.holding(false));
+        assertEquals(0.0F, wallAtLeft.holding(SusanooGuardian.ITACHI_ARMOUR, true)); // solo se desvanece el arma de ese lado
+        assertEquals(1.0F, wallAtLeft.holding(SusanooGuardian.ITACHI_ARMOUR, false));
     }
 
     private static float size(float ceiling) {
@@ -60,8 +60,10 @@ class SusanooStanceTest {
     @Test
     void bajoUnTechoSoloSobraLaEspadaYEntreParedesEncogeLaArmadura() {
         SusanooStance low = new SusanooStance(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F);
-        assertEquals(0.0F, low.holding(false));
-        assertEquals(1.0F, low.holding(true));
+        assertEquals(0.0F, low.holding(SusanooGuardian.ITACHI_ARMOUR, false));
+        assertEquals(1.0F, low.holding(SusanooGuardian.ITACHI_ARMOUR, true));
+        assertEquals(0.0F, low.holding(SusanooGuardian.SASUKE, true)); // la lleva en la otra mano
+        assertEquals(1.0F, low.holding(SusanooGuardian.SASUKE, false));
         assertEquals(1.0F, SusanooGuardian.ITACHI_ARMOUR.squeezedBy(0.5F));
         assertEquals(0.0F, SusanooGuardian.ITACHI_ARMOUR.squeezedBy(Float.MAX_VALUE));
         assertEquals(0.0F, SusanooGuardian.NONE.squeezedBy(0.5F));

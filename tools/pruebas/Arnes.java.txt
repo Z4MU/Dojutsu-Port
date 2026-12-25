@@ -377,7 +377,7 @@ public final class ArnesDePruebas {
     /** "SUSANOOS etapa x,z x,z ...": una criatura quieta en cada sitio, a la altura de quien juega, con un Susanoo ya formado; con etapa 0, sin el. */
     private static void susanoos(net.minecraft.server.level.ServerPlayer p, String[] c) {
         String[] ojos = {"mangekyo_itachi", "mangekyo_sasuke", "mangekyo_shisui", "mangekyo_madara"};
-        var nivel = p.serverLevel(); int etapa = Integer.parseInt(c[1]);
+        var nivel = p.serverLevel(); String[] cual = c[1].split(":"); int etapa = Integer.parseInt(cual[0]); // "3:sasuke", todos con ese
         for (int i = 2; i < c.length; i++) {
             String[] xz = c[i].split(",");
             var husk = net.minecraft.world.entity.EntityType.HUSK.create(nivel);
@@ -387,7 +387,7 @@ public final class ArnesDePruebas {
             if (etapa == 0) { continue; }
             var v = com.zamu.dojutsu.entity.JutsuVisual.create(nivel, com.zamu.dojutsu.dojutsu.EyeModels.of("susanoo_ribs"), 1, com.zamu.dojutsu.entity.ProjectileAnimationSpec.DEFAULT,
                     12000, false, 0, 0, husk.position(), 0, null);
-            String ojo = etapa < 3 ? ojos[i % 4] : ojos[0]; // de la 3 en adelante, todos con guardian
+            String ojo = cual.length > 1 ? "mangekyo_" + cual[1] : etapa < 3 ? ojos[i % 4] : ojos[0]; // de la 3 en adelante, todos con guardian
             v.susanoo(com.zamu.dojutsu.entity.SusanooLook.starting(com.zamu.dojutsu.domain.susanoo.SusanooPalette.rgb(ojo),
                     com.zamu.dojutsu.domain.susanoo.SusanooPalette.rim(ojo), etapa, com.zamu.dojutsu.domain.susanoo.SusanooGuardian.of(ojo, etapa), nivel.getGameTime() - 40));
             v.follow(husk); v.show();

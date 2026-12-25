@@ -21,7 +21,7 @@ import org.joml.Vector4f;
 record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
 
     /** La misma para todos, con el cuerpo y las llamas: cambiar de textura entre pieza y pieza cuesta mas que sus cubos (DJT-530). */
-    static final ResourceLocation TEXTURE = DojutsuMod.id("textures/susanoo/itachi.png");
+    static final ResourceLocation TEXTURE = DojutsuMod.id("textures/susanoo/guardians.png");
 
     /** El cuerpo sin los brazos ni las llamas. */
     static final String BODY = "cuerpo";

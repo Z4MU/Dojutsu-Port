@@ -95,6 +95,7 @@ final class SusanooRenderer {
         this.items = items;
         models.put(SusanooGuardian.ITACHI, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "itachi"));
         models.put(SusanooGuardian.ITACHI_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "itachi_armour"));
+        models.put(SusanooGuardian.SASUKE, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke"));
         SusanooMeshes.forget();
     }
 
@@ -180,7 +181,7 @@ final class SusanooRenderer {
     private void addModel(SusanooGuardian guardian, boolean inside, SusanooMeshes.Forming forming, SusanooStance stance, float age, float swing,
             boolean burns, PoseStack poseStack) {
         SusanooModel model = models.get(guardian);
-        boolean isResting = stance.isResting(true) && stance.isResting(false) && (!guardian.hasWeapons() || stance.holding(true) * stance.holding(false) == 1.0F);
+        boolean isResting = stance.isResting(true) && stance.isResting(false) && (!guardian.hasWeapons() || stance.holding(guardian, true) * stance.holding(guardian, false) == 1.0F);
         addPart(model, isResting ? SusanooModel.WHOLE : SusanooModel.BODY, guardian, inside, forming, poseStack);
         for (int side = 0; side < 2; side++) {
             for (int pair = 0; pair < ARMS.length && !isResting; pair++) {
@@ -192,7 +193,7 @@ final class SusanooRenderer {
                 poseStack.pushPose();
                 poseStack.translate(shoulder.x, shoulder.y, shoulder.z);
                 poseStack.mulPose(Axis.XP.rotationDegrees(armSwing(side, pair, age, swing)));
-                bendLimb(model, name, SusanooLimb.of(guardian, stance, side == 0), side == 0 ? 1 : -1, stance.holding(side == 0), guardian, inside, forming, poseStack);
+                bendLimb(model, name, SusanooLimb.of(guardian, stance, side == 0), side == 0 ? 1 : -1, stance.holding(guardian, side == 0), guardian, inside, forming, poseStack);
                 poseStack.popPose();
             }
         }
@@ -285,7 +286,7 @@ final class SusanooRenderer {
     private static void addFlames(String name, int variant, SusanooLook look, SusanooMeshes.Forming forming, PoseStack poseStack, TintedPainter painter) {
         SusanooMeshes.add(new SusanooMeshes.Piece(name, variant, look.rgb(), look.rim()), poseStack.last().pose(), SusanooMeshes.Kind.FLAME, forming,
                 new Vector3f(0.0F, MIDDLE, -SHOULDER_SIDE), InventoryMenu.BLOCK_ATLAS,
-                (pose, target) -> painter.paint(pose, new SusanooBuffers(target, SusanooPalette.mix(look.rgb(), 0xFFFFFF, 0.25F), false, 0, 0.0F)));
+                (pose, target) -> painter.paint(pose, new SusanooBuffers(target, SusanooPalette.flames(look.rgb()), false, 0, 0.0F)));
     }
 
     private void drawArm(JutsuVisual visual, SusanooLook look, SusanooStance stance, int side, PoseStack poseStack, SusanooBuffers bone) {

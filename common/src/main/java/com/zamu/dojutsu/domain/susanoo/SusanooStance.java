@@ -33,8 +33,8 @@ public record SusanooStance(float crossed, float tucked, float left, float right
     }
 
     /** Cuanto queda del arma de esa mano: donde no cabe, se desvanece. */
-    public float holding(boolean isLeft) {
-        return 1.0F - Math.max(tucked, Math.max(shrunk, isLeft ? left : Math.max(right, low)));
+    public float holding(SusanooGuardian guardian, boolean isLeft) {
+        return 1.0F - Math.max(tucked, Math.max(shrunk, Math.max(isLeft ? left : right, guardian.isSwordAt(isLeft) ? low : 0.0F)));
     }
 
     public float size() {
