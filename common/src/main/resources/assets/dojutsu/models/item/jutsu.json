@@ -176,6 +176,7 @@
     { "predicate": { "custom_model_data": 3914 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks" },
     { "predicate": { "custom_model_data": 3915 }, "model": "dojutsu:item/jutsu_3d/black_receiver" },
     { "predicate": { "custom_model_data": 3916 }, "model": "dojutsu:item/jutsu_3d/human_soul" },
+    { "predicate": { "custom_model_data": 3917 }, "model": "dojutsu:item/jutsu_3d/king_of_hell" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -322,6 +323,9 @@
     { "predicate": { "custom_model_data": 19141 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks_1" },
     { "predicate": { "custom_model_data": 19142 }, "model": "dojutsu:item/jutsu_3d/chibaku_rocks_2" },
     { "predicate": { "custom_model_data": 19161 }, "model": "dojutsu:item/jutsu_3d/human_soul_1" },
-    { "predicate": { "custom_model_data": 19162 }, "model": "dojutsu:item/jutsu_3d/human_soul_2" }
+    { "predicate": { "custom_model_data": 19162 }, "model": "dojutsu:item/jutsu_3d/human_soul_2" },
+    { "predicate": { "custom_model_data": 19171 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_1" },
+    { "predicate": { "custom_model_data": 19172 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_2" },
+    { "predicate": { "custom_model_data": 19173 }, "model": "dojutsu:item/jutsu_3d/king_of_hell_3" }
   ]
 }

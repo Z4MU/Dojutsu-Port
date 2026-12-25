@@ -265,7 +265,17 @@ public class JutsuVisual extends Entity {
     /** Cuanto le falta para llegar abajo, en bloques. */
     public float heightLeft(float age) {
         CompoundTag tag = entityData.get(DATA_ANIMATION);
-        return Descent.heightLeft(age, tag.getFloat("fromHeight"), tag.getInt("fallWait"), tag.getInt("fallTicks"));
+        float sunk = tag.contains("sinkTicks")
+                ? Math.clamp(1.0F - (lifetime() - age) / tag.getInt("sinkTicks"), 0.0F, 1.0F) * tag.getFloat("sinkDepth") : 0.0F;
+        return Descent.heightLeft(age, tag.getFloat("fromHeight"), tag.getInt("fallWait"), tag.getInt("fallTicks")) - sunk;
+    }
+
+    /** Al final baja esa altura, para meterse en el suelo (DJT-515). */
+    public void sinkAtEnd(float depth, int ticks) {
+        put(tag -> {
+            tag.putFloat("sinkDepth", depth);
+            tag.putInt("sinkTicks", ticks);
+        });
     }
 
     /** Pegado a una criatura (F11/DJT-370): el cliente lo dibuja sobre ella, con su giro y estirado a su tamano. */

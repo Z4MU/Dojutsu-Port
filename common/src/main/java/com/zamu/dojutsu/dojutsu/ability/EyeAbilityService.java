@@ -73,6 +73,7 @@ public final class EyeAbilityService {
         EyeAbilityRegistry.register("black_receiver", new BlackReceiverAbility()); // Rinnegan: vara clavada (DJT-512)
         EyeAbilityRegistry.register("animal_path", new AnimalPathAbility()); // Rinnegan: lobo (DJT-513)
         EyeAbilityRegistry.register("human_path", new HumanPathAbility()); // Rinnegan: arranca el alma (DJT-514)
+        EyeAbilityRegistry.register("naraka_path", new NarakaPathAbility()); // Rinnegan: curacion completa (DJT-515)
         EyeAbilityRegistry.register("truth_seeking_orbs", new TruthSeekingOrbsAbility()); // Tenseigan: HARM en el punto de mira
         EyeAbilityRegistry.register("genjutsu_stun", new GenjutsuStunAbility());  // Sharingan: stun duro (DJT-119 lote 6)
         EyeAbilityRegistry.register("copy_jutsu", new CopyJutsuAbility());        // Sharingan: copia el jutsu visto

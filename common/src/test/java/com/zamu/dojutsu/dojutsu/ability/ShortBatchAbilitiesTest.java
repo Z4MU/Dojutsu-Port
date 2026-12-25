@@ -41,6 +41,14 @@ class ShortBatchAbilitiesTest {
     }
 
     @Test
+    void elCaminoNarakaCuestaYEsperaLoDelDatapack() {
+        NarakaPathAbility naraka = new NarakaPathAbility();
+        assertEquals(900, naraka.chakraCost());
+        assertEquals(1200, naraka.cooldownTicks());
+        assertEquals(60, naraka.sharedCooldownTicks("rinnegan"));
+    }
+
+    @Test
     void elAbanicoSeAbreAlosDosLadosYElDelMedioVaRecto() {
         Vec3 look = new Vec3(0.0D, 0.0D, 1.0D); // guinada 0: al sur
         double width = 0.0D;
