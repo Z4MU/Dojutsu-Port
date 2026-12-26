@@ -7,10 +7,13 @@ import com.zamu.dojutsu.platform.RegistryEntry;
 import com.zamu.dojutsu.world.BlackFireBlock;
 import com.zamu.dojutsu.world.JutsuIceBlock;
 import com.zamu.dojutsu.world.JutsuSpikesBlock;
+import com.zamu.dojutsu.world.JutsuWoodBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 /** Bloques del mod. Ninguno tiene objeto: no se cogen ni se colocan con la mano. */
 public final class ModBlocks {
@@ -36,14 +39,26 @@ public final class ModBlocks {
     public static final RegistryEntry<JutsuSpikesBlock> FROZEN_WASTE = BLOCKS.register(DojutsuMod.id("frozen_waste"),
             () -> new JutsuSpikesBlock(iceLike(Blocks.PACKED_ICE)));
 
+    /** La cupula de Wood Dome (DJT-431). */
+    public static final RegistryEntry<JutsuWoodBlock> WOOD_DOME = jutsuWood("wood_dome");
+
+    /** Aguanta como el roble. No se copian sus propiedades: con ellas la lava le prenderia fuego. */
+    private static RegistryEntry<JutsuWoodBlock> jutsuWood(String id) {
+        return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuWoodBlock(seeThrough(
+                BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD))));
+    }
+
     private static RegistryEntry<JutsuIceBlock> jutsuIce(String id) {
         return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuIceBlock(iceLike(Blocks.PACKED_ICE)));
     }
 
     /** Se comporta como otro bloque, pero se ve a traves de el y no suelta nada. */
     private static BlockBehaviour.Properties iceLike(Block like) {
-        return BlockBehaviour.Properties.ofFullCopy(like)
-                .noLootTable()
+        return seeThrough(BlockBehaviour.Properties.ofFullCopy(like));
+    }
+
+    private static BlockBehaviour.Properties seeThrough(BlockBehaviour.Properties like) {
+        return like.noLootTable()
                 .noOcclusion()
                 .isValidSpawn((state, level, pos, type) -> false)
                 .isRedstoneConductor((state, level, pos) -> false)

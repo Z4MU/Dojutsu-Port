@@ -1,0 +1,772 @@
+{
+"variants": {
+"part=0": {
+"model": "dojutsu:block/wood_dome/0"
+},
+"part=1": {
+"model": "dojutsu:block/wood_dome/1"
+},
+"part=2": {
+"model": "dojutsu:block/wood_dome/2"
+},
+"part=3": {
+"model": "dojutsu:block/wood_dome/3"
+},
+"part=4": {
+"model": "dojutsu:block/wood_dome/4"
+},
+"part=5": {
+"model": "dojutsu:block/wood_dome/5"
+},
+"part=6": {
+"model": "dojutsu:block/wood_dome/6"
+},
+"part=7": {
+"model": "dojutsu:block/wood_dome/7"
+},
+"part=8": {
+"model": "dojutsu:block/wood_dome/8"
+},
+"part=9": {
+"model": "dojutsu:block/wood_dome/9"
+},
+"part=10": {
+"model": "dojutsu:block/wood_dome/10"
+},
+"part=11": {
+"model": "dojutsu:block/wood_dome/11"
+},
+"part=12": {
+"model": "dojutsu:block/wood_dome/12"
+},
+"part=13": {
+"model": "dojutsu:block/wood_dome/13"
+},
+"part=14": {
+"model": "dojutsu:block/wood_dome/14"
+},
+"part=15": {
+"model": "dojutsu:block/wood_dome/15"
+},
+"part=16": {
+"model": "dojutsu:block/wood_dome/16"
+},
+"part=17": {
+"model": "dojutsu:block/wood_dome/17"
+},
+"part=18": {
+"model": "dojutsu:block/wood_dome/18"
+},
+"part=19": {
+"model": "dojutsu:block/wood_dome/19"
+},
+"part=20": {
+"model": "dojutsu:block/wood_dome/20"
+},
+"part=21": {
+"model": "dojutsu:block/wood_dome/21"
+},
+"part=22": {
+"model": "dojutsu:block/wood_dome/22"
+},
+"part=23": {
+"model": "dojutsu:block/wood_dome/23"
+},
+"part=24": {
+"model": "dojutsu:block/wood_dome/24"
+},
+"part=25": {
+"model": "dojutsu:block/wood_dome/25"
+},
+"part=26": {
+"model": "dojutsu:block/wood_dome/26"
+},
+"part=27": {
+"model": "dojutsu:block/wood_dome/27"
+},
+"part=28": {
+"model": "dojutsu:block/wood_dome/28"
+},
+"part=29": {
+"model": "dojutsu:block/wood_dome/29"
+},
+"part=30": {
+"model": "dojutsu:block/wood_dome/30"
+},
+"part=31": {
+"model": "dojutsu:block/wood_dome/31"
+},
+"part=32": {
+"model": "dojutsu:block/wood_dome/32"
+},
+"part=33": {
+"model": "dojutsu:block/wood_dome/33"
+},
+"part=34": {
+"model": "dojutsu:block/wood_dome/34"
+},
+"part=35": {
+"model": "dojutsu:block/wood_dome/35"
+},
+"part=36": {
+"model": "dojutsu:block/wood_dome/36"
+},
+"part=37": {
+"model": "dojutsu:block/wood_dome/37"
+},
+"part=38": {
+"model": "dojutsu:block/wood_dome/38"
+},
+"part=39": {
+"model": "dojutsu:block/wood_dome/39"
+},
+"part=40": {
+"model": "dojutsu:block/wood_dome/40"
+},
+"part=41": {
+"model": "dojutsu:block/wood_dome/41"
+},
+"part=42": {
+"model": "dojutsu:block/wood_dome/42"
+},
+"part=43": {
+"model": "dojutsu:block/wood_dome/43"
+},
+"part=44": {
+"model": "dojutsu:block/wood_dome/44"
+},
+"part=45": {
+"model": "dojutsu:block/wood_dome/45"
+},
+"part=46": {
+"model": "dojutsu:block/wood_dome/46"
+},
+"part=47": {
+"model": "dojutsu:block/wood_dome/47"
+},
+"part=48": {
+"model": "dojutsu:block/wood_dome/48"
+},
+"part=49": {
+"model": "dojutsu:block/wood_dome/49"
+},
+"part=50": {
+"model": "dojutsu:block/wood_dome/50"
+},
+"part=51": {
+"model": "dojutsu:block/wood_dome/51"
+},
+"part=52": {
+"model": "dojutsu:block/wood_dome/52"
+},
+"part=53": {
+"model": "dojutsu:block/wood_dome/53"
+},
+"part=54": {
+"model": "dojutsu:block/wood_dome/54"
+},
+"part=55": {
+"model": "dojutsu:block/wood_dome/55"
+},
+"part=56": {
+"model": "dojutsu:block/wood_dome/56"
+},
+"part=57": {
+"model": "dojutsu:block/wood_dome/57"
+},
+"part=58": {
+"model": "dojutsu:block/wood_dome/58"
+},
+"part=59": {
+"model": "dojutsu:block/wood_dome/59"
+},
+"part=60": {
+"model": "dojutsu:block/wood_dome/60"
+},
+"part=61": {
+"model": "dojutsu:block/wood_dome/61"
+},
+"part=62": {
+"model": "dojutsu:block/wood_dome/62"
+},
+"part=63": {
+"model": "dojutsu:block/wood_dome/63"
+},
+"part=64": {
+"model": "dojutsu:block/wood_dome/64"
+},
+"part=65": {
+"model": "dojutsu:block/wood_dome/65"
+},
+"part=66": {
+"model": "dojutsu:block/wood_dome/66"
+},
+"part=67": {
+"model": "dojutsu:block/wood_dome/67"
+},
+"part=68": {
+"model": "dojutsu:block/wood_dome/68"
+},
+"part=69": {
+"model": "dojutsu:block/wood_dome/69"
+},
+"part=70": {
+"model": "dojutsu:block/wood_dome/70"
+},
+"part=71": {
+"model": "dojutsu:block/wood_dome/71"
+},
+"part=72": {
+"model": "dojutsu:block/wood_dome/72"
+},
+"part=73": {
+"model": "dojutsu:block/wood_dome/73"
+},
+"part=74": {
+"model": "dojutsu:block/wood_dome/74"
+},
+"part=75": {
+"model": "dojutsu:block/wood_dome/75"
+},
+"part=76": {
+"model": "dojutsu:block/wood_dome/76"
+},
+"part=77": {
+"model": "dojutsu:block/wood_dome/77"
+},
+"part=78": {
+"model": "dojutsu:block/wood_dome/78"
+},
+"part=79": {
+"model": "dojutsu:block/wood_dome/79"
+},
+"part=80": {
+"model": "dojutsu:block/wood_dome/80"
+},
+"part=81": {
+"model": "dojutsu:block/wood_dome/81"
+},
+"part=82": {
+"model": "dojutsu:block/wood_dome/82"
+},
+"part=83": {
+"model": "dojutsu:block/wood_dome/83"
+},
+"part=84": {
+"model": "dojutsu:block/wood_dome/84"
+},
+"part=85": {
+"model": "dojutsu:block/wood_dome/85"
+},
+"part=86": {
+"model": "dojutsu:block/wood_dome/86"
+},
+"part=87": {
+"model": "dojutsu:block/wood_dome/87"
+},
+"part=88": {
+"model": "dojutsu:block/wood_dome/88"
+},
+"part=89": {
+"model": "dojutsu:block/wood_dome/89"
+},
+"part=90": {
+"model": "dojutsu:block/wood_dome/90"
+},
+"part=91": {
+"model": "dojutsu:block/wood_dome/91"
+},
+"part=92": {
+"model": "dojutsu:block/wood_dome/92"
+},
+"part=93": {
+"model": "dojutsu:block/wood_dome/93"
+},
+"part=94": {
+"model": "dojutsu:block/wood_dome/94"
+},
+"part=95": {
+"model": "dojutsu:block/wood_dome/95"
+},
+"part=96": {
+"model": "dojutsu:block/wood_dome/96"
+},
+"part=97": {
+"model": "dojutsu:block/wood_dome/97"
+},
+"part=98": {
+"model": "dojutsu:block/wood_dome/98"
+},
+"part=99": {
+"model": "dojutsu:block/wood_dome/99"
+},
+"part=100": {
+"model": "dojutsu:block/wood_dome/100"
+},
+"part=101": {
+"model": "dojutsu:block/wood_dome/101"
+},
+"part=102": {
+"model": "dojutsu:block/wood_dome/102"
+},
+"part=103": {
+"model": "dojutsu:block/wood_dome/103"
+},
+"part=104": {
+"model": "dojutsu:block/wood_dome/104"
+},
+"part=105": {
+"model": "dojutsu:block/wood_dome/105"
+},
+"part=106": {
+"model": "dojutsu:block/wood_dome/106"
+},
+"part=107": {
+"model": "dojutsu:block/wood_dome/107"
+},
+"part=108": {
+"model": "dojutsu:block/wood_dome/108"
+},
+"part=109": {
+"model": "dojutsu:block/wood_dome/109"
+},
+"part=110": {
+"model": "dojutsu:block/wood_dome/110"
+},
+"part=111": {
+"model": "dojutsu:block/wood_dome/111"
+},
+"part=112": {
+"model": "dojutsu:block/wood_dome/112"
+},
+"part=113": {
+"model": "dojutsu:block/wood_dome/113"
+},
+"part=114": {
+"model": "dojutsu:block/wood_dome/114"
+},
+"part=115": {
+"model": "dojutsu:block/wood_dome/115"
+},
+"part=116": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=117": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=118": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=119": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=120": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=121": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=122": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=123": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=124": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=125": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=126": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=127": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=128": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=129": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=130": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=131": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=132": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=133": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=134": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=135": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=136": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=137": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=138": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=139": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=140": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=141": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=142": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=143": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=144": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=145": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=146": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=147": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=148": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=149": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=150": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=151": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=152": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=153": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=154": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=155": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=156": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=157": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=158": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=159": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=160": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=161": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=162": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=163": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=164": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=165": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=166": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=167": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=168": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=169": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=170": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=171": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=172": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=173": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=174": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=175": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=176": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=177": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=178": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=179": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=180": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=181": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=182": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=183": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=184": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=185": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=186": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=187": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=188": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=189": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=190": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=191": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=192": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=193": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=194": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=195": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=196": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=197": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=198": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=199": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=200": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=201": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=202": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=203": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=204": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=205": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=206": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=207": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=208": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=209": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=210": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=211": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=212": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=213": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=214": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=215": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=216": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=217": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=218": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=219": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=220": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=221": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=222": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=223": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=224": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=225": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=226": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=227": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=228": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=229": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=230": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=231": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=232": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=233": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=234": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=235": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=236": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=237": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=238": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=239": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=240": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=241": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=242": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=243": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=244": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=245": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=246": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=247": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=248": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=249": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=250": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=251": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=252": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=253": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=254": {
+"model": "dojutsu:block/wood_dome/116"
+},
+"part=255": {
+"model": "dojutsu:block/wood_dome/116"
+}
+}
+}

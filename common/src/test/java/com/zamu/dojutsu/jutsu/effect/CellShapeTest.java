@@ -103,7 +103,11 @@ class CellShapeTest {
     }
 
     private static StructureEffect.Params read(String jutsu) throws IOException {
-        try (InputStream in = CellShapeTest.class.getResourceAsStream("/data/dojutsu/jutsu/ice/" + jutsu + ".json")) {
+        return read("ice", jutsu);
+    }
+
+    private static StructureEffect.Params read(String category, String jutsu) throws IOException {
+        try (InputStream in = CellShapeTest.class.getResourceAsStream("/data/dojutsu/jutsu/" + category + "/" + jutsu + ".json")) {
             return StructureEffect.Params.parse(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))
                     .getAsJsonObject().getAsJsonObject("effectParams"));
         }
@@ -128,6 +132,15 @@ class CellShapeTest {
     }
 
     @Test
+    void laCupulaDeMaderaEsLaMismaFormaConSuBloque() throws IOException {
+        StructureEffect.Params read = read("wood", "wood_dome");
+        assertEquals("dojutsu:wood_dome", read.block());
+        assertEquals(0, read.forward());
+        assertEquals(new CellStructure(DOME, Optional.empty(), 10, 0.0D, false, Optional.empty(), 600), read.cells().orElseThrow());
+        assertEquals("dojutsu:jutsu.wood", read.sfx().sound().orElseThrow().toString());
+    }
+
+    @Test
     void sinCellsEsElMuroDeSiempreYUnaFormaDesconocidaFalla() {
         assertTrue(CellStructure.parse(new JsonObject()).isEmpty());
         JsonObject wrong = JsonParser.parseString("{\"cells\": {\"shape\": \"cubo\"}}").getAsJsonObject();
@@ -136,7 +149,7 @@ class CellShapeTest {
 
     @Test
     void cadaCasillaDelHieloDeJutsuTieneSuTrozo() {
-        Map.of("ice_spear", CellShape.spear(), "ice_rock_dome", CellShape.dome()).forEach((ice, shape) -> {
+        Map.of("ice_spear", CellShape.spear(), "ice_rock_dome", CellShape.dome(), "wood_dome", CellShape.dome()).forEach((ice, shape) -> {
             int parts = shape.cells().size();
             assertTrue(parts <= com.zamu.dojutsu.world.JutsuIceBlock.MAX_PARTS, ice);
             String models = "/assets/dojutsu/models/block/" + ice + "/";

@@ -6939,6 +6939,20 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-26 · DJT-431 — Wood Dome: la cúpula de madera
+
+- **Antes:** un muro plano de 5 × 4 de troncos de roble encima de quien lanza.
+- **Ahora:** la cúpula cerrada de 9 × 6 × 9 (dentro, 7 × 5 × 7), con la misma forma de casillas que Ice Rock Dome. Sube en medio segundo.
+- **Bloque propio:** `wood_dome`, de la clase `JutsuWoodBlock`. Hereda del hielo de jutsu la duración guardada por hora del mundo, así que
+  también se va si el mundo se cierra o la zona se descarga a medias. Aguanta como el roble y se pica mejor con hacha.
+- **No rompe nada:** solo ocupa huecos libres. Un cofre o una pared del jugador se quedan, y quien esté en una casilla no recibe bloque.
+- **Del datapack:** pide pisar suelo, coste, espera, afinidad y sonido.
+- **Desvíos aprobados por el usuario:** dura 30 s (allí no caduca), no da troncos ni arde, y tiene rendijas por las que entra luz.
+- **Desvío heredado del hielo:** no vacía el interior. El datapack borraba lo que hubiera dentro.
+- **Modelo:** `cupula_madera.bbmodel`, 44 pilares y 12 raíces en 280 piezas, partido en 117 casillas por `trozos.py`.
+- **Blockbench:** `montar.quietly` trabaja en su pestaña y vuelve en el acto a la que hubiera delante.
+- **Falta verlo en el juego:** el usuario lo está usando. Pruebas cortas: 270, 0 fallos.
+
 ## 2026-12-25 · DJT-430 — Creation Rebirth: un velo suave que no cruza la cara
 
 Visto de cerca: la luz rosada eran bandas casi opacas en las esquinas, y con el cuerpo girado cruzaban la cara y tapaban las marcas. Ahora es un velo tenue,

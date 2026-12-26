@@ -1,4 +1,4 @@
-"""Parte un modelo de jutsu ya exportado en un trozo por casilla, para el hielo de jutsu (DJT-414).
+"""Parte un modelo de jutsu ya exportado en un trozo por casilla, para el hielo y la madera de jutsu (DJT-414 y 431).
 
     py -3 tools/modelos/trozos.py ice_spear
 
@@ -38,7 +38,9 @@ def dome():
 # (sin textura propia: ya esta pintada en su sitio); y los bloques que la usan
 JUTSU = "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d/"
 MODELS = {"ice_spear": (spear, JUTSU + "ice_spear_3.json", "ice_spear_hielo", 2.4, -15.0, 205, ["ice_spear"]),
-          "ice_rock_dome": (dome, "build/ice_rock_dome.json", None, 3.5, -15.8, 255, ["ice_rock_dome", "ice_rock_dome_plate"])}
+          "ice_rock_dome": (dome, "build/ice_rock_dome.json", None, 3.5, -15.8, 255, ["ice_rock_dome", "ice_rock_dome_plate"]),
+          "wood_dome": (dome, "build/wood_dome.json", None, 3.5, -15.8, 255, ["wood_dome"])}
+SOLID = ("wood_dome",)                                      # las que no dejan ver a traves
 
 
 def fill_empty(cells, out):
@@ -87,7 +89,7 @@ def split(name):
     os.makedirs(folder, exist_ok=True)
     texture = "dojutsu:block/" + name
     for i, pieces in enumerate(out):
-        json.dump({"ambientocclusion": False, "render_type": "minecraft:translucent", "textures": {"0": texture, "particle": texture}, "elements": pieces},
+        json.dump({"ambientocclusion": False, "render_type": "minecraft:" + ("solid" if name in SOLID else "translucent"), "textures": {"0": texture, "particle": texture}, "elements": pieces},
                   open(os.path.join(folder, "%d.json" % i), "w"), separators=(",", ":"))
     states = {"part=%d" % i: {"model": "dojutsu:block/%s/%d" % (name, min(i, len(cells) - 1))} for i in range(256)}
     for block in blocks:

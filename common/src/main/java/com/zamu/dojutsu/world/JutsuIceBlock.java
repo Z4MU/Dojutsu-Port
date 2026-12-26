@@ -80,14 +80,19 @@ public class JutsuIceBlock extends BaseEntityBlock {
     }
 
     /** Se deshace en esquirlas; uno de cada cuatro suena, que son muchos a la vez. */
-    static void melt(ServerLevel level, BlockPos pos, BlockState state) {
+    void melt(ServerLevel level, BlockPos pos, BlockState state) {
         level.removeBlock(pos, false);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                 10, 0.35D, 0.35D, 0.35D, 0.05D);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 2, 0.4D, 0.4D, 0.4D, 0.01D);
+        meltDust(level, pos);
         if (level.random.nextInt(4) == 0) {
             SoundType sound = state.getSoundType();
             level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, 0.4F, 0.9F + level.random.nextFloat() * 0.4F);
         }
+    }
+
+    /** Lo que queda en el aire al deshacerse. */
+    protected void meltDust(ServerLevel level, BlockPos pos) {
+        level.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 2, 0.4D, 0.4D, 0.4D, 0.01D);
     }
 }

@@ -35,8 +35,8 @@ public class JutsuIceBlockEntity extends BlockEntity {
     }
 
     static void tick(Level level, BlockPos pos, BlockState state, JutsuIceBlockEntity ice) {
-        if (level.getGameTime() >= ice.meltAt) {
-            JutsuIceBlock.melt((ServerLevel) level, pos, state);
+        if (level.getGameTime() >= ice.meltAt && state.getBlock() instanceof JutsuIceBlock block) {
+            block.melt((ServerLevel) level, pos, state);
         }
     }
 

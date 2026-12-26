@@ -92,3 +92,24 @@ def snapshot(name):
     open_project(name)
     return bb.js("JSON.stringify(Object.fromEntries(Cube.all.map(c=>[c.uuid,[c.name,c.from,c.to,c.origin,c.rotation,"
                  "Object.values(c.faces).map(f=>f.uv),c.parent&&c.parent.name]])))")
+
+
+# --- Sin quitarle la pestana a nadie (DJT-431) ---
+def quietly(name, code, *args):
+    """Ejecuta code en la pestana name, que crea si no existe, y vuelve en el acto a la que hubiera delante. args: A[0], A[1]..."""
+    return bb.js("""(()=>{ const before=Project, A=%s; let p=ModelProject.all.find(p=>p.name=='%s');
+if(p) p.select(); else { newProject(Formats.java_block); Project.name='%s'; Project.java_block_version='1.9.0'; Project.texture_width=16; Project.texture_height=16; }
+try { return (()=>{ %s })(); } finally { if(before&&before!==Project) before.select(); } })()""" % (json.dumps(args), name, name, code))
+
+
+ADD = """const [group,E]=A; if(Group.all.some(g=>g.name==group)) throw 'ya existe el grupo';
+Undo.initEdit({outliner:true,elements:[]}); const G=new Group({name:group,origin:[8,8,8]}).init(), made=[];
+E.forEach(e=>{ const r=[0,0,0]; if(e.rot) r['xyz'.indexOf(e.rot[0])]=e.rot[1];
+ made.push(new Cube({name:e.name,from:e.from,to:e.to,origin:e.rot?e.rot[2]:[8,8,8],rotation:r,shade:false,autouv:0,box_uv:false}).init().addTo(G)); });
+Canvas.updateAll(); Undo.finishEdit(group,{outliner:true,elements:made}); return Cube.all.length;"""
+
+PAINT = """const [F,file,folder]=A, some=Cube.all.filter(c=>F[c.name]); let t=Texture.all[0]; if(!t) t=new Texture({name:file+'.png'}).add(false);
+t.fromPath('%scommon/src/main/resources/assets/dojutsu/textures/'+folder+'/'+file+'.png');
+t.namespace='dojutsu'; t.folder=folder; t.particle=true; t.uv_width=16; t.uv_height=16; Undo.initEdit({elements:some});
+some.forEach(c=>{ for(const s in c.faces){ const f=F[c.name][s]; c.faces[s].extend(f?{uv:f.uv,texture:t.uuid}:{texture:null}); } });
+Canvas.updateAll(); Undo.finishEdit('textura'); return some.length;""" % R
