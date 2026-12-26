@@ -1,0 +1,491 @@
+{
+ "datapack": {
+  "jutsu/ice/ice_rock_dome.json": {
+   "id": "ice_rock_dome",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 160
+    },
+    {
+     "nature": "wind",
+     "amount": 160
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "dojutsu:ice_rock_dome",
+    "forward": 0,
+    "cells": {
+     "shape": "dome",
+     "plate": "dojutsu:ice_rock_dome_plate",
+     "riseTicks": 12,
+     "meltTicks": 100
+    }
+   }
+  },
+  "jutsu/ice/frozen_waste.json": {
+   "id": "frozen_waste",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 60
+    },
+    {
+     "nature": "wind",
+     "amount": 60
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "projectile",
+   "absorbable": false,
+   "effectParams": {
+    "stopInWater": true,
+    "followGround": true,
+    "speed": 0.36,
+    "lifetimeTicks": 13,
+    "damage": 24.0,
+    "touch": {
+     "radius": 1.0,
+     "height": 2.0,
+     "keepsPath": true,
+     "oncePerVictim": true
+    },
+    "casterEffects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 1,
+      "amplifier": 6
+     }
+    ],
+    "releaseCaster": true,
+    "trailBlock": "dojutsu:frozen_waste",
+    "trailModel": {
+     "scale": 2.4,
+     "frames": 3,
+     "variants": 2,
+     "breakFrames": 3,
+     "nearSize": 0.5,
+     "fullAt": 3.5,
+     "meltTicks": 100
+    },
+    "displayItem": "minecraft:snowball"
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "cupula_dia",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    11,
+    14,
+    17,
+    20,
+    23,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "summon cow 5.5 200 7.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@9 dojutsujutsu cast ice_rock_dome",
+    "@28 execute if block 4 200 0 dojutsu:ice_rock_dome",
+    "@28 execute if block -1 201 4 dojutsu:ice_rock_dome_plate"
+   ]
+  },
+  {
+   "nombre": "cupula_dentro",
+   "vista": "primera",
+   "fotos": [
+    14,
+    20,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "setblock 0 200 9 oak_log",
+    "summon cow 2.5 200 8.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@9 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "cupula_dentro_alto",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast ice_rock_dome",
+    "@25 tp @s 0.5 200 0.5 30 -50"
+   ]
+  },
+  {
+   "nombre": "cupula_dentro_noche",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set midnight",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "cupula_noche",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    17,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set midnight",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "cupula_picada",
+   "vista": "camara:1.5,202.5,11,175,12",
+   "fotos": [
+    24,
+    30,
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast ice_rock_dome",
+    "@26 setblock 0 200 4 air destroy",
+    "@26 setblock 0 201 4 air destroy",
+    "@26 setblock 1 200 4 air destroy",
+    "@26 setblock 1 201 4 air destroy",
+    "@35 execute unless entity @e[type=item,nbt=!{Item:{id:\"minecraft:leather\"}},nbt=!{Item:{id:\"minecraft:beef\"}}]"
+   ]
+  },
+  {
+   "nombre": "cupula_ladera",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "fill -12 200 2 12 200 12 stone",
+    "fill -12 199 -10 -3 199 0 air",
+    "fill -12 198 -10 -3 198 0 dirt",
+    "@9 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "cupula_techo",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "fill -6 204 -6 6 204 6 oak_planks",
+    "@9 dojutsujutsu cast ice_rock_dome"
+   ]
+  },
+  {
+   "nombre": "cupula_derrite",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    118,
+    122,
+    126,
+    130,
+    134,
+    138,
+    146
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast ice_rock_dome",
+    "@144 execute unless block 4 200 0 dojutsu:ice_rock_dome",
+    "@144 execute unless entity @e[type=item,nbt=!{Item:{id:\"minecraft:leather\"}},nbt=!{Item:{id:\"minecraft:beef\"}}]"
+   ]
+  },
+  {
+   "nombre": "picos_dia",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    12,
+    16,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@32 execute if block 0 200 3 dojutsu:frozen_waste",
+    "@32 execute if block 0 200 5 dojutsu:frozen_waste"
+   ]
+  },
+  {
+   "nombre": "picos_primera",
+   "vista": "primera",
+   "fotos": [
+    16,
+    23,
+    27,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "picos_diagonal",
+   "vista": "camara:-3,206,0,-50,45",
+   "fotos": [
+    22,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 -37 0",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "picos_noche",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    22,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set midnight",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "picos_vaca",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    22,
+    26,
+    28,
+    34
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "summon cow 0.5 200 4.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\"],NoAI:1b,attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:100f}",
+    "@9 dojutsujutsu cast frozen_waste"
+   ]
+  },
+  {
+   "nombre": "picos_picado",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    34,
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@36 setblock 0 200 3 air destroy",
+    "@39 execute unless entity @e[type=item,nbt=!{Item:{id:\"minecraft:leather\"}},nbt=!{Item:{id:\"minecraft:beef\"}}]"
+   ]
+  },
+  {
+   "nombre": "picos_derrite",
+   "vista": "camara:-6,203,3.5,-80,25",
+   "fotos": [
+    118,
+    122,
+    125,
+    128,
+    131,
+    134,
+    137,
+    146
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "dojutsudojutsu deactivate",
+    "time set day",
+    "dojutsuchakra full",
+    "@9 dojutsujutsu cast frozen_waste",
+    "@144 execute unless block 0 200 3 dojutsu:frozen_waste",
+    "@144 execute unless block 0 200 5 dojutsu:frozen_waste",
+    "@144 execute unless entity @e[type=item,nbt=!{Item:{id:\"minecraft:leather\"}},nbt=!{Item:{id:\"minecraft:beef\"}}]"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s"
+   ]
+  }
+ ]
+}

@@ -35,13 +35,35 @@ def dome():
 
 
 # modelo: sus casillas, el fotograma entero, su textura, la escala con que se ve, donde tiene el suelo y lo opaco que es
-MODELS = {"ice_spear": (spear, "ice_spear_3", "ice_spear_hielo", 2.4, -15.0, 205)}
+# (sin textura propia: ya esta pintada en su sitio); y los bloques que la usan
+JUTSU = "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d/"
+MODELS = {"ice_spear": (spear, JUTSU + "ice_spear_3.json", "ice_spear_hielo", 2.4, -15.0, 205, ["ice_spear"]),
+          "ice_rock_dome": (dome, "build/ice_rock_dome.json", None, 3.5, -15.8, 255, ["ice_rock_dome", "ice_rock_dome_plate"])}
+
+
+def fill_empty(cells, out):
+    """Una casilla maciza sin dibujo no se veria: coge la pieza mas cercana de una vecina que tenga mas."""
+    for i, cell in enumerate(cells):
+        near = []
+        for j, other in enumerate(cells):
+            step = (np.array(other) - cell) * 16
+            if not out[i] and len(out[j]) > 1 and abs(step).max() <= 16:
+                near += [(float(((np.add(p["from"], p["to"]) / 2 + step - 8) ** 2).sum()), j, k, step) for k, p in enumerate(out[j])]
+        for far, j, k, step in sorted(near, key=lambda n: n[0]):
+            p = out[j][k]
+            moved = dict(p, **{"from": (np.array(p["from"]) + step).round(3).tolist(), "to": (np.array(p["to"]) + step).round(3).tolist()})
+            if min(moved["from"]) >= -16 and max(moved["to"]) <= 32:
+                if "rotation" in p:
+                    moved["rotation"] = dict(p["rotation"], origin=(np.array(p["rotation"]["origin"]) + step).round(3).tolist())
+                out[i].append(moved)
+                del out[j][k]
+                break
 
 
 def split(name):
-    shape, source, painted, scale, ground, alpha = MODELS[name]
+    shape, source, painted, scale, ground, alpha, blocks = MODELS[name]
     cells = shape()
-    model = json.load(open(os.path.join(ASSETS, "models/item/jutsu_3d/%s.json" % source), encoding="utf8"))
+    model = json.load(open(os.path.join(hornear.ROOT, source), encoding="utf8"))
     centers = np.array(cells) * 16 + 8.0
     out = [[] for _ in cells]
     big = lambda p: (np.array(p, float) - [8, ground, 8]) * scale + [8, 0, 8]  # unidades de la casilla del centro
@@ -60,6 +82,7 @@ def split(name):
         if min(piece["from"]) < -16 or max(piece["to"]) > 32:
             raise SystemExit("%s se sale de su casilla %s: %s %s" % (e["name"], cells[i], piece["from"], piece["to"]))
         out[i].append(piece)
+    fill_empty(cells, out)
     folder = os.path.join(ASSETS, "models/block", name)
     os.makedirs(folder, exist_ok=True)
     texture = "dojutsu:block/" + name
@@ -67,13 +90,16 @@ def split(name):
         json.dump({"ambientocclusion": False, "render_type": "minecraft:translucent", "textures": {"0": texture, "particle": texture}, "elements": pieces},
                   open(os.path.join(folder, "%d.json" % i), "w"), separators=(",", ":"))
     states = {"part=%d" % i: {"model": "dojutsu:block/%s/%d" % (name, min(i, len(cells) - 1))} for i in range(256)}
-    json.dump({"variants": states}, open(os.path.join(ASSETS, "blockstates/%s.json" % name), "w"), indent=0)
+    for block in blocks:
+        json.dump({"variants": states}, open(os.path.join(ASSETS, "blockstates/%s.json" % block), "w"), indent=0)
+    print(name, len(cells), "casillas,", sum(map(len, out)), "piezas,", sum(not p for p in out), "vacias")
+    if painted is None:
+        return
     image = Image.open(os.path.join(ASSETS, "textures/item/jutsu_3d/%s.png" % painted)).convert("RGBA")
     pixels = np.array(image)
     pixels[..., 3] = np.minimum(pixels[..., 3], alpha)
     os.makedirs(os.path.join(ASSETS, "textures/block"), exist_ok=True)
     Image.fromarray(pixels).save(os.path.join(ASSETS, "textures/block/%s.png" % name))
-    print(name, len(cells), "casillas,", sum(map(len, out)), "piezas,", sum(not p for p in out), "vacias")
 
 
 if __name__ == "__main__":

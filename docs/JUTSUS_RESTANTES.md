@@ -448,5 +448,8 @@ Los cinco están hechos y vistos en los dos loaders. Falta que el usuario los pr
   aquel a quien se mira. En el datapack herían a todo lo que hubiera a 5 bloques, y el pincho iba al más cercano.
 - **Lo mismo en `rock_gun`, `rising_water_slicer`, `water_severing_wave`, `wind_torpedo` y `kirin` (DJT-413):** se apuntan, con el daño total de antes. La
   tabla está en `development_log.md`.
+- **Desvío del datapack, aprobado por el usuario (DJT-414 y 415):** sin cubos de hielo compacto. Ice Spear deja su abanico e Ice Rock Dome es
+  una cúpula de placas. Son un bloque propio, macizo, que no suelta nada y se derrite solo: a los 30 segundos. En el
+  datapack no caducan. El hielo que ya hubiera en un mundo no se toca.
 - **Decidido por el usuario:** Blizzard brilla de noche, como los demás proyectiles. Ice Spear toma la luz del sitio.
 - **`arte-ojos` unida (1ccced9):** el daño de los proyectiles es de `shooter()`.

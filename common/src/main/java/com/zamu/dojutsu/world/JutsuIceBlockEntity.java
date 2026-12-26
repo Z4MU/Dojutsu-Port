@@ -7,13 +7,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Cuando se derrite un {@link JutsuIceBlock} (F11/DJT-414). Guarda la hora del mundo y no lo que falta: asi cuenta tambien el tiempo que la
  * zona pasa descargada, y se derrite nada mas volver. Los avisos de bloque del juego se paran con la zona.
  */
-public final class JutsuIceBlockEntity extends BlockEntity {
+public class JutsuIceBlockEntity extends BlockEntity {
 
     private static final String MELT_AT = "melt_at";
     private static final long NEVER = Long.MAX_VALUE;
@@ -21,7 +22,11 @@ public final class JutsuIceBlockEntity extends BlockEntity {
     private long meltAt = NEVER;
 
     public JutsuIceBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.JUTSU_ICE.get(), pos, state);
+        this(ModBlockEntities.JUTSU_ICE.get(), pos, state);
+    }
+
+    protected JutsuIceBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     public void meltAt(long gameTime) {

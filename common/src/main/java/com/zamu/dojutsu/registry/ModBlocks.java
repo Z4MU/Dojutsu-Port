@@ -26,14 +26,23 @@ public final class ModBlocks {
     /** El hielo del abanico de Ice Spear (DJT-414). */
     public static final RegistryEntry<JutsuIceBlock> ICE_SPEAR = jutsuIce("ice_spear");
 
-    /** Se comporta como el hielo compacto, pero se ve a traves de el. */
+    /** La cupula de Ice Rock Dome (DJT-415): el armazon, que aguanta como el hielo compacto, y las placas, como el cristal. */
+    public static final RegistryEntry<JutsuIceBlock> ICE_ROCK_DOME = jutsuIce("ice_rock_dome");
+    public static final RegistryEntry<JutsuIceBlock> ICE_ROCK_DOME_PLATE = BLOCKS.register(DojutsuMod.id("ice_rock_dome_plate"),
+            () -> new JutsuIceBlock(iceLike(Blocks.GLASS)));
+
     private static RegistryEntry<JutsuIceBlock> jutsuIce(String id) {
-        return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuIceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE)
+        return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuIceBlock(iceLike(Blocks.PACKED_ICE)));
+    }
+
+    /** Se comporta como otro bloque, pero se ve a traves de el y no suelta nada. */
+    private static BlockBehaviour.Properties iceLike(Block like) {
+        return BlockBehaviour.Properties.ofFullCopy(like)
                 .noLootTable()
                 .noOcclusion()
                 .isValidSpawn((state, level, pos, type) -> false)
                 .isRedstoneConductor((state, level, pos) -> false)
-                .isViewBlocking((state, level, pos) -> false)));
+                .isViewBlocking((state, level, pos) -> false);
     }
 
     private ModBlocks() {

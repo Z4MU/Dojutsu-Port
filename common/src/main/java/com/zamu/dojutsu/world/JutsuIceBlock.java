@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * Hielo de jutsu (F11/DJT-414): una casilla maciza que en vez de un cubo dibuja su trozo de un modelo grande. Se pica trozo a trozo,
  * como el hielo compacto, no suelta nada y se derrite sola (ver {@link JutsuIceBlockEntity}).
  */
-public final class JutsuIceBlock extends BaseEntityBlock {
+public class JutsuIceBlock extends BaseEntityBlock {
 
     public static final int MAX_PARTS = 256;
 
@@ -40,7 +40,7 @@ public final class JutsuIceBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<JutsuIceBlock> codec() {
+    protected MapCodec<? extends JutsuIceBlock> codec() {
         return CODEC;
     }
 
@@ -65,6 +65,10 @@ public final class JutsuIceBlock extends BaseEntityBlock {
         return 1.0F;
     }
 
+    protected BlockEntityType<? extends JutsuIceBlockEntity> entityType() {
+        return ModBlockEntities.JUTSU_ICE.get();
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new JutsuIceBlockEntity(pos, state);
@@ -72,7 +76,7 @@ public final class JutsuIceBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.JUTSU_ICE.get(), JutsuIceBlockEntity::tick);
+        return level.isClientSide ? null : createTickerHelper(type, entityType(), JutsuIceBlockEntity::tick);
     }
 
     /** Se deshace en esquirlas; uno de cada cuatro suena, que son muchos a la vez. */

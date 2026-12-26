@@ -1,0 +1,303 @@
+{
+ "datapack": {
+  "jutsu/ice/ice_rock_dome.json": {
+   "id": "ice_rock_dome",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 160
+    },
+    {
+     "nature": "wind",
+     "amount": 160
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "dojutsu:ice_rock_dome",
+    "forward": 0,
+    "cells": {
+     "shape": "dome",
+     "plate": "dojutsu:ice_rock_dome_plate",
+     "riseTicks": 12,
+     "meltTicks": 2000
+    }
+   }
+  },
+  "jutsu/ice/ice_spear.json": {
+   "id": "ice_spear",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 160
+    },
+    {
+     "nature": "wind",
+     "amount": 160
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "minecraft:packed_ice",
+    "forward": 0,
+    "cells": {
+     "shape": "dome",
+     "plate": "minecraft:glass",
+     "riseTicks": 12
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "fps_nada_ronda1",
+   "vista": "camara:0.5,209,-14,0,28",
+   "fotos": [
+    205
+   ],
+   "comandos": [
+    "SINTOPE",
+    "kill @e[type=!player]",
+    "gamemode creative @s",
+    "fill -18 200 -8 18 208 30 air",
+    "fill -18 199 -8 18 199 30 grass_block",
+    "@80 tp @s 0.5 200 -12 0 0",
+    "@110 FPS",
+    "@125 FPS",
+    "@140 FPS",
+    "@155 FPS",
+    "@170 FPS",
+    "@185 FPS",
+    "@200 FPS",
+    "@200 tick query"
+   ]
+  },
+  {
+   "nombre": "fps_nuevas_ronda1",
+   "vista": "camara:0.5,209,-14,0,28",
+   "fotos": [
+    205
+   ],
+   "comandos": [
+    "SINTOPE",
+    "kill @e[type=!player]",
+    "gamemode creative @s",
+    "fill -18 200 -8 18 208 30 air",
+    "fill -18 199 -8 18 199 30 grass_block",
+    "@30 tp @s -11.5 200 0.5 0 0",
+    "@32 dojutsujutsu cast ice_rock_dome",
+    "@34 tp @s 0.5 200 0.5 0 0",
+    "@36 dojutsujutsu cast ice_rock_dome",
+    "@38 tp @s 11.5 200 0.5 0 0",
+    "@40 dojutsujutsu cast ice_rock_dome",
+    "@42 tp @s -11.5 200 11.5 0 0",
+    "@44 dojutsujutsu cast ice_rock_dome",
+    "@46 tp @s 0.5 200 11.5 0 0",
+    "@48 dojutsujutsu cast ice_rock_dome",
+    "@50 tp @s 11.5 200 11.5 0 0",
+    "@52 dojutsujutsu cast ice_rock_dome",
+    "@54 tp @s -11.5 200 22.5 0 0",
+    "@56 dojutsujutsu cast ice_rock_dome",
+    "@58 tp @s 0.5 200 22.5 0 0",
+    "@60 dojutsujutsu cast ice_rock_dome",
+    "@62 tp @s 11.5 200 22.5 0 0",
+    "@64 dojutsujutsu cast ice_rock_dome",
+    "@80 tp @s 0.5 200 -12 0 0",
+    "@110 FPS",
+    "@125 FPS",
+    "@140 FPS",
+    "@155 FPS",
+    "@170 FPS",
+    "@185 FPS",
+    "@200 FPS",
+    "@200 tick query"
+   ]
+  },
+  {
+   "nombre": "fps_de_antes_ronda1",
+   "vista": "camara:0.5,209,-14,0,28",
+   "fotos": [
+    205
+   ],
+   "comandos": [
+    "SINTOPE",
+    "kill @e[type=!player]",
+    "gamemode creative @s",
+    "fill -18 200 -8 18 208 30 air",
+    "fill -18 199 -8 18 199 30 grass_block",
+    "@30 tp @s -11.5 200 0.5 0 0",
+    "@32 dojutsujutsu cast ice_spear",
+    "@34 tp @s 0.5 200 0.5 0 0",
+    "@36 dojutsujutsu cast ice_spear",
+    "@38 tp @s 11.5 200 0.5 0 0",
+    "@40 dojutsujutsu cast ice_spear",
+    "@42 tp @s -11.5 200 11.5 0 0",
+    "@44 dojutsujutsu cast ice_spear",
+    "@46 tp @s 0.5 200 11.5 0 0",
+    "@48 dojutsujutsu cast ice_spear",
+    "@50 tp @s 11.5 200 11.5 0 0",
+    "@52 dojutsujutsu cast ice_spear",
+    "@54 tp @s -11.5 200 22.5 0 0",
+    "@56 dojutsujutsu cast ice_spear",
+    "@58 tp @s 0.5 200 22.5 0 0",
+    "@60 dojutsujutsu cast ice_spear",
+    "@62 tp @s 11.5 200 22.5 0 0",
+    "@64 dojutsujutsu cast ice_spear",
+    "@80 tp @s 0.5 200 -12 0 0",
+    "@110 FPS",
+    "@125 FPS",
+    "@140 FPS",
+    "@155 FPS",
+    "@170 FPS",
+    "@185 FPS",
+    "@200 FPS",
+    "@200 tick query"
+   ]
+  },
+  {
+   "nombre": "fps_nada_ronda2",
+   "vista": "camara:0.5,209,-14,0,28",
+   "fotos": [
+    205
+   ],
+   "comandos": [
+    "SINTOPE",
+    "kill @e[type=!player]",
+    "gamemode creative @s",
+    "fill -18 200 -8 18 208 30 air",
+    "fill -18 199 -8 18 199 30 grass_block",
+    "@80 tp @s 0.5 200 -12 0 0",
+    "@110 FPS",
+    "@125 FPS",
+    "@140 FPS",
+    "@155 FPS",
+    "@170 FPS",
+    "@185 FPS",
+    "@200 FPS",
+    "@200 tick query"
+   ]
+  },
+  {
+   "nombre": "fps_nuevas_ronda2",
+   "vista": "camara:0.5,209,-14,0,28",
+   "fotos": [
+    205
+   ],
+   "comandos": [
+    "SINTOPE",
+    "kill @e[type=!player]",
+    "gamemode creative @s",
+    "fill -18 200 -8 18 208 30 air",
+    "fill -18 199 -8 18 199 30 grass_block",
+    "@30 tp @s -11.5 200 0.5 0 0",
+    "@32 dojutsujutsu cast ice_rock_dome",
+    "@34 tp @s 0.5 200 0.5 0 0",
+    "@36 dojutsujutsu cast ice_rock_dome",
+    "@38 tp @s 11.5 200 0.5 0 0",
+    "@40 dojutsujutsu cast ice_rock_dome",
+    "@42 tp @s -11.5 200 11.5 0 0",
+    "@44 dojutsujutsu cast ice_rock_dome",
+    "@46 tp @s 0.5 200 11.5 0 0",
+    "@48 dojutsujutsu cast ice_rock_dome",
+    "@50 tp @s 11.5 200 11.5 0 0",
+    "@52 dojutsujutsu cast ice_rock_dome",
+    "@54 tp @s -11.5 200 22.5 0 0",
+    "@56 dojutsujutsu cast ice_rock_dome",
+    "@58 tp @s 0.5 200 22.5 0 0",
+    "@60 dojutsujutsu cast ice_rock_dome",
+    "@62 tp @s 11.5 200 22.5 0 0",
+    "@64 dojutsujutsu cast ice_rock_dome",
+    "@80 tp @s 0.5 200 -12 0 0",
+    "@110 FPS",
+    "@125 FPS",
+    "@140 FPS",
+    "@155 FPS",
+    "@170 FPS",
+    "@185 FPS",
+    "@200 FPS",
+    "@200 tick query"
+   ]
+  },
+  {
+   "nombre": "fps_de_antes_ronda2",
+   "vista": "camara:0.5,209,-14,0,28",
+   "fotos": [
+    205
+   ],
+   "comandos": [
+    "SINTOPE",
+    "kill @e[type=!player]",
+    "gamemode creative @s",
+    "fill -18 200 -8 18 208 30 air",
+    "fill -18 199 -8 18 199 30 grass_block",
+    "@30 tp @s -11.5 200 0.5 0 0",
+    "@32 dojutsujutsu cast ice_spear",
+    "@34 tp @s 0.5 200 0.5 0 0",
+    "@36 dojutsujutsu cast ice_spear",
+    "@38 tp @s 11.5 200 0.5 0 0",
+    "@40 dojutsujutsu cast ice_spear",
+    "@42 tp @s -11.5 200 11.5 0 0",
+    "@44 dojutsujutsu cast ice_spear",
+    "@46 tp @s 0.5 200 11.5 0 0",
+    "@48 dojutsujutsu cast ice_spear",
+    "@50 tp @s 11.5 200 11.5 0 0",
+    "@52 dojutsujutsu cast ice_spear",
+    "@54 tp @s -11.5 200 22.5 0 0",
+    "@56 dojutsujutsu cast ice_spear",
+    "@58 tp @s 0.5 200 22.5 0 0",
+    "@60 dojutsujutsu cast ice_spear",
+    "@62 tp @s 11.5 200 22.5 0 0",
+    "@64 dojutsujutsu cast ice_spear",
+    "@80 tp @s 0.5 200 -12 0 0",
+    "@110 FPS",
+    "@125 FPS",
+    "@140 FPS",
+    "@155 FPS",
+    "@170 FPS",
+    "@185 FPS",
+    "@200 FPS",
+    "@200 tick query"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "fill -18 200 -8 18 208 30 air",
+    "gamemode survival @s"
+   ]
+  }
+ ]
+}

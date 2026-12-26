@@ -1,5 +1,5 @@
 { "id": "ice_rock_dome", "chakraCost": 140, "cooldownTicks": 600,
   "affinity": [ { "nature": "water", "amount": 160 }, { "nature": "wind", "amount": 160 } ],
   "kekkeiGenkai": "ice", "category": "ice", "effect": "structure",
-  "effectParams": { "block": "minecraft:packed_ice", "forward": 0,
-    "cells": { "shape": "dome", "plate": "minecraft:glass", "riseTicks": 12 } } }
+  "effectParams": { "block": "dojutsu:ice_rock_dome", "forward": 0,
+    "cells": { "shape": "dome", "plate": "dojutsu:ice_rock_dome_plate", "riseTicks": 12, "meltTicks": 600 } } }

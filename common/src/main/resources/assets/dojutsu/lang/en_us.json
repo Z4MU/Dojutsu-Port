@@ -43,6 +43,8 @@
   "death.attack.dojutsu.black_flame": "%1$s was burned to ash by black flames",
   "death.attack.dojutsu.black_flame.player": "%1$s was burned to ash by %2$s's Amaterasu",
   "block.dojutsu.ice_spear": "Jutsu Ice",
+  "block.dojutsu.ice_rock_dome": "Jutsu Ice",
+  "block.dojutsu.ice_rock_dome_plate": "Jutsu Ice",
   "ability.dojutsu.no_target": "Nothing nearby",
   "ability.dojutsu.entombed": "You are trapped inside the rock",
   "ability.dojutsu.trapped": "You are trapped in the Tsukuyomi",

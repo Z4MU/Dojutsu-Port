@@ -9073,6 +9073,16 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
 
+## 2026-12-25 · DJT-415 — Ice Rock Dome es una cupula de placas
+
+Aprobado por el usuario sobre boceto. Dura 30 segundos (antes, para siempre). Las casillas y el aguante de cada una son los de antes: armazon como el hielo
+compacto (`dojutsu:ice_rock_dome`) y placas como el cristal (`dojutsu:ice_rock_dome_plate`).
+
+- Modelo nuevo, pestana `ice_rock_dome`. Las placas van cortadas en losas de un bloque, para que al picar caiga solo ese trozo. La cara de dentro es casi
+  cristal: se ve fuera.
+- `trozos.py`: ninguna casilla maciza se queda sin dibujo; si no le toca pieza, coge una de la vecina.
+- Coste con nueve cupulas a la vista (`djt415_coste`): unas 1.000 imagenes por segundo en los dos loaders, igual que con nueve de bloques o ninguna.
+
 ## 2026-12-25 · DJT-414 — Hielo de jutsu: Ice Spear se queda como abanico de cristal
 
 Aprobado por el usuario sobre boceto: nada de cubos de hielo compacto. Dura 30 segundos (antes, para siempre; en el datapack, tambien).

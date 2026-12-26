@@ -15,7 +15,8 @@ public final class ModBlockEntities {
 
     /** El hielo de los jutsus (DJT-414). */
     public static final RegistryEntry<BlockEntityType<JutsuIceBlockEntity>> JUTSU_ICE = BLOCK_ENTITIES.register(DojutsuMod.id("jutsu_ice"),
-            () -> BlockEntityType.Builder.of(JutsuIceBlockEntity::new, ModBlocks.ICE_SPEAR.get()).build(null));
+            () -> BlockEntityType.Builder.of(JutsuIceBlockEntity::new, ModBlocks.ICE_SPEAR.get(), ModBlocks.ICE_ROCK_DOME.get(),
+                    ModBlocks.ICE_ROCK_DOME_PLATE.get()).build(null));
 
     private ModBlockEntities() {
     }

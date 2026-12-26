@@ -112,9 +112,9 @@ class CellShapeTest {
     @Test
     void laCupulaSeLeeDelJson() throws IOException {
         StructureEffect.Params read = read("ice_rock_dome");
-        assertEquals("minecraft:packed_ice", read.block());
+        assertEquals("dojutsu:ice_rock_dome", read.block());
         assertEquals(0, read.forward());
-        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D, false, Optional.empty(), 0), read.cells().orElseThrow());
+        assertEquals(new CellStructure(DOME, Optional.of("dojutsu:ice_rock_dome_plate"), 12, 0.0D, false, Optional.empty(), 600), read.cells().orElseThrow());
         assertFalse(read.cells().orElseThrow().needsTarget());
     }
 
@@ -136,7 +136,7 @@ class CellShapeTest {
 
     @Test
     void cadaCasillaDelHieloDeJutsuTieneSuTrozo() {
-        Map.of("ice_spear", CellShape.spear()).forEach((ice, shape) -> {
+        Map.of("ice_spear", CellShape.spear(), "ice_rock_dome", CellShape.dome()).forEach((ice, shape) -> {
             int parts = shape.cells().size();
             assertTrue(parts <= com.zamu.dojutsu.world.JutsuIceBlock.MAX_PARTS, ice);
             String models = "/assets/dojutsu/models/block/" + ice + "/";

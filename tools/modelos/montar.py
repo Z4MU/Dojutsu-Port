@@ -75,16 +75,16 @@ def drop(name, group):
 Undo.initEdit({outliner:true,elements:n}); n.forEach(c=>c.remove()); g.remove(); Canvas.updateAll(); Undo.finishEdit('quitar %s',{outliner:true,elements:[]}); return n.length; })()""" % (group, group))
 
 
-def paint(name, faces, texture=None):
+def paint(name, faces, texture=None, folder="item/jutsu_3d"):
     """Pone la textura y la UV de cada cubo, por su nombre. faces: {cubo: {cara: {"uv"}}}; los cubos que no salgan se quedan igual."""
     open_project(name)
     return bb.js("""(()=>{ const F=%s, some=Cube.all.filter(c=>F[c.name]); let t=Texture.all[0];
 if(!t) t=new Texture({name:'%s.png'}).add(false);
-t.fromPath('%scommon/src/main/resources/assets/dojutsu/textures/item/jutsu_3d/%s.png');
-t.namespace='dojutsu'; t.folder='item/jutsu_3d'; t.particle=true; t.uv_width=16; t.uv_height=16;
+t.fromPath('%scommon/src/main/resources/assets/dojutsu/textures/%s/%s.png');
+t.namespace='dojutsu'; t.folder='%s'; t.particle=true; t.uv_width=16; t.uv_height=16;
 Undo.initEdit({elements:some});
 some.forEach(c=>{ for(const s in c.faces){ const f=F[c.name][s]; c.faces[s].extend(f?{uv:f.uv,texture:t.uuid}:{texture:null}); } });
-Canvas.updateAll(); Undo.finishEdit('textura'); return some.length; })()""" % (json.dumps(faces), texture or name, R, texture or name))
+Canvas.updateAll(); Undo.finishEdit('textura'); return some.length; })()""" % (json.dumps(faces), texture or name, R, folder, texture or name, folder))
 
 
 def snapshot(name):

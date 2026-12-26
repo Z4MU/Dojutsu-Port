@@ -1,0 +1,109 @@
+{
+ "datapack": {
+  "jutsu/ice/ice_rock_dome.json": {
+   "id": "ice_rock_dome",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 160
+    },
+    {
+     "nature": "wind",
+     "amount": 160
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "dojutsu:ice_rock_dome",
+    "forward": 0,
+    "cells": {
+     "shape": "dome",
+     "plate": "dojutsu:ice_rock_dome_plate",
+     "riseTicks": 12,
+     "meltTicks": 600
+    }
+   }
+  },
+  "jutsu/ice/frozen_waste.json": {
+   "id": "frozen_waste",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 60
+    },
+    {
+     "nature": "wind",
+     "amount": 60
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "projectile",
+   "absorbable": false,
+   "effectParams": {
+    "stopInWater": true,
+    "followGround": true,
+    "speed": 0.36,
+    "lifetimeTicks": 13,
+    "damage": 24.0,
+    "touch": {
+     "radius": 1.0,
+     "height": 2.0,
+     "keepsPath": true,
+     "oncePerVictim": true
+    },
+    "casterEffects": [
+     {
+      "id": "minecraft:slowness",
+      "seconds": 1,
+      "amplifier": 6
+     }
+    ],
+    "releaseCaster": true,
+    "trailBlock": "dojutsu:frozen_waste",
+    "trailModel": {
+     "scale": 2.4,
+     "frames": 3,
+     "variants": 2,
+     "breakFrames": 3,
+     "nearSize": 0.5,
+     "fullAt": 3.5,
+     "meltTicks": 600
+    },
+    "displayItem": "minecraft:snowball"
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "sigue",
+   "vista": "camara:-9.5,207,-2,-43,30",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "@25 execute if block 4 200 0 dojutsu:ice_rock_dome",
+    "@25 execute if block -1 201 4 dojutsu:ice_rock_dome_plate",
+    "@25 execute if block 0 200 11 dojutsu:frozen_waste"
+   ]
+  },
+  {
+   "nombre": "ya_no",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    660
+   ],
+   "comandos": [
+    "@655 execute unless block 4 200 0 dojutsu:ice_rock_dome",
+    "@655 execute unless block -1 201 4 dojutsu:ice_rock_dome_plate",
+    "@655 execute unless block 0 200 11 dojutsu:frozen_waste"
+   ]
+  }
+ ]
+}
