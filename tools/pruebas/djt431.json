@@ -25,6 +25,8 @@
     "dojutsunatures aff wind 500",
     "dojutsunatures aff water 500",
     "dojutsunatures kg grant ice",
+    "gamerule doMobLoot false",
+    "gamerule doDaylightCycle false",
     "dojutsunatures grant earth",
     "dojutsunatures grant water",
     "dojutsunatures aff earth 500",
@@ -71,6 +73,7 @@
     38
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -79,6 +82,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast wood_dome",
     "@38 execute if block 4 200 0 dojutsu:wood_dome",
@@ -97,6 +101,7 @@
     40
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -105,6 +110,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast wood_dome"
    ]
@@ -118,6 +124,7 @@
     40
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -126,6 +133,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast wood_dome"
    ]
@@ -139,6 +147,7 @@
     40
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -147,6 +156,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "fill 4 200 -2 4 201 2 stone_bricks",
     "setblock 0 200 4 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
@@ -168,6 +178,7 @@
     60
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -176,6 +187,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast wood_dome",
     "@44 setblock 0 200 -4 air destroy",
@@ -193,6 +205,7 @@
     120
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -201,6 +214,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast wood_dome",
     "@30 setblock 5 200 0 lava",
@@ -217,6 +231,7 @@
     40
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -225,10 +240,10 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "time set midnight",
-    "@9 dojutsujutsu cast wood_dome",
-    "@45 time set day"
+    "@9 dojutsujutsu cast wood_dome"
    ]
   },
   {
@@ -241,6 +256,7 @@
     30
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -249,6 +265,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "tp @s 0.5 205 0.5",
     "@3 dojutsujutsu cast wood_dome"
@@ -267,6 +284,7 @@
     650
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -275,6 +293,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast wood_dome",
     "@600 execute if block 4 200 0 dojutsu:wood_dome",
@@ -323,6 +342,7 @@
     39
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -331,6 +351,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
     "@9 dojutsujutsu cast great_spear_tree",
@@ -352,6 +373,7 @@
     36
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -360,6 +382,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
     "@9 dojutsujutsu cast great_spear_tree"
@@ -374,6 +397,7 @@
     110
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -382,6 +406,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
     "@9 dojutsujutsu cast great_spear_tree",
@@ -398,6 +423,7 @@
     40
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -406,6 +432,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
     "setblock 1 200 6 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
@@ -426,6 +453,7 @@
     20
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -434,6 +462,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon cow 4.5 200 4.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b}",
     "@8 ESTADO antes",
@@ -453,6 +482,7 @@
     640
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -461,6 +491,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
     "@9 dojutsujutsu cast great_spear_tree",
@@ -491,6 +522,7 @@
     100
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -499,7 +531,9 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
+    "tp @s 0.5 200 0.5 0 0",
     "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
     "@12 SITIO al atar",
@@ -528,6 +562,7 @@
     100
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -536,7 +571,9 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
+    "tp @s 0.5 200 0.5 0 0",
     "summon cow 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
     "@12 SITIO al atar",
@@ -565,6 +602,7 @@
     100
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -573,7 +611,9 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
+    "tp @s 0.5 200 0.5 0 13",
     "summon chicken 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
     "@12 SITIO al atar",
@@ -602,6 +642,7 @@
     100
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -610,7 +651,9 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
+    "tp @s 0.5 200 0.5 0 0",
     "summon iron_golem 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
     "@12 SITIO al atar",
@@ -639,6 +682,7 @@
     100
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -647,7 +691,9 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
+    "tp @s 0.5 200 0.5 0 11",
     "summon spider 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
     "@12 SITIO al atar",
@@ -676,6 +722,7 @@
     100
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -684,7 +731,9 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
+    "tp @s 0.5 200 0.5 0 0",
     "summon villager 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
     "@12 SITIO al atar",
@@ -704,6 +753,7 @@
     60
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -712,6 +762,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b,ArmorItems:[{id:\"minecraft:netherite_boots\",count:1},{id:\"minecraft:netherite_leggings\",count:1},{id:\"minecraft:netherite_chestplate\",count:1},{id:\"minecraft:netherite_helmet\",count:1}]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial"
@@ -726,6 +777,7 @@
     60
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -734,6 +786,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b,ArmorItems:[{id:\"minecraft:netherite_boots\",count:1},{id:\"minecraft:netherite_leggings\",count:1},{id:\"minecraft:netherite_chestplate\",count:1},{id:\"minecraft:netherite_helmet\",count:1}]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial"
@@ -750,6 +803,7 @@
     32
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -758,6 +812,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 5.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial"
@@ -772,6 +827,7 @@
     40
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -780,11 +836,11 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "time set midnight",
     "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
-    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
-    "@45 time set day"
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial"
    ]
   },
   {
@@ -805,6 +861,7 @@
     224
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -813,6 +870,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon cow 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
@@ -833,6 +891,7 @@
     60
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -841,6 +900,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial",
@@ -859,6 +919,7 @@
     60
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -867,6 +928,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "gamerule doImmediateRespawn true",
     "gamerule keepInventory true",
@@ -886,6 +948,7 @@
     20
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -894,6 +957,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "@9 dojutsujutsu cast tree_bind_flourishing_burial"
    ]
@@ -934,6 +998,7 @@
     35
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -942,6 +1007,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
     "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
@@ -973,6 +1039,7 @@
     33
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -981,6 +1048,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
     "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
@@ -1003,6 +1071,7 @@
     33
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -1011,10 +1080,10 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
     "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
-    "summon husk 0.5 200 -1.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"detras\"],Rotation:[180f,0f],NoAI:1b}",
     "@9 dojutsujutsu cast great_forest"
    ]
   },
@@ -1030,9 +1099,11 @@
     21,
     25,
     29,
-    33
+    33,
+    37
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -1041,6 +1112,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "fill -2 200 2 2 203 2 stone_bricks",
     "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
@@ -1062,6 +1134,7 @@
     20
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -1070,6 +1143,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "fill -2 200 2 2 203 2 stone_bricks",
     "@9 dojutsujutsu cast great_forest"
@@ -1082,9 +1156,11 @@
    "pitch": 0,
    "fotos": [
     14,
-    18
+    18,
+    36
    ],
    "comandos": [
+    "execute as @e[type=!player] at @s run tp @s ~ ~-400 ~",
     "kill @e[type=!player]",
     "fill -12 196 -10 12 212 24 air",
     "fill -12 199 -10 12 199 24 grass_block",
@@ -1093,6 +1169,7 @@
     "fillbiome -12 196 -10 12 212 24 plains",
     "weather clear",
     "difficulty normal",
+    "time set day",
     "gamemode survival",
     "summon husk 0.2 200 2.2 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"g\"],Rotation:[180f,0f],NoAI:1b}",
     "summon husk 0.8 200 3.4 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"g\"],Rotation:[180f,0f],NoAI:1b}",

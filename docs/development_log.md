@@ -6939,6 +6939,18 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-26 · DJT-431 a 435 — Madera de combate, probada en los dos loaders
+
+- **Escenas:** `tools/pruebas/djt431.py`, en NeoForge y Fabric: una persona, dos jugadores y cierre del mundo a medias. Sin fallos del juego.
+- **Cúpula y lanza:** respetan muros, cofres y a quien esté en medio, no sueltan nada, no arden y se van a los 30 segundos, también si se
+  cierra y se vuelve a abrir el mundo. La cúpula no sale en el aire. La lanza no se lanza sin mirar a nadie. Dentro asfixia (1 de vida cada
+  medio segundo a un zombi), como en el datapack, y abriendo hueco se sale.
+- **Tree Bind:** no quita vida; se suelta a los 10 segundos, si muere cualquiera de los dos, si quien lanza se desconecta y al reabrir el mundo.
+  Con armadura puesta asoman los brazos de los zombis, que los llevan estirados; en un jugador no.
+- **Great Forest:** 12 de daño una vez a cada uno que toca, nada a los lados ni detrás, y se corta en la pared.
+- **Trampas de las pruebas:** con `camara:` el servidor no recibe hacia dónde mira el jugador (hay que ponerlo con `tp`), y el testigo juega con
+  F1, que esconde también lo que sale de su mano.
+
 ## 2026-12-26 · DJT-435 — Madera: los cinco retoques del investigador
 
 - **Origen de Tree Bind, corregido:** no es un dibujo a partir del nombre. Es 木遁・樹縛栄葬, *Mokuton: Jubaku Eisō*, de Yamato contra Fudō, en

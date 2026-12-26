@@ -25,6 +25,8 @@
     "dojutsunatures aff wind 500",
     "dojutsunatures aff water 500",
     "dojutsunatures kg grant ice",
+    "gamerule doMobLoot false",
+    "gamerule doDaylightCycle false",
     "dojutsunatures grant earth",
     "dojutsunatures grant water",
     "dojutsunatures aff earth 500",

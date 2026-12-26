@@ -18,6 +18,7 @@
     "gamerule keepInventory true",
     "gamerule doDaylightCycle false",
     "gamerule doImmediateRespawn true",
+    "gamerule doMobLoot false",
     "time set day",
     "weather clear",
     "difficulty normal",

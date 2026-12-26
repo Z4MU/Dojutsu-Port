@@ -195,7 +195,7 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 ### Tanda 3. Madera de combate (4)
 
-**Estado (2026-12-26):** aprobada por el usuario y escrita, con sus modelos (DJT-431 a 434). **Falta probarla en el juego.** La tabla describe cómo estaban antes.
+**Estado (2026-12-26):** aprobada por el usuario, escrita y probada en NeoForge y Fabric, con uno y dos jugadores (DJT-431 a 435). La tabla describe cómo estaban antes.
 
 | Jutsu | En el datapack | Hoy en el mod | Hoy se ve | Diferencia | Arte | Se reutiliza |
 |---|---|---|---|---|---|---|
