@@ -7,6 +7,7 @@
 
     mystical_palm         la luz de la mano: capas que envuelven la palma y la muneca; +Z sale de la palma. 4 fotogramas en bucle
     healing               la luz pegada al cuerpo, con los pies en Y -8. 4 en bucle
+    healing_beast         la misma, para un cuerpo mas largo que alto: sin el tramo de la cabeza. 4 en bucle
     rebirth_glow          lo mismo, fino y rosado. 4 en bucle
     healing_flame         la llama azul baja de quien cura a un grupo. 4 en bucle
     regenerative_healing  el vapor: cubos que suben, crecen y se deshacen. 10 en bucle
@@ -25,6 +26,7 @@ import hornear
 
 MODELS = {                                                   # pestana, fotograma que se ve en ella, tamano y densidad de la textura
     "mystical_palm": ("palma_mistica", 0, 128, 1.5), "healing": ("luz_curacion", 0, 256, 1),
+    "healing_beast": ("luz_curacion_animal", 0, 256, 1),
     "rebirth_glow": ("luz_renacimiento", 0, 256, 1), "healing_flame": ("llama_curacion", 0, 256, 1),
     "regenerative_healing": ("vapor_curacion", 0, 256, 1), "creation_rebirth": ("marcas_renacimiento", 5, 128, 2),
     "wide_healing": ("circulo_curacion", 3, 512, 256 / 48), "substitution": ("tronco_sustitucion", 7, 256, 1.5)}
@@ -85,6 +87,12 @@ def aura(frame):
     for name, w, d, a, b in (("piernas", 5.2, 3.6, -8, 5), ("torso", 9.0, 3.8, 3, 17), ("cabeza", 5.2, 5.2, 15, 27)):
         out.append(box(name, (8 - w, a, 8 - d), (8 + w, b, 8 + d), None, SIDES, kind="aura", turn=frame / 4))
     return out
+
+
+def beast(frame):
+    """A lo largo del lomo. FlameFit ya la estira a lo ancho y a lo largo."""
+    return [box(name, (8 - w, -8, 8 - w), (8 + w, top, 8 + w), None, SIDES, kind="aura", turn=(frame / 4 + shift) % 1)
+            for name, w, top, shift in (("lomo", 6.0, 17, 0), ("fuera", 7.4, 10, .5))]
 
 
 def light(p, n, b, stops, strength, edge=False):
@@ -273,6 +281,7 @@ def log_colour(p, n, b):
 
 COLD, WARM = ("4cdcc2", "81e6cc", "dffff6"), ("ff8f86", "ffb59a", "fff0e4")
 BUILD = {"mystical_palm": (palm, 4, palm_colour), "healing": (aura, 4, lambda p, n, b: light(p, n, b, COLD, 205)),
+         "healing_beast": (beast, 4, lambda p, n, b: light(p, n, b, COLD, 190)),
          "rebirth_glow": (aura, 4, lambda p, n, b: light(p, n, b, WARM, 210, True)), "healing_flame": (flame, 4, flame_colour),
          "regenerative_healing": (steam, 10, steam_colour), "creation_rebirth": (face, 10, face_colour),
          "wide_healing": (circle, 4, circle_colour), "substitution": (log, 8, log_colour)}

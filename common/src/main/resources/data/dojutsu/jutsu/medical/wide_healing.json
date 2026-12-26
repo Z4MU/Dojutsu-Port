@@ -4,4 +4,4 @@
     "layers": [
       { "on": "ground", "of": "wide_healing", "scale": 3.4, "ticks": 40, "offsetY": 0.04, "introFrames": 3, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 3 } },
       { "on": "caster", "of": "healing_flame", "ticks": 40, "wither": 10, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 3 } },
-      { "on": "healed", "of": "healing", "ticks": 40, "wither": 10, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 4 } } ] } }
+      { "on": "healed", "of": "healing", "ofBeast": "healing_beast", "ticks": 40, "wither": 10, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 4 } } ] } }

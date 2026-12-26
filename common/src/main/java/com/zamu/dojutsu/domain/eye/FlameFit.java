@@ -28,7 +28,7 @@ public record FlameFit(float side, float up, float front) {
     public static FlameFit of(float width, float height) {
         float wide = width / PLAYER_WIDTH;
         float tall = height / PLAYER_HEIGHT;
-        if (height >= width * UPRIGHT) {
+        if (isUpright(width, height)) {
             return new FlameFit(clamp(wide), clamp(tall), clamp(wide));
         }
         if (width >= HUGE_WIDTH) {
@@ -36,6 +36,11 @@ public record FlameFit(float side, float up, float front) {
         }
         wide = Math.max(wide, SMALLEST_LONG);
         return new FlameFit(clamp(wide * 0.8F), clamp(tall * 1.15F), clamp(wide * 1.3F));
+    }
+
+    /** Si va de pie, como un jugador. */
+    public static boolean isUpright(float width, float height) {
+        return height >= width * UPRIGHT;
     }
 
     private static float clamp(float scale) {

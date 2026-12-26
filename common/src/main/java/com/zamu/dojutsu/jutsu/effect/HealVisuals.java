@@ -2,6 +2,7 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.entity.CasterPose;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
@@ -107,7 +108,7 @@ final class HealVisuals {
     }
 
     private static void stick(ServerLevel level, LivingEntity caster, LivingEntity host, Layer layer) {
-        JutsuVisual visual = JutsuVisual.create(level, model(layer), layer.scale(), ProjectileAnimationSpec.parse(layer.raw()), layer.ticks(), false, 0, 0,
+        JutsuVisual visual = JutsuVisual.create(level, model(modelFor(layer, host)), layer.scale(), ProjectileAnimationSpec.parse(layer.raw()), layer.ticks(), false, 0, 0,
                 host.position(), host.getYRot(), host);
         visual.follow(host);
         visual.sprout(GsonHelper.getAsInt(layer.raw(), "sprout", 5));
@@ -122,7 +123,16 @@ final class HealVisuals {
         return jutsu.id() + "_" + layer.on().name().toLowerCase(Locale.ROOT);
     }
 
+    /** {@code "ofBeast"}: el modelo para un cuerpo que no va de pie, como el de una vaca. */
+    private static String modelFor(Layer layer, LivingEntity host) {
+        return FlameFit.isUpright(host.getBbWidth(), host.getBbHeight()) ? layer.of() : GsonHelper.getAsString(layer.raw(), "ofBeast", layer.of());
+    }
+
     private static ItemStack model(Layer layer) {
-        return ProjectileEffect.worldModelStack(layer.of(), "minecraft:air");
+        return model(layer.of());
+    }
+
+    private static ItemStack model(String id) {
+        return ProjectileEffect.worldModelStack(id, "minecraft:air");
     }
 }

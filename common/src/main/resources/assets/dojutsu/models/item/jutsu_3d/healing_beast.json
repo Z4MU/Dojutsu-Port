@@ -1,0 +1,53 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/healing_beast",
+		"particle": "dojutsu:item/jutsu_3d/healing_beast"
+	},
+	"elements": [
+		{
+			"name": "lomo",
+			"from": [2, -8, 2],
+			"to": [14, 17, 14],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 0.75, 1.5625], "texture": "#0"},
+				"east": {"uv": [1.5, 0, 2.25, 1.5625], "texture": "#0"},
+				"south": {"uv": [0.75, 0, 1.5, 1.5625], "texture": "#0"},
+				"west": {"uv": [2.25, 0, 3, 1.5625], "texture": "#0"}
+			}
+		},
+		{
+			"name": "fuera",
+			"from": [0.6, -8, 0.6],
+			"to": [15.4, 10, 15.4],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [12, 0, 12.9375, 1.125], "texture": "#0"},
+				"east": {"uv": [13.875, 0, 14.8125, 1.125], "texture": "#0"},
+				"south": {"uv": [12.9375, 0, 13.875, 1.125], "texture": "#0"},
+				"west": {"uv": [14.8125, 0, 15.75, 1.125], "texture": "#0"}
+			}
+		}
+	],
+	"display": {},
+	"groups": [
+		{
+			"name": "lomo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "fuera",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1]
+		}
+	]
+}

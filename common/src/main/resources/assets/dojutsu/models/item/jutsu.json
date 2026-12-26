@@ -193,6 +193,7 @@
     { "predicate": { "custom_model_data": 3922 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm" },
     { "predicate": { "custom_model_data": 3950 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow" },
     { "predicate": { "custom_model_data": 3951 }, "model": "dojutsu:item/jutsu_3d/healing_flame" },
+    { "predicate": { "custom_model_data": 3952 }, "model": "dojutsu:item/jutsu_3d/healing_beast" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -421,6 +422,9 @@
     { "predicate": { "custom_model_data": 19503 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow_3" },
     { "predicate": { "custom_model_data": 19511 }, "model": "dojutsu:item/jutsu_3d/healing_flame_1" },
     { "predicate": { "custom_model_data": 19512 }, "model": "dojutsu:item/jutsu_3d/healing_flame_2" },
-    { "predicate": { "custom_model_data": 19513 }, "model": "dojutsu:item/jutsu_3d/healing_flame_3" }
+    { "predicate": { "custom_model_data": 19513 }, "model": "dojutsu:item/jutsu_3d/healing_flame_3" },
+    { "predicate": { "custom_model_data": 19521 }, "model": "dojutsu:item/jutsu_3d/healing_beast_1" },
+    { "predicate": { "custom_model_data": 19522 }, "model": "dojutsu:item/jutsu_3d/healing_beast_2" },
+    { "predicate": { "custom_model_data": 19523 }, "model": "dojutsu:item/jutsu_3d/healing_beast_3" }
   ]
 }

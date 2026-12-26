@@ -6939,6 +6939,11 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-428 — La luz de las curas en los animales
+
+Visto en el juego: la luz del cuerpo, hecha a la forma de un jugador, dejaba una columna sobre el lomo de una vaca. Los cuerpos mas largos que altos llevan ahora
+la suya (`healing_beast`, `"ofBeast"`).
+
 ## 2026-12-25 · DJT-427 — El tronco de la Sustitucion
 
 Un tronco propio, inclinado, que salta, cae en 12 ticks y se queda tumbado hasta los 2 segundos; se va en otra nube, como en el datapack.
