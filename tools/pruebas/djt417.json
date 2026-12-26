@@ -2,7 +2,6 @@
  "libres": [
   "universal/healing",
   "universal/substitution",
-  "medical/mystical_palm",
   "medical/regenerative_healing",
   "medical/wide_healing",
   "medical/creation_rebirth"
@@ -28,6 +27,7 @@
     "dojutsunatures aff water 500",
     "dojutsunatures kg grant ice",
     "dojutsuprogression xp medical 200000",
+    "dojutsunatures grant yin",
     "dojutsunatures aff yin 500"
    ]
   },
@@ -48,7 +48,7 @@
   },
   {
    "nombre": "healing",
-   "vista": "camara:-5,203,-1,-50,20",
+   "vista": "camara:-2.6,201.6,1.6,-90,8",
    "fotos": [
     8,
     10,
@@ -70,66 +70,12 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
     "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast healing",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "healing_primera",
-   "vista": "primera",
-   "fotos": [
-    8,
-    10,
-    12,
-    16,
-    20,
-    28,
-    40,
-    60,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast healing",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "healing_solo",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    12,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast healing",
     "@95 ESTADO despues"
@@ -137,16 +83,17 @@
   },
   {
    "nombre": "mystical_palm",
-   "vista": "camara:-5,203,-1,-50,20",
+   "vista": "camara:-2.6,201.6,1.6,-90,8",
    "fotos": [
     8,
     10,
     12,
-    16,
     20,
     28,
     40,
     60,
+    66,
+    75,
     100
    ],
    "comandos": [
@@ -159,69 +106,18 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
     "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast mystical_palm",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "mystical_palm_primera",
-   "vista": "primera",
-   "fotos": [
-    8,
-    10,
-    12,
-    16,
-    20,
-    28,
-    40,
-    60,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast mystical_palm",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "mystical_palm_solo",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    12,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast mystical_palm",
-    "@95 ESTADO despues"
+    "@95 ESTADO despues",
+    "@40 ESTADO a los 40",
+    "@61 tp @s 0.5 200 0.5 180 0",
+    "@75 ESTADO cortada"
    ]
   },
   {
@@ -248,13 +144,197 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
     "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast regenerative_healing",
     "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "wide_healing",
+   "vista": "camara:-6,207,-4,-45,40",
+   "fotos": [
+    8,
+    10,
+    12,
+    16,
+    20,
+    28,
+    40,
+    60,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon zombie -2.5 200 3.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"zombi\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast wide_healing",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "creation_rebirth",
+   "vista": "camara:0.5,201.7,2.6,180,2",
+   "fotos": [
+    8,
+    10,
+    12,
+    16,
+    22,
+    30,
+    40,
+    50,
+    60,
+    70,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast creation_rebirth",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "sustitucion",
+   "vista": "camara:-5,203,-1,-50,20",
+   "fotos": [
+    8,
+    10,
+    11,
+    12,
+    14,
+    16,
+    18,
+    20,
+    24,
+    40,
+    48,
+    51,
+    60,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast substitution",
+    "@95 ESTADO despues",
+    "@30 execute if entity @e[type=item,distance=..30] run say HAY OBJETOS"
+   ]
+  },
+  {
+   "nombre": "healing_primera",
+   "vista": "primera",
+   "fotos": [
+    8,
+    10,
+    12,
+    16,
+    20,
+    28,
+    40,
+    60,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast healing",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "mystical_palm_primera",
+   "vista": "primera",
+   "fotos": [
+    8,
+    10,
+    12,
+    20,
+    28,
+    40,
+    60,
+    66,
+    75,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast mystical_palm",
+    "@95 ESTADO despues",
+    "@40 ESTADO a los 40",
+    "@61 tp @s 0.5 200 0.5 180 0",
+    "@75 ESTADO cortada"
    ]
   },
   {
@@ -281,68 +361,14 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
     "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast regenerative_healing",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "regenerative_healing_solo",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    12,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast regenerative_healing",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "wide_healing",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    8,
-    10,
-    12,
-    16,
-    20,
-    28,
-    40,
-    60,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast wide_healing",
     "@95 ESTADO despues"
    ]
   },
@@ -370,68 +396,15 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
     "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
     "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "summon zombie -2.5 200 3.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"zombi\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast wide_healing",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "wide_healing_solo",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    12,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast wide_healing",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "creation_rebirth",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    8,
-    10,
-    12,
-    16,
-    20,
-    28,
-    40,
-    60,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast creation_rebirth",
     "@95 ESTADO despues"
    ]
   },
@@ -443,9 +416,48 @@
     10,
     12,
     16,
-    20,
-    28,
+    22,
+    30,
     40,
+    50,
+    60,
+    70,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast creation_rebirth",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "sustitucion_primera",
+   "vista": "primera",
+   "fotos": [
+    8,
+    10,
+    11,
+    12,
+    14,
+    16,
+    18,
+    20,
+    24,
+    40,
+    48,
+    51,
     60,
     100
    ],
@@ -459,17 +471,17 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 3.5 200 5.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"medio\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "summon cow 0.5 200 10.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"lejos\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
-    "@9 dojutsujutsu cast creation_rebirth",
-    "@95 ESTADO despues"
+    "@9 dojutsujutsu cast substitution",
+    "@95 ESTADO despues",
+    "@30 execute if entity @e[type=item,distance=..30] run say HAY OBJETOS"
    ]
   },
   {
-   "nombre": "creation_rebirth_solo",
+   "nombre": "healing_solo",
    "vista": "camara:-5,203,-1,-50,20",
    "fotos": [
     12,
@@ -485,7 +497,87 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast healing",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "mystical_palm_solo",
+   "vista": "camara:-5,203,-1,-50,20",
+   "fotos": [
+    12,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast mystical_palm",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "wide_healing_solo_zombi",
+   "vista": "camara:-5,203,-1,-50,20",
+   "fotos": [
+    12,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "summon zombie -2.5 200 3.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"zombi\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
+    "tp @s 0.5 200 0.5 0 20",
+    "@5 ESTADO antes",
+    "@9 dojutsujutsu cast wide_healing",
+    "@95 ESTADO despues"
+   ]
+  },
+  {
+   "nombre": "rebirth_sin_chakra_maximo",
+   "vista": "camara:-5,203,-1,-50,20",
+   "fotos": [
+    12,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamerule naturalRegeneration false",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "dojutsuchakra setmax 9999",
+    "dojutsuchakra full",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast creation_rebirth",
     "@95 ESTADO despues"
@@ -508,80 +600,16 @@
     "attribute @s minecraft:generic.max_health base set 60",
     "effect give @s instant_health 1 5 true",
     "damage @s 50 minecraft:generic",
+    "dojutsuchakra setmax 20000",
     "dojutsuchakra full",
     "effect give @s wither 30 0",
     "effect give @s slowness 30 0",
+    "tp @s 0.5 200 0.5 0 20",
     "@5 ESTADO antes",
     "@9 dojutsujutsu cast creation_rebirth",
     "@95 ESTADO despues",
     "@11 execute if entity @s[nbt={active_effects:[{id:\"minecraft:wither\"}]}] run say queda wither",
     "@11 execute if entity @s[nbt={active_effects:[{id:\"minecraft:slowness\"}]}] run say queda slowness"
-   ]
-  },
-  {
-   "nombre": "sustitucion_fuera",
-   "vista": "camara:-5,203,-1,-50,20",
-   "fotos": [
-    8,
-    10,
-    11,
-    12,
-    14,
-    18,
-    24,
-    40,
-    50,
-    60,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast substitution",
-    "@95 ESTADO despues"
-   ]
-  },
-  {
-   "nombre": "sustitucion_primera",
-   "vista": "primera",
-   "fotos": [
-    8,
-    10,
-    11,
-    12,
-    14,
-    18,
-    24,
-    40,
-    50,
-    60,
-    100
-   ],
-   "comandos": [
-    "kill @e[type=!player]",
-    "fill -12 196 -10 12 212 24 air",
-    "fill -12 199 -10 12 199 24 grass_block",
-    "tp @s 0.5 200 0.5 0 0",
-    "effect clear @s",
-    "gamerule naturalRegeneration false",
-    "attribute @s minecraft:generic.max_health base set 60",
-    "effect give @s instant_health 1 5 true",
-    "damage @s 50 minecraft:generic",
-    "dojutsuchakra full",
-    "summon cow 0.5 200 2.5 {Silent:1b,PersistenceRequired:1b,NoAI:1b,Tags:[\"cerca\"],attributes:[{id:\"minecraft:generic.max_health\",base:100}],Health:10f}",
-    "@5 ESTADO antes",
-    "@9 dojutsujutsu cast substitution",
-    "@95 ESTADO despues"
    ]
   },
   {
