@@ -16,7 +16,9 @@ public enum SusanooGuardian {
     /** El de Madara, tambien del usuario (DJT-535): dos brazos, con las magatamas entre las manos. */
     MADARA(5.0F, 3.0F, 2.2F, 0.0F, 0.0F, false),
     /** Su armadura, tambien del usuario (DJT-536): las manos juntas ante el pecho, y arcos y chispas que suben por encima de el. */
-    MADARA_ARMOUR(6.0F, 3.4F, 2.4F, 2.6F, 7.9F, false);
+    MADARA_ARMOUR(6.0F, 3.4F, 2.4F, 2.6F, 7.9F, false),
+    /** El de Shisui, tambien del usuario (DJT-538): dos brazos y la lanza en la mano derecha, que sube por encima de el. */
+    SHISUI(5.0F, 4.1F, 3.1F, 3.0F, 6.1F, false);
 
     private static final int FIRST_STAGE = 3;
     private static final int ARMOUR_STAGE = 4;
@@ -55,7 +57,8 @@ public enum SusanooGuardian {
         return switch (eyeId) {
             case "mangekyo_itachi" -> stage < ARMOUR_STAGE ? ITACHI : ITACHI_ARMOUR;
             case "mangekyo_madara" -> stage < ARMOUR_STAGE ? MADARA : MADARA_ARMOUR;
-            case "mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin" -> NONE;
+            case "mangekyo_shisui" -> SHISUI;
+            case "mangekyo_indra", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin" -> NONE;
             default -> stage < ARMOUR_STAGE ? SASUKE : SASUKE_ARMOUR;
         };
     }
@@ -111,9 +114,9 @@ public enum SusanooGuardian {
         return Math.max(top, swordTop);
     }
 
-    /** Hasta donde sube el borde al formarse y consumirse: con las chispas tan altas, no puede quedarse en el cuerpo. */
+    /** Hasta donde sube el borde al formarse y consumirse: con las chispas o la lanza tan altas, no puede quedarse en el cuerpo. */
     public float revealTop() {
-        return this == MADARA_ARMOUR ? swordTop : top;
+        return this == MADARA_ARMOUR || this == SHISUI ? swordTop : top;
     }
 
     /** Que parte del brazo se recoge con la pared a esa distancia. */

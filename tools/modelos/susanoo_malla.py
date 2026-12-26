@@ -12,29 +12,33 @@ RECURSOS = os.path.join(AQUI, "../../common/src/main/resources/assets/dojutsu")
 # archivo, nombre en el mod y alto en bloques, de los pies a la punta del pelo: ni las llamas ni las armas cuentan
 MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0), ("susanoo_morado", "sasuke", 5.0),
            ("susanoo_morado_blindado_arco", "sasuke_armour", 6.0)]  # el del escudo es el mismo, con el otro modo a la vista: sobra convertirlo
-MODELOS += [("susanoo_madara", "madara", 5.0), ("susanoo_madara_manto_v2", "madara_armour", 6.0)]
+MODELOS += [("susanoo_madara", "madara", 5.0), ("susanoo_madara_manto_v2", "madara_armour", 6.0), ("susanoo_shisui_ligero", "shisui", 5.0)]
 # Todas las texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
 HOJA = (3072, 6592)
 SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024),
           "sasuke": (0, 1280), "sasuke_flames": (2048, 1536), "sasuke_armour": (0, 2048), "sasuke_armour_flames": (2048, 2048),
-          "madara": (0, 3840), "madara_flames": (2048, 2560), "madara_armour": (0, 4864), "madara_armour_flames": (2048, 3072)}  # las del cuerpo solo ocupan la parte de arriba
+          "madara": (0, 3840), "madara_flames": (2048, 2560), "madara_armour": (0, 4864), "madara_armour_flames": (2048, 3072),
+          "shisui": (2048, 3280), "shisui_flames": (2560, 3072)}  # las del cuerpo solo ocupan la parte de arriba
+# Su textura no cabe a lo ancho en lo que queda libre: se reparte de nuevo, cara a cara, en una columna de estos puntos. Asi la hoja no crece.
+COLUMNA = {"shisui": 1024}
 # El nivel 3 viene naranja; el usuario quiere todos los de Itachi del rojo anaranjado del 4 (DJT-531). Solo se gira el tono, en grados, de
 # lo que no son los ojos: el brillo y la saturacion, que hacen el sombreado, se quedan. Su .bbmodel no se toca.
 TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
 ARMAS = {"espada_totsuka": "arma_sup_der", "escudo_yata": "arma_sup_izq", "llama_arma": "arma_sup_izq",
          "llama_negra": "arma_sup_der", "espada_negra": "arma_inf_der", "escudo_arco": "arma_sup_izq",
-         "modo_arco": "arma_sup_izq_arco", "modo_escudo": "arma_sup_izq_escudo"}  # los dos modos, vengan ocultos o no: el mod ensena uno
+         "taladro": "arma_sup_der", "modo_arco": "arma_sup_izq_arco", "modo_escudo": "arma_sup_izq_escudo"}  # los dos modos, vengan ocultos o no: el mod ensena uno
 NEGRAS = ("arma_sup_der", "arma_inf_der")  # las de sasuke_armour: casi opacas y con el borde entero, o de noche no se verian
 HUESO, BORDE, NEGRO = 165, 215, 245          # transparencia: es chakra, y dentro tiene que verse a quien lo lleva
 # Por debajo es mas transparente, para ver a quien lo lleva (DJT-532): cuanto queda ahi del cuerpo, de sus costados
 # y de los brazos, que de lado se suman; hasta que altura, y desde cual ya esta entero.
 CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3), "sasuke": (0.36, 0.17, 0.5, 2.0, 3.0),
          "sasuke_armour": (0.38, 0.38, 0.5, 1.9, 3.3), "madara": (0.36, 0.17, 0.4, 2.0, 3.0),
-         "madara_armour": (0.38, 0.38, 0.5, 1.9, 3.3)}
-MANOS = {"sasuke": 0.85, "sasuke_armour": 0.85, "madara": 0.85, "madara_armour": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
+         "madara_armour": (0.38, 0.38, 0.5, 1.9, 3.3), "shisui": (0.36, 0.17, 0.4, 2.0, 3.0)}
+MANOS = {"sasuke": 0.85, "sasuke_armour": 0.85, "madara": 0.85, "madara_armour": 0.85, "shisui": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
 CUBOS_DE_LLAMA = 0.5         # los que rodean la cintura
 # Con el cuerpo en el suelo, la punta de la espada negra se clavaba 0,6 bloques: el antebrazo sube estos grados, por el codo. Es solo postura.
-SUBIDO = {("sasuke_armour", "antebrazo_inf_der"): 20, ("sasuke_armour", "arma_inf_der"): 20}
+SUBIDO = {("sasuke_armour", "antebrazo_inf_der"): 20, ("sasuke_armour", "arma_inf_der"): 20,
+          ("shisui", "antebrazo_sup_der"): 14, ("shisui", "arma_sup_der"): 14}  # la lanza llegaba justo al suelo, y se clavaba al andar
 # Los huesos de Madara, mas cerca del azul de su cuerpo para que no parezcan puestos encima (DJT-535): cuanto, y cuanto el esternon.
 # Lo pidio el usuario; se hace aqui, y su .bbmodel no se toca.
 AZUL, HUNDIDO, ESTERNON = (50, 70, 222), 0.45, 0.62
@@ -49,6 +53,11 @@ FUERA = set("""
 bfeaa155 c215a82a c6c80e2b c6f87718 ceaf4915 d86f40f6 e39639be e4ddf9b9 f237e45a f3b7a50d f5f554ed fa529ba3 fc891b4a fe3c9c8f
 """.split())
 RAYOS = 24
+
+
+# Lo que apenas se nota tapa igual lo que tenga detras: nadando, desde los pies, el fondo del relleno del torso dejaba un hueco (DJT-537).
+# Se saltan esos fondos si no llegan a esta opacidad, y todo lo que no se nota nada.
+FONDO, INVISIBLE = 0.5, 0.02
 
 
 def giro(r):
@@ -74,6 +83,23 @@ def caras(e, ancho):
         u0, v0, u1, v1 = [v / ancho for v in f["uv"]]
         q = list(zip(p, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]))
         yield f["texture"], [q[0], q[3], q[2], q[1]]
+
+
+def en_columna(d, puntos):
+    """Reparte las caras de la primera textura en una columna, de la mas alta a la mas baja."""
+    t = d["textures"][0]
+    im = np.array(Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[1]))).convert("RGBA"))
+    trozos = [(f, [int(round(v)) for v in f["uv"]]) for e in d["elements"] for f in e["faces"].values() if f.get("texture") == 0]
+    nueva, x, y, fila = np.zeros((8192, puntos, 4), np.uint8), 0, 0, 0
+    for f, (a, b, c, e) in sorted(trozos, key=lambda v: (v[1][1] - v[1][3], v[1][0] - v[1][2])):
+        if x + c - a > puntos:
+            x, y, fila = 0, y + fila + 1, 0
+        nueva[y:y + e - b, x:x + c - a] = im[b:e, a:c]
+        f["uv"] = [x, y, x + c - a, y + e - b]
+        x, fila = x + c - a + 1, max(fila, e - b)
+    salida = io.BytesIO()
+    Image.fromarray(nueva[:y + fila]).save(salida, "PNG")
+    t["source"] = "data:image/png;base64," + base64.b64encode(salida.getvalue()).decode()
 
 
 def girar_tono(im, dejar, tonos):
@@ -151,6 +177,8 @@ def opacidad(nombre, parte, q, manos, planos):
 def convertir(archivo, nombre, alto):
     d = json.load(open(os.path.join(AQUI, archivo + ".bbmodel"), encoding="utf-8"))
     ancho = d["resolution"]["width"]
+    if nombre in COLUMNA:
+        en_columna(d, COLUMNA[nombre])
     cajas = {e["uuid"]: e for e in d["elements"]}
     grupos = {g["uuid"]: g for g in d.get("groups", [])}  # segun la version de Blockbench, o van dentro del arbol
     partes, ejes, huesos, quitados, capucha = {}, {}, [], [], []
@@ -180,7 +208,15 @@ def convertir(archivo, nombre, alto):
                     capucha.extend(p[1] for _, c in caras(cajas[h], ancho) for p, _ in c)
                 if g["name"] == "huesos":
                     huesos.append(cajas[h])
-                partes.setdefault(parte, []).extend((t, c, es_mano) for t, c in caras(cajas[h], ancho))
+                suya = parte
+                if nombre == "shisui" and cajas[h]["name"].startswith("chispa_"):  # sueltas alrededor
+                    suya = "flotante"
+                    ejes.setdefault(suya, [0, 60, 0])
+                elif nombre == "shisui" and cajas[h]["name"].startswith("base_llama_"):
+                    suya = "llamas"
+                elif nombre == "shisui" and cajas[h]["name"] == "union":  # cierra el antebrazo, que sin la lanza quedaria hueco
+                    suya = "antebrazo_sup_der"
+                partes.setdefault(suya, []).extend((t, c, es_mano) for t, c in caras(cajas[h], ancho))
             else:
                 recorrer(h, parte, es_mano)
 
@@ -198,7 +234,7 @@ def convertir(archivo, nombre, alto):
         im = np.array(Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[1]))).convert("RGBA"))
         if not llama:
             r, g, b, a = [im[..., i].astype(int) for i in range(4)]
-            ojos = (r > 220) & (g > 200) & (b < 150)
+            ojos = (r > 220) & (g > 200) & (b < (165 if nombre == "shisui" else 150))
             if nombre == "madara":
                 for e in huesos:
                     parte_hundida = ESTERNON if abs(e["from"][0] + e["to"][0]) < 8 and e["from"][2] < 0 else HUNDIDO
@@ -210,6 +246,8 @@ def convertir(archivo, nombre, alto):
             borde = (r > 235) & (g > 190) & (b > 130) | (im[..., :3].max(2) < 110) & (b > r)  # claro en Itachi y morado oscuro en Sasuke
             if nombre.startswith("madara"):  # celeste
                 borde = (r > 140) & (b > 200)
+            if nombre == "shisui":  # verde agua
+                borde = (g > 230) & (b > 180)
             if nombre in TONOS:
                 girar_tono(im, ojos, TONOS[nombre])
             im[..., 3] = np.where(a == 0, 0, np.where(ojos, 255, np.where(borde, BORDE, HUESO)))
@@ -225,7 +263,7 @@ def convertir(archivo, nombre, alto):
         alto_hoja, ancho_hoja = im.shape[:2]
         assert not hoja[y:y + alto_hoja, x:x + ancho_hoja].any(), "dos texturas se pisan"
         hoja[y:y + alto_hoja, x:x + ancho_hoja] = im
-        medidas[nombre + ("_flames" if llama else "")] = ancho_hoja, t["height"]
+        medidas[nombre + ("_flames" if llama else "")] = t["width"], t["height"]
 
     def en_hoja(uv, textura):
         return [(SITIOS[textura][i] + uv[i] * medidas[textura][i]) / HOJA[i] for i in (0, 1)]
@@ -239,8 +277,14 @@ def convertir(archivo, nombre, alto):
         if (nombre, parte) in SUBIDO:
             codo, m = np.array(en_juego(ejes[parte.replace("arma_", "antebrazo_")])), giro([-SUBIDO[nombre, parte], 0, 0])
             q, eje = (q - codo) @ m.T + codo, m @ (eje - codo) + codo
-        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *eje, len(cs)))
         notas_de_caras = opacidad(nombre, parte, q, np.array([m for _, _, m in cs]), np.array([son_llamas[t] for t, _, _ in cs]))
+        se_ve = notas_de_caras.max(1) >= INVISIBLE
+        if parte == "cuerpo":
+            n = np.cross(q[:, 1] - q[:, 0], q[:, 3] - q[:, 0])  # hacia fuera, y su largo es lo que mide
+            en_medio = (q[:, :, 0].min(1) < 0.05) & (q[:, :, 0].max(1) > -0.05)
+            se_ve &= ~((n[:, 1] < -0.5) & en_medio & (notas_de_caras.max(1) < FONDO))
+        cs, q, notas_de_caras = [c for c, si in zip(cs, se_ve) if si], q[se_ve], notas_de_caras[se_ve]
+        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *eje, len(cs)))
         for (t, c, _), cara, notas in zip(cs, q, notas_de_caras):
             for (_, uv), p, nota in zip(c, cara, notas):
                 salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if son_llamas[t] else "")), nota))

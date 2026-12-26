@@ -72,6 +72,8 @@ El límite es perder un 10 % de fotogramas con diez Susanoos a la vez.
 | Nivel 3 de Madara, Fabric | 1062 | −5,6 % | −9,9 % |
 | Nivel 4 de Madara, NeoForge | 1260 | −1,1 % | −5,8 % |
 | Nivel 4 de Madara, Fabric | 1260 | −9,3 % | −7,0 % |
+| Nivel 3 de Shisui, NeoForge | 1083 | −7,3 % | −9,7 % |
+| Nivel 3 de Shisui, Fabric | 1083 | −6,1 % | −9,1 % |
 
 - El nivel 4 se midió ya con las texturas en una sola imagen; el 3, antes. Por eso el 4 sale mejor con el doble de cubos.
 - «Formándose» es, en el 3, salir del esqueleto, y en el 4, salir del 3, con los dos modelos a la vez.
