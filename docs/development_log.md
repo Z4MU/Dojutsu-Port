@@ -6939,6 +6939,11 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-430 — Creation Rebirth: un velo suave que no cruza la cara
+
+Visto de cerca: la luz rosada eran bandas casi opacas en las esquinas, y con el cuerpo girado cruzaban la cara y tapaban las marcas. Ahora es un velo tenue,
+como en el boceto aprobado, y no llega a la cabeza.
+
 ## 2026-12-25 · DJT-429 — Creation Rebirth: la cara a la vista
 
 Visto en el juego: con las palmas juntas, el objeto de la mano tapaba la cara y las marcas, y la luz subia sobre la cabeza como dos cuernos. Con esa postura ya no

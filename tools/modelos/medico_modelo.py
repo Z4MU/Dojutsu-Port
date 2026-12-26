@@ -8,7 +8,7 @@
     mystical_palm         la luz de la mano: capas que envuelven la palma y la muneca; +Z sale de la palma. 4 fotogramas en bucle
     healing               la luz pegada al cuerpo, con los pies en Y -8. 4 en bucle
     healing_beast         la misma, para un cuerpo mas largo que alto: sin el tramo de la cabeza. 4 en bucle
-    rebirth_glow          lo mismo, fino y rosado. 4 en bucle
+    rebirth_glow          lo mismo, tenue y rosado, y sin la cabeza: ahi van las marcas. 4 en bucle
     healing_flame         la llama azul baja de quien cura a un grupo. 4 en bucle
     regenerative_healing  el vapor: cubos que suben, crecen y se deshacen. 10 en bucle
     creation_rebirth      las marcas de la cara, en una lamina delante; Y 8 es el centro de la cabeza. 10, una vez
@@ -81,10 +81,10 @@ def palm_colour(p, n, b):
     return out
 
 
-def aura(frame, top=27):
+def aura(frame, head=True):
     """Pegada al cuerpo: piernas, torso y cabeza, cada tramo un poco mas ancho que lo que cubre."""
     out = []
-    for name, w, d, a, b in (("piernas", 5.2, 3.6, -8, 5), ("torso", 9.0, 3.8, 3, 17), ("cabeza", 5.2, 5.2, 15, top)):
+    for name, w, d, a, b in (("piernas", 5.2, 3.6, -8, 5), ("torso", 9.0, 3.8, 3, 17), ("cabeza", 5.2, 5.2, 15, 27))[:3 if head else 2]:
         out.append(box(name, (8 - w, a, 8 - d), (8 + w, b, 8 + d), None, SIDES, kind="aura", turn=frame / 4))
     return out
 
@@ -95,8 +95,8 @@ def beast(frame):
             for name, w, top, shift in (("lomo", 6.0, 17, 0), ("fuera", 7.4, 10, .5))]
 
 
-def light(p, n, b, stops, strength, edge=False):
-    """Luz que sube: mas llena abajo, deshecha en lenguas arriba. edge: solo se marca el contorno."""
+def light(p, n, b, stops, strength):
+    """Luz que sube: mas llena abajo, deshecha en lenguas arriba."""
     a, c = np.array(b["from"]), np.array(b["to"])
     w = waves(p, b["turn"], .8)
     up = (p[:, 1] - a[1]) / (c[1] - a[1])
@@ -108,7 +108,7 @@ def light(p, n, b, stops, strength, edge=False):
     out[:, :3] = low * (1 - k) + high * k
     out[:, :3] = np.where((w > .82)[:, None], white, out[:, :3])
     fade = np.clip((1 - up) * 2.4 + .35 * w, 0, 1) * np.clip(up * 5 + .5, 0, 1)
-    shape = .25 + .75 * rim ** 2 if not edge else np.where(rim > .72 + .12 * w, 1, .06)
+    shape = .25 + .75 * rim ** 2
     out[:, 3] = np.where(fade < .15, 0, strength * steps(fade) * shape)
     return out
 
@@ -282,7 +282,7 @@ def log_colour(p, n, b):
 COLD, WARM = ("4cdcc2", "81e6cc", "dffff6"), ("ff8f86", "ffb59a", "fff0e4")
 BUILD = {"mystical_palm": (palm, 4, palm_colour), "healing": (aura, 4, lambda p, n, b: light(p, n, b, COLD, 205)),
          "healing_beast": (beast, 4, lambda p, n, b: light(p, n, b, COLD, 190)),
-         "rebirth_glow": (lambda f: aura(f, 24.6), 4, lambda p, n, b: light(p, n, b, WARM, 210, True)), "healing_flame": (flame, 4, flame_colour),
+         "rebirth_glow": (lambda f: aura(f, False), 4, lambda p, n, b: light(p, n, b, WARM, 130)), "healing_flame": (flame, 4, flame_colour),
          "regenerative_healing": (steam, 10, steam_colour), "creation_rebirth": (face, 10, face_colour),
          "wide_healing": (circle, 4, circle_colour), "substitution": (log, 8, log_colour)}
 
