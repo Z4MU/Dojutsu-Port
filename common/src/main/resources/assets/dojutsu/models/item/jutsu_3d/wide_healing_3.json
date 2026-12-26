@@ -1,1 +1,30 @@
-{"textures": {"0": "dojutsu:item/jutsu_3d/wide_healing", "particle": "dojutsu:item/jutsu_3d/wide_healing"}, "elements": [{"name": "circulo", "from": [-16.0, 8.0, -16.0], "to": [32.0, 8.02, 32.0], "shade": false, "faces": {"up": {"uv": [8.0, 8.0, 16.0, 16.0], "texture": "#0"}}}], "display": {"ground": {"scale": [1, 1, 1], "translation": [0, 0, 0]}}}
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "dojutsu:item/jutsu_3d/wide_healing",
+		"particle": "dojutsu:item/jutsu_3d/wide_healing"
+	},
+	"elements": [
+		{
+			"name": "circulo",
+			"from": [-16, 8, -16],
+			"to": [32, 8.02, 32],
+			"shade": false,
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"up": {"uv": [8, 8, 16, 16], "texture": "#0"}
+			}
+		}
+	],
+	"display": {},
+	"groups": [
+		{
+			"name": "circulo",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}
