@@ -9316,3 +9316,21 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   DJT-533. Dentro del Susanoo se ha visto alli al otro jugador, a las criaturas y al propio al nadar.
 - **Sin probar:** montar, planear, el Rinne Sharingan en el juego y mods de sombreadores.
 - **Pruebas:** 1370, 0 fallos.
+
+## Susanoo · DJT-535 — El nivel 3 de Madara, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_madara.bbmodel`, 1062 cubos, dos brazos). No se quita ningun cubo, y la copia de
+  `tools/modelos/` es identica al original.
+- **Magatamas:** pieza propia, `magatamas`, que flota entre las manos. Se desvanecen si un brazo se recoge, y al agacharse las manos se
+  cierran solo un poco para no atravesarlas. Son dibujo: no atacan.
+- **Color:** las fases 1 y 2 pasan de `2E5BFF` a `4A66F8`, con el borde y las llamas de su modelo.
+- **Huesos:** mas cerca del azul del cuerpo, y el esternon aun mas. Lo pidio el usuario; se hace al convertir, no en el archivo.
+- **`guardians.png`** crece a 3072 x 4864.
+- **Medidas** (`tools/pruebas/djt535.py fps_`, diez a la vez, 4 rondas): formados -4.0 % en NeoForge y -5.6 % en Fabric; saliendo del
+  esqueleto, -9.4 % y -9.9 %. Cumple casi sin margen.
+- **Cinco medidas descartadas:** en dos se vio otro juego o compilacion a la vez, y las otras tres tenian rondas muy desiguales. El filtro
+  `devlaunch|knot` no ve el juego de NeoForge, que se lanza como `TransformerRuntime`. Las que valen se vigilaron de principio a fin.
+- **Visto en los dos loaders:** las tres fases juntas y los cuatro lados, de dia y de noche, formarse, consumirse, pasillo, techos, paredes,
+  nadar, nivel 6 y dos jugadores. Andar y los videos, solo en NeoForge.
+- **Sin probar:** montar, planear y mods de sombreadores.
+- **Pruebas:** 1371, 0 fallos.

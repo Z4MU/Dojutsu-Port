@@ -98,6 +98,7 @@ final class SusanooRenderer {
         models.put(SusanooGuardian.ITACHI_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "itachi_armour"));
         models.put(SusanooGuardian.SASUKE, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke"));
         models.put(SusanooGuardian.SASUKE_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke_armour"));
+        models.put(SusanooGuardian.MADARA, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "madara"));
         SusanooMeshes.forget();
     }
 
@@ -198,6 +199,13 @@ final class SusanooRenderer {
                 bendLimb(model, name, SusanooLimb.of(guardian, stance, side == 0), side == 0 ? 1 : -1, stance.holding(guardian, side == 0), stance, guardian, inside, forming, poseStack);
                 poseStack.popPose();
             }
+        }
+        SusanooModel.Part floating = model.part(SusanooModel.FLOATING);
+        if (floating != null && !isResting) {
+            poseStack.pushPose();
+            poseStack.translate(floating.pivot().x, floating.pivot().y, floating.pivot().z);
+            addWeapon(model, SusanooModel.FLOATING, stance.floating(), guardian, inside, forming, poseStack);
+            poseStack.popPose();
         }
         if (burns) {
             SusanooMeshes.add(new SusanooMeshes.Piece("llamas", guardian.ordinal(), 0, 0), poseStack.last().pose(), SusanooMeshes.Kind.FLAME, forming,

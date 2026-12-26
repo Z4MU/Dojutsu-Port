@@ -31,6 +31,8 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
     /** Lo que se anade al nombre del arma para sus dos modos; de brazos quietos, el arco. */
     static final String BOW = "_arco";
     static final String SHIELD = "_escudo";
+    /** Lo que flota entre las dos manos. */
+    static final String FLOATING = "magatamas";
 
     private static final int CORNERS = 4;
     private static final int NUMBERS = 6;
@@ -82,7 +84,7 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
         }
         parts.forEach((each, part) -> {
             if (!each.equals(FLAMES) && !each.endsWith(SHIELD)) {
-                float side = each.equals(BODY) ? 0.0F : each.contains("_izq") ? 1.0F : -1.0F;
+                float side = each.equals(BODY) || each.equals(FLOATING) ? 0.0F : each.contains("_izq") ? 1.0F : -1.0F;
                 part.paint(target.ofArm(each.contains("_inf_") ? side / 2.0F : side).getBuffer(null));
             }
         });

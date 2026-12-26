@@ -68,6 +68,8 @@ El límite es perder un 10 % de fotogramas con diez Susanoos a la vez.
 | Nivel 3 de Sasuke, Fabric | 896 | −6,3 % | −8,1 % |
 | Nivel 4 de Sasuke, NeoForge | 1328 (1258 a la vista) | −7,4 % | −9,4 % |
 | Nivel 4 de Sasuke, Fabric | 1328 (1258 a la vista) | −5,3 % | −8,9 % |
+| Nivel 3 de Madara, NeoForge | 1062 | −4,0 % | −9,4 % |
+| Nivel 3 de Madara, Fabric | 1062 | −5,6 % | −9,9 % |
 
 - El nivel 4 se midió ya con las texturas en una sola imagen; el 3, antes. Por eso el 4 sale mejor con el doble de cubos.
 - «Formándose» es, en el 3, salir del esqueleto, y en el 4, salir del 3, con los dos modelos a la vez.

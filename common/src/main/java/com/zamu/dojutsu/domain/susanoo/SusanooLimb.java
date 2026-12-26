@@ -29,14 +29,17 @@ public record SusanooLimb(float out, float forward, float lift, float inward, fl
     private static final SusanooLimb SHIELDED = new SusanooLimb(0.0F, 0.0F, 0.0F, -28.0F, 0.0F);
     private static final SusanooLimb SHIELDED_LEFT = new SusanooLimb(-28.0F, 45.0F, 0.0F, 50.0F, 10.0F);
 
+    /** El de Madara al agacharse: las manos se cierran un poco, sin atravesar lo que llevan en medio. */
+    private static final SusanooLimb CUPPED = new SusanooLimb(-8.0F, 10.0F, 0.0F, 8.0F, 0.0F);
+
     public static SusanooLimb of(SusanooGuardian guardian, SusanooStance stance, boolean isLeft) {
         if (guardian.isArmour()) {
             SusanooLimb crossed = guardian.hasBow() ? isLeft ? SHIELDED_LEFT : SHIELDED : isLeft ? ARMOUR_CROSSED_LEFT : ARMOUR_CROSSED;
             return RESTING.mix(ARMOUR_CLOSED, isLeft ? stance.left() : stance.right()).mix(ARMOUR_TUCKED, stance.tucked())
                     .mix(crossed, stance.crossed());
         }
-        return RESTING.mix(CLOSED, isLeft ? stance.left() : stance.right()).mix(TUCKED, stance.tucked())
-                .mix(isLeft ? CROSSED_LEFT : CROSSED, stance.crossed());
+        SusanooLimb crossed = guardian == SusanooGuardian.MADARA ? CUPPED : isLeft ? CROSSED_LEFT : CROSSED;
+        return RESTING.mix(CLOSED, isLeft ? stance.left() : stance.right()).mix(TUCKED, stance.tucked()).mix(crossed, stance.crossed());
     }
 
     private SusanooLimb mix(SusanooLimb to, float part) {
