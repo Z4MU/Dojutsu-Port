@@ -6939,6 +6939,11 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-429 — Creation Rebirth: la cara a la vista
+
+Visto en el juego: con las palmas juntas, el objeto de la mano tapaba la cara y las marcas, y la luz subia sobre la cabeza como dos cuernos. Con esa postura ya no
+se dibuja lo que se sujeta (tambien en Chibaku Tensei, 6 ticks), y la luz acaba en la coronilla.
+
 ## 2026-12-25 · DJT-428 — La luz de las curas en los animales
 
 Visto en el juego: la luz del cuerpo, hecha a la forma de un jugador, dejaba una columna sobre el lomo de una vaca. Los cuerpos mas largos que altos llevan ahora

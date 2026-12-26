@@ -118,6 +118,9 @@ public final class AttachedVisualRenderer {
      * loader, en primera y en tercera persona.
      */
     public static boolean hidesItem(LivingEntity holder, HumanoidArm arm) {
+        if (CasterPose.of(holder.getId(), holder.level().getGameTime()) == CasterPose.CLASP) {
+            return true; // con las palmas juntas ante el pecho, lo que sujete taparia la cara (DJT-429)
+        }
         return !ClientAttachedVisuals.isEmpty() && holder instanceof AbstractClientPlayer && arm == holder.getMainArm()
                 && ClientAttachedVisuals.of(holder.getUUID()).stream().map(AttachmentBook.Entry::value)
                         .anyMatch(visual -> visual.attach() == VfxAttach.HAND && !visual.model().isEmpty());

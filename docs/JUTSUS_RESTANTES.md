@@ -166,8 +166,8 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 ### Tanda 2. Médico y Sustitución (6)
 
-> **Al día (2026-12-25):** «Hoy en el mod» es de antes de DJT-417 a 419, que ya devuelven a quién cura cada uno, sus números, la experiencia
-> de Medicina y el humo solo al salir. Quedan los números de `mystical_palm`, el chakra máximo de `creation_rebirth` y todo el arte.
+> **Al día (2026-12-25):** «Hoy en el mod» es de antes de DJT-417 a 429, que ya hacen las reglas y el arte de los seis. Reglas y dibujos vistos en
+> NeoForge y Fabric con un jugador. Falta ver en el juego DJT-429, con dos jugadores, y cerrar el mundo con el tronco puesto.
 
 | Jutsu | En el datapack | Hoy en el mod | Hoy se ve | Diferencia | Arte | Se reutiliza |
 |---|---|---|---|---|---|---|

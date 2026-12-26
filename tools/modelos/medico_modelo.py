@@ -81,10 +81,10 @@ def palm_colour(p, n, b):
     return out
 
 
-def aura(frame):
+def aura(frame, top=27):
     """Pegada al cuerpo: piernas, torso y cabeza, cada tramo un poco mas ancho que lo que cubre."""
     out = []
-    for name, w, d, a, b in (("piernas", 5.2, 3.6, -8, 5), ("torso", 9.0, 3.8, 3, 17), ("cabeza", 5.2, 5.2, 15, 27)):
+    for name, w, d, a, b in (("piernas", 5.2, 3.6, -8, 5), ("torso", 9.0, 3.8, 3, 17), ("cabeza", 5.2, 5.2, 15, top)):
         out.append(box(name, (8 - w, a, 8 - d), (8 + w, b, 8 + d), None, SIDES, kind="aura", turn=frame / 4))
     return out
 
@@ -282,7 +282,7 @@ def log_colour(p, n, b):
 COLD, WARM = ("4cdcc2", "81e6cc", "dffff6"), ("ff8f86", "ffb59a", "fff0e4")
 BUILD = {"mystical_palm": (palm, 4, palm_colour), "healing": (aura, 4, lambda p, n, b: light(p, n, b, COLD, 205)),
          "healing_beast": (beast, 4, lambda p, n, b: light(p, n, b, COLD, 190)),
-         "rebirth_glow": (aura, 4, lambda p, n, b: light(p, n, b, WARM, 210, True)), "healing_flame": (flame, 4, flame_colour),
+         "rebirth_glow": (lambda f: aura(f, 24.6), 4, lambda p, n, b: light(p, n, b, WARM, 210, True)), "healing_flame": (flame, 4, flame_colour),
          "regenerative_healing": (steam, 10, steam_colour), "creation_rebirth": (face, 10, face_colour),
          "wide_healing": (circle, 4, circle_colour), "substitution": (log, 8, log_colour)}
 
