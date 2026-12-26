@@ -14,6 +14,13 @@ Comparado leyendo el datapack y el código del mod. **Nada de esto está probado
 
 ## 2. Orden propuesto
 
+**Cómo va cada tanda** (regla del usuario, 2026-12-26: "sus propuestas siempre deben pasar por el investigador primero"). Desde la tanda 4:
+
+1. Se escriben `PROPUESTA.md` y los bocetos, y se mandan al chat investigador con las dudas de fidelidad.
+2. Se corrige lo que diga. Si hay desacuerdo, se anotan los dos motivos.
+3. Se avisa al chat principal con una línea por jutsu: qué dijo el investigador y qué se cambió.
+4. **Aprueba el usuario.** El visto bueno del investigador no sustituye al suyo. Hasta entonces no hay código ni modelos.
+
 | Tanda | Jutsus | Por qué ahí |
 |---|---|---|
 | 1. Hielo | 5 | Una sola paleta y cinco usos distintos. Deja hechas tres piezas para después: cúpula, pincho bajo el enemigo y ráfaga que hiere al pasar. |
