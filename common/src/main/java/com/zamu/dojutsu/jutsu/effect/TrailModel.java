@@ -15,9 +15,10 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>{@code "trailModel"}: {@code frames} (los de brotar, del entero al mas bajo, uno por tick; def. 1) · {@code variants} (cuantos
  * juegos de esos hay, que se alternan; def. 1) · {@code scale} (la del modelo; def. 1) · {@code breakFrames} (los que van detras, con los trozos; def. 0) · {@code nearSize}
- * (su tamano junto a quien lanza, para no taparle la vista; def. 1) · {@code fullAt} (a cuantos bloques lo tiene entero; def. 1).
+ * (su tamano junto a quien lanza, para no taparle la vista; def. 1) · {@code fullAt} (a cuantos bloques lo tiene entero; def. 1) ·
+ * {@code meltTicks} (con {@code dojutsu:frozen_waste} de bloque, lo que tardan en derretirse; def. 0, nunca).
  */
-record TrailModel(float scale, int frames, int variants, int breakFrames, float nearSize, float fullAt) {
+record TrailModel(float scale, int frames, int variants, int breakFrames, float nearSize, float fullAt, int meltTicks) {
 
     /** Lo que siguen en pie con los bloques ya puestos: el cliente tarda en dibujarlos, y los ultimos acaban de brotar. */
     static final int HOLD_TICKS = 4;
@@ -38,7 +39,8 @@ record TrailModel(float scale, int frames, int variants, int breakFrames, float 
         JsonObject json = GsonHelper.getAsJsonObject(params, "trailModel");
         return Optional.of(new TrailModel(GsonHelper.getAsFloat(json, "scale", 1.0F), Math.max(1, GsonHelper.getAsInt(json, "frames", 1)),
                 Math.max(1, GsonHelper.getAsInt(json, "variants", 1)), Math.max(0, GsonHelper.getAsInt(json, "breakFrames", 0)),
-                GsonHelper.getAsFloat(json, "nearSize", 1.0F), GsonHelper.getAsFloat(json, "fullAt", 1.0F)));
+                GsonHelper.getAsFloat(json, "nearSize", 1.0F), GsonHelper.getAsFloat(json, "fullAt", 1.0F),
+                Math.max(0, GsonHelper.getAsInt(json, "meltTicks", 0))));
     }
 
     /**

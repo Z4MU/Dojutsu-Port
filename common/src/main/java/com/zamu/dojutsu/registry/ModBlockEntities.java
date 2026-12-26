@@ -5,6 +5,7 @@ import com.zamu.dojutsu.platform.PlatformServices;
 import com.zamu.dojutsu.platform.Registrar;
 import com.zamu.dojutsu.platform.RegistryEntry;
 import com.zamu.dojutsu.world.JutsuIceBlockEntity;
+import com.zamu.dojutsu.world.JutsuSpikesBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -17,6 +18,10 @@ public final class ModBlockEntities {
     public static final RegistryEntry<BlockEntityType<JutsuIceBlockEntity>> JUTSU_ICE = BLOCK_ENTITIES.register(DojutsuMod.id("jutsu_ice"),
             () -> BlockEntityType.Builder.of(JutsuIceBlockEntity::new, ModBlocks.ICE_SPEAR.get(), ModBlocks.ICE_ROCK_DOME.get(),
                     ModBlocks.ICE_ROCK_DOME_PLATE.get()).build(null));
+
+    /** Aparte, porque es el unico que hay que dibujar a mano (DJT-416). */
+    public static final RegistryEntry<BlockEntityType<JutsuSpikesBlockEntity>> JUTSU_SPIKES = BLOCK_ENTITIES.register(DojutsuMod.id("jutsu_spikes"),
+            () -> BlockEntityType.Builder.of(JutsuSpikesBlockEntity::new, ModBlocks.FROZEN_WASTE.get()).build(null));
 
     private ModBlockEntities() {
     }

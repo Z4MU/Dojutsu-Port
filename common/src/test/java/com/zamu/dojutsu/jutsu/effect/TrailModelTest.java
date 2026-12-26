@@ -26,7 +26,7 @@ class TrailModelTest {
     @Test
     void isOptional() {
         assertTrue(TrailModel.parse(json("{\"trailBlock\": \"minecraft:dirt\"}")).isEmpty());
-        assertEquals(new TrailModel(1.0F, 1, 1, 0, 1.0F, 1.0F), TrailModel.parse(json("{\"trailModel\": {}}")).orElseThrow());
+        assertEquals(new TrailModel(1.0F, 1, 1, 0, 1.0F, 1.0F, 0), TrailModel.parse(json("{\"trailModel\": {}}")).orElseThrow());
     }
 
     /** Al modelo le falto la escala y los picos salian a menos de la mitad (DJT-409). */

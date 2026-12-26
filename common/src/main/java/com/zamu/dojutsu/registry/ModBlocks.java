@@ -6,6 +6,7 @@ import com.zamu.dojutsu.platform.Registrar;
 import com.zamu.dojutsu.platform.RegistryEntry;
 import com.zamu.dojutsu.world.BlackFireBlock;
 import com.zamu.dojutsu.world.JutsuIceBlock;
+import com.zamu.dojutsu.world.JutsuSpikesBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -30,6 +31,10 @@ public final class ModBlocks {
     public static final RegistryEntry<JutsuIceBlock> ICE_ROCK_DOME = jutsuIce("ice_rock_dome");
     public static final RegistryEntry<JutsuIceBlock> ICE_ROCK_DOME_PLATE = BLOCKS.register(DojutsuMod.id("ice_rock_dome_plate"),
             () -> new JutsuIceBlock(iceLike(Blocks.GLASS)));
+
+    /** Los picos de Frozen Waste (DJT-416). */
+    public static final RegistryEntry<JutsuSpikesBlock> FROZEN_WASTE = BLOCKS.register(DojutsuMod.id("frozen_waste"),
+            () -> new JutsuSpikesBlock(iceLike(Blocks.PACKED_ICE)));
 
     private static RegistryEntry<JutsuIceBlock> jutsuIce(String id) {
         return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuIceBlock(iceLike(Blocks.PACKED_ICE)));

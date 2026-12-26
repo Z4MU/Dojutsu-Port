@@ -3,6 +3,7 @@ package com.zamu.dojutsu.jutsu.effect;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
 import com.zamu.dojutsu.entity.JutsuVisual;
 import com.zamu.dojutsu.entity.NinjaProjectile;
+import com.zamu.dojutsu.world.JutsuSpikesBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -65,13 +66,27 @@ final class BlockTrail {
             placeLast();
             return;
         }
-        for (Sprout sprout : sprouts) {
-            if (canHold(sprout.cell())) {
-                BlockFill.place(level, sprout.cell(), block, null);
+        List<Sprout> broken = new ArrayList<>(); // donde no cabe el bloque, se rompe; con hielo de jutsu, los demas se quedan
+        for (int order = 0; order < sprouts.size(); order++) {
+            Sprout sprout = sprouts.get(order);
+            boolean stays = canHold(sprout.cell()) && BlockFill.place(level, sprout.cell(), block, null)
+                    && level.getBlockEntity(sprout.cell()) instanceof JutsuSpikesBlockEntity spikes && keep(spikes, sprout, order);
+            if (!stays) {
+                broken.add(sprout);
             }
             sprout.visual().endIn(TrailModel.HOLD_TICKS);
         }
-        ServerTickDispatcher.get().scheduler().schedule(TrailModel.HOLD_TICKS, () -> sprouts.forEach(this::shatter));
+        ServerTickDispatcher.get().scheduler().schedule(TrailModel.HOLD_TICKS, () -> broken.forEach(this::shatter));
+    }
+
+    /** Los mismos picos, ya como bloque (DJT-416). Se derriten en el orden en que brotaron. */
+    private boolean keep(JutsuSpikesBlockEntity spikes, Sprout sprout, int order) {
+        TrailModel rising = model.orElseThrow();
+        spikes.look(sprout.yaw(), rising.scale() * sprout.size(), rising.firstFrame(order));
+        if (rising.meltTicks() > 0) {
+            spikes.meltAt(level.getGameTime() + rising.meltTicks() + (long) order * CellStructure.MELT_LAYER_TICKS);
+        }
+        return true;
     }
 
     private void placeLast() {

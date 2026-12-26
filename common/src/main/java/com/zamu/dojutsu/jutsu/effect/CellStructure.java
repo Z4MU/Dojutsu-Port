@@ -39,7 +39,7 @@ record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, dou
     private static final int MAX_FOOTING = 3;
 
     /** Lo que tarda en empezar a derretirse una capa despues de la de encima. */
-    private static final int MELT_LAYER_TICKS = 3;
+    static final int MELT_LAYER_TICKS = 3;
 
     static Optional<CellStructure> parse(JsonObject params) {
         if (!params.has("cells")) {

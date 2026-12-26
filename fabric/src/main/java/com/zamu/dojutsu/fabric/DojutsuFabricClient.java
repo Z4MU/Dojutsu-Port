@@ -6,12 +6,14 @@ import com.zamu.dojutsu.client.render.AttachedVisualLayer;
 import com.zamu.dojutsu.client.render.EarthGolemRenderer;
 import com.zamu.dojutsu.client.render.IceGolemRenderer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
+import com.zamu.dojutsu.client.render.JutsuSpikesRenderer;
 import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.SusanooMeshes;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
 import com.zamu.dojutsu.client.particle.CopiedSignParticle;
 import com.zamu.dojutsu.registry.ModBlocks;
+import com.zamu.dojutsu.registry.ModBlockEntities;
 import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.registry.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
@@ -22,6 +24,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import com.zamu.dojutsu.client.render.NinjaProjectileRenderer;
@@ -55,6 +58,7 @@ public final class DojutsuFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.EARTH_GOLEM.get(), EarthGolemRenderer::new);
         EntityRendererRegistry.register(ModEntities.ICE_GOLEM.get(), IceGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
+        BlockEntityRenderers.register(ModBlockEntities.JUTSU_SPIKES.get(), JutsuSpikesRenderer::new); // DJT-416
         EntityRendererRegistry.register(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.COPIED_SIGN.get(),
                 CopiedSignParticle::provider); // DJT-360

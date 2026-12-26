@@ -9073,6 +9073,14 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
 
+## 2026-12-25 · DJT-416 — Frozen Waste deja sus picos, sin bloques encima
+
+Aprobado por el usuario sobre boceto. Dura 10 segundos (antes, para siempre) y se derrite en el orden en que broto.
+
+- `JutsuSpikesBlock` (`dojutsu:frozen_waste`): los picos miran hacia donde iba el jutsu, que es cualquier angulo, y un modelo de bloque no gira asi. El
+  suyo esta vacio y los dibuja `JutsuSpikesRenderer` con el giro, el tamano y el modelo que guarda `JutsuSpikesBlockEntity`.
+- Son los modelos de DJT-409, sin tocar. Donde no cabe el bloque (hay alguien) los picos se rompen, como antes.
+
 ## 2026-12-25 · DJT-415 — Ice Rock Dome es una cupula de placas
 
 Aprobado por el usuario sobre boceto. Dura 30 segundos (antes, para siempre). Las casillas y el aguante de cada una son los de antes: armazon como el hielo

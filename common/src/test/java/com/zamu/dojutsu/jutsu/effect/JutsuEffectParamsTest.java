@@ -73,7 +73,7 @@ class JutsuEffectParamsTest {
         assertEquals(new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, true, 0.0F, 0.0D), p.touch().orElseThrow());
         assertFalse(p.damageOnce());
         assertTrue(p.stopInWater());
-        assertEquals("minecraft:packed_ice", p.trailBlock().orElseThrow());
+        assertEquals("dojutsu:frozen_waste", p.trailBlock().orElseThrow());
         assertTrue(p.victimEffects().isEmpty());
         assertEquals(List.of(new MobEffectSpec("minecraft:slowness", 1, 6)), p.casterEffects());
         assertTrue(p.releaseCaster());

@@ -15,7 +15,7 @@ class TouchShapeTest {
     private static final TouchShape BLIZZARD = new TouchShape(1.3D, 1.3D, 2.1D, 0.0D, 0.3D, 2.4D, false, false, 0.0F, 0.0D);
     private static final TouchShape FROZEN_WASTE = new TouchShape(1.0D, 1.0D, 1.0D, 2.0D, 0.3D, 0.0D, true, true, 0.0F, 0.0D);
     private static final ProjectileGrowth GROWTH = new ProjectileGrowth(4.0F, 13, 4);
-    private static final TrailModel SPIKES = new TrailModel(2.4F, 3, 2, 3, 0.5F, 3.5F);
+    private static final TrailModel SPIKES = new TrailModel(2.4F, 3, 2, 3, 0.5F, 3.5F, 200);
     private static final Vec3 NORTH = new Vec3(0.0D, 0.0D, 1.0D);
     private static final Vec3 EYE = new Vec3(0.0D, 1.6D, 0.0D);
 

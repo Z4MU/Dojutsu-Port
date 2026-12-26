@@ -7,10 +7,12 @@ import com.zamu.dojutsu.client.render.AttachedVisualLayer;
 import com.zamu.dojutsu.client.render.EarthGolemRenderer;
 import com.zamu.dojutsu.client.render.IceGolemRenderer;
 import com.zamu.dojutsu.client.render.EyeOverlayLayer;
+import com.zamu.dojutsu.client.render.JutsuSpikesRenderer;
 import com.zamu.dojutsu.client.render.JutsuVisualRenderer;
 import com.zamu.dojutsu.client.render.ShinobiRenderer;
 import com.zamu.dojutsu.client.render.SusanooMeshes;
 import com.zamu.dojutsu.client.render.TailedBeastRenderer;
+import com.zamu.dojutsu.registry.ModBlockEntities;
 import com.zamu.dojutsu.registry.ModEntities;
 import com.zamu.dojutsu.registry.ModParticles;
 import java.io.IOException;
@@ -66,6 +68,7 @@ public final class DojutsuNeoForgeClientEvents {
         event.registerEntityRenderer(ModEntities.EARTH_GOLEM.get(), EarthGolemRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_GOLEM.get(), IceGolemRenderer::new);
         // El sello explosivo colocado se dibuja como el papel que lleva encima (F10/DJT-225).
+        event.registerBlockEntityRenderer(ModBlockEntities.JUTSU_SPIKES.get(), JutsuSpikesRenderer::new); // DJT-416
         event.registerEntityRenderer(ModEntities.EXPLOSIVE_TAG.get(), ThrownItemRenderer::new);
     }
 
