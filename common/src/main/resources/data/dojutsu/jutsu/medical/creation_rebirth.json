@@ -3,4 +3,8 @@
   "skill": { "skill": "medical", "amount": 125 }, "category": "medical", "effect": "heal",
   "effectParams": { "skillXp": 2, "who": "self", "minMaxChakra": 10000,
     "clears": [ "minecraft:poison", "minecraft:slowness", "minecraft:wither", "minecraft:mining_fatigue", "minecraft:blindness", "minecraft:nausea", "minecraft:unluck" ],
-    "effects": [ { "id": "minecraft:regeneration", "seconds": 1, "amplifier": 10 } ] } }
+    "effects": [ { "id": "minecraft:regeneration", "seconds": 1, "amplifier": 10 } ],
+    "layers": [
+      { "on": "face", "of": "creation_rebirth", "ticks": 60, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 6 } },
+      { "on": "caster", "of": "rebirth_glow", "ticks": 60, "wither": 8, "pose": "clasp", "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 3 } },
+      { "on": "caster", "of": "regenerative_healing", "ticks": 60, "wither": 2, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 2 } } ] } }

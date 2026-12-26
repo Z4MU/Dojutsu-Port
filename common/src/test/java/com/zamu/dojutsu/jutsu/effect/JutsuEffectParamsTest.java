@@ -307,7 +307,8 @@ class JutsuEffectParamsTest {
     /** Lo que se pega a alguien dura poco, salvo la luz de la mano, que la apaga {@link HealChannel} (DJT-424). */
     @Test
     void lasCapasDeLasCurasTienenModeloYSeApagan() {
-        for (String path : List.of("universal/healing", "medical/mystical_palm", "medical/regenerative_healing")) {
+        for (String path : List.of("universal/healing", "medical/mystical_palm", "medical/regenerative_healing",
+                "medical/creation_rebirth")) {
             HealEffect.Params params = HealEffect.Params.parse(effectParams(path));
             assertFalse(params.layers().isEmpty(), path);
             for (HealVisuals.Layer layer : params.layers()) {

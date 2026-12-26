@@ -6939,6 +6939,12 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-425 — Las marcas de Creation Rebirth
+
+Manos en sello (la postura `CLASP` de DJT-507), marcas negras finas en la cara, borde rosado y vapor, 3 segundos. Las marcas salen del rombo de la frente, se
+quedan y se recogen; van en una lamina delante de la cara y siguen a la cabeza (`"on": "face"`). Solo la cara: el cuerpo entero queda para la Fuerza de un
+Centenar.
+
 ## 2026-12-25 · DJT-424 — La luz de las curas
 
 Modelos propios en vez de letras de encantamiento: la luz turquesa de la mano (`mystical_palm`), la del cuerpo (`healing`) y el vapor
