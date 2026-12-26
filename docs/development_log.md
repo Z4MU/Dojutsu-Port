@@ -9600,3 +9600,23 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   nadar, nivel 6 y dos jugadores. Andar y los videos, solo en NeoForge.
 - **Sin probar:** montar, planear y mods de sombreadores.
 - **Pruebas:** 1371, 0 fallos.
+
+## Susanoo · DJT-536 — El nivel 4 de Madara, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_madara_manto_v2.bbmodel`, 1316 cubos). La copia de `tools/modelos/` es identica.
+- **56 cubos menos, con su permiso:** traseros de `tunica`, tapados por el manto. Se saltan al convertir (`FUERA`). Comparadas las fotos con
+  ellos y sin ellos, la espalda se ve practicamente igual.
+- **Tamano:** 6 bloques hasta la capucha. El manto llega a 7,0, las llamas a 7,5 y las chispas a 7,9.
+- **`flotante`:** lo que va suelto, antes solo las magatamas. Aqui, los arcos y las chispas, que tambien se van bajo un techo bajo.
+- **Manos unidas:** los dos brazos se mecen a la vez y sin el vaiven de andar. Al agacharse bajan un poco, lejos del pico.
+- **Del 3 al 4:** el modelo que se va deja de dibujarse cuando ya se ha consumido entero, en todos los personajes. En este, el borde sube
+  hasta las chispas (`revealTop`), que antes salian de golpe.
+- **`guardians.png`** crece a 3072 x 6592, unos 80 MB en la tarjeta grafica.
+- **Medidas** (`tools/pruebas/djt536.py fps_`, diez a la vez, 4 rondas): en NeoForge, -1.1 % formados y -5.8 % del 3 al 4. En Fabric, dos
+  pasadas: -7.3 % y -7.0 %, y -9.3 % y -6.4 %. Antes de no dibujar lo consumido, del 3 al 4 salia -17.3 % (rondas desiguales) y -10.0 %.
+  Se descartan otras dos de Fabric, con la base inestable.
+- **Visto en los dos loaders:** las cuatro fases juntas, los cuatro lados, de dia y de noche, los ojos desde el suelo, agacharse, pasillo,
+  techos, pared a cada lado, nadar, nivel 6 y dos jugadores. Andar y los videos, solo en NeoForge.
+- **Queda:** nadando, visto justo por detras, se ve un hueco rectangular junto al jugador. No es por los 56 cubos; causa sin confirmar.
+- **Sin probar:** montar, planear, mods de sombreadores y techos de entre 6 y 7 bloques, donde las puntas del manto podrian asomar.
+- **Pruebas:** 1419, 0 fallos, con el hielo de `prueba-todo-junto` unido.

@@ -101,4 +101,16 @@ class SusanooStanceTest {
         assertTrue(SusanooGuardian.SASUKE_ARMOUR.closedBy(4.5F, true) > 0.0F);
         assertEquals(0.0F, SusanooGuardian.SASUKE_ARMOUR.closedBy(4.5F, false));
     }
+
+    @Test
+    void conLasManosUnidasLosDosBrazosVanIgualYLoSueltoSeDesvanece() {
+        SusanooGuardian joined = SusanooGuardian.MADARA_ARMOUR;
+        for (SusanooStance stance : new SusanooStance[] {FREE, ALL, new SusanooStance(1.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F)}) {
+            assertEquals(SusanooLimb.of(joined, stance, true), SusanooLimb.of(joined, stance, false));
+        }
+        assertEquals(1.0F, FREE.floating(joined));
+        assertEquals(0.0F, new SusanooStance(0.0F, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F).floating(joined)); // pared a la izquierda
+        assertEquals(0.0F, new SusanooStance(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F).floating(joined)); // techo bajo
+        assertEquals(1.0F, new SusanooStance(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 1.0F).floating(SusanooGuardian.MADARA));
+    }
 }

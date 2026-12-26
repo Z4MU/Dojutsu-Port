@@ -99,6 +99,7 @@ final class SusanooRenderer {
         models.put(SusanooGuardian.SASUKE, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke"));
         models.put(SusanooGuardian.SASUKE_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke_armour"));
         models.put(SusanooGuardian.MADARA, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "madara"));
+        models.put(SusanooGuardian.MADARA_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "madara_armour"));
         SusanooMeshes.forget();
     }
 
@@ -135,12 +136,12 @@ final class SusanooRenderer {
         float swing = 7.0F * speed * (1.0F - stance.crossed()) * Mth.cos(step);
         int flame = (int) (time / FLAME_FRAME_TICKS % FLAME_FRAMES);
         boolean burns = !ownEyes && hasFlames(visual, camera.getPosition());
-        float consumed = SusanooReveal.front(gone, guarded > 0.0F ? look.guardian().top() : skeleton > 0.0F ? SusanooReveal.SKELETON_TOP : SusanooReveal.RIBS_TOP);
+        float consumed = SusanooReveal.front(gone, guarded > 0.0F ? look.guardian().revealTop() : skeleton > 0.0F ? SusanooReveal.SKELETON_TOP : SusanooReveal.RIBS_TOP);
         float raised = SusanooReveal.front(skeleton, SusanooReveal.SKELETON_TOP);
-        float guard = SusanooReveal.front(guarded, look.guardian().top());
+        float guard = SusanooReveal.front(guarded, look.guardian().revealTop());
         boolean changes = grown < 1.0F || gone > 0.0F || skeleton > 0.0F && skeleton < 1.0F || guarded > 0.0F && guarded < 1.0F;
         Vector4f heights = changes ? new Matrix4f(poseStack.last().pose()).invertAffine().getRow(1, new Vector4f()) : null;
-        Vector4f arms = new Vector4f(armSwing(0, 0, age, swing), armSwing(1, 0, age, swing), armSwing(0, 1, age, swing), armSwing(1, 1, age, swing)).mul(Mth.DEG_TO_RAD);
+        Vector4f arms = armSwings(SusanooGuardian.NONE, age, swing);
         // Cada cosa se va por donde va llegando la siguiente: las costillas, el esqueleto y el guardian.
         float ribsGone = Math.max(consumed, Math.max(raised, guard));
         float skeletonGone = Math.max(consumed, guard);
@@ -169,12 +170,13 @@ final class SusanooRenderer {
             addSkeleton(visual, look, ownEyes, skeletonFront, stance, age, swing, poseStack);
         }
         if (guarded > 0.0F) {
-            if (isReplacing && guarded < 1.0F) { // antes que el nuevo, para que se vea a traves de su borde
-                addModel(look.former(), ownEyes, new SusanooMeshes.Forming(heights, arms, models.get(look.former()).shoulders(), null, SusanooReveal.FAR, skeletonGone),
+            // Antes que el nuevo, para que se vea a traves de su borde, y solo mientras quede algo de el (DJT-536).
+            if (isReplacing && guarded < 1.0F && skeletonGone < models.get(look.former()).top() + SusanooReveal.SOFT) {
+                addModel(look.former(), ownEyes, new SusanooMeshes.Forming(heights, armSwings(look.former(), age, swing), models.get(look.former()).shoulders(), null, SusanooReveal.FAR, skeletonGone),
                         stance, age, swing, burns, poseStack);
             }
             // Tambien ya formado va con nuestro sombreador: asi mece los brazos y todo el es una sola pieza.
-            addModel(look.guardian(), ownEyes, new SusanooMeshes.Forming(changes ? heights : ANY_HEIGHT, arms, models.get(look.guardian()).shoulders(), null,
+            addModel(look.guardian(), ownEyes, new SusanooMeshes.Forming(changes ? heights : ANY_HEIGHT, armSwings(look.guardian(), age, swing), models.get(look.guardian()).shoulders(), null,
                     changes ? guard : SusanooReveal.FAR, changes ? consumed : -SusanooReveal.FAR), stance, age, swing, burns, poseStack);
         }
         poseStack.popPose();
@@ -195,7 +197,7 @@ final class SusanooRenderer {
                 Vector3f shoulder = model.part("brazo_" + name).pivot();
                 poseStack.pushPose();
                 poseStack.translate(shoulder.x, shoulder.y, shoulder.z);
-                poseStack.mulPose(Axis.XP.rotationDegrees(armSwing(side, pair, age, swing)));
+                poseStack.mulPose(Axis.XP.rotationDegrees(guardian.hasJoinedHands() ? armSwing(0, pair, age, 0.0F) : armSwing(side, pair, age, swing)));
                 bendLimb(model, name, SusanooLimb.of(guardian, stance, side == 0), side == 0 ? 1 : -1, stance.holding(guardian, side == 0), stance, guardian, inside, forming, poseStack);
                 poseStack.popPose();
             }
@@ -204,7 +206,7 @@ final class SusanooRenderer {
         if (floating != null && !isResting) {
             poseStack.pushPose();
             poseStack.translate(floating.pivot().x, floating.pivot().y, floating.pivot().z);
-            addWeapon(model, SusanooModel.FLOATING, stance.floating(), guardian, inside, forming, poseStack);
+            addWeapon(model, SusanooModel.FLOATING, stance.floating(guardian), guardian, inside, forming, poseStack);
             poseStack.popPose();
         }
         if (burns) {
@@ -325,6 +327,13 @@ final class SusanooRenderer {
     }
 
     /** En grados. Los de abajo, si los hay, van a destiempo y se mueven menos. */
+    /** Lo que se mece cada brazo, en radianes; con las manos unidas, los dos igual y sin el vaiven de andar, que las separaria. */
+    private static Vector4f armSwings(SusanooGuardian guardian, float age, float swing) {
+        float walk = guardian.hasJoinedHands() ? 0.0F : swing;
+        int right = guardian.hasJoinedHands() ? 0 : 1;
+        return new Vector4f(armSwing(0, 0, age, walk), armSwing(right, 0, age, walk), armSwing(0, 1, age, walk), armSwing(right, 1, age, walk)).mul(Mth.DEG_TO_RAD);
+    }
+
     private static float armSwing(int side, int pair, float age, float swing) {
         return 1.5F * Mth.sin((age + 14.0F * pair) * 0.09F + side) + (side == 0 ? swing : -swing) * (1.0F - 0.4F * pair);
     }

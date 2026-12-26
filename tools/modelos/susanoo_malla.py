@@ -12,12 +12,12 @@ RECURSOS = os.path.join(AQUI, "../../common/src/main/resources/assets/dojutsu")
 # archivo, nombre en el mod y alto en bloques, de los pies a la punta del pelo: ni las llamas ni las armas cuentan
 MODELOS = [("susanoo_itachi", "itachi", 5.0), ("susanoo_blindado_armas", "itachi_armour", 6.0), ("susanoo_morado", "sasuke", 5.0),
            ("susanoo_morado_blindado_arco", "sasuke_armour", 6.0)]  # el del escudo es el mismo, con el otro modo a la vista: sobra convertirlo
-MODELOS.append(("susanoo_madara", "madara", 5.0))
+MODELOS += [("susanoo_madara", "madara", 5.0), ("susanoo_madara_manto_v2", "madara_armour", 6.0)]
 # Todas las texturas van en una sola imagen, cada una en su sitio: cambiar de textura cuesta mas que los cubos
-HOJA = (3072, 4864)
+HOJA = (3072, 6592)
 SITIOS = {"itachi_armour": (0, 0), "itachi": (2048, 0), "itachi_armour_flames": (2048, 1024), "itachi_flames": (2560, 1024),
           "sasuke": (0, 1280), "sasuke_flames": (2048, 1536), "sasuke_armour": (0, 2048), "sasuke_armour_flames": (2048, 2048),
-          "madara": (0, 3840), "madara_flames": (2048, 2560)}  # las del cuerpo solo ocupan la parte de arriba
+          "madara": (0, 3840), "madara_flames": (2048, 2560), "madara_armour": (0, 4864), "madara_armour_flames": (2048, 3072)}  # las del cuerpo solo ocupan la parte de arriba
 # El nivel 3 viene naranja; el usuario quiere todos los de Itachi del rojo anaranjado del 4 (DJT-531). Solo se gira el tono, en grados, de
 # lo que no son los ojos: el brillo y la saturacion, que hacen el sombreado, se quedan. Su .bbmodel no se toca.
 TONOS = {"itachi": ([0, 10, 26, 30, 50, 60], [0, 10, 15, 19, 24, 60])}
@@ -29,14 +29,25 @@ HUESO, BORDE, NEGRO = 165, 215, 245          # transparencia: es chakra, y dentr
 # Por debajo es mas transparente, para ver a quien lo lleva (DJT-532): cuanto queda ahi del cuerpo, de sus costados
 # y de los brazos, que de lado se suman; hasta que altura, y desde cual ya esta entero.
 CLARO = {"itachi": (0.36, 0.17, 0.16, 2.0, 3.0), "itachi_armour": (0.38, 0.38, 0.2, 1.9, 3.3), "sasuke": (0.36, 0.17, 0.5, 2.0, 3.0),
-         "sasuke_armour": (0.38, 0.38, 0.5, 1.9, 3.3), "madara": (0.36, 0.17, 0.4, 2.0, 3.0)}
-MANOS = {"sasuke": 0.85, "sasuke_armour": 0.85, "madara": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
+         "sasuke_armour": (0.38, 0.38, 0.5, 1.9, 3.3), "madara": (0.36, 0.17, 0.4, 2.0, 3.0),
+         "madara_armour": (0.38, 0.38, 0.5, 1.9, 3.3)}
+MANOS = {"sasuke": 0.85, "sasuke_armour": 0.85, "madara": 0.85, "madara_armour": 0.85}     # lo menos que quedan las manos: las de abajo caen a los lados, y sin ellas parecerian sueltas
 CUBOS_DE_LLAMA = 0.5         # los que rodean la cintura
 # Con el cuerpo en el suelo, la punta de la espada negra se clavaba 0,6 bloques: el antebrazo sube estos grados, por el codo. Es solo postura.
 SUBIDO = {("sasuke_armour", "antebrazo_inf_der"): 20, ("sasuke_armour", "arma_inf_der"): 20}
 # Los huesos de Madara, mas cerca del azul de su cuerpo para que no parezcan puestos encima (DJT-535): cuanto, y cuanto el esternon.
 # Lo pidio el usuario; se hace aqui, y su .bbmodel no se toca.
 AZUL, HUNDIDO, ESTERNON = (50, 70, 222), 0.45, 0.62
+# Lo que no va sujeto a los brazos y se desvanece donde no cabe: las magatamas, los arcos altos y las chispas de encima
+SUELTOS = ("magatamas", "colmillos", "chispas")
+# De los cubos traseros de «tunica» que tapa el manto, los 56 que menos se ven desde fuera (como mucho, un 3 %): el usuario aprobo quitarlos
+# para bajar a 1260 (DJT-536). Se saltan aqui, por el principio de su uuid, y la copia sigue identica.
+FUERA = set("""
+0acd8be1 0e8bec94 0fcf31ca 153e7c2a 15bd448f 18f135d2 1d87cec3 1eb20109 230d977e 46f5a1b4 49952399 4fd58dbe 535b6a43 53b97377
+5685d624 616499c9 65dc9f50 66d22876 67ec326a 73c1cd2c 7691b06f 7a86f7a2 7f150524 7f1b103c 83c8cb28 842e7fc2 84768b8c 87ddaeb7
+8cdb305f 907a70c3 92276658 923a7369 973f7986 988af3fb 9b2bd6c0 a2c68e45 a49636a2 a7e6529b ae97ba94 b0a844e5 b401ba85 b6246771
+bfeaa155 c215a82a c6c80e2b c6f87718 ceaf4915 d86f40f6 e39639be e4ddf9b9 f237e45a f3b7a50d f5f554ed fa529ba3 fc891b4a fe3c9c8f
+""".split())
 RAYOS = 24
 
 
@@ -120,7 +131,7 @@ def suave(v, desde, hasta):
 def opacidad(nombre, parte, q, manos, planos):
     """La de cada esquina, de 0 a 1. Las armas, las llamas, las manos y de la cintura para arriba, enteras."""
     todo = np.ones(q.shape[:2])
-    if parte.startswith("arma_") or parte == "magatamas":
+    if parte.startswith("arma_") or parte == "flotante":
         return todo
     cuerpo, costados, brazos, bajo, alto = CLARO[nombre]
     claro = 1 - suave(q[:, :, 1], bajo, alto)
@@ -142,7 +153,7 @@ def convertir(archivo, nombre, alto):
     ancho = d["resolution"]["width"]
     cajas = {e["uuid"]: e for e in d["elements"]}
     grupos = {g["uuid"]: g for g in d.get("groups", [])}  # segun la version de Blockbench, o van dentro del arbol
-    partes, ejes, huesos = {}, {}, []
+    partes, ejes, huesos, quitados, capucha = {}, {}, [], [], []
 
     def recorrer(n, parte, es_mano=False):
         g = grupos.get(n["uuid"], n)
@@ -150,8 +161,8 @@ def convertir(archivo, nombre, alto):
         assert not any(g.get("rotation", [0])), "grupo girado: sin hacer"
         if g["name"] == "llamas":
             parte = "llamas"
-        elif g["name"] == "magatamas":
-            parte = "magatamas"
+        elif g["name"] in SUELTOS:
+            parte = "flotante"
         elif g["name"] in ARMAS:
             parte = ARMAS[g["name"]]
         elif g["name"].startswith(("brazo_", "antebrazo_")):  # con un solo par, son los de arriba
@@ -162,7 +173,11 @@ def convertir(archivo, nombre, alto):
                 parte = parte.replace("brazo_", "brazo_sup_")
         ejes.setdefault(parte, g["origin"])
         for h in n["children"]:
-            if isinstance(h, str):
+            if isinstance(h, str) and nombre == "madara_armour" and h[:8] in FUERA:
+                quitados.append(h)
+            elif isinstance(h, str):
+                if g["name"] == "capucha":
+                    capucha.extend(p[1] for _, c in caras(cajas[h], ancho) for p, _ in c)
                 if g["name"] == "huesos":
                     huesos.append(cajas[h])
                 partes.setdefault(parte, []).extend((t, c, es_mano) for t, c in caras(cajas[h], ancho))
@@ -170,10 +185,12 @@ def convertir(archivo, nombre, alto):
                 recorrer(h, parte, es_mano)
 
     recorrer(d["outliner"][0], "cuerpo")
+    assert len(quitados) == (len(FUERA) if nombre == "madara_armour" else 0)
     son_llamas = [t["name"].startswith("llamas") for t in d["textures"]]
     partes["llamas"] += [(t, c[::-1], False) for t, c, _ in partes["llamas"] if son_llamas[t]]  # los planos se ven por los dos lados
-    y = [p[1] for n, cs in partes.items() if n != "llamas" and not n.startswith("arma_") for _, c, _ in cs for p, _ in c]
-    k, suelo = alto / (max(y) - min(y)), min(y)
+    y = [p[1] for n, cs in partes.items() if n != "llamas" and not n.startswith("arma_") and n != "flotante" for _, c, _ in cs for p, _ in c]
+    cima = max(capucha) if nombre == "madara_armour" else max(y)  # las puntas de su manto de fuego pasan de la capucha, y no cuentan
+    k, suelo = alto / (cima - min(y)), min(y)
     en_juego = lambda p: (-p[0] * k, (p[1] - suelo) * k, -p[2] * k)  # el modelo mira al norte, y el juego lo quiere al sur
 
     medidas = {}
@@ -191,7 +208,7 @@ def convertir(archivo, nombre, alto):
                             trozo = im[int(v[0]):math.ceil(v[1]), int(u[0]):math.ceil(u[1])]
                             trozo[..., :3] = np.round(trozo[..., :3] * (1 - parte_hundida) + np.array(AZUL) * parte_hundida)
             borde = (r > 235) & (g > 190) & (b > 130) | (im[..., :3].max(2) < 110) & (b > r)  # claro en Itachi y morado oscuro en Sasuke
-            if nombre == "madara":  # celeste
+            if nombre.startswith("madara"):  # celeste
                 borde = (r > 140) & (b > 200)
             if nombre in TONOS:
                 girar_tono(im, ojos, TONOS[nombre])

@@ -28,7 +28,8 @@ class SusanooGuardianTest {
     @Test
     void elDeMadaraSaleDesdeElNivelTres() {
         for (int stage = 1; stage <= 6; stage++) {
-            assertEquals(stage < 3 ? SusanooGuardian.NONE : SusanooGuardian.MADARA, SusanooGuardian.of("mangekyo_madara", stage));
+            SusanooGuardian expected = stage < 3 ? SusanooGuardian.NONE : stage == 3 ? SusanooGuardian.MADARA : SusanooGuardian.MADARA_ARMOUR;
+            assertEquals(expected, SusanooGuardian.of("mangekyo_madara", stage));
         }
     }
 

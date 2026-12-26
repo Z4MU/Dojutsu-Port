@@ -17,8 +17,10 @@ import org.joml.Vector4f;
 /**
  * Un Susanoo guardado como malla (DJT-529): tiene cajas giradas en varios ejes, y los modelos de Minecraft no las admiten. Lo saca del
  * {@code .bbmodel} {@code tools/modelos/susanoo_malla.py}, ya en bloques desde los pies y con sus colores. <b>Solo cliente.</b>
+ *
+ * @param top lo mas alto que llega, con las armas y las llamas
  */
-record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
+record SusanooModel(Map<String, Part> parts, Vector4f shoulders, float top) {
 
     /** La misma para todos, con el cuerpo y las llamas: cambiar de textura entre pieza y pieza cuesta mas que sus cubos (DJT-530). */
     static final ResourceLocation TEXTURE = DojutsuMod.id("textures/susanoo/guardians.png");
@@ -31,8 +33,8 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
     /** Lo que se anade al nombre del arma para sus dos modos; de brazos quietos, el arco. */
     static final String BOW = "_arco";
     static final String SHIELD = "_escudo";
-    /** Lo que flota entre las dos manos. */
-    static final String FLOATING = "magatamas";
+    /** Lo que lleva suelto, sin sujetar a un brazo. */
+    static final String FLOATING = "flotante";
 
     private static final int CORNERS = 4;
     private static final int NUMBERS = 6;
@@ -64,10 +66,20 @@ record SusanooModel(Map<String, Part> parts, Vector4f shoulders) {
                 }
                 parts.put(part, new Part(pivot, corners));
             }
-            return new SusanooModel(parts, shoulders(parts));
+            return new SusanooModel(parts, shoulders(parts), top(parts));
         } catch (IOException e) {
             throw new UncheckedIOException("No se puede leer el Susanoo " + name, e);
         }
+    }
+
+    private static float top(Map<String, Part> parts) {
+        float top = 0.0F;
+        for (Part part : parts.values()) {
+            for (int i = 1; i < part.corners.length; i += NUMBERS) {
+                top = Math.max(top, part.corners[i]);
+            }
+        }
+        return top;
     }
 
     /** La y, z de los hombros de arriba y la de los de abajo. */
