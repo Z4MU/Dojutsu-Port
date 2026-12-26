@@ -38,6 +38,7 @@ public final class DojutsuFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         DojutsuMod.initClient();
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLACK_FIRE.get(), RenderType.cutout()); // en NeoForge lo dice el modelo
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ICE_SPEAR.get(), RenderType.translucent());
         // Toda entidad registrada necesita un renderer (regla 5).
         // El proyectil ninja se dibuja como item lanzado (su display item, sin assets propios).
         EntityRendererRegistry.register(ModEntities.NINJA_PROJECTILE.get(), NinjaProjectileRenderer::new);

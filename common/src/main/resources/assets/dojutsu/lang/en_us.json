@@ -42,6 +42,7 @@
   "tenseigan.dojutsu.chakra_mode.off": "[Tenseigan Chakra Mode]: Deactivated",
   "death.attack.dojutsu.black_flame": "%1$s was burned to ash by black flames",
   "death.attack.dojutsu.black_flame.player": "%1$s was burned to ash by %2$s's Amaterasu",
+  "block.dojutsu.ice_spear": "Jutsu Ice",
   "ability.dojutsu.no_target": "Nothing nearby",
   "ability.dojutsu.entombed": "You are trapped inside the rock",
   "ability.dojutsu.trapped": "You are trapped in the Tsukuyomi",

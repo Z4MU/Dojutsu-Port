@@ -5,6 +5,7 @@ import com.zamu.dojutsu.platform.PlatformServices;
 import com.zamu.dojutsu.platform.Registrar;
 import com.zamu.dojutsu.platform.RegistryEntry;
 import com.zamu.dojutsu.world.BlackFireBlock;
+import com.zamu.dojutsu.world.JutsuIceBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -21,6 +22,19 @@ public final class ModBlocks {
                     .noLootTable()
                     .lightLevel(state -> 0)
                     .emissiveRendering((state, level, pos) -> true)));
+
+    /** El hielo del abanico de Ice Spear (DJT-414). */
+    public static final RegistryEntry<JutsuIceBlock> ICE_SPEAR = jutsuIce("ice_spear");
+
+    /** Se comporta como el hielo compacto, pero se ve a traves de el. */
+    private static RegistryEntry<JutsuIceBlock> jutsuIce(String id) {
+        return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuIceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE)
+                .noLootTable()
+                .noOcclusion()
+                .isValidSpawn((state, level, pos, type) -> false)
+                .isRedstoneConductor((state, level, pos) -> false)
+                .isViewBlocking((state, level, pos) -> false)));
+    }
 
     private ModBlocks() {
     }

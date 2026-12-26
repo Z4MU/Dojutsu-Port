@@ -2,6 +2,8 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.ServerTickDispatcher;
+import com.zamu.dojutsu.world.JutsuIceBlock;
+import com.zamu.dojutsu.world.JutsuIceBlockEntity;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,16 +26,20 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * {@code targetRange} (DJT-402, sale bajo el ser vivo mas cercano a esos bloques y lo deja dentro; sin nadie no se lanza. Def. 0,
  * donde esta quien lanza) · {@code aimed} (DJT-412, bajo aquel a quien se mira y no bajo el mas cercano; def. false) ·
  * {@code model} (DJT-407, un modelo que sube primero: los bloques salen todos juntos en
- * {@code riseTicks}, al romperse el; ver {@link CellModel}).
+ * {@code riseTicks}, al romperse el; ver {@link CellModel}) · {@code meltTicks} (DJT-414, con un {@link JutsuIceBlock}: cuando se
+ * derrite, de arriba abajo; def. 0, nunca).
  */
 record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, double targetRange, boolean aimed,
-        Optional<CellModel> model) {
+        Optional<CellModel> model, int meltTicks) {
 
     /** A quien este mas lejos no se le trae de vuelta: se ha teletransportado, no lo han empujado. */
     private static final double PULL_BACK = 3.0D;
 
     /** Cuanto baja la primera capa donde el terreno cae, para no dejar un hueco por debajo. */
     private static final int MAX_FOOTING = 3;
+
+    /** Lo que tarda en empezar a derretirse una capa despues de la de encima. */
+    private static final int MELT_LAYER_TICKS = 3;
 
     static Optional<CellStructure> parse(JsonObject params) {
         if (!params.has("cells")) {
@@ -44,7 +50,8 @@ record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, dou
                 Optional.ofNullable(GsonHelper.getAsString(json, "plate", null)),
                 Math.max(1, GsonHelper.getAsInt(json, "riseTicks", 12)),
                 GsonHelper.getAsDouble(json, "targetRange", 0.0D),
-                GsonHelper.getAsBoolean(json, "aimed", false), CellModel.parse(json)));
+                GsonHelper.getAsBoolean(json, "aimed", false), CellModel.parse(json),
+                Math.max(0, GsonHelper.getAsInt(json, "meltTicks", 0))));
     }
 
     boolean needsTarget() {
@@ -99,7 +106,9 @@ record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, dou
                 for (int y = 0; y < layers; y++) {
                     raiseLayer(level, center, y, frameState, plateState, buried);
                 }
-                rising.shatter(level, jutsuId, center, layers, frameState);
+                if (!(frame instanceof JutsuIceBlock)) { // el hielo de jutsu es el mismo modelo, que se queda
+                    rising.shatter(level, jutsuId, center, layers, frameState);
+                }
             });
             return;
         }
@@ -137,10 +146,21 @@ record CellStructure(CellShape shape, Optional<String> plate, int riseTicks, dou
             BlockPos pos = center.offset(cell.x(), cell.y(), cell.z());
             int footing = layer == 0 ? MAX_FOOTING : 0;
             for (int down = 0; down <= footing && BlockFill.hasRoom(level, pos.below(down)); down++) {
-                any |= BlockFill.place(level, pos.below(down), cell.plate() ? plate : frame, buried);
+                any |= place(level, pos.below(down), cell, cell.plate() ? plate : frame, buried);
             }
         }
         return any;
+    }
+
+    private boolean place(ServerLevel level, BlockPos pos, CellShape.Cell cell, BlockState state, LivingEntity buried) {
+        if (!(state.getBlock() instanceof JutsuIceBlock)) {
+            return BlockFill.place(level, pos, state, buried);
+        }
+        boolean placed = BlockFill.place(level, pos, state.setValue(JutsuIceBlock.PART, shape.cells().indexOf(cell)), buried);
+        if (placed && meltTicks > 0 && level.getBlockEntity(pos) instanceof JutsuIceBlockEntity ice) {
+            ice.meltAt(level.getGameTime() + meltTicks + (long) (shape.layers() - 1 - cell.y()) * MELT_LAYER_TICKS);
+        }
+        return placed;
     }
 
     private static void playPlaced(ServerLevel level, BlockPos center, BlockState frame, int layer) {

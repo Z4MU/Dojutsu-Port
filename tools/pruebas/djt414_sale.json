@@ -1,0 +1,83 @@
+{
+ "datapack": {
+  "jutsu/ice/ice_spear.json": {
+   "id": "ice_spear",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 120
+    },
+    {
+     "nature": "wind",
+     "amount": 120
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "dojutsu:ice_spear",
+    "cells": {
+     "shape": "spear",
+     "riseTicks": 6,
+     "targetRange": 10.0,
+     "aimed": true,
+     "meltTicks": 500,
+     "model": {
+      "scale": 2.4,
+      "yaw": 0,
+      "heights": [
+       2,
+       4,
+       6,
+       7
+      ],
+      "breakFrames": 3
+     }
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice"
+   ]
+  },
+  {
+   "nombre": "deja",
+   "vista": "primera",
+   "fotos": [
+    52
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "tp @s 1000.5 230 0.5 0 0",
+    "@30 fill 990 196 -10 1012 212 24 air",
+    "@30 fill 990 199 -10 1012 199 24 grass_block",
+    "@30 summon husk 1000.5 200 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"m\"]}",
+    "@34 tp @s 1000.5 200 0.5 0 0",
+    "@40 dojutsujutsu cast ice_spear",
+    "@50 execute if block 1000 206 6 dojutsu:ice_spear"
+   ]
+  }
+ ]
+}

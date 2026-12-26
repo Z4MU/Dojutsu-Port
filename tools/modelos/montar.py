@@ -68,6 +68,13 @@ E.forEach(e=>{ const r=[0,0,0]; if(e.rot) r['xyz'.indexOf(e.rot[0])]=e.rot[1];
 Canvas.updateAll(); Undo.finishEdit('%s',{outliner:true,elements:made}); return Cube.all.length; })()""" % (json.dumps(els), group, group, group))
 
 
+def drop(name, group):
+    """Quita un grupo para rehacerlo. Solo si es de este chat y el usuario no lo ha tocado."""
+    open_project(name)
+    return bb.js("""(()=>{ const g=Group.all.find(g=>g.name=='%s'); if(!g) return 0; const n=g.children.slice();
+Undo.initEdit({outliner:true,elements:n}); n.forEach(c=>c.remove()); g.remove(); Canvas.updateAll(); Undo.finishEdit('quitar %s',{outliner:true,elements:[]}); return n.length; })()""" % (group, group))
+
+
 def paint(name, faces, texture=None):
     """Pone la textura y la UV de cada cubo, por su nombre. faces: {cubo: {cara: {"uv"}}}; los cubos que no salgan se quedan igual."""
     open_project(name)

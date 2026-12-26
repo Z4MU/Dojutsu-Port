@@ -88,6 +88,7 @@ public final class DojutsuMod {
     public static void init() {
         // Registro base de contenido (una entrada placeholder por tipo).
         ModBlocks.register();
+        com.zamu.dojutsu.registry.ModBlockEntities.register();
         ModItems.register();
         ModEntities.register();
         ModAttributes.register();

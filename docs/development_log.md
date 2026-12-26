@@ -9073,6 +9073,19 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
 
+## 2026-12-25 · DJT-414 — Hielo de jutsu: Ice Spear se queda como abanico de cristal
+
+Aprobado por el usuario sobre boceto: nada de cubos de hielo compacto. Dura 30 segundos (antes, para siempre; en el datapack, tambien).
+
+- `JutsuIceBlock` (`dojutsu:ice_spear`): maciza como el hielo compacto, mismo aguante, sin objetos ni agua. `PART` dice que trozo del modelo dibuja cada
+  casilla; los trozos los saca `tools/modelos/trozos.py` del modelo entero, en el orden de `CellShape`. Al picar una casilla cae solo lo suyo.
+- `JutsuIceBlockEntity` guarda **la hora del mundo** en que se derrite (`"meltTicks"` en `"cells"`), no lo que falta: los avisos de bloque del juego se
+  paran al descargarse la zona. Probado saliendo y volviendo a entrar, y con la zona descargada.
+- Modelos: `"ambientocclusion": false`. Con la sombra de esquina, las piezas que cruzan de casilla salen casi negras.
+- El modelo es la pestana `ice_spear_hielo`, con un macizo al pie casi transparente para que se vea a la victima. Las piezas inclinadas se parten girando
+  cada una sobre si misma: con el eje en el pie se saldrian del limite de un bloque.
+- El hielo compacto que ya hubiera en un mundo no se toca. Escenas en `djt414`, `djt414_sale` y `djt414_vuelve` (estas dos, seguidas).
+
 ## 2026-12-25 · DJT-413 — Los otros cinco tambien se apuntan, con el mismo dano
 
 Desvio del datapack pedido por el usuario.

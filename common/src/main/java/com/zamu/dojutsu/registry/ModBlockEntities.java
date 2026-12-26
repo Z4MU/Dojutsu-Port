@@ -1,0 +1,27 @@
+package com.zamu.dojutsu.registry;
+
+import com.zamu.dojutsu.DojutsuMod;
+import com.zamu.dojutsu.platform.PlatformServices;
+import com.zamu.dojutsu.platform.Registrar;
+import com.zamu.dojutsu.platform.RegistryEntry;
+import com.zamu.dojutsu.world.JutsuIceBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+/** Datos que guardan los bloques del mod. */
+public final class ModBlockEntities {
+
+    private static final Registrar<BlockEntityType<?>> BLOCK_ENTITIES = PlatformServices.REGISTRAR.create(Registries.BLOCK_ENTITY_TYPE);
+
+    /** El hielo de los jutsus (DJT-414). */
+    public static final RegistryEntry<BlockEntityType<JutsuIceBlockEntity>> JUTSU_ICE = BLOCK_ENTITIES.register(DojutsuMod.id("jutsu_ice"),
+            () -> BlockEntityType.Builder.of(JutsuIceBlockEntity::new, ModBlocks.ICE_SPEAR.get()).build(null));
+
+    private ModBlockEntities() {
+    }
+
+    /** Confirma el registro. Llamar durante la inicializacion del mod, despues de los bloques. */
+    public static void register() {
+        BLOCK_ENTITIES.commit();
+    }
+}

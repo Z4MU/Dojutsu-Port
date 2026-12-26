@@ -10,9 +10,9 @@ def file_name(name, frame):
     return name + ("_%d" % frame if frame else "")
 
 
-def write(name, frames, display, folder, first=0):
+def write(name, frames, display, folder, first=0, texture=None):
     """Los escribe tal como los exportaria Blockbench, para verlos sin abrirlo. first: el numero del primero."""
-    t = "dojutsu:item/jutsu_3d/" + name
+    t = "dojutsu:item/jutsu_3d/" + (texture or name)
     for i, els in enumerate(frames):
         out = []
         for e in els:

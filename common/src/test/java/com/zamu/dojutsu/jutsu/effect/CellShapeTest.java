@@ -2,6 +2,8 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -15,6 +17,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -111,16 +114,16 @@ class CellShapeTest {
         StructureEffect.Params read = read("ice_rock_dome");
         assertEquals("minecraft:packed_ice", read.block());
         assertEquals(0, read.forward());
-        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D, false, Optional.empty()), read.cells().orElseThrow());
+        assertEquals(new CellStructure(DOME, Optional.of("minecraft:glass"), 12, 0.0D, false, Optional.empty(), 0), read.cells().orElseThrow());
         assertFalse(read.cells().orElseThrow().needsTarget());
     }
 
     @Test
     void elPinchoSeLeeDelJson() throws IOException {
         StructureEffect.Params read = read("ice_spear");
-        assertEquals("minecraft:packed_ice", read.block());
+        assertEquals("dojutsu:ice_spear", read.block());
         assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 6, 10.0D, true,
-                Optional.of(new CellModel(2.4F, 11.5F, List.of(2, 4, 6, 7), 3))), read.cells().orElseThrow());
+                Optional.of(new CellModel(2.4F, 0.0F, List.of(2, 4, 6, 7), 3)), 600), read.cells().orElseThrow());
         assertTrue(read.cells().orElseThrow().needsTarget());
     }
 
@@ -129,5 +132,16 @@ class CellShapeTest {
         assertTrue(CellStructure.parse(new JsonObject()).isEmpty());
         JsonObject wrong = JsonParser.parseString("{\"cells\": {\"shape\": \"cubo\"}}").getAsJsonObject();
         assertThrows(IllegalArgumentException.class, () -> CellStructure.parse(wrong));
+    }
+
+    @Test
+    void cadaCasillaDelHieloDeJutsuTieneSuTrozo() {
+        Map.of("ice_spear", CellShape.spear()).forEach((ice, shape) -> {
+            int parts = shape.cells().size();
+            assertTrue(parts <= com.zamu.dojutsu.world.JutsuIceBlock.MAX_PARTS, ice);
+            String models = "/assets/dojutsu/models/block/" + ice + "/";
+            assertNotNull(CellShapeTest.class.getResource(models + (parts - 1) + ".json"), ice);
+            assertNull(CellShapeTest.class.getResource(models + parts + ".json"), ice);
+        });
     }
 }

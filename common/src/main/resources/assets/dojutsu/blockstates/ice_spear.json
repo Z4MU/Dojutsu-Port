@@ -1,0 +1,772 @@
+{
+"variants": {
+"part=0": {
+"model": "dojutsu:block/ice_spear/0"
+},
+"part=1": {
+"model": "dojutsu:block/ice_spear/1"
+},
+"part=2": {
+"model": "dojutsu:block/ice_spear/2"
+},
+"part=3": {
+"model": "dojutsu:block/ice_spear/3"
+},
+"part=4": {
+"model": "dojutsu:block/ice_spear/4"
+},
+"part=5": {
+"model": "dojutsu:block/ice_spear/5"
+},
+"part=6": {
+"model": "dojutsu:block/ice_spear/6"
+},
+"part=7": {
+"model": "dojutsu:block/ice_spear/7"
+},
+"part=8": {
+"model": "dojutsu:block/ice_spear/8"
+},
+"part=9": {
+"model": "dojutsu:block/ice_spear/9"
+},
+"part=10": {
+"model": "dojutsu:block/ice_spear/10"
+},
+"part=11": {
+"model": "dojutsu:block/ice_spear/11"
+},
+"part=12": {
+"model": "dojutsu:block/ice_spear/12"
+},
+"part=13": {
+"model": "dojutsu:block/ice_spear/13"
+},
+"part=14": {
+"model": "dojutsu:block/ice_spear/14"
+},
+"part=15": {
+"model": "dojutsu:block/ice_spear/15"
+},
+"part=16": {
+"model": "dojutsu:block/ice_spear/16"
+},
+"part=17": {
+"model": "dojutsu:block/ice_spear/17"
+},
+"part=18": {
+"model": "dojutsu:block/ice_spear/18"
+},
+"part=19": {
+"model": "dojutsu:block/ice_spear/19"
+},
+"part=20": {
+"model": "dojutsu:block/ice_spear/20"
+},
+"part=21": {
+"model": "dojutsu:block/ice_spear/21"
+},
+"part=22": {
+"model": "dojutsu:block/ice_spear/22"
+},
+"part=23": {
+"model": "dojutsu:block/ice_spear/23"
+},
+"part=24": {
+"model": "dojutsu:block/ice_spear/24"
+},
+"part=25": {
+"model": "dojutsu:block/ice_spear/25"
+},
+"part=26": {
+"model": "dojutsu:block/ice_spear/26"
+},
+"part=27": {
+"model": "dojutsu:block/ice_spear/27"
+},
+"part=28": {
+"model": "dojutsu:block/ice_spear/28"
+},
+"part=29": {
+"model": "dojutsu:block/ice_spear/29"
+},
+"part=30": {
+"model": "dojutsu:block/ice_spear/30"
+},
+"part=31": {
+"model": "dojutsu:block/ice_spear/31"
+},
+"part=32": {
+"model": "dojutsu:block/ice_spear/32"
+},
+"part=33": {
+"model": "dojutsu:block/ice_spear/33"
+},
+"part=34": {
+"model": "dojutsu:block/ice_spear/34"
+},
+"part=35": {
+"model": "dojutsu:block/ice_spear/35"
+},
+"part=36": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=37": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=38": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=39": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=40": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=41": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=42": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=43": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=44": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=45": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=46": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=47": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=48": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=49": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=50": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=51": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=52": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=53": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=54": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=55": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=56": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=57": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=58": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=59": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=60": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=61": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=62": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=63": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=64": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=65": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=66": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=67": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=68": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=69": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=70": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=71": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=72": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=73": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=74": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=75": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=76": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=77": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=78": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=79": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=80": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=81": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=82": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=83": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=84": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=85": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=86": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=87": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=88": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=89": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=90": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=91": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=92": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=93": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=94": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=95": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=96": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=97": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=98": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=99": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=100": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=101": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=102": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=103": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=104": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=105": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=106": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=107": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=108": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=109": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=110": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=111": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=112": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=113": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=114": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=115": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=116": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=117": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=118": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=119": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=120": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=121": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=122": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=123": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=124": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=125": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=126": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=127": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=128": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=129": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=130": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=131": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=132": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=133": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=134": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=135": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=136": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=137": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=138": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=139": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=140": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=141": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=142": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=143": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=144": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=145": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=146": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=147": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=148": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=149": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=150": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=151": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=152": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=153": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=154": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=155": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=156": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=157": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=158": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=159": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=160": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=161": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=162": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=163": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=164": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=165": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=166": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=167": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=168": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=169": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=170": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=171": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=172": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=173": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=174": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=175": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=176": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=177": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=178": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=179": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=180": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=181": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=182": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=183": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=184": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=185": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=186": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=187": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=188": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=189": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=190": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=191": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=192": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=193": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=194": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=195": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=196": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=197": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=198": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=199": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=200": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=201": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=202": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=203": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=204": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=205": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=206": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=207": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=208": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=209": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=210": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=211": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=212": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=213": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=214": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=215": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=216": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=217": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=218": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=219": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=220": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=221": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=222": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=223": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=224": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=225": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=226": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=227": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=228": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=229": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=230": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=231": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=232": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=233": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=234": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=235": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=236": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=237": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=238": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=239": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=240": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=241": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=242": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=243": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=244": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=245": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=246": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=247": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=248": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=249": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=250": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=251": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=252": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=253": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=254": {
+"model": "dojutsu:block/ice_spear/36"
+},
+"part=255": {
+"model": "dojutsu:block/ice_spear/36"
+}
+}
+}

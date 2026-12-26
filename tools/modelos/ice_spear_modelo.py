@@ -1,6 +1,9 @@
 """Ice Spear (DJT-407): el abanico de carambanos que sale bajo la victima, y como se rompe.
 
-    py -3 tools/modelos/ice_spear_modelo.py
+    py -3 tools/modelos/ice_spear_modelo.py montar <grupo>     lo crea en la pestana ice_spear_hielo (ver GROUPS)
+    py -3 tools/modelos/ice_spear_modelo.py montar textura     lo pinta
+    py -3 tools/modelos/ice_spear_modelo.py exportar           saca de la pestana el abanico entero, y por script los fotogramas de subir
+    py -3 tools/modelos/trozos.py ice_spear                    y el trozo de cada casilla, que es lo que se queda (DJT-414)
 
 Fotogramas: 0 a 3, sube (2, 4, 6 y 7 bloques de alto); 4 a 6, los trozos saltan. Comparten la textura, pintada sobre el abanico entero:
 una pua a medio salir es la misma, mas baja. Se mide en bloques, con el suelo en y = 0; la escala en el juego es 2.4.
@@ -10,6 +13,7 @@ de las esquinas no pueden ir inclinadas: son lonchas finas, cada una un poco mas
 """
 import math
 import os
+import sys
 
 import numpy as np
 
@@ -17,13 +21,15 @@ import fotogramas
 import hornear
 
 NAME = "ice_spear"
+TAB = TEXTURE = "ice_spear_hielo"                           # la pestana y la textura, aparte de las de DJT-407
+GROUPS = ("centro", "lado", "esquina", "esquirla", "pie")
 SCALE = 2.4
 UNIT = 16 / SCALE
 GROUND = -15.0
 DISPLAY = {"ground": {"translation": [0, 23, 0]}}            # 8 - GROUND
 RISE = [2 / 7, 4 / 7, 6 / 7, 1.0]
 BREAK = 3
-SIZE, DENSITY = 256, 2.4                                     # 16 pixeles por bloque, como el juego
+SIZE, DENSITY = 512, 2.4                                     # 16 pixeles por bloque, como el juego
 LEAN = 22.5
 # lo que miden de alto las ocho, empezando por +X y girando hacia +Z
 HEIGHTS = [4.9, 3.4, 4.4, 3.2, 5.0, 3.5, 4.2, 3.3]
@@ -79,7 +85,18 @@ def fan():
         for k, (a, b, s) in enumerate(((0, .6, 1), (.6, 1, .5))):
             boxes.append(dict(name="esquirla%d_%d" % (i, k), at=(dx * far, dz * far), y=(a * height, b * height), half=(w * s, w * s), rot=rot,
                               tall=height * 2.2))
-    return boxes
+    return boxes + foot()
+
+
+def foot():
+    """El macizo que rodea a la victima (DJT-414): ocho puas gordas, unas rectas y otras de canto."""
+    out = []
+    for i in range(8):
+        angle, height = i * math.pi / 4, 2.4 + .35 * (i * 3 % 4)
+        at = (math.cos(angle) * .66, math.sin(angle) * .66)
+        for k, (a, b, w) in enumerate(((0, .42, .62), (.42, .68, .46), (.68, .87, .3), (.87, 1, .15))):
+            out.append(dict(name="pie%d_%d" % (i, k), at=at, y=(a * height, b * height), half=(w / 2, w / 2), rot=("y", 45) if i % 2 else None, tall=height * 1.5))
+    return out
 
 
 def place(box, rise=1.0):
@@ -132,14 +149,19 @@ def ice(p, normal, box):
         rgb = np.where(rim[:, None], rgb * .45 + WHITE * .55, rgb)
     elif normal[1] > 0:
         rgb = rgb * .35 + WHITE * .65
-    return hornear.opaque(rgb)
+    out = hornear.opaque(rgb)
+    if box["g"] in ("pie", "centro"):                        # se tiene que ver a la victima: lo que la rodea, casi cristal
+        low = p[:, 1] < GROUND + 2.3 * UNIT
+        solid = np.zeros(len(p), bool) if flat == 1 else np.minimum(local[:, across] - a[across], b[across] - local[:, across]) < 1 / DENSITY
+        out[:, 3] = np.where(low, np.where(solid, 170, 72 if box["g"] == "pie" else 90), 255)
+    return out
 
 
 def shatter(step):
     """Los trozos que saltan. Los bloques ya estan puestos: salen de las puas y de la columna hacia fuera."""
     rnd, out = np.random.default_rng(407), []
     for i, box in enumerate(fan()):
-        if box["name"].startswith("esquirla") or (box["name"].startswith("esquina") and i % 3):
+        if box["name"].startswith(("esquirla", "pie")) or (box["name"].startswith("esquina") and i % 3):
             continue
         far, turned, spin, fall = rnd.uniform(.25, .75), rnd.uniform(-.7, .7), rnd.choice(["x", "y", "z"]), rnd.uniform(-.25, .5)
         x, y, z = middle(box)
@@ -176,11 +198,26 @@ def frames():
     return rising + [[tidy(b) for b in shatter(i)] for i in range(BREAK)], image
 
 
-if __name__ == "__main__":
+def main():
+    import montar
+    montar.start(TAB)
+    if sys.argv[1] == "exportar":                            # el abanico entero manda desde Blockbench
+        for codec, path in (("java_block", "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d/%s_3.json" % NAME), ("project", "tools/modelos/%s.bbmodel" % TAB)):
+            assert "wrote" in montar.bb.call("export_model", {"codec_id": codec, "path": montar.R + path, "overwrite": True, "max_content_length": 0})
+        return
     all_frames, sheet = frames()
-    sheet.save(hornear.TEXTURES % NAME)
-    fotogramas.write(NAME, all_frames, DISPLAY, os.path.join(hornear.ROOT, "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d"))
-    for i, els in enumerate(all_frames):
-        points = [v for e in els for v in e["from"] + e["to"]]
-        assert -16 <= min(points) and max(points) <= 32, (i, min(points), max(points))
-        print(fotogramas.file_name(NAME, i), len(els), "cubos")
+    whole = all_frames[len(RISE) - 1]
+    if sys.argv[2] in GROUPS:
+        print(montar.add(TAB, sys.argv[2], [e for e in whole if e["g"] == sys.argv[2]]))
+    elif sys.argv[2] == "textura":
+        sheet.save(hornear.TEXTURES % TEXTURE)
+        print(montar.paint(TAB, {e["name"]: e["faces"] for e in whole}, TEXTURE))
+        montar.bb.call("set_display_transform", dict(slot="ground", **DISPLAY["ground"]))
+        fotogramas.write(NAME, all_frames, DISPLAY, os.path.join(hornear.ROOT, "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d"), texture=TEXTURE)
+        for i, els in enumerate(all_frames):
+            points = [v for e in els for v in e["from"] + e["to"]]
+            assert -16 <= min(points) and max(points) <= 32, (i, min(points), max(points))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,69 @@
+{
+ "datapack": {
+  "jutsu/ice/ice_spear.json": {
+   "id": "ice_spear",
+   "chakraCost": 0,
+   "cooldownTicks": 0,
+   "affinity": [
+    {
+     "nature": "water",
+     "amount": 120
+    },
+    {
+     "nature": "wind",
+     "amount": 120
+    }
+   ],
+   "kekkeiGenkai": "ice",
+   "category": "ice",
+   "effect": "structure",
+   "effectParams": {
+    "block": "dojutsu:ice_spear",
+    "cells": {
+     "shape": "spear",
+     "riseTicks": 6,
+     "targetRange": 10.0,
+     "aimed": true,
+     "meltTicks": 500,
+     "model": {
+      "scale": 2.4,
+      "yaw": 0,
+      "heights": [
+       2,
+       4,
+       6,
+       7
+      ],
+      "breakFrames": 3
+     }
+    }
+   }
+  }
+ },
+ "escenas": [
+  {
+   "nombre": "sigue",
+   "vista": "primera",
+   "fotos": [
+    30
+   ],
+   "comandos": [
+    "tp @s 1000.5 200 0.5 0 0",
+    "@25 execute if block 1000 200 6 dojutsu:ice_spear",
+    "@25 execute if block 1000 206 6 dojutsu:ice_spear"
+   ]
+  },
+  {
+   "nombre": "ya_no",
+   "vista": "primera",
+   "fotos": [
+    560
+   ],
+   "comandos": [
+    "tp @s 1000.5 200 0.5 0 0",
+    "@555 execute unless block 1000 200 6 dojutsu:ice_spear",
+    "@555 execute unless block 1000 206 6 dojutsu:ice_spear"
+   ]
+  }
+ ]
+}
