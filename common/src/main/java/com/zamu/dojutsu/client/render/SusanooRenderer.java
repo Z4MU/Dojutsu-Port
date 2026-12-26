@@ -100,6 +100,7 @@ final class SusanooRenderer {
         models.put(SusanooGuardian.SASUKE_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "sasuke_armour"));
         models.put(SusanooGuardian.MADARA, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "madara"));
         models.put(SusanooGuardian.MADARA_ARMOUR, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "madara_armour"));
+        models.put(SusanooGuardian.SHISUI, SusanooModel.load(Minecraft.getInstance().getResourceManager(), "shisui"));
         SusanooMeshes.forget();
     }
 

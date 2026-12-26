@@ -9558,3 +9558,22 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   las caras con menos de 0,02, que el sombreador ya no dibujaba. Los archivos del usuario no cambian.
 - **Visto en los dos loaders:** los seis nadando, sin hueco, y los seis de frente, sin cambios a la vista.
 - **Pruebas:** las escenas estan en `tools/pruebas/djt537.py`. No se midio aparte: hay menos caras que antes.
+
+## Susanoo · DJT-538 — El nivel 3 de Shisui, con el modelo del usuario
+
+- **De quien es el modelo:** lo hizo el usuario (`susanoo_shisui.bbmodel`, 1808 cubos). Su archivo no se toca. En `tools/modelos/` va
+  `susanoo_shisui_ligero.bbmodel`, la copia de 1083 cubos que aprobo, con el disco de 8 cubos.
+- **Tamano:** 5 bloques hasta la cabeza. La lanza llega a 6,1. Los niveles 4 a 6 ensenan el mismo.
+- **Lanza (`taladro`):** es solo un dibujo. El antebrazo derecho sube 14 grados (`SUBIDO`) para que no se clave en el suelo al andar. Se
+  desvanece en pasillos, junto a la pared de su lado y con techos bajos. `union` pasa al antebrazo, para que no quede hueco sin la lanza.
+- **Brazos:** posturas propias en `SusanooLimb`, porque los lleva bajos: recogido, agachado y nadando. No asoman huecos en hombros ni
+  brazos, asi que no se ha devuelto ningun cubo de los quitados.
+- **Color:** costillas y esqueleto con el verde de su modelo (`2CB84E`), borde verde agua (`86FDDA`) y color vivo.
+- **Se ve al jugador:** de frente y de lado, bien. `base_frente` le tine un poco las piernas. Por detras, el manto de llamas lo tapa mas.
+- **`guardians.png`** no crece: la textura va en columna en un hueco libre (`COLUMNA`).
+- **Medidas** (`tools/pruebas/djt538.py fps_`, diez a la vez, 4 rondas): en NeoForge, -7.3 % formados y -9.7 % del esqueleto al 3; en
+  Fabric, -6.1 % y -9.1 %.
+- **Visto en los dos loaders:** las tres fases juntas, los cuatro lados, de dia y de noche, los ojos desde el suelo, agachado, pasillo,
+  techos, pared a cada lado, nadar, nivel 6 y dos jugadores. Andar y los videos, solo en NeoForge.
+- **Sin probar:** montar, planear y mods de sombreadores.
+- **Pruebas:** 1420, 0 fallos.

@@ -36,9 +36,18 @@ public record SusanooLimb(float out, float forward, float lift, float inward, fl
     private static final SusanooLimb JOINED_CROSSED = new SusanooLimb(0.0F, 0.0F, -12.0F, 0.0F, 0.0F);
     private static final SusanooLimb JOINED_TUCKED = new SusanooLimb(0.0F, 0.0F, -70.0F, 0.0F, 0.0F);
 
+    /** El de Shisui: lleva los brazos bajos, y al recogerlos suben, para que ni la mano ni la lanza lleguen al suelo. */
+    private static final SusanooLimb LANCER_CLOSED = new SusanooLimb(-20.0F, 24.0F, 0.0F, 45.0F, 0.0F);
+    private static final SusanooLimb LANCER_CROSSED = new SusanooLimb(-8.0F, 0.0F, 4.0F, 0.0F, 0.0F);
+    private static final SusanooLimb LANCER_CROSSED_LEFT = new SusanooLimb(-14.0F, 24.0F, 0.0F, 34.0F, 0.0F);
+
     public static SusanooLimb of(SusanooGuardian guardian, SusanooStance stance, boolean isLeft) {
         if (guardian.hasJoinedHands()) {
             return RESTING.mix(JOINED_TUCKED, stance.tucked()).mix(JOINED_CROSSED, stance.crossed());
+        }
+        if (guardian == SusanooGuardian.SHISUI) {
+            return RESTING.mix(LANCER_CLOSED, isLeft ? stance.left() : stance.right()).mix(ARMOUR_TUCKED, stance.tucked())
+                    .mix(isLeft ? LANCER_CROSSED_LEFT : LANCER_CROSSED, stance.crossed());
         }
         if (guardian.isArmour()) {
             SusanooLimb crossed = guardian.hasBow() ? isLeft ? SHIELDED_LEFT : SHIELDED : isLeft ? ARMOUR_CROSSED_LEFT : ARMOUR_CROSSED;
