@@ -166,6 +166,9 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 ### Tanda 2. Médico y Sustitución (6)
 
+> **Al día (2026-12-25):** «Hoy en el mod» es de antes de DJT-417 a 419, que ya devuelven a quién cura cada uno, sus números, la experiencia
+> de Medicina y el humo solo al salir. Quedan los números de `mystical_palm`, el chakra máximo de `creation_rebirth` y todo el arte.
+
 | Jutsu | En el datapack | Hoy en el mod | Hoy se ve | Diferencia | Arte | Se reutiliza |
 |---|---|---|---|---|---|---|
 | `creation_rebirth` | Se cura solo quien lanza: quita siete efectos malos y da regeneración XI 1 s. | Solo al más cercano, a 3: regeneración 5 s, absorción 30 s, debilidad 15 s. | 24 humo sobre el curado | grande | Modelo en el cuerpo | `playAttached`; `HealEffect` hoy no lo usa |
