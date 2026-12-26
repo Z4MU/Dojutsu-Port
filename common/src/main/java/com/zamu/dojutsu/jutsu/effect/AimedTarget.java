@@ -28,4 +28,13 @@ final class AimedTarget {
                 .stream().min(Comparator.comparingDouble(
                         e -> RaycastHelper.touchPoint(e.getBoundingBox().inflate(MARGIN), eye, end).distanceToSqr(eye)));
     }
+
+    /** El punto de su cuerpo que mira quien lanza; si la mirada pasa rozando, el mas cercano a el. */
+    static Vec3 touch(LivingEntity caster, LivingEntity target) {
+        Vec3 eye = caster.getEyePosition();
+        Vec3 end = eye.add(caster.getLookAngle().scale(eye.distanceTo(target.position()) + target.getBbWidth() + target.getBbHeight()));
+        Vec3 at = RaycastHelper.touchPoint(target.getBoundingBox(), eye, end);
+        return at != null ? at : new Vec3(Math.clamp(eye.x, target.getBoundingBox().minX, target.getBoundingBox().maxX),
+                target.getY(0.6D), Math.clamp(eye.z, target.getBoundingBox().minZ, target.getBoundingBox().maxZ));
+    }
 }

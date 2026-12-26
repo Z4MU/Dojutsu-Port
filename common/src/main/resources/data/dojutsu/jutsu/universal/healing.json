@@ -8,6 +8,9 @@
   "effectParams": {
     "skillXp": 1,
     "who": "aimed", "radius": 3.0,
-    "effects": [ { "id": "minecraft:regeneration", "seconds": 2, "amplifier": 20 } ]
+    "effects": [ { "id": "minecraft:regeneration", "seconds": 2, "amplifier": 20 } ],
+    "layers": [
+      { "on": "hand", "of": "mystical_palm", "scale": 1.5, "ticks": 24, "vfxArmPitch": 80, "animation": { "spin": 0, "pulseAmplitude": 0.05, "pulseRate": 0.25, "frames": 4, "frameTicks": 5 } },
+      { "on": "healed", "of": "healing", "ticks": 34, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 4 } } ]
   }
 }

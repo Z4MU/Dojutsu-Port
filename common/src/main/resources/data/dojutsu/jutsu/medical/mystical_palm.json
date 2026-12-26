@@ -1,3 +1,6 @@
 { "id": "mystical_palm", "chakraCost": 10, "cooldownTicks": 10,
   "skill": { "skill": "medical", "amount": 25 }, "category": "medical", "effect": "heal",
-  "effectParams": { "who": "aimed", "radius": 3.0, "pulse": { "ticks": 10, "health": 1.0 } } }
+  "effectParams": { "who": "aimed", "radius": 3.0, "pulse": { "ticks": 10, "health": 1.0 },
+    "layers": [
+      { "on": "hand", "of": "mystical_palm", "scale": 1.0, "ticks": 12000, "vfxArmPitch": 80, "animation": { "spin": 0, "pulseAmplitude": 0.05, "pulseRate": 0.25, "frames": 4, "frameTicks": 5 } },
+      { "on": "touch", "of": "mystical_palm", "scale": 0.8, "ticks": 14, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 5 } } ] } }

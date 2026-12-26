@@ -304,6 +304,20 @@ class JutsuEffectParamsTest {
         assertEquals(List.of(new MobEffectSpec("minecraft:regeneration", 1, 10)), rebirth.effects()); // ni absorcion ni debilidad
     }
 
+    /** Lo que se pega a alguien dura poco, salvo la luz de la mano, que la apaga {@link HealChannel} (DJT-424). */
+    @Test
+    void lasCapasDeLasCurasTienenModeloYSeApagan() {
+        for (String path : List.of("universal/healing", "medical/mystical_palm", "medical/regenerative_healing")) {
+            HealEffect.Params params = HealEffect.Params.parse(effectParams(path));
+            assertFalse(params.layers().isEmpty(), path);
+            for (HealVisuals.Layer layer : params.layers()) {
+                assertTrue(com.zamu.dojutsu.items.JutsuModelData.worldModelOf(layer.of()) > 0, path + " " + layer.of());
+                boolean stopped = params.pulse().isPresent() && layer.on() == HealVisuals.On.HAND;
+                assertTrue(stopped || layer.ticks() <= 80, path + " " + layer.of());
+            }
+        }
+    }
+
     @Test
     void curacionDeHealingCoincideConElDatapack() {
         HealEffect.Params p = HealEffect.Params.parse(effectParams("universal/healing"));

@@ -13,7 +13,9 @@ public enum VfxAttach {
     /** La mano principal: Chidori, Rasengan. */
     HAND,
     /** Alrededor del cuerpo: armaduras y mantos. */
-    BODY;
+    BODY,
+    /** Siguiendo a la cabeza: las marcas de Creation Rebirth (DJT-424). */
+    FACE;
 
     /** Por su nombre en el JSON; vacio o desconocido, el valor por defecto de la familia. */
     static VfxAttach byName(String name, VfxAttach fallback) {

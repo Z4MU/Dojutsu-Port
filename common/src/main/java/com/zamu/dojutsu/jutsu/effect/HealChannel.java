@@ -88,6 +88,7 @@ public final class HealChannel {
             Running running = RUNNING.isEmpty() ? null : RUNNING.get(player.getUUID());
             if (running != null && !advance(player, running)) {
                 RUNNING.remove(player.getUUID());
+                HealVisuals.stop(player, running.jutsu, HealVisuals.parse(running.jutsu.effectParams().getAsJsonObject()));
             }
         }
 

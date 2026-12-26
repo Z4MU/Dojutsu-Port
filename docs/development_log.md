@@ -6939,6 +6939,17 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-424 — La luz de las curas
+
+Modelos propios en vez de letras de encantamiento: la luz turquesa de la mano (`mystical_palm`), la del cuerpo (`healing`) y el vapor
+(`regenerative_healing`). Referencias: la Palma Mistica de Kabuto y el vapor de su Yin Healing.
+
+- `"layers"` en la familia `heal` (`HealVisuals`): cada modelo, donde va y cuanto dura. Sin particulas.
+- Quien los lleva encima no los ve en primera persona; la luz de la mano, si.
+- La luz del cuerpo se estira a la medida de quien la lleve, como la llama de Amaterasu. No sigue los brazos, asi que es un halo pegado al cuerpo y no una
+  silueta exacta.
+- En Mystical Palm, cada pulso deja una mancha de luz donde se toca, de 14 ticks: nunca hay mas de dos.
+
 ## 2026-12-25 · DJT-423 — Creation Rebirth pide 10.000 de chakra maximo
 
 Vuelta al datapack: `"minMaxChakra"`. Sin llegar, no se lanza ni gasta, y el aviso dice cuanto hace falta.

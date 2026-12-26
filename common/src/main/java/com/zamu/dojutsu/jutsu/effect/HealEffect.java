@@ -31,7 +31,8 @@ import net.minecraft.world.entity.monster.Enemy;
  * Sin nadie a quien curar no se lanza ni cobra ({@code canApply}).
  *
  * <p>Parametros: {@code radius} (def. 3) · {@code clears} (ids de efectos que quita antes de curar) · {@code effects} (lista de
- * {@link MobEffectSpec}) · {@code soundRange} (a cuantos bloques se oye; def. 5) · {@code pulse} ({@link Pulse}).
+ * {@link MobEffectSpec}) · {@code soundRange} (a cuantos bloques se oye; def. 5) · {@code pulse} ({@link Pulse}) · {@code layers}
+ * ({@link HealVisuals}).
  *
  * <p>La puerta de <b>habilidad</b> {@code medical} (DJT-083) es la del datapack entre cuatro.
  */
@@ -57,14 +58,15 @@ public final class HealEffect implements JutsuEffect {
     }
 
     /** Parametros de la familia (puro y testeable). */
-    public record Params(Who who, double radius, List<String> clears, List<MobEffectSpec> effects, double soundRange, Optional<Pulse> pulse) {
+    public record Params(Who who, double radius, List<String> clears, List<MobEffectSpec> effects, double soundRange, Optional<Pulse> pulse,
+            List<HealVisuals.Layer> layers) {
 
         public static Params parse(JsonObject json) {
             List<String> clears = new ArrayList<>();
             GsonHelper.getAsJsonArray(json, "clears", new JsonArray()).forEach(id -> clears.add(id.getAsString()));
             return new Params(Who.valueOf(GsonHelper.getAsString(json, "who", "nearest").toUpperCase(Locale.ROOT)),
                     GsonHelper.getAsDouble(json, "radius", 3.0D), List.copyOf(clears),
-                    MobEffectSpec.parseList(json, "effects"), GsonHelper.getAsDouble(json, "soundRange", 5.0D), Pulse.parse(json));
+                    MobEffectSpec.parseList(json, "effects"), GsonHelper.getAsDouble(json, "soundRange", 5.0D), Pulse.parse(json), HealVisuals.parse(json));
         }
     }
 
@@ -88,6 +90,7 @@ public final class HealEffect implements JutsuEffect {
         List<LivingEntity> healed = healed(level, caster, params);
         if (params.pulse().isPresent() && !healed.isEmpty()) {
             pulse(level, caster, healed.get(0), params, params.pulse().get(), 0);
+            HealVisuals.play(level, caster, healed, jutsu, params.layers());
             if (caster instanceof ServerPlayer player) {
                 HealChannel.start(player, jutsu, params.pulse().get());
             }
@@ -96,10 +99,12 @@ public final class HealEffect implements JutsuEffect {
         for (LivingEntity target : healed) {
             params.clears().forEach(id -> clear(target, id));
             params.effects().forEach(spec -> spec.applyTo(target));
-            // Sobre cada curado, no sobre quien lanza (F11/DJT-239): lo que importa ver es a quien estas curando.
-            VfxService.playAt(level, jutsu, target, 1.0D);
+            if (params.layers().isEmpty()) {
+                VfxService.playAt(level, jutsu, target, 1.0D); // sobre cada curado, no sobre quien lanza (F11/DJT-239)
+            }
         }
         if (!healed.isEmpty()) {
+            HealVisuals.play(level, caster, healed, jutsu, params.layers());
             playHealSound(level, caster, params.soundRange());
         }
     }
@@ -109,6 +114,7 @@ public final class HealEffect implements JutsuEffect {
         if (!target.getType().is(EntityTypeTags.IGNORES_POISON_AND_REGEN)) { // a los no muertos tampoco los regenera el juego
             target.heal(pulse.health());
         }
+        HealVisuals.touch(level, caster, target, params.layers());
         if (age % SOUND_TICKS == 0) {
             playHealSound(level, caster, params.soundRange());
         }

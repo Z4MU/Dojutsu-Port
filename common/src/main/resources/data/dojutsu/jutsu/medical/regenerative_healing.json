@@ -1,3 +1,6 @@
 { "id": "regenerative_healing", "chakraCost": 40, "cooldownTicks": 600,
   "skill": { "skill": "medical", "amount": 3 }, "category": "medical", "effect": "heal",
-  "effectParams": { "skillXp": 1, "who": "self", "effects": [ { "id": "minecraft:regeneration", "seconds": 4, "amplifier": 2 } ] } }
+  "effectParams": { "skillXp": 1, "who": "self", "effects": [ { "id": "minecraft:regeneration", "seconds": 4, "amplifier": 2 } ],
+    "layers": [
+      { "on": "caster", "of": "healing", "ticks": 50, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 4 } },
+      { "on": "caster", "of": "regenerative_healing", "ticks": 60, "wither": 2, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 10, "frameTicks": 2 } } ] } }

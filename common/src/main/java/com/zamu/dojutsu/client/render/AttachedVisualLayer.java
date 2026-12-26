@@ -29,6 +29,9 @@ public final class AttachedVisualLayer extends RenderLayer<AbstractClientPlayer,
      */
     private static final float BODY_CENTER = 8.0F / 16.0F;
 
+    /** Del cuello al centro de la cabeza. */
+    private static final float HEAD_CENTER = 4.0F / 16.0F;
+
     public AttachedVisualLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
     }
@@ -48,6 +51,10 @@ public final class AttachedVisualLayer extends RenderLayer<AbstractClientPlayer,
                 // En el espacio del brazo, el lado derecho del jugador es -X y delante es -Z.
                 poseStack.translate(-AttachedVisualRenderer.side(player) * placement.outward(), PALM, -placement.ahead());
                 poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F)); // +Y del brazo es hacia la mano: la nariz sale de la palma
+            } else if (entry.value().attach() == VfxAttach.FACE) {
+                getParentModel().head.translateAndRotate(poseStack);
+                poseStack.translate(0.0F, -HEAD_CENTER, 0.0F);
+                poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
             } else {
                 getParentModel().body.translateAndRotate(poseStack);
                 poseStack.translate(0.0F, BODY_CENTER, 0.0F);
