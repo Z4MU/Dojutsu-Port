@@ -41,6 +41,13 @@ class SusanooGuardianTest {
     }
 
     @Test
+    void soloSeAclaranPorDetrasLosQueTapanLoDeDelante() {
+        for (SusanooGuardian guardian : SusanooGuardian.values()) {
+            assertEquals(guardian == SusanooGuardian.MADARA_ARMOUR || guardian == SusanooGuardian.SHISUI, guardian.isClearFromBehind(), guardian.name());
+        }
+    }
+
+    @Test
     void losDemasSiguenConElEsqueleto() {
         for (String eye : new String[] {"mangekyo_indra", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin"}) {
             assertEquals(SusanooGuardian.NONE, SusanooGuardian.of(eye, 6));

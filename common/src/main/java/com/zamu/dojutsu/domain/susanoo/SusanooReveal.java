@@ -31,6 +31,13 @@ public final class SusanooReveal {
     public static final float LOW_FROM_DEGREES = 2.0F;
     public static final float LOW_TO_DEGREES = 26.0F;
 
+    /** El propio con la camara detras (DJT-539): que parte queda de lo que se nota junto a la mira y en los bordes de la pantalla. */
+    public static final float BEHIND = 0.25F;
+    public static final float BEHIND_EDGE = 0.8F;
+    /** Entre que distancias de la mira pasa de una a otra, en tangente del angulo. */
+    public static final float BEHIND_FROM = 0.35F;
+    public static final float BEHIND_TO = 1.1F;
+
     private SusanooReveal() {
     }
 

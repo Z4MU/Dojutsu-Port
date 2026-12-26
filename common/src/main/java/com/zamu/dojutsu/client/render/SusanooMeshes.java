@@ -91,8 +91,13 @@ public final class SusanooMeshes {
      * @param flames   lo que miden las llamas, o {@code null} en lo demas
      * @param formed   hasta que altura se ha formado
      * @param consumed hasta que altura se ha consumido
+     * @param isClear  si es el propio con la camara detras y hay que ver a traves de el
      */
-    record Forming(Vector4f heights, Vector4f arms, Vector4f shoulders, FlameSize flames, float formed, float consumed) {
+    record Forming(Vector4f heights, Vector4f arms, Vector4f shoulders, FlameSize flames, float formed, float consumed, boolean isClear) {
+
+        Forming(Vector4f heights, Vector4f arms, Vector4f shoulders, FlameSize flames, float formed, float consumed) {
+            this(heights, arms, shoulders, flames, formed, consumed, false);
+        }
     }
 
     /**
@@ -192,7 +197,7 @@ public final class SusanooMeshes {
         Forming forming = shot.forming;
         float inside = shot.kind == Kind.INSIDE ? 1.0F : 0.0F;
         if (forming == null) {
-            front.set(SusanooReveal.FAR, -SusanooReveal.FAR, inside);
+            front.set(SusanooReveal.FAR, -SusanooReveal.FAR, inside, 0.0F);
             send(front, isInUse);
             return;
         }
@@ -209,7 +214,7 @@ public final class SusanooMeshes {
             send(shoulders, isInUse);
         }
         if (last != forming) {
-            front.set(forming.formed, forming.consumed, inside);
+            front.set(forming.formed, forming.consumed, inside, forming.isClear ? 1.0F : 0.0F);
             send(front, isInUse);
             if (forming.flames != null) {
                 flames.set(forming.flames.wide, forming.flames.tall, forming.flames.more);
@@ -242,6 +247,7 @@ public final class SusanooMeshes {
     public static void setShader(ShaderInstance shader) {
         shader.safeGetUniform("Clear").set(SusanooReveal.CLEAR_DEGREES, SusanooReveal.SHOWN_DEGREES, SusanooReveal.LOW_FROM_DEGREES, SusanooReveal.LOW_TO_DEGREES);
         shader.safeGetUniform("Strength").set(SusanooReveal.OWN, SusanooReveal.OWN_LOW);
+        shader.safeGetUniform("Behind").set(SusanooReveal.BEHIND, SusanooReveal.BEHIND_EDGE, SusanooReveal.BEHIND_FROM, SusanooReveal.BEHIND_TO);
         shader.safeGetUniform("Edge").set(SusanooReveal.SOFT, SusanooReveal.GLOW);
         shader.safeGetUniform("Lit").set(LIT);
         upward = shader.safeGetUniform("Upward");

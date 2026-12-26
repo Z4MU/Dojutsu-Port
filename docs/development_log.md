@@ -9736,3 +9736,20 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
   techos, pared a cada lado, nadar, nivel 6 y dos jugadores. Andar y los videos, solo en NeoForge.
 - **Sin probar:** montar, planear y mods de sombreadores.
 - **Pruebas:** 1420, 0 fallos.
+
+## Susanoo · DJT-539 — La espalda, mas clara para quien lo lleva
+
+- **Por que:** con la camara detras, la espalda de Shisui 3 y de Madara 4 tapaba al jugador y lo que tenia delante. Lo aprobo el usuario.
+- **Que hace:** junto a la mira queda un 25 % de lo que se notaba y sube poco a poco hasta un 80 % en los bordes, donde se reconoce la
+  silueta. Los numeros estan en `SusanooReveal.BEHIND*`.
+- **Donde:** solo en el cliente de quien lo lleva y en tercera persona por detras. Los demas jugadores, la vista de frente y la primera
+  persona no cambian. No depende del angulo de la camara, asi que al girar no hay saltos.
+- **Para encenderlo en otro modelo:** `SusanooGuardian.isClearFromBehind`. Los otros cinco siguen como estaban.
+- **Como:** lo calcula `susanoo.fsh` por punto y solo si esta encendido, despues de descartar lo casi transparente, para no abrir huecos.
+- **Medidas en NeoForge** (`djt538.py fps_`, diez a la vez, del esqueleto al 3): sin el cambio, -10.0 % y -12.8 % (esta, con un tiron);
+  con el, -10.1 %, -7.3 % (base inestable) y -8.7 %. Son 1.10-1.11 ms por fotograma con y sin el. En Fabric, con el, -7.2 %.
+  Una primera version, que mandaba un dato mas por esquina, dio -10.8 % y se cambio.
+- **Ojo:** Shisui 3 en NeoForge esta en el limite del 10 % mientras aparece, con este cambio y sin el.
+- **Visto en los dos loaders:** de dia, de noche, mirando arriba y abajo, de frente y con dos jugadores. Andar y girar, solo en NeoForge.
+- **Sin probar:** mods de sombreadores.
+- **Pruebas:** 1428, 0 fallos.
