@@ -9073,6 +9073,17 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
 
+## 2026-12-25 · DJT-417 — Cada jutsu medico cura a quien debe
+
+Vuelta al datapack. Todos curaban solo al mas cercano.
+
+- `"who"` en la familia `heal`: `self` (`regenerative_healing`, `creation_rebirth`), `group` (`wide_healing`, a 8 bloques) y `nearest` (los demas).
+- Los numeros, los del `heal.mcfunction`: Regenerative Healing, regeneracion III 4 s; Wide Healing, XXI 2 s; Creation Rebirth quita siete efectos malos y da
+  regeneracion XI 1 s, sin la absorcion ni la debilidad que habia anadido el port.
+- El radio se mide desde los pies, en esfera, y no cuenta a la montura (`NearestTarget`).
+- Wide Healing cura tambien a los enemigos que haya, como el datapack.
+- Sin tocar, a la espera del usuario: `mystical_palm` (numeros y espera) y el chakra maximo de 10.000 que pide Creation Rebirth.
+
 ## 2026-12-25 · DJT-416 — Frozen Waste deja sus picos, sin bloques encima
 
 Aprobado por el usuario sobre boceto. Dura 10 segundos (antes, para siempre) y se derrite en el orden en que broto.

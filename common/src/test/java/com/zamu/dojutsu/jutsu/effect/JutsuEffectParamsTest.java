@@ -279,6 +279,27 @@ class JutsuEffectParamsTest {
     }
 
     @Test
+    void cadaJutsuMedicoCuraAQuienElDatapack() {
+        assertEquals(HealEffect.Who.NEAREST, HealEffect.Params.parse(effectParams("universal/healing")).who());
+        assertEquals(HealEffect.Who.NEAREST, HealEffect.Params.parse(effectParams("medical/mystical_palm")).who());
+
+        HealEffect.Params regenerative = HealEffect.Params.parse(effectParams("medical/regenerative_healing"));
+        assertEquals(HealEffect.Who.SELF, regenerative.who());
+        assertEquals(List.of(new MobEffectSpec("minecraft:regeneration", 4, 2)), regenerative.effects());
+
+        HealEffect.Params wide = HealEffect.Params.parse(effectParams("medical/wide_healing"));
+        assertEquals(HealEffect.Who.GROUP, wide.who());
+        assertEquals(8.0D, wide.radius());
+        assertEquals(8.0D, wide.soundRange());
+        assertEquals(List.of(new MobEffectSpec("minecraft:regeneration", 2, 20)), wide.effects());
+
+        HealEffect.Params rebirth = HealEffect.Params.parse(effectParams("medical/creation_rebirth"));
+        assertEquals(HealEffect.Who.SELF, rebirth.who());
+        assertEquals(7, rebirth.clears().size());
+        assertEquals(List.of(new MobEffectSpec("minecraft:regeneration", 1, 10)), rebirth.effects()); // ni absorcion ni debilidad
+    }
+
+    @Test
     void curacionDeHealingCoincideConElDatapack() {
         HealEffect.Params p = HealEffect.Params.parse(effectParams("universal/healing"));
         assertEquals(3.0, p.radius()); // distance=0..3, sort=nearest

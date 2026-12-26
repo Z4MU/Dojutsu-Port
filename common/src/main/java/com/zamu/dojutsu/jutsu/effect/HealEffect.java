@@ -1,59 +1,83 @@
 package com.zamu.dojutsu.jutsu.effect;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.NinjaSfx;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import com.zamu.dojutsu.registry.ModSounds;
-import java.util.Comparator;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import java.util.Locale;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Familia CURACION (F4/DJT-076). Piloto: {@code healing} — cura a la entidad viva <b>mas
- * cercana</b> en radio 3 (NO al caster: {@code tag=!d.caster}) con regeneracion 2s nivel 20;
- * "Nothing nearby" sin coste si no hay objetivo ({@code canApply}).
+ * Familia CURACION (F4/DJT-076). A quien cura lo dice cada jutsu con {@code "who"} (DJT-417), como su {@code cast.mcfunction}:
+ * <ul>
+ *   <li>{@code nearest} (def.): al ser vivo mas cercano, nunca a quien lanza (healing, mystical_palm).
+ *   <li>{@code group}: a todos los que haya, menos a quien lanza (wide_healing).
+ *   <li>{@code self}: solo a quien lanza, y no hace falta nadie cerca (regenerative_healing, creation_rebirth).
+ * </ul>
+ * Sin nadie a quien curar no se lanza ni cobra ({@code canApply}).
  *
- * <p>Parametros: {@code radius} (def. 3) · {@code effects} (lista de {@link MobEffectSpec};
- * el piloto usa regeneration 2s amplifier 20, el literal del datapack).
+ * <p>Parametros: {@code radius} (def. 3) · {@code clears} (ids de efectos que quita antes de curar) · {@code effects} (lista de
+ * {@link MobEffectSpec}) · {@code soundRange} (a cuantos bloques se oye; def. 5).
  *
- * <p>La puerta de <b>habilidad</b> {@code medical} del datapack (DJT-083) ya se aplica: {@code healing}
- * exige {@code medical >= 5} (el {@code >= 20} del datapack reescalado /4) y los jutsus medicos de DJT-109
- * (mystical_palm, wide_healing, regenerative_healing, creation_rebirth) usan esta misma familia con su gate.
+ * <p>La puerta de <b>habilidad</b> {@code medical} (DJT-083) es la del datapack entre cuatro.
  */
 public final class HealEffect implements JutsuEffect {
 
+    /** A quien cura. */
+    enum Who {
+        NEAREST, GROUP, SELF
+    }
+
     /** Parametros de la familia (puro y testeable). */
-    public record Params(double radius, List<MobEffectSpec> effects) {
+    public record Params(Who who, double radius, List<String> clears, List<MobEffectSpec> effects, double soundRange) {
 
         public static Params parse(JsonObject json) {
-            return new Params(
-                    GsonHelper.getAsDouble(json, "radius", 3.0D),
-                    MobEffectSpec.parseList(json, "effects"));
+            List<String> clears = new ArrayList<>();
+            GsonHelper.getAsJsonArray(json, "clears", new JsonArray()).forEach(id -> clears.add(id.getAsString()));
+            return new Params(Who.valueOf(GsonHelper.getAsString(json, "who", "nearest").toUpperCase(Locale.ROOT)),
+                    GsonHelper.getAsDouble(json, "radius", 3.0D), List.copyOf(clears),
+                    MobEffectSpec.parseList(json, "effects"), GsonHelper.getAsDouble(json, "soundRange", 5.0D));
         }
     }
 
     @Override
     public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
-        Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
-        return nearestTarget(level, caster, params).isPresent();
+        return !healed(level, caster, Params.parse(jutsu.effectParams().getAsJsonObject())).isEmpty();
     }
 
     @Override
     public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
-        nearestTarget(level, caster, params).ifPresent(target -> {
-            for (MobEffectSpec spec : params.effects()) {
-                spec.applyTo(target);
-            }
-            // Ancla visual (F11/DJT-239) sobre el OBJETIVO, no sobre el caster: en medicina lo que importa
-            // ver es a quien estas curando.
+        List<LivingEntity> healed = healed(level, caster, params);
+        for (LivingEntity target : healed) {
+            params.clears().forEach(id -> clear(target, id));
+            params.effects().forEach(spec -> spec.applyTo(target));
+            // Sobre cada curado, no sobre quien lanza (F11/DJT-239): lo que importa ver es a quien estas curando.
             VfxService.playAt(level, jutsu, target, 1.0D);
-            playHealSound(level, caster);
-        });
+        }
+        if (!healed.isEmpty()) {
+            playHealSound(level, caster, params.soundRange());
+        }
+    }
+
+    private static List<LivingEntity> healed(ServerLevel level, LivingEntity caster, Params params) {
+        return switch (params.who()) {
+            case SELF -> List.of(caster);
+            case NEAREST -> NearestTarget.of(level, caster, params.radius()).stream().toList();
+            case GROUP -> NearestTarget.allIn(level, caster, params.radius());
+        };
+    }
+
+    private static void clear(LivingEntity target, String id) {
+        BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(id)).ifPresent(target::removeEffect);
     }
 
     /**
@@ -72,22 +96,10 @@ public final class HealEffect implements JutsuEffect {
      *       puede escaparse a 160 bloques.</li>
      * </ul>
      *
-     * <p><b>5 bloques</b>, que es lo que ponen cinco de los siete sitios. Los otros dos —{@code wide_healing}
-     * y {@code creation_of_all_things}— usan 8; se unifica en 5 en vez de cablear una excepcion por jutsu en
-     * una familia compartida, y la diferencia es quien lo oye entre el bloque 5 y el 8.
+     * <p>El radio es el de cada {@code cast.mcfunction}: 5 bloques, y 8 en los que curan a un grupo.
      */
-    private static void playHealSound(ServerLevel level, LivingEntity caster) {
+    private static void playHealSound(ServerLevel level, LivingEntity caster, double range) {
         NinjaSfx.at(level, caster.getX(), caster.getY(), caster.getZ(),
-                ModSounds.MEDICAL_HEALING.get(), SoundSource.PLAYERS, 10.0F, 1.0F, 5.0D);
-    }
-
-    /** La entidad viva mas cercana al caster dentro del radio, excluyendo al propio caster. */
-    private static Optional<LivingEntity> nearestTarget(ServerLevel level, LivingEntity caster, Params params) {
-        return level.getEntitiesOfClass(LivingEntity.class,
-                        caster.getBoundingBox().inflate(params.radius()),
-                        // ArmorStand ES LivingEntity: el datapack los excluia via #dojutsu:ignore.
-                        e -> e != caster && e.isAlive() && !e.isSpectator()
-                                && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)).stream()
-                .min(Comparator.comparingDouble(caster::distanceToSqr));
+                ModSounds.MEDICAL_HEALING.get(), SoundSource.PLAYERS, 10.0F, 1.0F, range);
     }
 }
