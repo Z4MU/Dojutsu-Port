@@ -201,7 +201,8 @@ public final class JutsuModelData {
             Map.entry("susanoo_skull", 921),
             Map.entry("susanoo_arm", 922),
             // Luces de las curas (DJT-425 y 426), que no son de un jutsu concreto. Aparte de las de los ojos
-            Map.entry("rebirth_glow", 950));
+            Map.entry("rebirth_glow", 950),
+            Map.entry("healing_flame", 951));
 
     private JutsuModelData() {
     }

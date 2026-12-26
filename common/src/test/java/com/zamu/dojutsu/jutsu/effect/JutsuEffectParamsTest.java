@@ -308,7 +308,7 @@ class JutsuEffectParamsTest {
     @Test
     void lasCapasDeLasCurasTienenModeloYSeApagan() {
         for (String path : List.of("universal/healing", "medical/mystical_palm", "medical/regenerative_healing",
-                "medical/creation_rebirth")) {
+                "medical/creation_rebirth", "medical/wide_healing")) {
             HealEffect.Params params = HealEffect.Params.parse(effectParams(path));
             assertFalse(params.layers().isEmpty(), path);
             for (HealVisuals.Layer layer : params.layers()) {

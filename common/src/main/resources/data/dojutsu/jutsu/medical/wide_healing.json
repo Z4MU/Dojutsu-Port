@@ -1,3 +1,7 @@
 { "id": "wide_healing", "chakraCost": 80, "cooldownTicks": 1200,
   "skill": { "skill": "medical", "amount": 13 }, "category": "medical", "effect": "heal",
-  "effectParams": { "skillXp": 1, "who": "group", "radius": 8.0, "soundRange": 8.0, "effects": [ { "id": "minecraft:regeneration", "seconds": 2, "amplifier": 20 } ] } }
+  "effectParams": { "skillXp": 1, "who": "group", "radius": 8.0, "soundRange": 8.0, "effects": [ { "id": "minecraft:regeneration", "seconds": 2, "amplifier": 20 } ],
+    "layers": [
+      { "on": "ground", "of": "wide_healing", "scale": 3.4, "ticks": 40, "offsetY": 0.04, "introFrames": 3, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 3 } },
+      { "on": "caster", "of": "healing_flame", "ticks": 40, "wither": 10, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 3 } },
+      { "on": "healed", "of": "healing", "ticks": 40, "wither": 10, "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 4, "frameTicks": 4 } } ] } }

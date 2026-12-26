@@ -157,6 +157,7 @@
     { "predicate": { "custom_model_data": 3401 }, "model": "dojutsu:item/jutsu_3d/great_fire_annihilation" },
     { "predicate": { "custom_model_data": 3405 }, "model": "dojutsu:item/jutsu_3d/creation_rebirth" },
     { "predicate": { "custom_model_data": 3407 }, "model": "dojutsu:item/jutsu_3d/healing" },
+    { "predicate": { "custom_model_data": 3408 }, "model": "dojutsu:item/jutsu_3d/wide_healing" },
     { "predicate": { "custom_model_data": 3409 }, "model": "dojutsu:item/jutsu_3d/mystical_palm" },
     { "predicate": { "custom_model_data": 3410 }, "model": "dojutsu:item/jutsu_3d/regenerative_healing" },
     { "predicate": { "custom_model_data": 3438 }, "model": "dojutsu:item/jutsu_3d/wind_cloak" },
@@ -190,6 +191,7 @@
     { "predicate": { "custom_model_data": 3921 }, "model": "dojutsu:item/jutsu_3d/susanoo_skull" },
     { "predicate": { "custom_model_data": 3922 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm" },
     { "predicate": { "custom_model_data": 3950 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow" },
+    { "predicate": { "custom_model_data": 3951 }, "model": "dojutsu:item/jutsu_3d/healing_flame" },
     { "predicate": { "custom_model_data": 13041 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_1" },
     { "predicate": { "custom_model_data": 13042 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_2" },
     { "predicate": { "custom_model_data": 13043 }, "model": "dojutsu:item/jutsu_3d/lightning_instantaneous_body_3" },
@@ -333,6 +335,9 @@
     { "predicate": { "custom_model_data": 14071 }, "model": "dojutsu:item/jutsu_3d/healing_1" },
     { "predicate": { "custom_model_data": 14072 }, "model": "dojutsu:item/jutsu_3d/healing_2" },
     { "predicate": { "custom_model_data": 14073 }, "model": "dojutsu:item/jutsu_3d/healing_3" },
+    { "predicate": { "custom_model_data": 14081 }, "model": "dojutsu:item/jutsu_3d/wide_healing_1" },
+    { "predicate": { "custom_model_data": 14082 }, "model": "dojutsu:item/jutsu_3d/wide_healing_2" },
+    { "predicate": { "custom_model_data": 14083 }, "model": "dojutsu:item/jutsu_3d/wide_healing_3" },
     { "predicate": { "custom_model_data": 14091 }, "model": "dojutsu:item/jutsu_3d/mystical_palm_1" },
     { "predicate": { "custom_model_data": 14092 }, "model": "dojutsu:item/jutsu_3d/mystical_palm_2" },
     { "predicate": { "custom_model_data": 14093 }, "model": "dojutsu:item/jutsu_3d/mystical_palm_3" },
@@ -405,6 +410,9 @@
     { "predicate": { "custom_model_data": 19225 }, "model": "dojutsu:item/jutsu_3d/susanoo_arm_5" },
     { "predicate": { "custom_model_data": 19501 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow_1" },
     { "predicate": { "custom_model_data": 19502 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow_2" },
-    { "predicate": { "custom_model_data": 19503 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow_3" }
+    { "predicate": { "custom_model_data": 19503 }, "model": "dojutsu:item/jutsu_3d/rebirth_glow_3" },
+    { "predicate": { "custom_model_data": 19511 }, "model": "dojutsu:item/jutsu_3d/healing_flame_1" },
+    { "predicate": { "custom_model_data": 19512 }, "model": "dojutsu:item/jutsu_3d/healing_flame_2" },
+    { "predicate": { "custom_model_data": 19513 }, "model": "dojutsu:item/jutsu_3d/healing_flame_3" }
   ]
 }

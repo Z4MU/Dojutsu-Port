@@ -6939,6 +6939,12 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-426 — El circulo de Wide Healing
+
+Un circulo de escritura negra en el suelo, de unos 10 bloques de lado a lado, que se dibuja en medio segundo y se borra a los 2; llama azul baja en quien cura y la
+luz de DJT-424 en cada curado, todas a la vez. Referencia: la curacion en red de Katsuyu. Las letras son inventadas. El circulo es plano: en una cuesta,
+parte queda bajo tierra.
+
 ## 2026-12-25 · DJT-425 — Las marcas de Creation Rebirth
 
 Manos en sello (la postura `CLASP` de DJT-507), marcas negras finas en la cara, borde rosado y vapor, 3 segundos. Las marcas salen del rombo de la frente, se
