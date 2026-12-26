@@ -62,6 +62,9 @@ escena("lanza_caduca", F_LANZA, (600, 616, 626, 640), V % "6.5", lanza(LANZA), "
 F_ATA = "camara:-2.6,201.6,3.4,-42,16"
 for tipo in ("husk", "cow", "chicken", "iron_golem", "spider", "villager"):
     escena("ata_" + tipo, F_ATA, list(range(8, 34, 2)) + [100], bicho(tipo, "0.5", "6.5"), lanza(ATA), "@12 SITIO al atar", "@98 SITIO en el mismo sitio")
+ARMADURA = ',NoAI:1b,ArmorItems:[%s]' % ",".join('{id:"minecraft:netherite_%s",count:1}' % q for q in ("boots", "leggings", "chestplate", "helmet"))
+escena("ata_armadura", F_ATA, (16, 20, 24, 30, 60), bicho("husk", "0.5", "6.5", mas=ARMADURA), lanza(ATA))
+escena("ata_armadura_perfil", "camara:3.6,201.4,6.5,90,6", (60,), bicho("husk", "0.5", "6.5", mas=ARMADURA), lanza(ATA))
 escena("ata_primera", "primera", (12, 20, 32), bicho("husk", "0.5", "5.5"), lanza(ATA))
 escena("ata_noche", F_ATA, (40,), "time set midnight", bicho("husk", "0.5", "6.5"), lanza(ATA), "@45 time set day")
 escena("ata_cae", F_ATA, list(range(206, 226, 2)), bicho("cow", "0.5", "6.5"), lanza(ATA), "@200 execute if entity @e[tag=v,nbt={active_effects:[{id:\"dojutsu:grounded\"}]}]",
@@ -100,6 +103,7 @@ def dos(nombre, jutsu, vista, fotos, *extra, yo="0.5 200 5.5 180 0", tick=10):
 for j, camara in ((DOMO, "camara:-9.5,207,-8,-43,30"), (LANZA, "camara:7.5,204.5,0,48,14"), (ATA, "camara:-2.6,201.6,2.4,-42,14"), (RAMAS, "camara:-4.6,202.4,1.2,-68,14")):
     dos("ve_" + j, j, camara, range(10, 40, 2))
     dos("recibe_" + j, j, "primera", (12, 16, 20, 28, 40))
+dos("ata_armadura_jugador", ATA, "camara:-2.6,201.6,2.4,-42,14", (20, 34, 60), *["@5 item replace entity @s armor.%s with diamond_%s" % q for q in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots"))])
 dos("ata_se_va", ATA, "primera", (40, 60), "@40 ECHAR", '@50 execute unless entity @s[nbt={active_effects:[{id:"dojutsu:grounded"}]}]')
 D.append({"nombre": "vuelve_testigo", "vista": "primera", "fotos": [100], "comandos": hielo.BASE})
 dos("lanza_se_sale", LANZA, "primera", (30, 60, 90), "@24 setblock 0 201 5 air", "@24 setblock 0 200 5 air", "@24 setblock 0 200 4 air", "@24 setblock 0 201 4 air", "@40 tp @s 0.5 200 3 0 0", "@80 ESTADO fuera")

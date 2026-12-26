@@ -37,6 +37,8 @@ MODELS = {                                                   # pestana, fotogram
 JUTSU = "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d/"
 BARK = [np.array(c, float) for c in ((123, 90, 58), (107, 77, 49), (138, 103, 68))]
 DARK, TIP = np.array((70, 49, 31), float), np.array((217, 186, 134), float)
+# la cupula y el brazo, en la obra, son madera cortada mas clara y rojiza: a medio camino de A06F43 y de 9E6B58 (DJT-435)
+WARM = {"wood_dome": np.array([1.37, 1.33, 1.28]), "great_forest": np.array([1.36, 1.30, 1.53])}
 LEAF = [np.array(c, float) for c in ((78, 138, 60), (106, 168, 79), (63, 116, 50))]
 AXES = "xyz"
 ANGLES = (0, 22.5, -22.5, 45, -45)
@@ -79,8 +81,8 @@ def root(name, points, w0, w1, tone=0, tip=True, flat=1.0):
     return out
 
 
-def leaf(name, at, turn, size=.13):
-    return dict(name=name, g=name.split("_")[0], centre=np.array(at, float), half=np.array([size, .02, size * 1.3]) / 2 * 2 * .8,
+def leaf(name, at, turn, size=.13, deep=1.3):
+    return dict(name=name, g=name.split("_")[0], centre=np.array(at, float), half=np.array([size, .02, size * deep]) * .8,
                 rot=(("x", 22.5), ("z", 22.5), ("x", -22.5), ("z", -22.5))[turn % 4], long=2, tone=turn, tip=0, kind="leaf")
 
 
@@ -117,6 +119,12 @@ def dome(frame):
                 p, q = ((f * out_x + (c + wob) * out_z, y + s, f * out_z + (c + wob) * -out_x) for f, y in ((f0, y0), (f1, y1)))
                 piece = stick("%s_%d_%d" % (group, i, k), p, q, wide, None, i * 2 + side, 1.1)
                 out.append(piece)
+    for i in range(4):                                       # un pilar corto tapa la puerta que dejan dos lados al juntarse (DJT-435)
+        x, z = ((1, 1), (-1, 1), (-1, -1), (1, -1))[i]
+        for k, (y, tall, far) in enumerate(((0, 1.0, 4.16), (.92, .98, 4.06), (1.8, .95, 3.86), (2.62, .8, 3.56))):
+            at = far * math.sqrt(.5)
+            out.append(dict(name="esquinas_%d_%d" % (i, k), g="esquinas", centre=np.array([x * at, y + tall / 2, z * at]), half=np.array([.2, tall / 2, .2]),
+                            rot=("y", 45), long=1, tone=i + 1, tip=0, kind="bark"))
     for i in range(12):
         t = (i + .5) * math.tau / 12
         ray = lambda r, y: (math.cos(t) * r, y, math.sin(t) * r)
@@ -132,7 +140,7 @@ def spear(frame):
         for j in range(11):
             t = j / 10
             a, r = i * math.tau / 6 + t * 3.6, 1.18 * (1 - t) ** 1.25 + .13
-            points.append((math.cos(a) * r, .05 + t * (6.89 - .5 * (i % 3)) * tall, math.sin(a) * r))
+            points.append((math.cos(a) * r, .05 + t * (6.89 - (0, .5, 1, .4, .5, 1)[i]) * tall, math.sin(a) * r))
         out += root("raiz%d" % i, points, .66, .26, i)
     for i in range(7):
         a = i * .9 + .3
@@ -140,25 +148,27 @@ def spear(frame):
         out += root("pie_%d" % i, [ray(.9, .32), ray(1.45, .22), ray(1.95, .05, .15)], .36, .17, i, False)
     for i, (y, a) in enumerate(((2.6, .4), (3.4, 2.5), (4.2, 4.4), (4.9, 1.2)) if frame == 3 else ()):
         ray = lambda r, y: (math.cos(a) * r, y, math.sin(a) * r)
-        out += root("pua_%d" % i, [ray(.4, y), ray(.85, y + .35), ray(1.08, y + .95)], .24, .15, i)
+        out += root("pua_%d" % i, [ray(.4, y), ray(1, y + .47), ray(1.31, y + 1.27)], .24, .15, i)
     return out
 
 
 # --- Las raices que atan ---
-def bind(frame, tall=1.42, turns=7.2, spread=1.0):
+def bind(frame, tall=1.42, turns=7.2, spread=1.0, deep=.6, blade=1.3):
     grown, out = (.2, .4, .6, .8, 1, 1)[frame], []
     dry = frame == 5
-    for i in range(3):
+    # empieza con tres raices finas y acaba con cinco gruesas y pegadas al cuerpo, como la de Yamato (DJT-435)
+    thick = frame >= 2
+    for i in range(5) if thick else (0, 2, 4):
         points, n = [], round(24 * grown)
         for j in range(n + 1):
             t = j / 24
-            a, y = i * math.tau / 3 + t * turns, t * tall
+            a, y = i * math.tau / 5 + t * turns, t * tall
             r = (.6 if y > .62 and tall > 1 else .46) * (1.35 - .35 * min(1, t * 4))
-            points.append((math.cos(a) * r, y + .07, math.sin(a) * r * .8))
-        out += root("raiz%d" % i, points, .19, .13, i, grown < 1)
+            points.append((math.cos(a) * r, y + .07, math.sin(a) * r * (deep if thick else .8)))
+        out += root("raiz%d" % i, points, *((.27, .19) if thick else (.19, .13)), i, grown < 1)
         for j in range(4, n, 5) if not dry else ():
             x, y, z = points[j]
-            out.append(leaf("hojas_%d%d" % (i, j), (x * 1.24, y + .12, z * 1.24), i + j))
+            out.append(leaf("hojas_%d%d" % (i, j), (x * 1.12, y + .07, z * 1.12), i + j, deep=blade))
     for i in range(6):
         a = i * math.tau / 6 + .4
         far = (.35 + .65 * min(1, grown * 1.6)) * spread
@@ -180,7 +190,7 @@ def forest(frame):
             bend = a + .8 * math.sin(t * 3) * (1 - t)
             r = .07 + (s - .07) * t ** 1.35
             points.append((math.cos(bend) * r, math.sin(bend) * r * .8, -.22 + (reach + .22) * t))
-        out += root("rama%d" % i, points, .25, .13, i)
+        out += root("rama%d" % i, points, .38, .18, i)
         for n, (j, k) in enumerate(((4, 1), (6, -1), (7, 1)) if f > .5 else ()):
             b, turned = np.array(points[j]), a + k * .9
             away = np.array([math.cos(turned), math.sin(turned), 0])
@@ -190,7 +200,7 @@ def forest(frame):
 
 
 BUILD = {"wood_dome": (dome, 1), "great_spear_tree": (spear, 4), "tree_bind_flourishing_burial": (bind, 6),
-         "tree_bind_beast": (lambda f: bind(f, .92, 5.4, .55), 6), "great_forest": (forest, 4)}
+         "tree_bind_beast": (lambda f: bind(f, .92, 5.4, .55, .8, .7), 6), "great_forest": (forest, 4)}
 
 
 def hashed(*v):
@@ -214,8 +224,9 @@ def bark(p, normal, b):
         edge = np.abs(q[:, 0]) / b["half"][0] + np.abs(q[:, 2]) / b["half"][2]
         out[edge > 1.25, 3] = 0                              # en rombo
         return out
+    warm = WARM.get(b["model"], 1)
     seed = b["tone"] * 1.7 + float(b["centre"] @ [3.1, 1.7, 2.3])
-    base = BARK[b["tone"] % 3] * (.94 + .12 * float(hashed(seed)))
+    base = BARK[b["tone"] % 3] * warm * (.94 + .12 * float(hashed(seed)))
     if face == b["long"]:                                    # el corte: anillos
         others = [k for k in range(3) if k != face]
         r = np.hypot(q[:, others[0]] / b["half"][others[0]], q[:, others[1]] / b["half"][others[1]])
@@ -227,7 +238,7 @@ def bark(p, normal, b):
         streak = hashed(lane, seed, face)
         c = base * (.92 + .16 * streak)[:, None]
         crack = (hashed(lane, seed + 3, face) > .74) & (np.sin(along * 5 + hashed(lane, seed) * 6.3) > .1)
-        c = np.where(crack[:, None], c * .5 + DARK * .5, c)
+        c = np.where(crack[:, None], c * .5 + DARK * warm * .5, c)
         light = (hashed(lane, seed + 9) > .8) & (np.sin(along * 9 + lane) > .35)
         c = np.where(light[:, None], c * 1.1, c)
         side = b["half"][[k for k in range(3) if k not in (face, b["long"])][0]]
@@ -250,7 +261,7 @@ def boxes(model):
             c, h = home + b["centre"] * unit, b["half"] * unit
             low, high = np.maximum(c - h, -16), np.minimum(c + h, 32)            # un pelo de mas en las puntas: es el limite de Minecraft
             assert (np.abs(low - c + h) + np.abs(high - c - h)).max() < .5, b["name"]
-            out.append(dict(b, frame=frame, unit=unit, home=home, turned=b["rot"], rot=b["rot"] and (*b["rot"], [round(float(v), 3) for v in c]),
+            out.append(dict(b, model=model, frame=frame, unit=unit, home=home, turned=b["rot"], rot=b["rot"] and (*b["rot"], [round(float(v), 3) for v in c]),
                             **{"from": low, "to": high}))
     return out
 

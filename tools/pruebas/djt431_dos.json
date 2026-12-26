@@ -343,6 +343,41 @@
    ]
   },
   {
+   "nombre": "ata_armadura_jugador",
+   "vista": "camara:-2.6,201.6,2.4,-42,14",
+   "yaw": 180,
+   "pitch": 0,
+   "fotos": [
+    20,
+    34,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "clear @a",
+    "effect clear @a",
+    "tp @s 0.5 200 5.5 180 0",
+    "tp Testigo 0.5 200 0.5 0 0",
+    "attribute @s minecraft:generic.max_health base set 60",
+    "effect give @s instant_health 1 5 true",
+    "dojutsuchakra setmax 20000",
+    "dojutsuchakra full",
+    "execute as Testigo at @s run attribute @s minecraft:generic.max_health base set 60",
+    "execute as Testigo at @s run effect give @s instant_health 1 5 true",
+    "execute as Testigo at @s run dojutsuchakra setmax 20000",
+    "execute as Testigo at @s run dojutsuchakra full",
+    "@8 ESTADO antes",
+    "@10 execute as Testigo at @s run dojutsujutsu cast tree_bind_flourishing_burial",
+    "@59 ESTADO despues",
+    "@5 item replace entity @s armor.head with diamond_helmet",
+    "@5 item replace entity @s armor.chest with diamond_chestplate",
+    "@5 item replace entity @s armor.legs with diamond_leggings",
+    "@5 item replace entity @s armor.feet with diamond_boots"
+   ]
+  },
+  {
    "nombre": "ata_se_va",
    "vista": "primera",
    "yaw": 180,

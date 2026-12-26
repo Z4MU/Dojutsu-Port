@@ -692,6 +692,54 @@
    ]
   },
   {
+   "nombre": "ata_armadura",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    16,
+    20,
+    24,
+    30,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b,ArmorItems:[{id:\"minecraft:netherite_boots\",count:1},{id:\"minecraft:netherite_leggings\",count:1},{id:\"minecraft:netherite_chestplate\",count:1},{id:\"minecraft:netherite_helmet\",count:1}]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial"
+   ]
+  },
+  {
+   "nombre": "ata_armadura_perfil",
+   "vista": "camara:3.6,201.4,6.5,90,6",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b,ArmorItems:[{id:\"minecraft:netherite_boots\",count:1},{id:\"minecraft:netherite_leggings\",count:1},{id:\"minecraft:netherite_chestplate\",count:1},{id:\"minecraft:netherite_helmet\",count:1}]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial"
+   ]
+  },
+  {
    "nombre": "ata_primera",
    "vista": "primera",
    "yaw": 0,

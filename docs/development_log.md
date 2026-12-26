@@ -6939,6 +6939,21 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-26 · DJT-435 — Madera: los cinco retoques del investigador
+
+- **Origen de Tree Bind, corregido:** no es un dibujo a partir del nombre. Es 木遁・樹縛栄葬, *Mokuton: Jubaku Eisō*, de Yamato contra Fudō, en
+  el episodio 67 de Shippuden (solo anime). Primero lo rodean ramas finas, luego troncos apretados que dejan fuera la cabeza, y al final
+  crece un árbol encima. Se hacen las dos primeras fases. Ni árbol, que taparía al atado, ni daño, que el datapack no tiene.
+- **Tree Bind:** empieza con tres raíces finas y desde el tercer fotograma son cinco, gruesas y pegadas al cuerpo. Las hojas tocan su raíz.
+  158 cubos al final. En animales, igual de gruesas pero más abiertas hacia delante, para no clavarse en las patas, y hojas más cortas.
+- **Great Forest:** las cinco ramas, la mitad más gruesas, con los mismos 115 cubos. En el dibujo, la víctima se sigue viendo en primera persona.
+- **Great Spear Tree:** una raíz acaba sola, 0,4 por encima de las demás. No se puede subir la lanza, que ya llega al límite de
+  Minecraft, así que se ha bajado su gemela. Púas un tercio más largas.
+- **Wood Dome:** un pilar corto en cada esquina, con rendijas a los lados. 296 cubos.
+- **Color:** la cúpula queda en `7b5736` y el brazo en `7a5742`, entre la corteza de antes (`5c442c`) y las medidas de la obra (`A06F43` y
+  `9E6B58`). La lanza y la atadura no cambian.
+- **Falta verlo en el juego**, también la atadura con armadura y en primera persona. Pruebas cortas: 279, 0 fallos.
+
 ## 2026-12-26 · DJT-434 — Great Forest: el brazo se vuelve ramas
 
 - **Antes:** un muro de hojas de 5 × 4 a 3 bloques, sin daño.
