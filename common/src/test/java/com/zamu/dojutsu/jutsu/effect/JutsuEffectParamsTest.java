@@ -267,6 +267,8 @@ class JutsuEffectParamsTest {
         assertEquals(5.0, p.minRange());  // spreadplayers ~ ~ 5 10
         assertEquals(10.0, p.maxRange());
         assertEquals(6, p.invisibilitySeconds()); // invisibility 6 0 true
+        assertFalse(p.arrivalFlash()); // summon.mcfunction solo echa humo en el origen
+        assertTrue(TeleportEffect.Params.parse(effectParams("fire/fire_transport")).arrivalFlash());
     }
 
     @Test

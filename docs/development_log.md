@@ -9073,6 +9073,10 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
 
+## 2026-12-25 · DJT-419 — La Sustitucion no delata donde acabas
+
+Vuelta al datapack: el humo sale solo en el origen, y la invisibilidad no suelta particulas. Falta el tronco, que lleva modelo.
+
 ## 2026-12-25 · DJT-418 — Los jutsus medicos dan experiencia de Medicina
 
 Vuelta al datapack: `"skillXp"` en el JSON, para la habilidad que pide el jutsu. Healing, Regenerative y Wide Healing suman 1; Creation Rebirth, 2; Mystical

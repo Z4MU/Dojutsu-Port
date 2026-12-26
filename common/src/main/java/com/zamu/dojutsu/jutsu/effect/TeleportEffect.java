@@ -35,7 +35,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *
  * <p>{@code arrivalDensity} (def. 6): particulas por punto del corro que ve quien llega. Las nubes del viento son
  * grandes y tapaban la vista, asi que declara 1. {@code flashCount} (def. 140): cuantas ven los demas, y quien lanza
- * en el origen; por lo mismo, el viento declara menos (DJT-343).
+ * en el origen; por lo mismo, el viento declara menos (DJT-343). {@code arrivalFlash} (def. true): si se nota donde llega; en la
+ * Sustitucion no (DJT-419).
  *
  * <h2>Cada Cuerpo Parpadeante suena a su naturaleza</h2>
  * {@code internal/rng_tp_particles} da a cada una su par sonido+particula, todos a 0.8 y <b>tono 2</b> en 8
@@ -62,7 +63,7 @@ public final class TeleportEffect implements JutsuEffect {
 
     /** Parametros de la familia (puro y testeable). */
     public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, int ringDensity,
-            int flashCount, EffectSfx sfx) {
+            int flashCount, boolean arrivalFlash, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -72,6 +73,7 @@ public final class TeleportEffect implements JutsuEffect {
                     GsonHelper.getAsString(json, "vfxBlock", ""),
                     GsonHelper.getAsInt(json, "arrivalDensity", 6),
                     Math.max(1, GsonHelper.getAsInt(json, "flashCount", DEFAULT_FLASH)),
+                    GsonHelper.getAsBoolean(json, "arrivalFlash", true),
                     EffectSfx.parse(json));
         }
 
@@ -92,7 +94,7 @@ public final class TeleportEffect implements JutsuEffect {
         flash(level, caster, jutsu, params, null); // en el ORIGEN, antes de irse
         if (params.invisibilitySeconds() > 0) {
             caster.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,
-                    params.invisibilitySeconds() * 20, 0, true, true));
+                    params.invisibilitySeconds() * 20, 0, false, false)); // sin particulas, que lo delatarian
         }
         for (int i = 0; i < ATTEMPTS; i++) {
             double angle = level.random.nextDouble() * Math.PI * 2;
@@ -105,7 +107,9 @@ public final class TeleportEffect implements JutsuEffect {
             if (landing.isPresent()) {
                 BlockPos feet = landing.get();
                 caster.teleportTo(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
-                flash(level, caster, jutsu, params, caster); // y otra vez al llegar, como rng_tp_particles
+                if (params.arrivalFlash()) {
+                    flash(level, caster, jutsu, params, caster); // y otra vez al llegar, como rng_tp_particles
+                }
                 return;
             }
         }

@@ -7,6 +7,7 @@
   "effectParams": {
     "minRange": 5.0,
     "maxRange": 10.0,
-    "invisibilitySeconds": 6
+    "invisibilitySeconds": 6,
+    "arrivalFlash": false
   }
 }
