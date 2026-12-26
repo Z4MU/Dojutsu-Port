@@ -21,7 +21,7 @@ class SusanooPaletteTest {
         int rgb = SusanooPalette.rgb("mangekyo_itachi");
         assertEquals(0xFF5A1E, rgb);
         assertTrue(SusanooPalette.isVivid(rgb));
-        assertFalse(SusanooPalette.isVivid(SusanooPalette.rgb("mangekyo_madara")));
+        assertFalse(SusanooPalette.isVivid(SusanooPalette.rgb("mangekyo_shisui")));
         assertEquals(SusanooPalette.mix(rgb, 0xFFFFFF, 0.55F), SusanooPalette.rim("mangekyo_itachi"));
     }
 

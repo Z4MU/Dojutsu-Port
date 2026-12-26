@@ -15,6 +15,10 @@ public final class SusanooPalette {
     private static final int SASUKE = 0xC894FF;
     private static final int SASUKE_RIM = 0x2E1656;
     private static final int SASUKE_FLAMES = 0x9A5CEB;
+    /** El azul de su modelo, con el borde celeste y las llamas de el (DJT-535). */
+    private static final int MADARA = 0x4A66F8;
+    private static final int MADARA_RIM = 0xB8D4FF;
+    private static final int MADARA_FLAMES = 0x325ADE;
 
     private SusanooPalette() {
     }
@@ -25,19 +29,20 @@ public final class SusanooPalette {
     public static int rim(String eyeId) {
         int rgb = rgb(eyeId);
         return switch (eyeId) {
-            case "mangekyo_itachi", "mangekyo_madara", "mangekyo_shisui", "mangekyo_obito" -> mix(rgb, 0xFFFFFF, 0.55F);
+            case "mangekyo_madara" -> MADARA_RIM;
+            case "mangekyo_itachi", "mangekyo_shisui", "mangekyo_obito" -> mix(rgb, 0xFFFFFF, 0.55F);
             default -> rgb == SASUKE ? SASUKE_RIM : mix(rgb, 0x000000, 0.62F);
         };
     }
 
     /** Si sus huesos van con el color mas lleno, para no desentonar con los modelos macizos de las etapas siguientes (DJT-532). */
     public static boolean isVivid(int rgb) {
-        return rgb == ITACHI || rgb == SASUKE;
+        return rgb == ITACHI || rgb == SASUKE || rgb == MADARA;
     }
 
     /** El de las llamas de la espalda, a partir del de los huesos. */
     public static int flames(int rgb) {
-        return rgb == SASUKE ? SASUKE_FLAMES : mix(rgb, 0xFFFFFF, 0.25F);
+        return rgb == SASUKE ? SASUKE_FLAMES : rgb == MADARA ? MADARA_FLAMES : mix(rgb, 0xFFFFFF, 0.25F);
     }
 
     /** De un color a otro, por canales: 0 es el primero y 1 el segundo. */
@@ -57,7 +62,7 @@ public final class SusanooPalette {
     public static int rgb(String eyeId) {
         return switch (eyeId) {
             case "mangekyo_itachi" -> ITACHI;
-            case "mangekyo_madara" -> 0x2E5BFF;
+            case "mangekyo_madara" -> MADARA;
             case "mangekyo_indra" -> 0xC45BD6;
             case "mangekyo_shisui" -> 0x3FC468;
             case "mangekyo_obito" -> 0x7FCBF5;

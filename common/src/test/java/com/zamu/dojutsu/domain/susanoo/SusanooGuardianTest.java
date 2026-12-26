@@ -26,8 +26,15 @@ class SusanooGuardianTest {
     }
 
     @Test
+    void elDeMadaraSaleDesdeElNivelTres() {
+        for (int stage = 1; stage <= 6; stage++) {
+            assertEquals(stage < 3 ? SusanooGuardian.NONE : SusanooGuardian.MADARA, SusanooGuardian.of("mangekyo_madara", stage));
+        }
+    }
+
+    @Test
     void losDemasSiguenConElEsqueleto() {
-        for (String eye : new String[] {"mangekyo_madara", "mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin"}) {
+        for (String eye : new String[] {"mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin"}) {
             assertEquals(SusanooGuardian.NONE, SusanooGuardian.of(eye, 6));
         }
     }

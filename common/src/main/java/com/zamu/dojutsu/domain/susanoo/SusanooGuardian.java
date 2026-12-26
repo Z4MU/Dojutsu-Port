@@ -12,7 +12,9 @@ public enum SusanooGuardian {
     /** El de Sasuke, tambien del usuario (DJT-533): cuatro brazos y un arma de llamas en la mano izquierda de arriba. */
     SASUKE(5.0F, 2.9F, 2.2F, 0.0F, 6.2F, true),
     /** Su armadura, tambien del usuario (DJT-534): tres brazos, con la llama y la espada negras y un arco que se hace escudo. */
-    SASUKE_ARMOUR(6.0F, 3.6F, 2.8F, 2.8F, 6.0F, true);
+    SASUKE_ARMOUR(6.0F, 3.6F, 2.8F, 2.8F, 6.0F, true),
+    /** El de Madara, tambien del usuario (DJT-535): dos brazos, con las magatamas entre las manos. */
+    MADARA(5.0F, 3.0F, 2.2F, 0.0F, 0.0F, false);
 
     private static final int FIRST_STAGE = 3;
     private static final int ARMOUR_STAGE = 4;
@@ -50,7 +52,8 @@ public enum SusanooGuardian {
         }
         return switch (eyeId) {
             case "mangekyo_itachi" -> stage < ARMOUR_STAGE ? ITACHI : ITACHI_ARMOUR;
-            case "mangekyo_madara", "mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin" -> NONE;
+            case "mangekyo_madara" -> MADARA;
+            case "mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin" -> NONE;
             default -> stage < ARMOUR_STAGE ? SASUKE : SASUKE_ARMOUR;
         };
     }
