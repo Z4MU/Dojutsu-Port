@@ -41,9 +41,9 @@ public record SusanooStance(float crossed, float tucked, float left, float right
         return 1.0F - Math.max(tucked, Math.max(shrunk, Math.max(isLeft ? left : right, guardian.isSwordAt(isLeft) ? low : 0.0F)));
     }
 
-    /** Cuanto queda de lo que flota entre las dos manos: si un brazo se recoge, se desvanece. */
-    public float floating() {
-        return 1.0F - Math.max(tucked, Math.max(left, right));
+    /** Cuanto queda de lo que lleva suelto: se desvanece si un brazo se recoge y, si sube por encima de el, bajo un techo. */
+    public float floating(SusanooGuardian guardian) {
+        return guardian.hasWeapons() ? Math.min(holding(guardian, true), holding(guardian, false)) : 1.0F - Math.max(tucked, Math.max(left, right));
     }
 
     /** Cuanto queda del arco: al agacharse se pliega en el puno, y despues se abre el escudo. Nunca se ven los dos a la vez. */

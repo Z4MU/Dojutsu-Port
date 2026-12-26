@@ -14,7 +14,9 @@ public enum SusanooGuardian {
     /** Su armadura, tambien del usuario (DJT-534): tres brazos, con la llama y la espada negras y un arco que se hace escudo. */
     SASUKE_ARMOUR(6.0F, 3.6F, 2.8F, 2.8F, 6.0F, true),
     /** El de Madara, tambien del usuario (DJT-535): dos brazos, con las magatamas entre las manos. */
-    MADARA(5.0F, 3.0F, 2.2F, 0.0F, 0.0F, false);
+    MADARA(5.0F, 3.0F, 2.2F, 0.0F, 0.0F, false),
+    /** Su armadura, tambien del usuario (DJT-536): las manos juntas ante el pecho, y arcos y chispas que suben por encima de el. */
+    MADARA_ARMOUR(6.0F, 3.4F, 2.4F, 2.6F, 7.9F, false);
 
     private static final int FIRST_STAGE = 3;
     private static final int ARMOUR_STAGE = 4;
@@ -33,7 +35,7 @@ public enum SusanooGuardian {
      * @param reach       a esa distancia del centro, una pared empieza a recoger los brazos de ese lado
      * @param closed      y a esa ya los tiene recogidos
      * @param halfWidth   lo que ocupa el cuerpo hacia cada lado, si es tan ancho que encoge entre paredes; si no, 0
-     * @param swordTop    hasta donde llega el arma en alto, o 0 si no lleva
+     * @param swordTop    hasta donde llega en alto el arma, o lo que lleve suelto por encima; 0 si no lleva nada
      * @param isSwordLeft si la lleva en la mano izquierda
      */
     SusanooGuardian(float top, float reach, float closed, float halfWidth, float swordTop, boolean isSwordLeft) {
@@ -52,7 +54,7 @@ public enum SusanooGuardian {
         }
         return switch (eyeId) {
             case "mangekyo_itachi" -> stage < ARMOUR_STAGE ? ITACHI : ITACHI_ARMOUR;
-            case "mangekyo_madara" -> MADARA;
+            case "mangekyo_madara" -> stage < ARMOUR_STAGE ? MADARA : MADARA_ARMOUR;
             case "mangekyo_indra", "mangekyo_shisui", "mangekyo_obito", "mangekyo_fugaku", "mangekyo_shin" -> NONE;
             default -> stage < ARMOUR_STAGE ? SASUKE : SASUKE_ARMOUR;
         };
@@ -77,7 +79,12 @@ public enum SusanooGuardian {
     }
 
     public boolean isArmour() {
-        return this == ITACHI_ARMOUR || this == SASUKE_ARMOUR;
+        return this == ITACHI_ARMOUR || this == SASUKE_ARMOUR || this == MADARA_ARMOUR;
+    }
+
+    /** Si tiene las manos unidas: los dos brazos se mueven a la vez. */
+    public boolean hasJoinedHands() {
+        return this == MADARA_ARMOUR;
     }
 
     /** El que lleva en el nivel de antes. */
@@ -85,6 +92,7 @@ public enum SusanooGuardian {
         return switch (this) {
             case ITACHI_ARMOUR -> ITACHI;
             case SASUKE_ARMOUR -> SASUKE;
+            case MADARA_ARMOUR -> MADARA;
             default -> NONE;
         };
     }
@@ -101,6 +109,11 @@ public enum SusanooGuardian {
     /** Lo que mide con la espada en alto. */
     public float tallest() {
         return Math.max(top, swordTop);
+    }
+
+    /** Hasta donde sube el borde al formarse y consumirse: con las chispas tan altas, no puede quedarse en el cuerpo. */
+    public float revealTop() {
+        return this == MADARA_ARMOUR ? swordTop : top;
     }
 
     /** Que parte del brazo se recoge con la pared a esa distancia. */

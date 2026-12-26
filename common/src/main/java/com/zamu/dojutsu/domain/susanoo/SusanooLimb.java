@@ -32,7 +32,14 @@ public record SusanooLimb(float out, float forward, float lift, float inward, fl
     /** El de Madara al agacharse: las manos se cierran un poco, sin atravesar lo que llevan en medio. */
     private static final SusanooLimb CUPPED = new SusanooLimb(-8.0F, 10.0F, 0.0F, 8.0F, 0.0F);
 
+    /** Su armadura no separa las manos: al agacharse bajan un poco, y al nadar, del todo. */
+    private static final SusanooLimb JOINED_CROSSED = new SusanooLimb(0.0F, 0.0F, -12.0F, 0.0F, 0.0F);
+    private static final SusanooLimb JOINED_TUCKED = new SusanooLimb(0.0F, 0.0F, -70.0F, 0.0F, 0.0F);
+
     public static SusanooLimb of(SusanooGuardian guardian, SusanooStance stance, boolean isLeft) {
+        if (guardian.hasJoinedHands()) {
+            return RESTING.mix(JOINED_TUCKED, stance.tucked()).mix(JOINED_CROSSED, stance.crossed());
+        }
         if (guardian.isArmour()) {
             SusanooLimb crossed = guardian.hasBow() ? isLeft ? SHIELDED_LEFT : SHIELDED : isLeft ? ARMOUR_CROSSED_LEFT : ARMOUR_CROSSED;
             return RESTING.mix(ARMOUR_CLOSED, isLeft ? stance.left() : stance.right()).mix(ARMOUR_TUCKED, stance.tucked())
