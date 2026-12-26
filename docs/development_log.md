@@ -6939,6 +6939,13 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-427 — El tronco de la Sustitucion
+
+Un tronco propio, inclinado, que salta, cae en 12 ticks y se queda tumbado hasta los 2 segundos; se va en otra nube, como en el datapack.
+
+**Desvio, aprobado por el usuario:** el del datapack es un cubo de roble flotando en un soporte de armadura. Este es solo un dibujo (`JutsuVisual`): no suelta
+objetos, no estorba y no se guarda, asi que cerrar el mundo a medias no deja nada. Lanzada en el aire, cae al suelo que haya hasta 6 bloques mas abajo.
+
 ## 2026-12-25 · DJT-426 — El circulo de Wide Healing
 
 Un circulo de escritura negra en el suelo, de unos 10 bloques de lado a lado, que se dibuja en medio segundo y se borra a los 2; llama azul baja en quien cura y la

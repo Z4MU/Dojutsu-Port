@@ -4,10 +4,12 @@ import com.zamu.dojutsu.domain.eye.FlameFit;
 import com.zamu.dojutsu.domain.susanoo.SusanooReveal;
 import com.zamu.dojutsu.registry.ModEntities;
 import java.util.function.Consumer;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,6 +46,7 @@ public class JutsuVisual extends Entity {
     private static final double VISIBLE_BLOCKS = 160.0D;
     private static final double SUSANOO_BLOCKS = 96.0D;
 
+    private int endSmoke; // lado servidor
     private int openLight = -1; // lado cliente: la ultima luz con el sitio despejado
     private int witherStart = -1; // edad a la que empezo a menguar
     private ProjectileAnimationSpec animation; // lado cliente: leida una vez del tag
@@ -347,6 +350,11 @@ public class JutsuVisual extends Entity {
         }
     }
 
+    /** Se va en una nube de esas particulas (DJT-427). Si el mundo se cierra antes, no queda nada. */
+    public void endInSmoke(int particles) {
+        endSmoke = particles;
+    }
+
     /** Le quedan esos ticks, los que tuviera (DJT-409). */
     public void endIn(int ticks) {
         entityData.set(DATA_LIFETIME, tickCount + ticks);
@@ -544,7 +552,10 @@ public class JutsuVisual extends Entity {
             snapArriving();
             applyPose();
         }
-        if (!level().isClientSide && tickCount >= lifetime()) {
+        if (level() instanceof ServerLevel server && tickCount >= lifetime()) {
+            if (endSmoke > 0) {
+                server.sendParticles(ParticleTypes.POOF, getX(), getY() - 0.5D, getZ(), endSmoke, 0.5D, 0.35D, 0.5D, 0.02D);
+            }
             discard();
         }
     }

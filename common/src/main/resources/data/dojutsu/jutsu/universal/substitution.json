@@ -8,6 +8,8 @@
     "minRange": 5.0,
     "maxRange": 10.0,
     "invisibilitySeconds": 6,
-    "arrivalFlash": false
+    "arrivalFlash": false,
+    "decoy": { "ticks": 40, "endSmoke": 80 },
+    "animation": { "spin": 0, "pulseAmplitude": 0, "frames": 8, "frameTicks": 2 }
   }
 }

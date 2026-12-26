@@ -7,6 +7,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.BlockParticleOption;
 import com.google.gson.JsonObject;
+import com.zamu.dojutsu.entity.JutsuVisual;
+import com.zamu.dojutsu.entity.ProjectileAnimationSpec;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -18,6 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -25,8 +28,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /**
  * Familia TELEPORT (F4/DJT-076). Piloto: {@code substitution} — poof de particulas,
  * invisibilidad 6s y reubicacion aleatoria a 5..10 bloques ({@code spreadplayers ~ ~ 5 10}).
- * El "tronco senuelo" del original (armor stand con oak_log) es cosmetico y queda para el
- * porte de assets (anotado).
+ * En el origen queda un tronco dos segundos ({@link Decoy}).
  *
  * <p>Parametros: {@code minRange} (def. 5) · {@code maxRange} (def. 10) ·
  * {@code invisibilitySeconds} (def. 0) · los de {@link EffectSfx}. El destino se busca sobre la superficie
@@ -61,9 +63,38 @@ public final class TeleportEffect implements JutsuEffect {
     private static final int RING = 24;
     private static final double RING_RADIUS = 1.8D;
 
+    /** Hasta donde se busca suelo para el senuelo, en bloques. */
+    private static final double DECOY_DROP = 6.0D;
+
+    /** {@code "decoy"}: el modelo del jutsu se queda en el origen esos ticks y se va en una nube de tantas particulas (DJT-427). */
+    record Decoy(int ticks, int endSmoke) {
+
+        static Optional<Decoy> parse(JsonObject json) {
+            if (!json.has("decoy")) {
+                return Optional.empty();
+            }
+            JsonObject decoy = GsonHelper.getAsJsonObject(json, "decoy");
+            return Optional.of(new Decoy(GsonHelper.getAsInt(decoy, "ticks"), GsonHelper.getAsInt(decoy, "endSmoke", 0)));
+        }
+    }
+
+    /** Solo un dibujo: no es un bloque ni un objeto, no se guarda con el mundo y no se puede recoger. Cae al suelo de debajo. */
+    private static void leaveDecoy(ServerLevel level, LivingEntity caster, JutsuEntry jutsu, Decoy decoy) {
+        Vec3 feet = caster.position();
+        Vec3 ground = level.clip(new ClipContext(feet.add(0.0D, 0.5D, 0.0D), feet.subtract(0.0D, DECOY_DROP, 0.0D),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, caster)).getLocation();
+        JutsuVisual log = JutsuVisual.create(level, ProjectileEffect.worldModelStack(jutsu.id(), "minecraft:air"), 1.0F,
+                ProjectileAnimationSpec.parse(jutsu.effectParams().getAsJsonObject()), decoy.ticks(), false, 0, 0,
+                ground.add(0.0D, 1.0D, 0.0D), caster.getYRot(), null); // el suelo del modelo esta un bloque por debajo de su centro
+        log.playOnce();
+        log.useWorldLight();
+        log.endInSmoke(decoy.endSmoke());
+        log.show();
+    }
+
     /** Parametros de la familia (puro y testeable). */
     public record Params(double minRange, double maxRange, int invisibilitySeconds, String block, int ringDensity,
-            int flashCount, boolean arrivalFlash, EffectSfx sfx) {
+            int flashCount, boolean arrivalFlash, Optional<Decoy> decoy, EffectSfx sfx) {
 
         public static Params parse(JsonObject json) {
             return new Params(
@@ -74,6 +105,7 @@ public final class TeleportEffect implements JutsuEffect {
                     GsonHelper.getAsInt(json, "arrivalDensity", 6),
                     Math.max(1, GsonHelper.getAsInt(json, "flashCount", DEFAULT_FLASH)),
                     GsonHelper.getAsBoolean(json, "arrivalFlash", true),
+                    Decoy.parse(json),
                     EffectSfx.parse(json));
         }
 
@@ -92,6 +124,7 @@ public final class TeleportEffect implements JutsuEffect {
     public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         flash(level, caster, jutsu, params, null); // en el ORIGEN, antes de irse
+        params.decoy().ifPresent(decoy -> leaveDecoy(level, caster, jutsu, decoy));
         if (params.invisibilitySeconds() > 0) {
             caster.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,
                     params.invisibilitySeconds() * 20, 0, false, false)); // sin particulas, que lo delatarian
