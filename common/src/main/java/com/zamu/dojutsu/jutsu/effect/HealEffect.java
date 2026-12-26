@@ -17,13 +17,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
 
 /**
  * Familia CURACION (F4/DJT-076). A quien cura lo dice cada jutsu con {@code "who"} (DJT-417), como su {@code cast.mcfunction}:
  * <ul>
  *   <li>{@code nearest} (def.): al ser vivo mas cercano, nunca a quien lanza.
  *   <li>{@code aimed}: a quien se mira (healing, mystical_palm). Desvio aprobado por el usuario (DJT-420).
- *   <li>{@code group}: a todos los que haya, menos a quien lanza (wide_healing).
+ *   <li>{@code group}: a todos los que haya, menos a quien lanza y a los monstruos hostiles (wide_healing). Lo segundo, desvio aprobado (DJT-422).
  *   <li>{@code self}: solo a quien lanza, y no hace falta nadie cerca (regenerative_healing, creation_rebirth).
  * </ul>
  * Sin nadie a quien curar no se lanza ni cobra ({@code canApply}).
@@ -113,7 +114,8 @@ public final class HealEffect implements JutsuEffect {
             case SELF -> List.of(caster);
             case NEAREST -> NearestTarget.of(level, caster, params.radius()).stream().toList();
             case AIMED -> AimedTarget.of(level, caster, params.radius()).stream().toList();
-            case GROUP -> NearestTarget.allIn(level, caster, params.radius());
+            case GROUP -> NearestTarget.allIn(level, caster, params.radius()).stream()
+                    .filter(target -> !(target instanceof Enemy)).toList();
         };
     }
 

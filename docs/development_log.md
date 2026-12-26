@@ -6939,6 +6939,11 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-422 — Wide Healing no cura a los monstruos hostiles
+
+**Desvio del datapack, aprobado por el usuario:** alli cura a todo ser vivo a 8 bloques. Aqui deja fuera a los monstruos (`Enemy`); a los jugadores los cura a
+todos, tambien a los rivales. Si solo hay monstruos cerca, no se lanza ni gasta chakra.
+
 ## 2026-12-25 · DJT-421 — Mystical Palm cura de forma continua
 
 **Desvio del datapack, aprobado por el usuario:** medio corazon cada medio segundo por 10 de chakra. Un lanzamiento la empieza y sigue sola mientras se mire al
