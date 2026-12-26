@@ -1,0 +1,1072 @@
+{
+ "libres": [
+  "wood/wood_dome",
+  "wood/great_spear_tree",
+  "wood/tree_bind_flourishing_burial",
+  "wood/great_forest"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant water",
+    "dojutsunatures aff earth 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant wood"
+   ]
+  },
+  {
+   "nombre": "escenario",
+   "vista": "primera",
+   "fotos": [
+    12
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival"
+   ]
+  },
+  {
+   "nombre": "domo_fuera",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast wood_dome",
+    "@38 execute if block 4 200 0 dojutsu:wood_dome",
+    "@38 execute if block 0 201 0 air"
+   ]
+  },
+  {
+   "nombre": "domo_dentro",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    16,
+    20,
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast wood_dome"
+   ]
+  },
+  {
+   "nombre": "domo_arriba",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": -70,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast wood_dome"
+   ]
+  },
+  {
+   "nombre": "domo_respeta",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "fill 4 200 -2 4 201 2 stone_bricks",
+    "setblock 0 200 4 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
+    "summon villager -3.5 200 0.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b}",
+    "@9 dojutsujutsu cast wood_dome",
+    "@38 execute if block 4 200 0 stone_bricks",
+    "@38 execute if data block 0 200 4 Items[0]",
+    "@38 execute unless entity @e[type=item]",
+    "@38 ESTADO aldeano entero"
+   ]
+  },
+  {
+   "nombre": "domo_picado",
+   "vista": "camara:.5,201.6,-9,0,4",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast wood_dome",
+    "@44 setblock 0 200 -4 air destroy",
+    "@44 setblock 0 201 -4 air destroy",
+    "@55 execute unless entity @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "domo_fuego",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40,
+    120
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast wood_dome",
+    "@30 setblock 5 200 0 lava",
+    "@30 setblock 0 206 0 fire",
+    "@110 execute if block 4 200 0 dojutsu:wood_dome"
+   ]
+  },
+  {
+   "nombre": "domo_noche",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "time set midnight",
+    "@9 dojutsujutsu cast wood_dome",
+    "@45 time set day"
+   ]
+  },
+  {
+   "nombre": "domo_aire_no",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    30
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "tp @s 0.5 205 0.5",
+    "@3 dojutsujutsu cast wood_dome"
+   ]
+  },
+  {
+   "nombre": "domo_caduca",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    600,
+    616,
+    624,
+    632,
+    650
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast wood_dome",
+    "@600 execute if block 4 200 0 dojutsu:wood_dome",
+    "@648 execute if block 4 200 0 air",
+    "@648 execute if block 0 205 0 air",
+    "@648 execute unless entity @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "lanza_fuera",
+   "vista": "camara:7.5,204.5,0,48,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@9 dojutsujutsu cast great_spear_tree",
+    "@38 execute if block 0 201 6 dojutsu:great_spear_tree",
+    "@38 execute if block 0 199 6 grass_block",
+    "@38 execute unless entity @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "lanza_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    10,
+    13,
+    16,
+    20,
+    36
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@9 dojutsujutsu cast great_spear_tree"
+   ]
+  },
+  {
+   "nombre": "lanza_asfixia",
+   "vista": "camara:7.5,204.5,0,48,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    110
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@9 dojutsujutsu cast great_spear_tree",
+    "@30 ESTADO dentro",
+    "@110 ESTADO dentro mas tarde"
+   ]
+  },
+  {
+   "nombre": "lanza_respeta",
+   "vista": "camara:7.5,204.5,0,48,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "setblock 1 200 6 chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}",
+    "fill -3 204 4 3 204 8 stone_bricks",
+    "@9 dojutsujutsu cast great_spear_tree",
+    "@38 execute if data block 1 200 6 Items[0]",
+    "@38 execute if block 0 204 6 stone_bricks",
+    "@38 execute if block 0 205 6 air",
+    "@38 execute unless entity @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "lanza_nadie_no",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon cow 4.5 200 4.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f],NoAI:1b}",
+    "@8 ESTADO antes",
+    "@9 dojutsujutsu cast great_spear_tree",
+    "@18 ESTADO igual"
+   ]
+  },
+  {
+   "nombre": "lanza_caduca",
+   "vista": "camara:7.5,204.5,0,48,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    600,
+    616,
+    626,
+    640
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "@9 dojutsujutsu cast great_spear_tree",
+    "@600 execute if block 0 206 6 dojutsu:great_spear_tree",
+    "@638 execute if block 0 200 6 air",
+    "@638 execute unless entity @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "ata_husk",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@12 SITIO al atar",
+    "@98 SITIO en el mismo sitio"
+   ]
+  },
+  {
+   "nombre": "ata_cow",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon cow 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@12 SITIO al atar",
+    "@98 SITIO en el mismo sitio"
+   ]
+  },
+  {
+   "nombre": "ata_chicken",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon chicken 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@12 SITIO al atar",
+    "@98 SITIO en el mismo sitio"
+   ]
+  },
+  {
+   "nombre": "ata_iron_golem",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon iron_golem 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@12 SITIO al atar",
+    "@98 SITIO en el mismo sitio"
+   ]
+  },
+  {
+   "nombre": "ata_spider",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon spider 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@12 SITIO al atar",
+    "@98 SITIO en el mismo sitio"
+   ]
+  },
+  {
+   "nombre": "ata_villager",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    100
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon villager 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@12 SITIO al atar",
+    "@98 SITIO en el mismo sitio"
+   ]
+  },
+  {
+   "nombre": "ata_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    20,
+    32
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 5.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial"
+   ]
+  },
+  {
+   "nombre": "ata_noche",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "time set midnight",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@45 time set day"
+   ]
+  },
+  {
+   "nombre": "ata_cae",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    206,
+    208,
+    210,
+    212,
+    214,
+    216,
+    218,
+    220,
+    222,
+    224
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon cow 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@200 execute if entity @e[tag=v,nbt={active_effects:[{id:\"dojutsu:grounded\"}]}]",
+    "@216 execute unless entity @e[tag=v,nbt={active_effects:[{id:\"dojutsu:grounded\"}]}]",
+    "@225 execute unless entity @e[type=dojutsu:jutsu_visual]"
+   ]
+  },
+  {
+   "nombre": "ata_muere",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40,
+    44,
+    50,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@40 kill @e[tag=v]",
+    "@58 execute unless entity @e[type=dojutsu:jutsu_visual]"
+   ]
+  },
+  {
+   "nombre": "ata_muere_quien_lanza",
+   "vista": "camara:-2.6,201.6,3.4,-42,16",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    40,
+    46,
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "gamerule doImmediateRespawn true",
+    "gamerule keepInventory true",
+    "summon cow 0.5 200 6.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@40 kill @s",
+    "@44 execute unless entity @e[tag=v,nbt={active_effects:[{id:\"dojutsu:grounded\"}]}]",
+    "@58 execute unless entity @e[type=dojutsu:jutsu_visual]"
+   ]
+  },
+  {
+   "nombre": "ata_nadie_no",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "@9 dojutsujutsu cast tree_bind_flourishing_burial"
+   ]
+  },
+  {
+   "nombre": "ramas_fuera",
+   "vista": "camara:-4.6,202.4,1.2,-68,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 0.5 200 -1.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"detras\"],Rotation:[180f,0f],NoAI:1b}",
+    "@9 dojutsujutsu cast great_forest",
+    "@8 ESTADO antes",
+    "@34 ESTADO solo el de delante",
+    "@34 execute unless entity @e[type=item]"
+   ]
+  },
+  {
+   "nombre": "ramas_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 0.5 200 -1.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"detras\"],Rotation:[180f,0f],NoAI:1b}",
+    "@9 dojutsujutsu cast great_forest"
+   ]
+  },
+  {
+   "nombre": "ramas_espalda",
+   "vista": "espalda",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 0.5 200 -1.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"detras\"],Rotation:[180f,0f],NoAI:1b}",
+    "@9 dojutsujutsu cast great_forest"
+   ]
+  },
+  {
+   "nombre": "ramas_pared",
+   "vista": "camara:-4.6,202.4,1.2,-68,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "fill -2 200 2 2 203 2 stone_bricks",
+    "summon husk 0.5 200 4.7 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"delante\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 3.0 200 3.0 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"lado\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 0.5 200 -1.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"detras\"],Rotation:[180f,0f],NoAI:1b}",
+    "@9 dojutsujutsu cast great_forest",
+    "@8 ESTADO antes",
+    "@34 ESTADO nadie, hay pared"
+   ]
+  },
+  {
+   "nombre": "ramas_pared_primera",
+   "vista": "primera",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    12,
+    16,
+    20
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "fill -2 200 2 2 203 2 stone_bricks",
+    "@9 dojutsujutsu cast great_forest"
+   ]
+  },
+  {
+   "nombre": "ramas_varios",
+   "vista": "camara:-4.6,202.4,1.2,-68,14",
+   "yaw": 0,
+   "pitch": 0,
+   "fotos": [
+    14,
+    18
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.2 200 2.2 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"g\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk 0.8 200 3.4 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"g\"],Rotation:[180f,0f],NoAI:1b}",
+    "summon husk -0.3 200 4.6 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"g\"],Rotation:[180f,0f],NoAI:1b}",
+    "@9 dojutsujutsu cast great_forest",
+    "@8 ESTADO antes",
+    "@34 ESTADO doce a cada uno"
+   ]
+  },
+  {
+   "nombre": "limpiar",
+   "vista": "primera",
+   "fotos": [
+    4
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s"
+   ]
+  }
+ ]
+}

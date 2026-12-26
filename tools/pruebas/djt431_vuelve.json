@@ -1,0 +1,36 @@
+{
+ "libres": [
+  "wood/wood_dome",
+  "wood/great_spear_tree",
+  "wood/tree_bind_flourishing_burial",
+  "wood/great_forest"
+ ],
+ "escenas": [
+  {
+   "nombre": "sigue",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    6,
+    40
+   ],
+   "comandos": [
+    "@30 execute unless entity @e[type=cow,nbt={active_effects:[{id:\"dojutsu:grounded\"}]}]",
+    "@30 execute unless entity @e[type=dojutsu:jutsu_visual]",
+    "@30 execute if block 4 200 0 dojutsu:wood_dome"
+   ]
+  },
+  {
+   "nombre": "se_va",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    640
+   ],
+   "comandos": [
+    "@630 execute if block 4 200 0 air",
+    "@630 execute if block 0 206 6 air",
+    "@630 execute unless entity @e[type=item]",
+    "@632 say MIRADO"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "libres": [
+  "wood/wood_dome",
+  "wood/great_spear_tree",
+  "wood/tree_bind_flourishing_burial",
+  "wood/great_forest"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice",
+    "dojutsunatures grant earth",
+    "dojutsunatures grant water",
+    "dojutsunatures aff earth 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant wood"
+   ]
+  },
+  {
+   "nombre": "deja",
+   "vista": "camara:-9.5,207,-8,-43,30",
+   "fotos": [
+    60
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "fillbiome -12 196 -10 12 212 24 plains",
+    "weather clear",
+    "difficulty normal",
+    "gamemode survival",
+    "summon husk 0.5 200 6.5 {Silent:1b,NoAI:1b,PersistenceRequired:1b,Tags:[\"v\"],Rotation:[180f,0f],attributes:[{id:\"minecraft:generic.max_health\",base:200}],Health:200f}",
+    "summon cow 3.5 200 0.5 {Silent:1b,PersistenceRequired:1b,Tags:[\"v\",\"v\"],Rotation:[180f,0f]}",
+    "@9 dojutsujutsu cast great_spear_tree",
+    "@30 dojutsujutsu cast wood_dome",
+    "@50 tp @s 0.5 200 0.5 -90 5",
+    "@55 dojutsujutsu cast tree_bind_flourishing_burial",
+    "@58 say DEJA"
+   ]
+  }
+ ]
+}
