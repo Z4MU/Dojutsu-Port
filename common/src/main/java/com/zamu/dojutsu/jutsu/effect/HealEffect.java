@@ -3,6 +3,7 @@ package com.zamu.dojutsu.jutsu.effect;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.zamu.dojutsu.core.NinjaSfx;
+import com.zamu.dojutsu.data.NinjaData;
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import com.zamu.dojutsu.registry.ModSounds;
 import java.util.ArrayList;
@@ -67,9 +68,18 @@ public final class HealEffect implements JutsuEffect {
         }
     }
 
+    /** Le falta el chakra maximo que pide ({@code "minMaxChakra"}, el {@code d.mchakra} del datapack; DJT-423). Solo a jugadores. */
+    public static boolean lacksMaxChakra(LivingEntity caster, JutsuEntry jutsu) {
+        return caster instanceof ServerPlayer player && NinjaData.get(player).chakra().maxChakra() < minMaxChakra(jutsu);
+    }
+
+    public static int minMaxChakra(JutsuEntry jutsu) {
+        return GsonHelper.getAsInt(jutsu.effectParams().getAsJsonObject(), "minMaxChakra", 0);
+    }
+
     @Override
     public boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
-        return !healed(level, caster, Params.parse(jutsu.effectParams().getAsJsonObject())).isEmpty();
+        return !lacksMaxChakra(caster, jutsu) && !healed(level, caster, Params.parse(jutsu.effectParams().getAsJsonObject())).isEmpty();
     }
 
     @Override

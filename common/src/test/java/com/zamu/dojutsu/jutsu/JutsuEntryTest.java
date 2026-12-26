@@ -149,6 +149,13 @@ class JutsuEntryTest {
         assertEquals("kenjutsu", def.category());
     }
 
+    /** {@code d.mchakra matches 10000..}, y nadie mas lo pide (DJT-423). */
+    @Test
+    void creationRebirthPideDiezMilDeChakraMaximo() {
+        assertEquals(10_000, com.zamu.dojutsu.jutsu.effect.HealEffect.minMaxChakra(load("medical/creation_rebirth")));
+        assertEquals(0, com.zamu.dojutsu.jutsu.effect.HealEffect.minMaxChakra(load("medical/regenerative_healing")));
+    }
+
     /** Lo que suma cada {@code cast.mcfunction} a {@code d.medical_xp} (DJT-418). */
     @Test
     void losMedicosDanLaExperienciaDelDatapack() {

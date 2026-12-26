@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.List;
 import com.mojang.logging.LogUtils;
 import com.zamu.dojutsu.jutsu.effect.AreaEffect;
+import com.zamu.dojutsu.jutsu.effect.HealEffect;
 import com.zamu.dojutsu.DojutsuMod;
 import com.zamu.dojutsu.chakra.ChakraService;
 import com.zamu.dojutsu.core.DomainEvents;
@@ -270,7 +271,9 @@ public final class JutsuCastPipeline {
             case EFFECT_UNAVAILABLE -> player.displayClientMessage(
                     Component.translatable("jutsu.dojutsu.effect_pending", jutsuName).withStyle(ChatFormatting.RED), true);
             case NO_TARGET -> player.displayClientMessage(
-                    Component.translatable(GroundRule.isBroken(player, entry) ? "jutsu.dojutsu.needs_ground"
+                    HealEffect.lacksMaxChakra(player, entry)
+                            ? Component.translatable("jutsu.dojutsu.needs_max_chakra", HealEffect.minMaxChakra(entry)).withStyle(ChatFormatting.RED)
+                            : Component.translatable(GroundRule.isBroken(player, entry) ? "jutsu.dojutsu.needs_ground"
                             : AreaEffect.lacksThunder(player.serverLevel(), entry) ? "jutsu.dojutsu.needs_thunder"
                             : "jutsu.dojutsu.no_target").withStyle(ChatFormatting.RED), true);
             case UNKNOWN_JUTSU, TRAPPED -> {
