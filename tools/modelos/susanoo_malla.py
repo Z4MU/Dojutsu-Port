@@ -51,6 +51,11 @@ bfeaa155 c215a82a c6c80e2b c6f87718 ceaf4915 d86f40f6 e39639be e4ddf9b9 f237e45a
 RAYOS = 24
 
 
+# Lo que apenas se nota tapa igual lo que tenga detras: nadando, desde los pies, el fondo del relleno del torso dejaba un hueco (DJT-537).
+# Se saltan esos fondos si no llegan a esta opacidad, y todo lo que no se nota nada.
+FONDO, INVISIBLE = 0.5, 0.02
+
+
 def giro(r):
     x, y, z = [math.radians(v) for v in r]
     c, s = math.cos, math.sin
@@ -239,8 +244,14 @@ def convertir(archivo, nombre, alto):
         if (nombre, parte) in SUBIDO:
             codo, m = np.array(en_juego(ejes[parte.replace("arma_", "antebrazo_")])), giro([-SUBIDO[nombre, parte], 0, 0])
             q, eje = (q - codo) @ m.T + codo, m @ (eje - codo) + codo
-        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *eje, len(cs)))
         notas_de_caras = opacidad(nombre, parte, q, np.array([m for _, _, m in cs]), np.array([son_llamas[t] for t, _, _ in cs]))
+        se_ve = notas_de_caras.max(1) >= INVISIBLE
+        if parte == "cuerpo":
+            n = np.cross(q[:, 1] - q[:, 0], q[:, 3] - q[:, 0])  # hacia fuera, y su largo es lo que mide
+            en_medio = (q[:, :, 0].min(1) < 0.05) & (q[:, :, 0].max(1) > -0.05)
+            se_ve &= ~((n[:, 1] < -0.5) & en_medio & (notas_de_caras.max(1) < FONDO))
+        cs, q, notas_de_caras = [c for c, si in zip(cs, se_ve) if si], q[se_ve], notas_de_caras[se_ve]
+        salida.write(struct.pack(">H", len(letras)) + letras + struct.pack(">3fi", *eje, len(cs)))
         for (t, c, _), cara, notas in zip(cs, q, notas_de_caras):
             for (_, uv), p, nota in zip(c, cara, notas):
                 salida.write(struct.pack(">6f", *p, *en_hoja(uv, nombre + ("_flames" if son_llamas[t] else "")), nota))

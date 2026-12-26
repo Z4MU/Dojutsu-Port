@@ -9547,3 +9547,14 @@ El usuario probo Chibaku Tensei en partida («ya lo probe, empieza la tanda cort
 - **Queda:** nadando, visto justo por detras, se ve un hueco rectangular junto al jugador. No es por los 56 cubos; causa sin confirmar.
 - **Sin probar:** montar, planear, mods de sombreadores y techos de entre 6 y 7 bloques, donde las puntas del manto podrian asomar.
 - **Pruebas:** 1419, 0 fallos, con el hielo de `prueba-todo-junto` unido.
+
+## Susanoo · DJT-537 — El hueco al nadar
+
+- **Que se veia:** nadando, con la camara justo detras, un hueco rectangular junto al jugador, sin nada del Susanoo dentro. Se vio en el
+  nivel 4 de Madara; con el simulador salio tambien en Itachi 3 y 4, Sasuke 4 y Madara 3.
+- **Causa:** el fondo de una pieza del cuerpo que mira al suelo (en Madara, `relleno_1`). Es tan tenue que casi no se nota, pero escribe
+  profundidad y tapa lo que hay detras. De pie nadie la ve; nadando queda de cara a la camara.
+- **Arreglo, en el conversor:** en `cuerpo` se quitan los fondos que cruzan el centro con menos de 0,5 de opacidad, y en todas las partes,
+  las caras con menos de 0,02, que el sombreador ya no dibujaba. Los archivos del usuario no cambian.
+- **Visto en los dos loaders:** los seis nadando, sin hueco, y los seis de frente, sin cambios a la vista.
+- **Pruebas:** las escenas estan en `tools/pruebas/djt537.py`. No se midio aparte: hay menos caras que antes.
