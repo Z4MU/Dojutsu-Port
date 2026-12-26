@@ -282,8 +282,8 @@ class JutsuEffectParamsTest {
 
     @Test
     void cadaJutsuMedicoCuraAQuienElDatapack() {
-        assertEquals(HealEffect.Who.NEAREST, HealEffect.Params.parse(effectParams("universal/healing")).who());
-        assertEquals(HealEffect.Who.NEAREST, HealEffect.Params.parse(effectParams("medical/mystical_palm")).who());
+        assertEquals(HealEffect.Who.AIMED, HealEffect.Params.parse(effectParams("universal/healing")).who()); // desvio, DJT-420
+        assertEquals(HealEffect.Who.AIMED, HealEffect.Params.parse(effectParams("medical/mystical_palm")).who());
 
         HealEffect.Params regenerative = HealEffect.Params.parse(effectParams("medical/regenerative_healing"));
         assertEquals(HealEffect.Who.SELF, regenerative.who());

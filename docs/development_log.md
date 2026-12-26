@@ -6939,6 +6939,11 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-420 — Healing y Mystical Palm curan a quien miras
+
+**Desvio del datapack, aprobado por el usuario:** alli curan al ser vivo mas cercano a 3 bloques. Ahora, a quien se mira a esa distancia, sin muros por medio
+(`"who": "aimed"`, el `AimedTarget` de DJT-412). Sin nadie en la mira no se lanzan ni gastan chakra.
+
 ## 2026-12-23 · DJT-254 — La Gran bola de fuego, más elaborada y fiel al anime
 
 El usuario veía los modelos simples. Muestra del estilo nuevo, a partir de `docs/INVESTIGACION_VISUAL_NARUTO.md` (3.6):

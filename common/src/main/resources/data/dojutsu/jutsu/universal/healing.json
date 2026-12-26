@@ -7,7 +7,7 @@
   "effect": "heal",
   "effectParams": {
     "skillXp": 1,
-    "radius": 3.0,
+    "who": "aimed", "radius": 3.0,
     "effects": [ { "id": "minecraft:regeneration", "seconds": 2, "amplifier": 20 } ]
   }
 }
