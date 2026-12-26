@@ -20,11 +20,19 @@ ASSETS = os.path.join(COMMON, "resources/assets/dojutsu")
 SHAPES = open(os.path.join(COMMON, "java/com/zamu/dojutsu/jutsu/effect/CellShape.java"), encoding="utf8").read()
 
 
-def spear():
-    """Las casillas de CellShape.spear(), en su orden."""
-    drawn = SHAPES[SHAPES.index("SPEAR = {"):SHAPES.index("static CellShape byName")]
-    layers = [re.findall(r'"([.#]+)"', row) for row in re.findall(r"\{((?:\"[.#]+\"(?:, )?)+)\}", drawn)]
+def drawn(name):
+    """Las casillas de una forma dibujada con letras en CellShape, en su orden."""
+    start = SHAPES.index(name + " = {")
+    layers = [re.findall(r'"([.#]+)"', row) for row in re.findall(r"\{((?:\"[.#]+\"(?:, )?)+)\}", SHAPES[start:SHAPES.index(";", start)])]
     return [(x - len(rows) // 2, y, z - len(rows) // 2) for y, rows in enumerate(layers) for z, row in enumerate(rows) for x, c in enumerate(row) if c == "#"]
+
+
+def spear():
+    return drawn("SPEAR")
+
+
+def roots():
+    return drawn("ROOTS")
 
 
 def dome():
@@ -39,8 +47,9 @@ def dome():
 JUTSU = "common/src/main/resources/assets/dojutsu/models/item/jutsu_3d/"
 MODELS = {"ice_spear": (spear, JUTSU + "ice_spear_3.json", "ice_spear_hielo", 2.4, -15.0, 205, ["ice_spear"]),
           "ice_rock_dome": (dome, "build/ice_rock_dome.json", None, 3.5, -15.8, 255, ["ice_rock_dome", "ice_rock_dome_plate"]),
-          "wood_dome": (dome, "build/wood_dome.json", None, 3.5, -15.8, 255, ["wood_dome"])}
-SOLID = ("wood_dome",)                                      # las que no dejan ver a traves
+          "wood_dome": (dome, "build/wood_dome.json", None, 3.5, -15.8, 255, ["wood_dome"]),
+          "great_spear_tree": (roots, JUTSU + "great_spear_tree_3.json", "great_spear_tree", 2.4, -15.0, 255, ["great_spear_tree"])}
+SOLID = ("wood_dome", "great_spear_tree")                               # las que no dejan ver a traves
 
 
 def fill_empty(cells, out):

@@ -27,9 +27,9 @@ import net.minecraft.world.phys.Vec3;
  * El modelo que sube antes que los bloques de una {@link CellStructure} y se rompe al salir ellos (DJT-407): el abanico de Ice Spear.
  *
  * <p>{@code "model"} en {@code cells}: {@code scale} (def. 1) · {@code yaw} (def. 0) · {@code heights} (los bloques de alto de cada
- * fotograma de subida, de menor a mayor; uno por tick) · {@code breakFrames} (los que van detras, con los trozos; def. 0).
+ * fotograma de subida, de menor a mayor) · {@code frameTicks} (lo que dura cada uno, def. 1) · {@code breakFrames} (los que van detras, con los trozos; def. 0).
  */
-record CellModel(float scale, float yaw, List<Integer> heights, int breakFrames) {
+record CellModel(float scale, float yaw, List<Integer> heights, int breakFrames, int frameTicks) {
 
     private static final int BREAK_FRAME_TICKS = 2;
 
@@ -50,7 +50,8 @@ record CellModel(float scale, float yaw, List<Integer> heights, int breakFrames)
             throw new IllegalArgumentException("model necesita heights");
         }
         return Optional.of(new CellModel(GsonHelper.getAsFloat(json, "scale", 1.0F), GsonHelper.getAsFloat(json, "yaw", 0.0F),
-                List.copyOf(heights), Math.max(0, GsonHelper.getAsInt(json, "breakFrames", 0))));
+                List.copyOf(heights), Math.max(0, GsonHelper.getAsInt(json, "breakFrames", 0)),
+                Math.max(1, GsonHelper.getAsInt(json, "frameTicks", 1))));
     }
 
     /** El primer fotograma que llega a esas capas, encogido si se pasa. */
@@ -66,7 +67,7 @@ record CellModel(float scale, float yaw, List<Integer> heights, int breakFrames)
     void rise(ServerLevel level, String jutsuId, BlockPos base, int layers, int ticks) {
         Fit fit = fit(layers);
         // Dos ticks de mas: el cliente tarda en dibujar los bloques, y quedaria un hueco.
-        show(level, jutsuId, base, fit.size(), 0, fit.lastFrame() + 1, 1, ticks + 2);
+        show(level, jutsuId, base, fit.size(), 0, fit.lastFrame() + 1, frameTicks, ticks + 2);
     }
 
     /** Los trozos, con los bloques ya puestos. */

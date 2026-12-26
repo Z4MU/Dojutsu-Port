@@ -6939,6 +6939,18 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-26 · DJT-432 — Great Spear Tree: la lanza de raíces
+
+- **Antes:** un solo bloque de tronco a 5 bloques, que no hacía nada a nadie.
+- **Ahora:** seis raíces brotan bajo quien se mira, a 10 bloques como mucho, y en 8 ticks se trenzan en una lanza de 3 × 7 × 3. Quien
+  queda dentro se asfixia y tiene que picar para salir.
+- **Nadie se queda atrapado para siempre:** se pica como el roble, no hay casillas irrompibles y a los 30 s se deshace sola.
+- **Desvíos aprobados por el usuario:** va a quien se mira y no al más cercano; sin nadie en la mira no sale ni gasta chakra; dura 30 s;
+  suena a madera (allí es muda), y **el suelo no se toca** (allí cambiaba dos capas de tierra por madera).
+- **Código:** la forma `roots` en `CellShape`, y `frameTicks` en el modelo que sube. Lo demás ya lo hacía Ice Spear.
+- **Modelo:** `lanza_madera.bbmodel`, 102 piezas y 4 fotogramas de subida, partido en 35 casillas.
+- **Falta verlo en el juego.** Pruebas cortas: 271, 0 fallos.
+
 ## 2026-12-26 · DJT-431 — Wood Dome: la cúpula de madera
 
 - **Antes:** un muro plano de 5 × 4 de troncos de roble encima de quien lanza.

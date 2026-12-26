@@ -32,22 +32,37 @@ record CellShape(List<Cell> cells) {
             {".....", ".....", "..#..", ".....", "....."},
             {".....", ".....", "..#..", ".....", "....."}};
 
+    /** La lanza de raices: la columna de 3 x 7 x 3 del datapack, que se afila. Los tres de abajo son macizos. */
+    private static final String[][] ROOTS = {
+            {"###", "###", "###"}, {"###", "###", "###"}, {"###", "###", "###"}, {".#.", "###", ".#."},
+            {"...", ".#.", "..."}, {"...", ".#.", "..."}, {"...", ".#.", "..."}};
+
     static CellShape byName(String name) {
         return switch (name) {
             case "dome" -> dome();
             case "spear" -> spear();
+            case "roots" -> roots();
             default -> throw new IllegalArgumentException("forma desconocida: " + name);
         };
     }
 
     /** El pincho de Ice Spear (DJT-402), de 5 x 7 x 5. */
     static CellShape spear() {
+        return drawn(SPEAR);
+    }
+
+    /** La lanza de Great Spear Tree (DJT-432). */
+    static CellShape roots() {
+        return drawn(ROOTS);
+    }
+
+    private static CellShape drawn(String[][] layers) {
         List<Cell> cells = new ArrayList<>();
-        for (int y = 0; y < SPEAR.length; y++) {
-            int half = SPEAR[y].length / 2;
+        for (int y = 0; y < layers.length; y++) {
+            int half = layers[y].length / 2;
             for (int z = -half; z <= half; z++) {
                 for (int x = -half; x <= half; x++) {
-                    if (SPEAR[y][z + half].charAt(x + half) == '#') {
+                    if (layers[y][z + half].charAt(x + half) == '#') {
                         cells.add(new Cell(x, y, z, false));
                     }
                 }

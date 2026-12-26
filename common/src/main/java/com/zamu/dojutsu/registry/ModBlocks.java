@@ -42,6 +42,9 @@ public final class ModBlocks {
     /** La cupula de Wood Dome (DJT-431). */
     public static final RegistryEntry<JutsuWoodBlock> WOOD_DOME = jutsuWood("wood_dome");
 
+    /** Las raices trenzadas de Great Spear Tree (DJT-432). */
+    public static final RegistryEntry<JutsuWoodBlock> GREAT_SPEAR_TREE = jutsuWood("great_spear_tree");
+
     /** Aguanta como el roble. No se copian sus propiedades: con ellas la lava le prenderia fuego. */
     private static RegistryEntry<JutsuWoodBlock> jutsuWood(String id) {
         return BLOCKS.register(DojutsuMod.id(id), () -> new JutsuWoodBlock(seeThrough(

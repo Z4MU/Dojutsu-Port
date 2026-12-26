@@ -127,7 +127,7 @@ class CellShapeTest {
         StructureEffect.Params read = read("ice_spear");
         assertEquals("dojutsu:ice_spear", read.block());
         assertEquals(new CellStructure(CellShape.spear(), Optional.empty(), 6, 10.0D, true,
-                Optional.of(new CellModel(2.4F, 0.0F, List.of(2, 4, 6, 7), 3)), 600), read.cells().orElseThrow());
+                Optional.of(new CellModel(2.4F, 0.0F, List.of(2, 4, 6, 7), 3, 1)), 600), read.cells().orElseThrow());
         assertTrue(read.cells().orElseThrow().needsTarget());
     }
 
@@ -141,6 +141,19 @@ class CellShapeTest {
     }
 
     @Test
+    void laLanzaDeRaicesSaleBajoAQuienSeMiraYLoEncierra() throws IOException {
+        CellShape roots = CellShape.roots();
+        assertEquals(35, Set.copyOf(roots.cells()).size());
+        assertTrue(roots.cells().stream().allMatch(c -> Math.abs(c.x()) <= 1 && Math.abs(c.z()) <= 1), "3 x 7 x 3, como en el datapack");
+        assertTrue(IntStream.range(0, 7).allMatch(y -> roots.cells().contains(new CellShape.Cell(0, y, 0, false))));
+        StructureEffect.Params read = read("wood", "great_spear_tree");
+        assertEquals("dojutsu:great_spear_tree", read.block());
+        assertEquals(new CellStructure(roots, Optional.empty(), 8, 10.0D, true,
+                Optional.of(new CellModel(2.4F, 0.0F, List.of(2, 4, 6, 7), 0, 2)), 600), read.cells().orElseThrow());
+        assertEquals("dojutsu:jutsu.wood", read.sfx().sound().orElseThrow().toString());
+    }
+
+    @Test
     void sinCellsEsElMuroDeSiempreYUnaFormaDesconocidaFalla() {
         assertTrue(CellStructure.parse(new JsonObject()).isEmpty());
         JsonObject wrong = JsonParser.parseString("{\"cells\": {\"shape\": \"cubo\"}}").getAsJsonObject();
@@ -149,7 +162,8 @@ class CellShapeTest {
 
     @Test
     void cadaCasillaDelHieloDeJutsuTieneSuTrozo() {
-        Map.of("ice_spear", CellShape.spear(), "ice_rock_dome", CellShape.dome(), "wood_dome", CellShape.dome()).forEach((ice, shape) -> {
+        Map.of("ice_spear", CellShape.spear(), "ice_rock_dome", CellShape.dome(), "wood_dome", CellShape.dome(),
+                "great_spear_tree", CellShape.roots()).forEach((ice, shape) -> {
             int parts = shape.cells().size();
             assertTrue(parts <= com.zamu.dojutsu.world.JutsuIceBlock.MAX_PARTS, ice);
             String models = "/assets/dojutsu/models/block/" + ice + "/";

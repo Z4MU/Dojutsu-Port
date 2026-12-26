@@ -1,4 +1,7 @@
 { "id": "great_spear_tree", "chakraCost": 100, "cooldownTicks": 600,
   "affinity": [ { "nature": "earth", "amount": 120 }, { "nature": "water", "amount": 120 } ],
   "kekkeiGenkai": "wood", "category": "wood", "effect": "structure",
-  "effectParams": { "block": "minecraft:oak_log", "width": 1, "height": 1, "forward": 5 } }
+  "effectParams": { "block": "dojutsu:great_spear_tree",
+    "cells": { "shape": "roots", "riseTicks": 8, "targetRange": 10.0, "aimed": true, "meltTicks": 600,
+      "model": { "scale": 2.4, "yaw": 0, "heights": [2, 4, 6, 7], "frameTicks": 2 } },
+    "sound": "dojutsu:jutsu.wood", "soundVolume": 5.0, "soundRange": 15.0 } }

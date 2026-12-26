@@ -29,7 +29,11 @@ class CellModelTest {
     }
 
     private static CellStructure spear() throws IOException {
-        return StructureEffect.Params.parse(read("/data/dojutsu/jutsu/ice/ice_spear.json").getAsJsonObject("effectParams"))
+        return cells("ice/ice_spear");
+    }
+
+    private static CellStructure cells(String jutsu) throws IOException {
+        return StructureEffect.Params.parse(read("/data/dojutsu/jutsu/" + jutsu + ".json").getAsJsonObject("effectParams"))
                 .cells().orElseThrow();
     }
 
@@ -52,10 +56,15 @@ class CellModelTest {
 
     @Test
     void cadaFotogramaExisteCabeYMideLoQueDice() throws IOException {
-        CellModel model = spear().model().orElseThrow();
+        for (String jutsu : List.of("ice/ice_spear", "wood/great_spear_tree")) {
+            fits(jutsu.substring(jutsu.indexOf('/') + 1), cells(jutsu).model().orElseThrow());
+        }
+    }
+
+    private static void fits(String id, CellModel model) throws IOException {
         List<JsonElement> overrides = read("/assets/dojutsu/models/item/jutsu.json").getAsJsonArray("overrides").asList();
         for (int frame = 0; frame < model.heights().size() + model.breakFrames(); frame++) {
-            int number = JutsuModelData.frameModelOf(JutsuModelData.worldModelOf("ice_spear"), frame);
+            int number = JutsuModelData.frameModelOf(JutsuModelData.worldModelOf(id), frame);
             String name = overrides.stream().map(JsonElement::getAsJsonObject)
                     .filter(o -> o.getAsJsonObject("predicate").get("custom_model_data").getAsInt() == number)
                     .map(o -> o.get("model").getAsString()).findFirst().orElseThrow();

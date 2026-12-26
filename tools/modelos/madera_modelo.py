@@ -3,6 +3,7 @@
     py -3 tools/modelos/madera_modelo.py ver <modelo>              lo pinta y escribe sus fotogramas, sin Blockbench
     py -3 tools/modelos/madera_modelo.py montar <modelo> <grupo>   crea ese grupo en su pestana (ver GROUPS)
     py -3 tools/modelos/madera_modelo.py montar <modelo> textura   pinta el modelo entero en su pestana
+    py -3 tools/modelos/madera_modelo.py rehacer <modelo> <grupo>  quita ese grupo y lo vuelve a crear. Solo si el usuario no lo ha tocado
     py -3 tools/modelos/madera_modelo.py exportar <modelo>         lo que haya en la pestana manda sobre lo escrito por script
 
     wood_dome         pilares que suben por los lados y se cierran arriba, de 9 x 6 x 9. Luego, trozos.py wood_dome
@@ -125,13 +126,13 @@ def dome(frame):
 
 # --- La lanza ---
 def spear(frame):
-    tall, out = (.27, .55, .84, 1)[frame], []
+    tall, out = (.283, .57, .865, 1)[frame], []
     for i in range(6):
         points = []
         for j in range(11):
             t = j / 10
             a, r = i * math.tau / 6 + t * 3.6, 1.18 * (1 - t) ** 1.25 + .13
-            points.append((math.cos(a) * r, .05 + t * (6.72 - .5 * (i % 3)) * tall, math.sin(a) * r))
+            points.append((math.cos(a) * r, .05 + t * (6.89 - .5 * (i % 3)) * tall, math.sin(a) * r))
         out += root("raiz%d" % i, points, .66, .26, i)
     for i in range(7):
         a = i * .9 + .3
@@ -295,7 +296,11 @@ def main():
     elif sys.argv[3] == "textura":
         whole = write(model)[shown]
         print(montar.quietly(tab, montar.PAINT, {e["name"]: e["faces"] for e in whole}, model, "block" if model == "wood_dome" else "item/jutsu_3d"))
+        if MODELS[model][5]:
+            montar.quietly(tab, montar.GROUND, MODELS[model][5])
     else:
+        if sys.argv[1] == "rehacer":
+            montar.quietly(tab, montar.DROP, sys.argv[3])
         print(montar.quietly(tab, montar.ADD, sys.argv[3], [e for e in bake(model)[0][shown] if e["g"] == sys.argv[3]]))
 
 

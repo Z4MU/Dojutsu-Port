@@ -113,3 +113,7 @@ t.fromPath('%scommon/src/main/resources/assets/dojutsu/textures/'+folder+'/'+fil
 t.namespace='dojutsu'; t.folder=folder; t.particle=true; t.uv_width=16; t.uv_height=16; Undo.initEdit({elements:some});
 some.forEach(c=>{ for(const s in c.faces){ const f=F[c.name][s]; c.faces[s].extend(f?{uv:f.uv,texture:t.uuid}:{texture:null}); } });
 Canvas.updateAll(); Undo.finishEdit('textura'); return some.length;""" % R
+
+GROUND = """if(!Project.display_settings.ground) Project.display_settings.ground=new DisplaySlot('ground'); Project.display_settings.ground.extend(A[0]); return 1;"""
+DROP = """const g=Group.all.find(g=>g.name==A[0]); if(!g) return 0; const n=g.children.slice(); Undo.initEdit({outliner:true,elements:n});
+n.forEach(c=>c.remove()); g.remove(); Canvas.updateAll(); Undo.finishEdit('quitar',{outliner:true,elements:[]}); return n.length;"""
