@@ -15,6 +15,7 @@ import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.Camera;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -111,6 +112,7 @@ final class SusanooRenderer {
         if (!host.isAlive() || ownEyes && (host.isVisuallySwimming() || host.isFallFlying())) {
             return;
         }
+        boolean ownBack = host == minecraft.player && host == minecraft.getCameraEntity() && minecraft.options.getCameraType() == CameraType.THIRD_PERSON_BACK;
         long time = visual.level().getGameTime();
         SusanooLook look = visual.susanooLook();
         float grown = look.grown(time, partialTick);
@@ -173,12 +175,13 @@ final class SusanooRenderer {
         if (guarded > 0.0F) {
             // Antes que el nuevo, para que se vea a traves de su borde, y solo mientras quede algo de el (DJT-536).
             if (isReplacing && guarded < 1.0F && skeletonGone < models.get(look.former()).top() + SusanooReveal.SOFT) {
-                addModel(look.former(), ownEyes, new SusanooMeshes.Forming(heights, armSwings(look.former(), age, swing), models.get(look.former()).shoulders(), null, SusanooReveal.FAR, skeletonGone),
+                addModel(look.former(), ownEyes, new SusanooMeshes.Forming(heights, armSwings(look.former(), age, swing), models.get(look.former()).shoulders(), null, SusanooReveal.FAR, skeletonGone,
+                        ownBack && look.former().isClearFromBehind()),
                         stance, age, swing, burns, poseStack);
             }
             // Tambien ya formado va con nuestro sombreador: asi mece los brazos y todo el es una sola pieza.
             addModel(look.guardian(), ownEyes, new SusanooMeshes.Forming(changes ? heights : ANY_HEIGHT, armSwings(look.guardian(), age, swing), models.get(look.guardian()).shoulders(), null,
-                    changes ? guard : SusanooReveal.FAR, changes ? consumed : -SusanooReveal.FAR), stance, age, swing, burns, poseStack);
+                    changes ? guard : SusanooReveal.FAR, changes ? consumed : -SusanooReveal.FAR, ownBack && look.guardian().isClearFromBehind()), stance, age, swing, burns, poseStack);
         }
         poseStack.popPose();
     }

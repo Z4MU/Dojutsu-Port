@@ -100,6 +100,11 @@ public enum SusanooGuardian {
         };
     }
 
+    /** Si a quien lo lleva se le aclara con la camara detras, porque la espalda le tapa lo que tiene delante (DJT-539). */
+    public boolean isClearFromBehind() {
+        return this == MADARA_ARMOUR || this == SHISUI;
+    }
+
     public boolean hasWeapons() {
         return swordTop > 0.0F;
     }

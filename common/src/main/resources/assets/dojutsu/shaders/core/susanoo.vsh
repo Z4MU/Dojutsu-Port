@@ -20,7 +20,7 @@ uniform vec4 Arms;   // lo que se balancean el izquierdo y el derecho, y los mis
 uniform vec3 Flames; // ancho y alto de las llamas, y lo que crece cada capa
 uniform vec3 Flare;  // ancho y alto de la llamarada, y cuanto se nota
 uniform vec4 Upward; // con el, la altura de cada punto desde los pies
-uniform vec3 Front;  // hasta donde se ha formado, hasta donde se ha consumido, y 1 si se mira desde dentro
+uniform vec4 Front;  // hasta donde se ha formado, hasta donde se ha consumido, 1 si se mira desde dentro, y 1 si se aclara al propio con la camara detras
 
 out vec4 vertexColor;
 out vec2 texCoord0;
