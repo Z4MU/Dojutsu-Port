@@ -42,6 +42,8 @@ class VfxPlacementTest {
                 Optional.of(new VfxPlacement.OwnView(0.15F, true)));
         VfxPlacement.CODEC.encode(buffer, sent);
         assertEquals(sent, VfxPlacement.CODEC.decode(buffer));
+        VfxPlacement.CODEC.encode(buffer, sent.alongLook(0.4F));
+        assertEquals(sent.alongLook(0.4F), VfxPlacement.CODEC.decode(buffer));
     }
 
     private static VfxPlacement parse(String json) {

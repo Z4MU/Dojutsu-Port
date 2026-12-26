@@ -20,8 +20,11 @@ import io.netty.buffer.ByteBuf;
  *                180 en alto), o vacio si se mueve como siempre. Con una bola de bloque y medio, el balanceo al correr la
  *                metia en el suelo. Tambien es solo de tercera persona
  * @param ownView las particulas que ve de si mismo quien lo lleva en el cuerpo, o vacio para las de siempre
+ * @param lookLength el brazo apunta a donde mira y el modelo sale hacia alli con esa parte de su largo, con la luz del sitio (DJT-434);
+ *                o vacio
  */
-public record VfxPlacement(float scale, float outward, float ahead, Optional<Float> armPitch, Optional<OwnView> ownView) {
+public record VfxPlacement(float scale, float outward, float ahead, Optional<Float> armPitch, Optional<OwnView> ownView,
+        Optional<Float> lookLength) {
 
     /**
      * {@code "firstPersonDensity"} (F11/DJT-338): particulas por tick en primera persona, donde no se ve el modelo del cuerpo.
@@ -40,7 +43,20 @@ public record VfxPlacement(float scale, float outward, float ahead, Optional<Flo
             ByteBufCodecs.FLOAT, VfxPlacement::ahead,
             ByteBufCodecs.optional(ByteBufCodecs.FLOAT), VfxPlacement::armPitch,
             ByteBufCodecs.optional(OwnView.CODEC), VfxPlacement::ownView,
+            ByteBufCodecs.optional(ByteBufCodecs.FLOAT), VfxPlacement::lookLength,
             VfxPlacement::new);
+
+    public VfxPlacement(float scale, float outward, float ahead, Optional<Float> armPitch, Optional<OwnView> ownView) {
+        this(scale, outward, ahead, armPitch, ownView, Optional.empty());
+    }
+
+    VfxPlacement(float scale) {
+        this(scale, 0.0F, 0.0F, Optional.empty(), Optional.empty());
+    }
+
+    VfxPlacement alongLook(float length) {
+        return new VfxPlacement(scale, outward, ahead, armPitch, ownView, Optional.of(length));
+    }
 
     static VfxPlacement parse(JsonObject json, float scale) {
         JsonArray offset = GsonHelper.getAsJsonArray(json, "vfxHandOffset", new JsonArray());

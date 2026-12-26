@@ -1,4 +1,6 @@
 { "id": "great_forest", "chakraCost": 120, "cooldownTicks": 100,
   "affinity": [ { "nature": "earth", "amount": 130 }, { "nature": "water", "amount": 130 } ],
-  "kekkeiGenkai": "wood", "category": "wood", "effect": "structure",
-  "effectParams": { "block": "minecraft:oak_leaves", "width": 5, "height": 4, "forward": 3 } }
+  "kekkeiGenkai": "wood", "category": "wood", "effect": "reach",
+  "effectParams": { "reach": 4.6, "nearRadius": 0.35, "farRadius": 0.95, "damage": 12.0, "out": [ 0.35, 0.7, 1.0 ], "rootTicks": 20,
+    "debris": "dojutsu:great_spear_tree", "animation": { "frames": 10, "frameTicks": 2 },
+    "sound": "dojutsu:jutsu.wood", "soundVolume": 5.0, "soundRange": 15.0 } }

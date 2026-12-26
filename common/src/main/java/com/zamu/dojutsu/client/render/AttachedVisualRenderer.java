@@ -16,9 +16,11 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -81,10 +83,12 @@ public final class AttachedVisualRenderer {
         // En el cuerpo gira alrededor del jugador; en la mano, sobre el eje que sale de la palma.
         Axis axis = visual.attach() == VfxAttach.BODY ? Axis.YP : Axis.ZP;
         poseStack.mulPose(axis.rotationDegrees(ProjectileAnimation.rollDegrees(time, anim.spinDegreesPerTick())));
-        poseStack.scale(scale, scale, scale);
+        poseStack.scale(scale, scale, scale * visual.placement().lookLength().orElse(1.0F));
         Minecraft.getInstance().getItemRenderer().renderStatic(
                 FRAMES.frame(visual.model(), ProjectileAnimation.frameIndex(age, anim.frames(), anim.frameTicks())),
-                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+                ItemDisplayContext.GROUND, visual.placement().lookLength().isPresent()
+                        ? LevelRenderer.getLightColor(player.level(), BlockPos.containing(player.getEyePosition(partialTick)))
+                        : LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
                 JutsuModelFrames.isWorldModel(visual.model()) ? new UnshadedBuffers(buffers) : buffers,
                 player.level(), player.getId());
         poseStack.popPose();
@@ -136,6 +140,10 @@ public final class AttachedVisualRenderer {
             return;
         }
         for (AttachmentBook.Entry<AttachedVisual> entry : ClientAttachedVisuals.of(holder.getUUID())) {
+            if (entry.value().placement().lookLength().isPresent()) {
+                (holder.getMainArm() == HumanoidArm.RIGHT ? model.rightArm : model.leftArm)
+                        .setRotation(model.head.xRot - Mth.HALF_PI, model.head.yRot, 0.0F);
+            }
             if (entry.value().attach() == VfxAttach.HAND && entry.value().placement().armPitch().isPresent()) {
                 ModelPart arm = holder.getMainArm() == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
                 arm.setRotation(-entry.value().placement().armPitch().get() * Mth.DEG_TO_RAD, 0.0F, 0.0F);

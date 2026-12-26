@@ -188,6 +188,8 @@ DJT-401 Ice Rock Dome · DJT-402 Ice Spear · DJT-403 Blizzard · DJT-404 Frozen
 
 ### Tanda 3. Madera de combate (4)
 
+**Estado (2026-12-26):** aprobada por el usuario y escrita, con sus modelos (DJT-431 a 434). **Falta probarla en el juego.** La tabla describe cómo estaban antes.
+
 | Jutsu | En el datapack | Hoy en el mod | Hoy se ve | Diferencia | Arte | Se reutiliza |
 |---|---|---|---|---|---|---|
 | `wood_dome` | La misma cúpula de 9 × 6 × 9, en madera de roble. Pide pisar suelo. No caduca. | Muro plano de 5 × 4, sobre quien lanza. | Bloques de troncos de roble | grande | Bloques y partículas | La cúpula de la tanda 1 |

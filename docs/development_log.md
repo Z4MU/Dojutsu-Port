@@ -6939,6 +6939,20 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-26 · DJT-434 — Great Forest: el brazo se vuelve ramas
+
+- **Antes:** un muro de hojas de 5 × 4 a 3 bloques, sin daño.
+- **Ahora:** cinco ramas salen del brazo hacia donde se mira, llegan a 4,6 bloques en 4 ticks, hieren una vez (12, seis corazones) a cada
+  uno que tocan y vuelven al brazo. En total, un segundo, con quien lanza quieto. No deja hojas ni bloques.
+- **Paredes:** el alcance se corta en la primera pared, el dibujo sale más corto y no hiere a través de ella.
+- **Desvío aprobado por el usuario:** hiere solo a quien tocan las ramas. En el datapack, a todos a 5 bloques de ellas, también detrás.
+- **Desvíos pequeños, sin preguntar:** el agua no lo frena (allí sí, pero hería igual a 5 bloques) y suena a madera, como los otros.
+- **Preta no lo absorbe**, igual que en el datapack: no lleva la marca `d.j_absorbable`.
+- **Código:** familia nueva `reach` (`ReachEffect`). El dibujo va pegado al brazo, que apunta a donde se mira, con la luz del sitio.
+- **En primera persona** sale de la esquina de abajo, a la mitad de tamaño, como en el boceto.
+- **Modelo:** `bosque_madera.bbmodel`, 115 piezas; 4 modelos para los 10 fotogramas.
+- **Falta verlo en el juego.** Pruebas cortas: 279, 0 fallos.
+
 ## 2026-12-26 · DJT-433 — Tree Bind Flourishing Burial: las raíces que atan
 
 - **Antes:** frenaba 5 s a todos los que hubiera a 4 bloques, sin inmovilizar a nadie.
