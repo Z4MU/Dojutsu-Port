@@ -1,4 +1,6 @@
 { "id": "tree_bind_flourishing_burial", "chakraCost": 60, "cooldownTicks": 600,
   "affinity": [ { "nature": "earth", "amount": 100 }, { "nature": "water", "amount": 100 } ],
-  "kekkeiGenkai": "wood", "category": "wood", "effect": "area",
-  "effectParams": { "radius": 4.0, "effects": [ { "id": "minecraft:slowness", "seconds": 5, "amplifier": 3 }, { "id": "minecraft:mining_fatigue", "seconds": 5, "amplifier": 2 } ] } }
+  "kekkeiGenkai": "wood", "category": "wood", "effect": "bind",
+  "effectParams": { "range": 10.0, "durationTicks": 200, "model": "tree_bind_flourishing_burial", "modelBeast": "tree_bind_beast",
+    "riseFrames": 5, "riseTicks": 20, "debris": "dojutsu:great_spear_tree",
+    "sound": "dojutsu:jutsu.wood", "soundVolume": 5.0, "soundRange": 15.0 } }

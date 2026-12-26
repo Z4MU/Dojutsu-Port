@@ -99,7 +99,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         if (visual.stands()) {
             poseStack.pushPose();
             poseStack.mulPose(Axis.YP.rotationDegrees(-visual.getYRot()));
-            drawStanding(visual, visual.fit(null), 1.0F, partialTick, poseStack, buffers);
+            drawStanding(visual, visual.fit(null), 1.0F, partialTick, poseStack, buffers, LightTexture.FULL_BRIGHT);
             poseStack.popPose();
             return;
         }
@@ -242,7 +242,8 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
             drawAbove(visual, host, partialTick, poseStack, buffers);
         } else {
             poseStack.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partialTick, host.yBodyRotO, host.yBodyRot)));
-            drawStanding(visual, visual.fit(host), ownEyes ? OWN_EYES_HEIGHT : 1.0F, partialTick, poseStack, buffers);
+            drawStanding(visual, visual.fit(host), ownEyes ? OWN_EYES_HEIGHT : 1.0F, partialTick, poseStack, buffers,
+                    visual.usesWorldLight() ? entityRenderDispatcher.getPackedLightCoords(host, partialTick) : LightTexture.FULL_BRIGHT);
         }
         poseStack.popPose();
     }
@@ -271,7 +272,7 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
 
     /** El modelo apoyado en el suelo, estirado y con la altura que le toque. */
     private void drawStanding(JutsuVisual visual, FlameFit fit, float height, float partialTick, PoseStack poseStack,
-            MultiBufferSource buffers) {
+            MultiBufferSource buffers, int light) {
         float standing = visual.standing(partialTick);
         if (standing <= 0.02F) {
             return;
@@ -280,8 +281,10 @@ public final class JutsuVisualRenderer extends EntityRenderer<JutsuVisual> {
         poseStack.scale(fit.side() * thick, fit.up() * standing * height, fit.front() * thick);
         poseStack.translate(0.0F, 1.0F, 0.0F);
         ProjectileAnimationSpec anim = visual.animation();
-        items.renderStatic(frames.frame(visual.model(), ProjectileAnimation.frameIndex(visual.tickCount, anim.frames(), anim.frameTicks())),
-                ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, poseStack,
+        int frame = visual.holdsFrame() ? visual.heldFrame()
+                : visual.playsOnce() ? ProjectileAnimation.onceFrameIndex(visual.tickCount, anim.frames(), anim.frameTicks())
+                : ProjectileAnimation.frameIndex(visual.tickCount, anim.frames(), anim.frameTicks());
+        items.renderStatic(frames.frame(visual.model(), frame), ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, poseStack,
                 new UnshadedBuffers(buffers), visual.level(), visual.getId());
     }
 

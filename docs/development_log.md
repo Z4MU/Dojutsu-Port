@@ -6939,6 +6939,22 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-26 · DJT-433 — Tree Bind Flourishing Burial: las raíces que atan
+
+- **Antes:** frenaba 5 s a todos los que hubiera a 4 bloques, sin inmovilizar a nadie.
+- **Ahora:** solo a quien se mira, a 10 bloques: 10 s sin andar ni saltar y sin daño, como en el datapack. Las raíces suben en un segundo,
+  dejan la cabeza libre y al acabar se secan y caen.
+- **Se suelta antes** si muere, se desconecta o cambia de dimensión el atado o quien lanza. La inmovilidad se renueva cada 5 ticks y
+  dura 15, así que si el mundo se cierra a medias nadie sigue clavado.
+- **La leche no libera**, igual que en el datapack, que la renovaba en cada tick.
+- **Desvíos aprobados por el usuario:** va a quien se mira; sin nadie en la mira no sale ni cobra; raíces visibles y sonido de madera
+  (allí solo había partículas y era muda).
+- **Código:** familia nueva `bind` (`BindEffect`), que servirá para la arena. Un modelo pegado a un cuerpo ya puede subir una sola vez,
+  quedarse en un fotograma y usar la luz del sitio.
+- **Modelos:** `atadura_madera.bbmodel` y `atadura_madera_animal.bbmodel`, que se queda por debajo de la cabeza. 6 fotogramas cada uno.
+- **Quien está atado no las ve** en primera persona.
+- **Falta verlo en el juego.** Pruebas cortas: 275, 0 fallos.
+
 ## 2026-12-26 · DJT-432 — Great Spear Tree: la lanza de raíces
 
 - **Antes:** un solo bloque de tronco a 5 bloques, que no hacía nada a nadie.

@@ -33,7 +33,8 @@ public final class JutsuEffects {
         JutsuEffectRegistry.register("field", new FieldEffect());
         JutsuEffectRegistry.register("summon", new SummonEffect());
         JutsuEffectRegistry.register("tunnel", new TunnelEffect());
-        LOGGER.info("[{}] Familias de efecto registradas: projectile, area, buff, teleport, structure, heal, primed_strike, prison, field, summon, tunnel.",
+        JutsuEffectRegistry.register("bind", new BindEffect());
+        LOGGER.info("[{}] Familias de efecto registradas: projectile, area, buff, teleport, structure, heal, primed_strike, prison, field, summon, tunnel, bind.",
                 DojutsuMod.MOD_NAME);
     }
 }
