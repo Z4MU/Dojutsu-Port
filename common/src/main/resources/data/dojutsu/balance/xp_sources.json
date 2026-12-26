@@ -43,7 +43,7 @@
     "_note_no_autolevel": "senjutsu y cc son gastables por puntos pero SIN banda de auto-nivelacion en leveling/main (postura [ADD/00 §3]; confirmar contra datapack)."
   },
   "affinity_xp_per_jutsu": {
-    "_comment": "DJT-078: cuantificado contra el datapack. Cada cast exitoso de un jutsu con afinidad hace 'scoreboard players add @s d.<nat>_xp 1' -> +1 UNIFORME (verificado en great_fireball/fire_bullet/fireproof/vacuum_wave/chidori/... cast.mcfunction). Los jutsus universales (substitution, healing) NO dan XP de afinidad. Implementado en JutsuXpHandler.AFFINITY_XP_PER_CAST.",
+    "_comment": "DJT-078: cuantificado contra el datapack. Cada cast exitoso de un jutsu con afinidad hace 'scoreboard players add @s d.<nat>_xp 1' -> +1 UNIFORME (verificado en great_fireball/fire_bullet/fireproof/vacuum_wave/chidori/... cast.mcfunction). Los jutsus universales (substitution, healing) NO dan XP de afinidad. Implementado en JutsuXpHandler.AFFINITY_XP_PER_CAST. DJT-418: los medicos suman ademas d.medical_xp (healing, regenerative y wide 1; creation_rebirth 2; mystical_palm 0), en 'skillXp' de cada jutsu.",
     "value_per_jutsu": 1
   },
   "ninja_xp_sources": {

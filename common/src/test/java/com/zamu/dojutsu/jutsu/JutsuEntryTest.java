@@ -11,6 +11,7 @@ import com.zamu.dojutsu.domain.jutsu.JutsuDefinition;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
@@ -146,6 +147,20 @@ class JutsuEntryTest {
         assertEquals("kenjutsu", def.skillRequirement().orElseThrow().skillId());
         assertEquals(75, def.skillRequirement().orElseThrow().amount());
         assertEquals("kenjutsu", def.category());
+    }
+
+    /** Lo que suma cada {@code cast.mcfunction} a {@code d.medical_xp} (DJT-418). */
+    @Test
+    void losMedicosDanLaExperienciaDelDatapack() {
+        Map.of("universal/healing", 1, "medical/regenerative_healing", 1, "medical/wide_healing", 1, "medical/creation_rebirth", 2,
+                "medical/mystical_palm", 0).forEach((path, xp) -> {
+            JutsuEntry entry = load(path);
+            String id = entry.definition().id();
+            JutsuRegistry.load(Map.of(id, entry));
+            assertEquals(xp, JutsuXpHandler.skillXpOf(id), id);
+            assertEquals("medical", entry.definition().skillRequirement().orElseThrow().skillId(), id);
+        });
+        assertEquals(0, JutsuXpHandler.skillXpOf("noexiste"));
     }
 
     @Test

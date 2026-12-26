@@ -1,10 +1,12 @@
 package com.zamu.dojutsu.jutsu;
 
 import com.zamu.dojutsu.core.DomainEvents;
+import com.zamu.dojutsu.data.state.Skill;
 import com.zamu.dojutsu.domain.event.JutsuCastEvent;
 import com.zamu.dojutsu.domain.jutsu.AffinityRequirement;
 import com.zamu.dojutsu.domain.nature.NatureType;
 import com.zamu.dojutsu.natures.NatureService;
+import com.zamu.dojutsu.progression.XpApi;
 import dev.architectury.utils.GameInstance;
 import java.util.List;
 import java.util.Locale;
@@ -12,6 +14,7 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.GsonHelper;
 
 /**
  * Emisor de la <b>XP de afinidad</b> (F4/DJT-078): suscriptor de {@link JutsuCastEvent} que suma
@@ -63,7 +66,8 @@ public final class JutsuXpHandler {
 
     private static void onCast(JutsuCastEvent event) {
         List<NatureType> natures = affinityNaturesOf(event.jutsuId());
-        if (natures.isEmpty()) {
+        int skillXp = skillXpOf(event.jutsuId());
+        if (natures.isEmpty() && skillXp == 0) {
             return;
         }
         ServerPlayer player = resolvePlayer(event.caster());
@@ -73,6 +77,20 @@ public final class JutsuXpHandler {
         for (NatureType nature : natures) {
             NatureService.addAffinityXp(player, nature, AFFINITY_XP_PER_CAST);
         }
+        if (skillXp > 0) {
+            JutsuRegistry.get(event.jutsuId()).flatMap(entry -> entry.definition().skillRequirement())
+                    .ifPresent(skill -> XpApi.addSkillXp(player, Skill.valueOf(skill.skillId().toUpperCase(Locale.ROOT)), skillXp));
+        }
+    }
+
+    /**
+     * La XP de la habilidad que pide el jutsu, por lanzarlo (DJT-418): {@code "skillXp"} en sus {@code effectParams}, def. 0. No es
+     * uniforme en el datapack: {@code d.medical_xp} sube 1 en healing, regenerative y wide_healing, 2 en creation_rebirth, y nada en
+     * mystical_palm.
+     */
+    static int skillXpOf(String jutsuId) {
+        return JutsuRegistry.get(jutsuId)
+                .map(entry -> GsonHelper.getAsInt(entry.effectParams().getAsJsonObject(), "skillXp", 0)).orElse(0);
     }
 
     private static Optional<NatureType> natureOf(String natureId) {

@@ -1,6 +1,6 @@
 { "id": "creation_rebirth", "chakraCost": 1000, "cooldownTicks": 1200,
   "affinity": { "nature": "yin", "amount": 50 },
   "skill": { "skill": "medical", "amount": 125 }, "category": "medical", "effect": "heal",
-  "effectParams": { "who": "self",
+  "effectParams": { "skillXp": 2, "who": "self",
     "clears": [ "minecraft:poison", "minecraft:slowness", "minecraft:wither", "minecraft:mining_fatigue", "minecraft:blindness", "minecraft:nausea", "minecraft:unluck" ],
     "effects": [ { "id": "minecraft:regeneration", "seconds": 1, "amplifier": 10 } ] } }

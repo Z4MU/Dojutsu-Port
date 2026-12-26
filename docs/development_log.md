@@ -9073,6 +9073,11 @@ disparos ya salian hacia donde se mira, pero herian a todo lo que tuvieran a cin
 
 Escenas en `djt412`, con un blanco mirado y otro mas cerca a un lado, en los dos loaders.
 
+## 2026-12-25 · DJT-418 — Los jutsus medicos dan experiencia de Medicina
+
+Vuelta al datapack: `"skillXp"` en el JSON, para la habilidad que pide el jutsu. Healing, Regenerative y Wide Healing suman 1; Creation Rebirth, 2; Mystical
+Palm, nada. Antes la Medicina solo subia gastando puntos.
+
 ## 2026-12-25 · DJT-417 — Cada jutsu medico cura a quien debe
 
 Vuelta al datapack. Todos curaban solo al mas cercano.
