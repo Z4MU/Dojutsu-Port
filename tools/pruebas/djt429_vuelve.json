@@ -1,0 +1,29 @@
+{
+ "libres": [
+  "universal/healing",
+  "universal/substitution",
+  "medical/regenerative_healing",
+  "medical/wide_healing",
+  "medical/creation_rebirth"
+ ],
+ "escenas": [
+  {
+   "nombre": "nada",
+   "vista": "camara:-4,203,-4,-45,20",
+   "fotos": [
+    6,
+    20,
+    60
+   ],
+   "comandos": [
+    "@1 execute unless entity @e[type=dojutsu:jutsu_visual]",
+    "@1 execute unless entity @e[type=item]",
+    "@20 execute unless entity @e[type=dojutsu:jutsu_visual]",
+    "@20 execute unless entity @e[type=item]",
+    "@58 execute unless entity @e[type=dojutsu:jutsu_visual]",
+    "@58 execute unless entity @e[type=item]",
+    "@59 say MIRADO"
+   ]
+  }
+ ]
+}

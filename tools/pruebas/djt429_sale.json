@@ -1,0 +1,53 @@
+{
+ "libres": [
+  "universal/healing",
+  "universal/substitution",
+  "medical/regenerative_healing",
+  "medical/wide_healing",
+  "medical/creation_rebirth"
+ ],
+ "escenas": [
+  {
+   "nombre": "viajar",
+   "vista": "primera",
+   "fotos": [
+    20
+   ],
+   "comandos": [
+    "gamemode spectator",
+    "gamerule doMobSpawning false",
+    "time set day",
+    "weather clear",
+    "forceload add -14 -12 14 40",
+    "tp @s 0.5 205 0.5 0 0",
+    "dojutsuchakra setmax 1000",
+    "dojutsunatures grant wind",
+    "dojutsunatures grant water",
+    "dojutsunatures aff wind 500",
+    "dojutsunatures aff water 500",
+    "dojutsunatures kg grant ice",
+    "dojutsuprogression xp medical 200000",
+    "dojutsunatures grant yin",
+    "dojutsunatures aff yin 500"
+   ]
+  },
+  {
+   "nombre": "deja",
+   "vista": "primera",
+   "fotos": [
+    24
+   ],
+   "comandos": [
+    "kill @e[type=!player]",
+    "fill -12 196 -10 12 212 24 air",
+    "fill -12 199 -10 12 199 24 grass_block",
+    "tp @s 0.5 200 0.5 0 0",
+    "effect clear @s",
+    "gamemode survival",
+    "@10 dojutsujutsu cast substitution",
+    "@22 execute if entity @e[type=dojutsu:jutsu_visual]",
+    "@22 say TRONCO PUESTO"
+   ]
+  }
+ ]
+}
