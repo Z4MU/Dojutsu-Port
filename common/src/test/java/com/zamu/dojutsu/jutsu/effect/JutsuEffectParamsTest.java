@@ -285,6 +285,9 @@ class JutsuEffectParamsTest {
         assertEquals(HealEffect.Who.AIMED, HealEffect.Params.parse(effectParams("universal/healing")).who()); // desvio, DJT-420
         assertEquals(HealEffect.Who.AIMED, HealEffect.Params.parse(effectParams("medical/mystical_palm")).who());
 
+        assertEquals(new HealEffect.Pulse(10, 1.0F), HealEffect.Params.parse(effectParams("medical/mystical_palm")).pulse().orElseThrow());
+        assertTrue(HealEffect.Params.parse(effectParams("universal/healing")).pulse().isEmpty());
+
         HealEffect.Params regenerative = HealEffect.Params.parse(effectParams("medical/regenerative_healing"));
         assertEquals(HealEffect.Who.SELF, regenerative.who());
         assertEquals(List.of(new MobEffectSpec("minecraft:regeneration", 4, 2)), regenerative.effects());

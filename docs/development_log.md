@@ -6939,6 +6939,15 @@ como siempre.
 
 Sin comprobar: el sonido, y cómo se percibe el movimiento a ojo.
 
+## 2026-12-25 · DJT-421 — Mystical Palm cura de forma continua
+
+**Desvio del datapack, aprobado por el usuario:** medio corazon cada medio segundo por 10 de chakra. Un lanzamiento la empieza y sigue sola mientras se mire al
+paciente a 3 bloques (`HealChannel`); acaba medio segundo despues de apartar la vista, sin chakra, o con el paciente curado. No hace falta mantener la tecla,
+y repetirla no cobra dos veces.
+
+Los numeros del datapack (regeneracion II 2 s cada 5 ticks) no curan al repetirse: ese efecto da su punto de vida al quedarle 25 ticks, y cada
+lanzamiento lo devuelve a 40.
+
 ## 2026-12-25 · DJT-420 — Healing y Mystical Palm curan a quien miras
 
 **Desvio del datapack, aprobado por el usuario:** alli curan al ser vivo mas cercano a 3 bloques. Ahora, a quien se mira a esa distancia, sin muros por medio

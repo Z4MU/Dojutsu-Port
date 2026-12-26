@@ -8,10 +8,13 @@ import com.zamu.dojutsu.registry.ModSounds;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -26,26 +29,40 @@ import net.minecraft.world.entity.LivingEntity;
  * Sin nadie a quien curar no se lanza ni cobra ({@code canApply}).
  *
  * <p>Parametros: {@code radius} (def. 3) · {@code clears} (ids de efectos que quita antes de curar) · {@code effects} (lista de
- * {@link MobEffectSpec}) · {@code soundRange} (a cuantos bloques se oye; def. 5).
+ * {@link MobEffectSpec}) · {@code soundRange} (a cuantos bloques se oye; def. 5) · {@code pulse} ({@link Pulse}).
  *
  * <p>La puerta de <b>habilidad</b> {@code medical} (DJT-083) es la del datapack entre cuatro.
  */
 public final class HealEffect implements JutsuEffect {
+
+    private static final int SOUND_TICKS = 20;
 
     /** A quien cura. */
     enum Who {
         NEAREST, AIMED, GROUP, SELF
     }
 
+    /** {@code "pulse"}: cura seguida ({@link HealChannel}), tanta vida cada tantos ticks. */
+    record Pulse(int ticks, float health) {
+
+        static Optional<Pulse> parse(JsonObject json) {
+            if (!json.has("pulse")) {
+                return Optional.empty();
+            }
+            JsonObject pulse = GsonHelper.getAsJsonObject(json, "pulse");
+            return Optional.of(new Pulse(Math.max(1, GsonHelper.getAsInt(pulse, "ticks")), GsonHelper.getAsFloat(pulse, "health")));
+        }
+    }
+
     /** Parametros de la familia (puro y testeable). */
-    public record Params(Who who, double radius, List<String> clears, List<MobEffectSpec> effects, double soundRange) {
+    public record Params(Who who, double radius, List<String> clears, List<MobEffectSpec> effects, double soundRange, Optional<Pulse> pulse) {
 
         public static Params parse(JsonObject json) {
             List<String> clears = new ArrayList<>();
             GsonHelper.getAsJsonArray(json, "clears", new JsonArray()).forEach(id -> clears.add(id.getAsString()));
             return new Params(Who.valueOf(GsonHelper.getAsString(json, "who", "nearest").toUpperCase(Locale.ROOT)),
                     GsonHelper.getAsDouble(json, "radius", 3.0D), List.copyOf(clears),
-                    MobEffectSpec.parseList(json, "effects"), GsonHelper.getAsDouble(json, "soundRange", 5.0D));
+                    MobEffectSpec.parseList(json, "effects"), GsonHelper.getAsDouble(json, "soundRange", 5.0D), Pulse.parse(json));
         }
     }
 
@@ -58,6 +75,13 @@ public final class HealEffect implements JutsuEffect {
     public void apply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         Params params = Params.parse(jutsu.effectParams().getAsJsonObject());
         List<LivingEntity> healed = healed(level, caster, params);
+        if (params.pulse().isPresent() && !healed.isEmpty()) {
+            pulse(level, caster, healed.get(0), params, params.pulse().get(), 0);
+            if (caster instanceof ServerPlayer player) {
+                HealChannel.start(player, jutsu, params.pulse().get());
+            }
+            return;
+        }
         for (LivingEntity target : healed) {
             params.clears().forEach(id -> clear(target, id));
             params.effects().forEach(spec -> spec.applyTo(target));
@@ -67,6 +91,21 @@ public final class HealEffect implements JutsuEffect {
         if (!healed.isEmpty()) {
             playHealSound(level, caster, params.soundRange());
         }
+    }
+
+    /** Un pulso de la cura seguida. Suena una vez por segundo, como el {@code sfx} del datapack. */
+    static void pulse(ServerLevel level, LivingEntity caster, LivingEntity target, Params params, Pulse pulse, int age) {
+        if (!target.getType().is(EntityTypeTags.IGNORES_POISON_AND_REGEN)) { // a los no muertos tampoco los regenera el juego
+            target.heal(pulse.health());
+        }
+        if (age % SOUND_TICKS == 0) {
+            playHealSound(level, caster, params.soundRange());
+        }
+    }
+
+    @Override
+    public boolean isRunning(ServerPlayer caster, JutsuEntry jutsu) {
+        return HealChannel.isRunning(caster, jutsu);
     }
 
     private static List<LivingEntity> healed(ServerLevel level, LivingEntity caster, Params params) {

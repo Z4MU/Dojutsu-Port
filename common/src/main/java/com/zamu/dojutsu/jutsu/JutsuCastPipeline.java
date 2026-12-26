@@ -204,6 +204,9 @@ public final class JutsuCastPipeline {
         PlayerNinjaData data = NinjaData.get(player);
         long now = player.serverLevel().getGameTime();
         var effect = JutsuEffectRegistry.get(entry.definition().effectId()).orElse(null);
+        if (effect != null && effect.isRunning(player, entry)) {
+            return CastOutcome.ON_COOLDOWN; // sin yunque: con la tecla mantenida sonaria todo el rato
+        }
         Runnable effectRunner = effect == null ? null
                 : () -> effect.apply(player.serverLevel(), player, entry);
         java.util.function.BooleanSupplier applicable = effect == null ? () -> true

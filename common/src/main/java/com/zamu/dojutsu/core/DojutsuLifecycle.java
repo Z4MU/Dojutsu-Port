@@ -153,6 +153,7 @@ public final class DojutsuLifecycle {
 
         // F11/DJT-300: embestida del Chidori y el Rasengan (TickPhase.JUTSU_TIMERS). Sin golpe armado no hace nada.
         dispatcher.pipeline().register(new PrimedStrikeManager.ContactTick());
+        dispatcher.pipeline().register(new com.zamu.dojutsu.jutsu.effect.HealChannel.Tick()); // la cura seguida (DJT-421)
 
         // F11/DJT-248: reparte a todos el ojo que se ve en la cara, solo cuando cambia (TickPhase.UNLOCKS, la ultima).
         dispatcher.pipeline().register(new com.zamu.dojutsu.dojutsu.EyeLookService());
@@ -349,6 +350,7 @@ public final class DojutsuLifecycle {
         CastJutsuHandler.forget(player.getUUID()); // libera el estado anti-spam de la tecla de cast (DJT-080)
         SelectJutsuHandler.forget(player.getUUID()); // rate-limit del selector de jutsu (F11/DJT-231)
         JutsuBookHandler.forget(player.getUUID()); // rate-limit del libro de jutsus (F11/DJT-235)
+        com.zamu.dojutsu.jutsu.effect.HealChannel.forget(player.getUUID());
         PrimedStrikeManager.forget(player.getUUID()); // libera el golpe cargado sin descargar (DJT-085d)
         JutsuLearningService.forget(player.getUUID()); // libera el cooldown transitorio del learner (DJT-075)
         LOGGER.info("[{}] Jugador {} salio.", DojutsuMod.MOD_NAME, player.getGameProfile().getName());

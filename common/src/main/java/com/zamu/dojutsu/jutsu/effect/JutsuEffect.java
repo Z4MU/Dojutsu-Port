@@ -2,6 +2,7 @@ package com.zamu.dojutsu.jutsu.effect;
 
 import com.zamu.dojutsu.jutsu.JutsuEntry;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -32,5 +33,10 @@ public interface JutsuEffect {
      */
     default boolean canApply(ServerLevel level, LivingEntity caster, JutsuEntry jutsu) {
         return true;
+    }
+
+    /** Si ese jugador ya lo tiene en marcha (DJT-421): volver a lanzarlo no hace nada, ni cobra ni avisa. */
+    default boolean isRunning(ServerPlayer caster, JutsuEntry jutsu) {
+        return false;
     }
 }
